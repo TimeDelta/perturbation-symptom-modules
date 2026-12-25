@@ -6469,6 +6469,12 @@
       "append_only": true,
       "what": "a check run on Fable on 24 December 2026 of what the owner was told that day about decision 9.65, the registered rule `stoichiometric_demand_yield_relations` and code-review finding 10 on carrier demand: what holds, the carrier count on release v0.5 and what it is made of (430 aminoacyl-tRNA edges into Protein assembly and 36 cofactor edges), the three errors found, one of them in the registered rule's own text, and the two questions put to the owner"
     },
+    "docs/records/2026-12/annotation_field_overlap_2026-12-25.md": {
+      "class": "record",
+      "recorded": "2026-12-25",
+      "append_only": true,
+      "what": "what Europe PMC's gene annotation field adds to item 38(g)'s counts, measured on 25 December 2026 at the owner's request: the name search and the annotation field are not disjoint, the overlap running from 0.1 per cent of the names set to 96.1 per cent over ten gene endpoints sampled by percentile, so a count of 24 December is a union count and not a count of 20 December plus an annotation-only count; the earliest annotation records quoted verbatim for MAX and ANG; the collection of all 54 symbols [P 21] holds back, for the appraisal that is not made in the record; and a measured drift of about three tenths of one per cent at an identical ceiling"
+    },
     "docs/records/2026-12/bootstrap_level_9_38_2026-12-24.md": {
       "class": "record",
       "recorded": "2026-12-24",

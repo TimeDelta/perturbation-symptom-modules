@@ -1,0 +1,116 @@
+{
+ "measured_utc_date": "2026-12-25",
+ "ceiling": "2026-12-24",
+ "measurements": [
+  {
+   "endpoint_id": "HYCC1",
+   "group": "symbol searched",
+   "names_only": 1,
+   "annotation_only": 0,
+   "union": 1,
+   "overlap": 0,
+   "committed_count": 1,
+   "share_of_names_only_also_annotated": 0.0,
+   "share_of_union_found_only_by_annotation": 0.0
+  },
+  {
+   "endpoint_id": "CAPRIN1",
+   "group": "symbol searched",
+   "names_only": 123,
+   "annotation_only": 3,
+   "union": 126,
+   "overlap": 0,
+   "committed_count": 130,
+   "share_of_names_only_also_annotated": 0.0,
+   "share_of_union_found_only_by_annotation": 0.023809523809523808
+  },
+  {
+   "endpoint_id": "NR0B1",
+   "group": "symbol searched",
+   "names_only": 344,
+   "annotation_only": 2,
+   "union": 346,
+   "overlap": 0,
+   "committed_count": 349,
+   "share_of_names_only_also_annotated": 0.0,
+   "share_of_union_found_only_by_annotation": 0.005780346820809248
+  },
+  {
+   "endpoint_id": "CDK5RAP2",
+   "group": "symbol searched",
+   "names_only": 179,
+   "annotation_only": 878,
+   "union": 885,
+   "overlap": 172,
+   "committed_count": 891,
+   "share_of_names_only_also_annotated": 0.9608938547486033,
+   "share_of_union_found_only_by_annotation": 0.7977401129943503
+  },
+  {
+   "endpoint_id": "NFIB",
+   "group": "symbol searched",
+   "names_only": 568,
+   "annotation_only": 2530,
+   "union": 2553,
+   "overlap": 545,
+   "committed_count": 2570,
+   "share_of_names_only_also_annotated": 0.9595070422535211,
+   "share_of_union_found_only_by_annotation": 0.7775166470818645
+  },
+  {
+   "endpoint_id": "IL6",
+   "group": "symbol searched",
+   "names_only": 89551,
+   "annotation_only": 673925,
+   "union": 692927,
+   "overlap": 70549,
+   "committed_count": 695164,
+   "share_of_names_only_also_annotated": 0.7878080646782281,
+   "share_of_union_found_only_by_annotation": 0.8707641641904559
+  },
+  {
+   "endpoint_id": "SON",
+   "group": "held back by [P 21]",
+   "names_only": 0,
+   "annotation_only": 1,
+   "union": 1,
+   "overlap": 0,
+   "committed_count": 1,
+   "share_of_names_only_also_annotated": null,
+   "share_of_union_found_only_by_annotation": 1.0
+  },
+  {
+   "endpoint_id": "ANG",
+   "group": "held back by [P 21]",
+   "names_only": 1597,
+   "annotation_only": 170,
+   "union": 1765,
+   "overlap": 2,
+   "committed_count": 1769,
+   "share_of_names_only_also_annotated": 0.0012523481527864746,
+   "share_of_union_found_only_by_annotation": 0.09518413597733712
+  },
+  {
+   "endpoint_id": "KL",
+   "group": "held back by [P 21]",
+   "names_only": 4301,
+   "annotation_only": 8745,
+   "union": 9412,
+   "overlap": 3634,
+   "committed_count": 9450,
+   "share_of_names_only_also_annotated": 0.8449197860962567,
+   "share_of_union_found_only_by_annotation": 0.5430301742456438
+  },
+  {
+   "endpoint_id": "INS",
+   "group": "held back by [P 21]",
+   "names_only": 449006,
+   "annotation_only": 124671,
+   "union": 485803,
+   "overlap": 87874,
+   "committed_count": 487686,
+   "share_of_names_only_also_annotated": 0.1957078524563146,
+   "share_of_union_found_only_by_annotation": 0.07574469486602595
+  }
+ ]
+}

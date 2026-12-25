@@ -1,0 +1,5867 @@
+{
+ "collected_utc_date": "2026-12-25",
+ "ceiling": "2026-12-24",
+ "records_per_symbol": 10,
+ "symbols": [
+  {
+   "symbol": "AGA",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "aspartylglucosaminidase"
+   ],
+   "names_only_count": 123,
+   "annotation_only_count": 256,
+   "committed_union_count": 378,
+   "earliest_annotation_records": [
+    {
+     "id": "7354135",
+     "source": "MED",
+     "pmid": "7354135",
+     "doi": "10.1172/jci109719",
+     "title": "Immunochemical evidence for protein abnormalities in platelets from patients with Glanzmann's thrombasthenia and Bernard-Soulier syndrome.",
+     "journal": "J Clin Invest",
+     "year": "1980"
+    },
+    {
+     "id": "6435590",
+     "source": "MED",
+     "pmid": "6435590",
+     "doi": null,
+     "title": "Hybrid protein containing heavy subunit of haptoglobin and light subunit of immunoglobulin G.",
+     "journal": "Arch Immunol Ther Exp (Warsz)",
+     "year": "1984"
+    },
+    {
+     "id": "3495871",
+     "source": "MED",
+     "pmid": "3495871",
+     "doi": "10.1080/15027732.1986.12461390",
+     "title": "Monoclonal anti-idiotypic antibodies against monoclonal rheumatoid factors derived from patients with Sj\u00f6gren's syndrome.",
+     "journal": "Scand J Rheumatol Suppl",
+     "year": "1986"
+    },
+    {
+     "id": "2456292",
+     "source": "MED",
+     "pmid": "2456292",
+     "doi": "10.1002/jcp.1041360125",
+     "title": "Enhancement of transformed cell growth in agar by serine protease inhibitors.",
+     "journal": "J Cell Physiol",
+     "year": "1988"
+    },
+    {
+     "id": "2914898",
+     "source": "MED",
+     "pmid": "2914898",
+     "doi": "10.1016/s0021-9258(18)94154-2",
+     "title": "Purification and characterization of two classes of neurotoxins from the funnel web spider, Agelenopsis aperta.",
+     "journal": "J Biol Chem",
+     "year": "1989"
+    },
+    {
+     "id": "24271069",
+     "source": "MED",
+     "pmid": "24271069",
+     "doi": "10.1007/bf00036967",
+     "title": "Isolation and nucleotide sequences of cDNA clones encoding ADP-glucose pyrophosphorylase polypeptides from wheat leaf and endosperm.",
+     "journal": "Plant Mol Biol",
+     "year": "1989"
+    },
+    {
+     "id": "2295621",
+     "source": "MED",
+     "pmid": "2295621",
+     "doi": "10.1016/s0021-9258(19)40129-4",
+     "title": "Omega-agatoxins: novel calcium channel antagonists of two subtypes from funnel web spider (Agelenopsis aperta) venom.",
+     "journal": "J Biol Chem",
+     "year": "1990"
+    },
+    {
+     "id": "1685511",
+     "source": "MED",
+     "pmid": "1685511",
+     "doi": "10.1152/jn.1991.66.2.590",
+     "title": "Differential antagonism of transmitter release by subtypes of omega-agatoxins.",
+     "journal": "J Neurophysiol",
+     "year": "1991"
+    },
+    {
+     "id": "1356813",
+     "source": "MED",
+     "pmid": "1356813",
+     "doi": "10.1016/0922-4106(92)90052-w",
+     "title": "A toxin (Aga-GI) from the venom of the spider Agelenopsis aperta inhibits the mammalian presynaptic Ca2+ channel coupled to glutamate exocytosis.",
+     "journal": "Eur J Pharmacol",
+     "year": "1992"
+    },
+    {
+     "id": "8107973",
+     "source": "MED",
+     "pmid": "8107973",
+     "doi": "10.1016/0028-3908(93)90013-s",
+     "title": "Pharmacological characterisation of the calcium channels coupled to the plateau phase of KCl-induced intracellular free Ca2+ elevation in chicken and rat synaptosomes.",
+     "journal": "Neuropharmacology",
+     "year": "1993"
+    }
+   ]
+  },
+  {
+   "symbol": "ANG",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "angiogenin"
+   ],
+   "names_only_count": 1597,
+   "annotation_only_count": 170,
+   "committed_union_count": 1769,
+   "earliest_annotation_records": [
+    {
+     "id": "10197548",
+     "source": "MED",
+     "pmid": "10197548",
+     "doi": "10.1300/j082v36n03_06",
+     "title": "The cinematic representation of Asian homosexuality in The Wedding Banquet.",
+     "journal": "J Homosex",
+     "year": "1999"
+    },
+    {
+     "id": "10751750",
+     "source": "MED",
+     "pmid": "10751750",
+     "doi": "10.1002/(sici)1520-7560(200003/04)16:2<106::aid-dmrr88>3.0.co;2-h",
+     "title": "Advanced glycosylation end products (AGEs), insulin-like growth factor-1 (IGF-1) and IGF-binding protein-3 (IGFBP-3) in patients with type 2 diabetes mellitus.",
+     "journal": "Diabetes Metab Res Rev",
+     "year": "2000"
+    },
+    {
+     "id": "11624695",
+     "source": "MED",
+     "pmid": "11624695",
+     "doi": null,
+     "title": "[Wang Ang and his Variorum of medical recipes (Yi fang ji jie)].",
+     "journal": "Zhonghua Yi Shi Za Zhi",
+     "year": "2000"
+    },
+    {
+     "id": "12000704",
+     "source": "MED",
+     "pmid": "12000704",
+     "doi": "10.1016/s0002-9440(10)61099-1",
+     "title": "Sugar creates a sticky business: round up the usual suspects.",
+     "journal": "Am J Pathol",
+     "year": "2002"
+    },
+    {
+     "id": "12107083",
+     "source": "MED",
+     "pmid": "12107083",
+     "doi": "10.1016/s0002-9440(10)64150-8",
+     "title": "Molecular profiling of angiogenic markers: a step towards interpretive analysis of a complex biological function.",
+     "journal": "Am J Pathol",
+     "year": "2002"
+    },
+    {
+     "id": "12824462",
+     "source": "MED",
+     "pmid": "12824462",
+     "doi": "10.1073/pnas.1337650100",
+     "title": "The matrix-valued hypergeometric equation.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "2003"
+    },
+    {
+     "id": "18392121",
+     "source": "MED",
+     "pmid": "18392121",
+     "doi": null,
+     "title": "Proceedings of the 10th Asian Pacific Congress of Clinical Biochemistry in conjunction with the Australasian Association of Clinical Biochemists' 42nd Annual Scientific Conference.",
+     "journal": "Clin Biochem Rev",
+     "year": "2004"
+    },
+    {
+     "id": "16060011",
+     "source": "MED",
+     "pmid": "16060011",
+     "doi": null,
+     "title": "[Armand-Jean de Mauvillain (1620-1685), Moli\u00e8re's friend and counsellor, Dean of the Facult\u00e9 de m\u00e9decine de Paris (1666-1668)].",
+     "journal": "Hist Sci Med",
+     "year": "2005"
+    },
+    {
+     "id": "16877336",
+     "source": "MED",
+     "pmid": "16877336",
+     "doi": "10.2353/ajpath.2006.060312",
+     "title": "Hematopoietic stem cells: the paradigmatic tissue-specific stem cell.",
+     "journal": "Am J Pathol",
+     "year": "2006"
+    },
+    {
+     "id": "17131177",
+     "source": "MED",
+     "pmid": "17131177",
+     "doi": "10.1007/s10578-006-0044-3",
+     "title": "Factorial structure and invariance of the academic expectations stress inventory across Hispanic and Chinese adolescent samples.",
+     "journal": "Child Psychiatry Hum Dev",
+     "year": "2007"
+    }
+   ]
+  },
+  {
+   "symbol": "APC",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "APC regulator of Wnt signaling pathway"
+   ],
+   "names_only_count": 14,
+   "annotation_only_count": 7281,
+   "committed_union_count": 7319,
+   "earliest_annotation_records": [
+    {
+     "id": "1100409",
+     "source": "MED",
+     "pmid": "1100409",
+     "doi": "10.1111/j.1432-1033.1975.tb02332.x",
+     "title": "Interaction of RNA polymerase from Escherichia coli with DNA. Analysis of T7 DNA early-promoter sites.",
+     "journal": "Eur J Biochem",
+     "year": "1975"
+    },
+    {
+     "id": "300749",
+     "source": "MED",
+     "pmid": "300749",
+     "doi": "10.4049/jimmunol.118.5.1595",
+     "title": "Splenic modifications induced by cyclophosphamide in C3H/He, nude, and \"B\" mice.",
+     "journal": "J Immunol",
+     "year": "1977"
+    },
+    {
+     "id": "870035",
+     "source": "MED",
+     "pmid": "870035",
+     "doi": "10.1021/bi00628a035",
+     "title": "Conformational properties of purine-pyrimidine and pyrimidine-purine dinucleoside monophosphates.",
+     "journal": "Biochemistry",
+     "year": "1977"
+    },
+    {
+     "id": "407743",
+     "source": "MED",
+     "pmid": "407743",
+     "doi": null,
+     "title": "[Detection of Bacillus cereus-toxins (author's transl)].",
+     "journal": "Zentralbl Bakteriol Orig A",
+     "year": "1977"
+    },
+    {
+     "id": "198775",
+     "source": "MED",
+     "pmid": "198775",
+     "doi": "10.1073/pnas.74.8.3226",
+     "title": "Nucleotide phosphotransferase of Escherichia coli: purification by affinity chromatography.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1977"
+    },
+    {
+     "id": "909798",
+     "source": "MED",
+     "pmid": "909798",
+     "doi": "10.1093/nar/4.9.3029",
+     "title": "Inhibition of pancreatic ribonuclease by 2'-5' and 3'-5' oligonucleotides.",
+     "journal": "Nucleic Acids Res",
+     "year": "1977"
+    },
+    {
+     "id": "71168",
+     "source": "MED",
+     "pmid": "71168",
+     "doi": "10.1016/s0006-3495(77)85537-9",
+     "title": "First-neighbor specificities of actinomycin-DNA bindings by circular dichroism.",
+     "journal": "Biophys J",
+     "year": "1977"
+    },
+    {
+     "id": "678553",
+     "source": "MED",
+     "pmid": "678553",
+     "doi": "10.1016/0005-2795(78)90096-x",
+     "title": "Studies on the binding of adenylyl-3', 5'-cytidine to ribonuclease.",
+     "journal": "Biochim Biophys Acta",
+     "year": "1978"
+    },
+    {
+     "id": "396461",
+     "source": "MED",
+     "pmid": "396461",
+     "doi": "10.1111/j.1348-0421.1979.tb00513.x",
+     "title": "Deletion mutants from R plasmids with increased copy number.",
+     "journal": "Microbiol Immunol",
+     "year": "1979"
+    },
+    {
+     "id": "503064",
+     "source": "MED",
+     "pmid": "503064",
+     "doi": null,
+     "title": "[Eight types of stacking interaction in dinucleotides. Conformational analysis of ApA, ApC, CpA, CpC, GpG].",
+     "journal": "Mol Biol (Mosk)",
+     "year": "1979"
+    }
+   ]
+  },
+  {
+   "symbol": "APP",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "amyloid beta precursor protein"
+   ],
+   "names_only_count": 518,
+   "annotation_only_count": 4027,
+   "committed_union_count": 4503,
+   "earliest_annotation_records": [
+    {
+     "id": "4269276",
+     "source": "MED",
+     "pmid": "4269276",
+     "doi": "10.1126/science.181.4102.866",
+     "title": "N-acetyl-beta-hexosaminidase: role in the degradation of glycosaminoglycans.",
+     "journal": "Science",
+     "year": "1973"
+    },
+    {
+     "id": "242317",
+     "source": "MED",
+     "pmid": "242317",
+     "doi": "10.1042/bj1450113",
+     "title": "Purification of normal human urinary N-acetyl-beta-hexosaminidase A by affinity chromatography.",
+     "journal": "Biochem J",
+     "year": "1975"
+    },
+    {
+     "id": "49891",
+     "source": "MED",
+     "pmid": "49891",
+     "doi": "10.1080/00327487508061567",
+     "title": "Immunoaffinity chromatography of human beta-hexosaminidase A.",
+     "journal": "Prep Biochem",
+     "year": "1975"
+    },
+    {
+     "id": "804170",
+     "source": "MED",
+     "pmid": "804170",
+     "doi": "10.1073/pnas.72.1.240",
+     "title": "An electrophoretic variant of beta-galactosidase with altered catalytic properties in a patient with GM1 gangliosidosis.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1975"
+    },
+    {
+     "id": "235319",
+     "source": "MED",
+     "pmid": "235319",
+     "doi": "10.1016/0005-2795(75)90168-3",
+     "title": "A conformational change in bovine beta-lactoglobulin at low pH.",
+     "journal": "Biochim Biophys Acta",
+     "year": "1975"
+    },
+    {
+     "id": "237976",
+     "source": "MED",
+     "pmid": "237976",
+     "doi": "10.1099/00221287-87-2-273",
+     "title": "Beta-lactamases from Yersinia enterocolitica.",
+     "journal": "J Gen Microbiol",
+     "year": "1975"
+    },
+    {
+     "id": "239016",
+     "source": "MED",
+     "pmid": "239016",
+     "doi": "10.1016/s0021-9673(00)97497-1",
+     "title": "Scanning isoelectric focusing in small density-gradient columns. IV. The use of deuterium oxide for preparing the density gradient and its effects on isoelectric points of proteins.",
+     "journal": "J Chromatogr",
+     "year": "1975"
+    },
+    {
+     "id": "812620",
+     "source": "MED",
+     "pmid": "812620",
+     "doi": null,
+     "title": "Molecular genetics of GM1 beta-galactosidase.",
+     "journal": "Clin Genet",
+     "year": "1975"
+    },
+    {
+     "id": "1043915",
+     "source": "MED",
+     "pmid": "1043915",
+     "doi": "10.1099/00221287-91-2-391",
+     "title": "Distribution of beta-lactamases A and B in some groups of Yersinia enterocolitica and their role in resistance.",
+     "journal": "J Gen Microbiol",
+     "year": "1975"
+    },
+    {
+     "id": "1252465",
+     "source": "MED",
+     "pmid": "1252465",
+     "doi": "10.1016/0005-2795(76)90336-6",
+     "title": "N-terminal peptide sequence of goat-beta-lactoglobulin.",
+     "journal": "Biochim Biophys Acta",
+     "year": "1976"
+    }
+   ]
+  },
+  {
+   "symbol": "AR",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "androgen receptor"
+   ],
+   "names_only_count": 26754,
+   "annotation_only_count": 2037,
+   "committed_union_count": 28886,
+   "earliest_annotation_records": [
+    {
+     "id": "1105154",
+     "source": "MED",
+     "pmid": "1105154",
+     "doi": "10.1007/bf00329781",
+     "title": "Studies of partially repressed mutants at the tamA and areA loci in Aspergillus nidulans.",
+     "journal": "Mol Gen Genet",
+     "year": "1975"
+    },
+    {
+     "id": "882205",
+     "source": "MED",
+     "pmid": "882205",
+     "doi": null,
+     "title": "[Studies of EEG activity by means of AR-3 analyzer].",
+     "journal": "Neurol Neurochir Pol",
+     "year": "1977"
+    },
+    {
+     "id": "115854",
+     "source": "MED",
+     "pmid": "115854",
+     "doi": "10.1093/oxfordjournals.jbchem.a132619",
+     "title": "Purification and properties of reductases for aromatic aldehydes and ketones from guinea pig liver.",
+     "journal": "J Biochem",
+     "year": "1979"
+    },
+    {
+     "id": "2984988",
+     "source": "MED",
+     "pmid": "2984988",
+     "doi": "10.1016/0166-3542(85)90011-7",
+     "title": "Combination chemotherapy: interaction of 5-methoxymethyldeoxyuridine with trifluorothymidine, phosphonoformate and acycloguanosine against herpes simplex viruses.",
+     "journal": "Antiviral Res",
+     "year": "1985"
+    },
+    {
+     "id": "3925988",
+     "source": "MED",
+     "pmid": "3925988",
+     "doi": "10.1021/bi00331a027",
+     "title": "Zinc deficiency and the Euglena gracilis chromatin: formation of an alpha-amanitin-resistant RNA polymerase II.",
+     "journal": "Biochemistry",
+     "year": "1985"
+    },
+    {
+     "id": "3353614",
+     "source": "MED",
+     "pmid": "3353614",
+     "doi": "10.1002/sim.4780070111",
+     "title": "Autoregressive growth curves and Kalman filtering.",
+     "journal": "Stat Med",
+     "year": "1988"
+    },
+    {
+     "id": "2838071",
+     "source": "MED",
+     "pmid": "2838071",
+     "doi": "10.1021/bi00407a019",
+     "title": "Mechanism of agonist and antagonist binding to alpha 2 adrenergic receptors: evidence for a precoupled receptor-guanine nucleotide protein complex.",
+     "journal": "Biochemistry",
+     "year": "1988"
+    },
+    {
+     "id": "2560192",
+     "source": "MED",
+     "pmid": "2560192",
+     "doi": "10.1002/prot.340060309",
+     "title": "Genetic analysis of the molecular basis for beta-adrenergic receptor subtype specificity.",
+     "journal": "Proteins",
+     "year": "1989"
+    },
+    {
+     "id": "16414647",
+     "source": "MED",
+     "pmid": "16414647",
+     "doi": null,
+     "title": "Characterization of salt tolerant bacteria isolated from the rhizosphere of Leptochloa fusca and Atriplex rhogodoidaes.",
+     "journal": "Pak J Pharm Sci",
+     "year": "1989"
+    },
+    {
+     "id": "2554115",
+     "source": "MED",
+     "pmid": "2554115",
+     "doi": "10.1016/s0026-895x(25)09637-3",
+     "title": "Altered patterns of agonist-stimulated cAMP accumulation in cells expressing mutant beta 2-adrenergic receptors lacking phosphorylation sites.",
+     "journal": "Mol Pharmacol",
+     "year": "1989"
+    }
+   ]
+  },
+  {
+   "symbol": "ASL",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "argininosuccinate lyase"
+   ],
+   "names_only_count": 591,
+   "annotation_only_count": 528,
+   "committed_union_count": 1096,
+   "earliest_annotation_records": [
+    {
+     "id": "1070935",
+     "source": "MED",
+     "pmid": "1070935",
+     "doi": "10.1111/j.1749-6632.1976.tb25514.x",
+     "title": "Two faces of sign: iconic and abstract.",
+     "journal": "Ann N Y Acad Sci",
+     "year": "1976"
+    },
+    {
+     "id": "361032",
+     "source": "MED",
+     "pmid": "361032",
+     "doi": "10.1038/icb.1978.33",
+     "title": "Control of concanavalin A receptor mobility by cytoplasmic actin in human tumour cells.",
+     "journal": "Aust J Exp Biol Med Sci",
+     "year": "1978"
+    },
+    {
+     "id": "6717011",
+     "source": "MED",
+     "pmid": "6717011",
+     "doi": "10.1044/jshr.2701.76",
+     "title": "Comparison between the motoric constraints for Amer-Ind and ASL sign formation.",
+     "journal": "J Speech Hear Res",
+     "year": "1984"
+    },
+    {
+     "id": "4021451",
+     "source": "MED",
+     "pmid": "4021451",
+     "doi": "10.1044/jshd.5003.241",
+     "title": "Relative translucency of ASL signs representing three semantic classes.",
+     "journal": "J Speech Hear Disord",
+     "year": "1985"
+    },
+    {
+     "id": "3343386",
+     "source": "MED",
+     "pmid": "3343386",
+     "doi": "10.1016/0021-9924(88)90010-x",
+     "title": "A comparison of the learnability of manual sign and Blissymbolics with nonhandicapped adults.",
+     "journal": "J Commun Disord",
+     "year": "1988"
+    },
+    {
+     "id": "2917283",
+     "source": "MED",
+     "pmid": "2917283",
+     "doi": "10.1016/0093-934x(89)90055-2",
+     "title": "Visual field asymmetries in numerical size comparisons of digits, words, and signs.",
+     "journal": "Brain Lang",
+     "year": "1989"
+    },
+    {
+     "id": "2816671",
+     "source": "MED",
+     "pmid": "2816671",
+     "doi": "10.1353/aad.2012.0698",
+     "title": "Interactive video for bilingual ASL/English instruction of deaf children.",
+     "journal": "Am Ann Deaf",
+     "year": "1989"
+    },
+    {
+     "id": "1799175",
+     "source": "MED",
+     "pmid": "1799175",
+     "doi": "10.1353/aad.2012.0419",
+     "title": "Terminology and methods in the education of the deaf. Questions for the experts.",
+     "journal": "Am Ann Deaf",
+     "year": "1991"
+    },
+    {
+     "id": "7876408",
+     "source": "MED",
+     "pmid": "7876408",
+     "doi": "10.1016/0021-9924(94)90018-3",
+     "title": "Beginning signers' self-assessment of sign language skills.",
+     "journal": "J Commun Disord",
+     "year": "1994"
+    },
+    {
+     "id": "15579818",
+     "source": "MED",
+     "pmid": "15579818",
+     "doi": "10.1093/oxfordjournals.deafed.a014287",
+     "title": "Motivational and attitudinal orientations in learning American Sign Language.",
+     "journal": "J Deaf Stud Deaf Educ",
+     "year": "1996"
+    }
+   ]
+  },
+  {
+   "symbol": "ATM",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "ATM serine/threonine kinase"
+   ],
+   "names_only_count": 83,
+   "annotation_only_count": 1952,
+   "committed_union_count": 2034,
+   "earliest_annotation_records": [
+    {
+     "id": "20126155",
+     "source": "MED",
+     "pmid": "20126155",
+     "doi": "10.1364/ao.13.001202",
+     "title": "Quantitative Studies of HNO(3) Vapor Absorption in the 1700-2636-A Wavelength Region.",
+     "journal": "Appl Opt",
+     "year": "1974"
+    },
+    {
+     "id": "20168613",
+     "source": "MED",
+     "pmid": "20168613",
+     "doi": "10.1364/ao.16.000922",
+     "title": "Observing and recording instantaneous images on ATM television monitors.",
+     "journal": "Appl Opt",
+     "year": "1977"
+    },
+    {
+     "id": "20168611",
+     "source": "MED",
+     "pmid": "20168611",
+     "doi": "10.1364/ao.16.000909",
+     "title": "Optical contamination: its prevention in the XUV spectrographs flown by the U.S. Naval Research Laboratory in the Apollo Telescope Mount.",
+     "journal": "Appl Opt",
+     "year": "1977"
+    },
+    {
+     "id": "20168605",
+     "source": "MED",
+     "pmid": "20168605",
+     "doi": "10.1364/ao.16.000870",
+     "title": "Extreme ultraviolet spectroheliograph ATM experiment S082A.",
+     "journal": "Appl Opt",
+     "year": "1977"
+    },
+    {
+     "id": "20168603",
+     "source": "MED",
+     "pmid": "20168603",
+     "doi": "10.1364/ao.16.000849",
+     "title": "Photometric calibration of the EUV spectroheliometer on ATM.",
+     "journal": "Appl Opt",
+     "year": "1977"
+    },
+    {
+     "id": "20168601",
+     "source": "MED",
+     "pmid": "20168601",
+     "doi": "10.1364/ao.16.000825",
+     "title": "Apollo Telescope Mount of Skylab: an overview.",
+     "journal": "Appl Opt",
+     "year": "1977"
+    },
+    {
+     "id": "20168883",
+     "source": "MED",
+     "pmid": "20168883",
+     "doi": "10.1364/ao.16.002116",
+     "title": "Use of the AFCRL line parameters compilation to test the performance of an infrared spectrometer system.",
+     "journal": "Appl Opt",
+     "year": "1977"
+    },
+    {
+     "id": "20174227",
+     "source": "MED",
+     "pmid": "20174227",
+     "doi": "10.1364/ao.16.002757",
+     "title": "Passive Q-switching of a CO(2) laser by CH(3)F: an analysis.",
+     "journal": "Appl Opt",
+     "year": "1977"
+    },
+    {
+     "id": "20198059",
+     "source": "MED",
+     "pmid": "20198059",
+     "doi": "10.1364/ao.17.001723",
+     "title": "Ultrahigh (10(-4) cm(-1)) resolution study of the 8.2-microm and 11.3-microm bands of H(2)SO(4): accurate determination of absorbance and dissociation constants.",
+     "journal": "Appl Opt",
+     "year": "1978"
+    },
+    {
+     "id": "20212783",
+     "source": "MED",
+     "pmid": "20212783",
+     "doi": "10.1364/ao.18.002938",
+     "title": "Characteristics of a photoacoustic air pollution detector at CO(2) laser frequencies.",
+     "journal": "Appl Opt",
+     "year": "1979"
+    }
+   ]
+  },
+  {
+   "symbol": "BLM",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "BLM RecQ like helicase"
+   ],
+   "names_only_count": 7,
+   "annotation_only_count": 22,
+   "committed_union_count": 29,
+   "earliest_annotation_records": [
+    {
+     "id": "87213",
+     "source": "MED",
+     "pmid": "87213",
+     "doi": "10.1038/bjc.1979.75",
+     "title": "The interaction of thermal tolerance with drug cytotoxicity in vitro.",
+     "journal": "Br J Cancer",
+     "year": "1979"
+    },
+    {
+     "id": "19487496",
+     "source": "MED",
+     "pmid": "19487496",
+     "doi": "10.1187/cbe.09-03-0016",
+     "title": "BioDiversifying the Curriculum.",
+     "journal": "CBE Life Sci Educ",
+     "year": "2009"
+    },
+    {
+     "id": "21975374",
+     "source": "MED",
+     "pmid": "21975374",
+     "doi": "10.1038/emboj.2011.342",
+     "title": "G4 DNA: at risk in the genome.",
+     "journal": "EMBO J",
+     "year": "2011"
+    },
+    {
+     "id": "23135002",
+     "source": "MED",
+     "pmid": "23135002",
+     "doi": "10.1242/jcs.106831",
+     "title": "Telomeres at a glance.",
+     "journal": "J Cell Sci",
+     "year": "2012"
+    },
+    {
+     "id": "26891294",
+     "source": "MED",
+     "pmid": "26891294",
+     "doi": "10.3390/ijms17020238",
+     "title": "The Chinese Herbal Medicine Formula mKG Suppresses Pulmonary Fibrosis of Mice Induced by Bleomycin.",
+     "journal": "Int J Mol Sci",
+     "year": "2016"
+    },
+    {
+     "id": "27153807",
+     "source": "MED",
+     "pmid": "27153807",
+     "doi": "10.1186/s12931-016-0373-0",
+     "title": "Ajulemic acid exerts potent anti-fibrotic effect during the fibrogenic phase of bleomycin lung.",
+     "journal": "Respir Res",
+     "year": "2016"
+    },
+    {
+     "id": "27165003",
+     "source": "MED",
+     "pmid": "27165003",
+     "doi": "10.1038/ejhg.2016.44",
+     "title": "The Fanconi anemia DNA damage repair pathway in the spotlight for germline predisposition to colorectal cancer.",
+     "journal": "Eur J Hum Genet",
+     "year": "2016"
+    },
+    {
+     "id": "27322383",
+     "source": "MED",
+     "pmid": "27322383",
+     "doi": "10.1371/journal.pone.0157484",
+     "title": "Identification of Cancer Related Genes Using a Comprehensive Map of Human Gene Expression.",
+     "journal": "PLoS One",
+     "year": "2016"
+    },
+    {
+     "id": "27344392",
+     "source": "MED",
+     "pmid": "27344392",
+     "doi": "10.12659/msm.896690",
+     "title": "FTY-720P Suppresses Osteoclast Formation by Regulating Expression of Interleukin-6 (IL-6), Interleukin-4 (IL-4), and Matrix Metalloproteinase 2 (MMP-2).",
+     "journal": "Med Sci Monit",
+     "year": "2016"
+    },
+    {
+     "id": "27693620",
+     "source": "MED",
+     "pmid": "27693620",
+     "doi": "10.1016/j.arr.2016.09.009",
+     "title": "Editorial.",
+     "journal": "Ageing Res Rev",
+     "year": "2017"
+    }
+   ]
+  },
+  {
+   "symbol": "CAT",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "catalase"
+   ],
+   "names_only_count": 86771,
+   "annotation_only_count": 21191,
+   "committed_union_count": 107509,
+   "earliest_annotation_records": [
+    {
+     "id": "4901362",
+     "source": "MED",
+     "pmid": "4901362",
+     "doi": "10.1128/jb.100.2.809-816.1969",
+     "title": "Catabolite repression gene of Escherichia coli.",
+     "journal": "J Bacteriol",
+     "year": "1969"
+    },
+    {
+     "id": "1090584",
+     "source": "MED",
+     "pmid": "1090584",
+     "doi": "10.1128/jb.121.3.1036-1046.1975",
+     "title": "Mapping of the fabD locus for fatty acid biosynthesis in Escherichia coli.",
+     "journal": "J Bacteriol",
+     "year": "1975"
+    },
+    {
+     "id": "202128",
+     "source": "MED",
+     "pmid": "202128",
+     "doi": null,
+     "title": "Grouping of patients with hyperparathyroidism by clinical signs, correlated to some biochemical findings.",
+     "journal": "Acta Chir Scand",
+     "year": "1976"
+    },
+    {
+     "id": "194624",
+     "source": "MED",
+     "pmid": "194624",
+     "doi": null,
+     "title": "[Use of specific angiotensin inhibitors in the study of hormone-receptor interaction].",
+     "journal": "Biokhimiia",
+     "year": "1976"
+    },
+    {
+     "id": "97172",
+     "source": "MED",
+     "pmid": "97172",
+     "doi": null,
+     "title": "[Nature of the mutations that determine the ability of Bacillus subtilis A-50 to sporulate at high glucose concentrations in the medium].",
+     "journal": "Genetika",
+     "year": "1978"
+    },
+    {
+     "id": "17248908",
+     "source": "MED",
+     "pmid": "17248908",
+     "doi": "10.1093/genetics/91.4.723",
+     "title": "Genetics of Catalase in DROSOPHILA MELANOGASTER: Rates of Synthesis and Degradation of the Enzyme in Flies Aneuploid and Euploid for the Structural Gene.",
+     "journal": "Genetics",
+     "year": "1979"
+    },
+    {
+     "id": "37238",
+     "source": "MED",
+     "pmid": "37238",
+     "doi": "10.1128/jb.139.2.432-441.1979",
+     "title": "Organization and transfer of heterologous chloramphenicol and tetracycline resistance genes in pneumococcus.",
+     "journal": "J Bacteriol",
+     "year": "1979"
+    },
+    {
+     "id": "6244410",
+     "source": "MED",
+     "pmid": "6244410",
+     "doi": "10.1021/jm00175a009",
+     "title": "Aminoglycoside antibiotics. 3. Epimino derivatives of neamine, ribostamycin, and kanamycin B.",
+     "journal": "J Med Chem",
+     "year": "1980"
+    },
+    {
+     "id": "6247615",
+     "source": "MED",
+     "pmid": "6247615",
+     "doi": "10.1007/bf00267219",
+     "title": "Transposition of IS1-lambdaBIO-IS1 from a bacteriophage lambda derivative carrying the IS1-cat-IS1 transposon (Tn9).",
+     "journal": "Mol Gen Genet",
+     "year": "1980"
+    },
+    {
+     "id": "6772343",
+     "source": "MED",
+     "pmid": "6772343",
+     "doi": "10.1093/clinchem/26.9.1354",
+     "title": "Effect of in vitro hemolysis on assay of plasma catecholamines and DOPA.",
+     "journal": "Clin Chem",
+     "year": "1980"
+    }
+   ]
+  },
+  {
+   "symbol": "CBS",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "cystathionine beta-synthase"
+   ],
+   "names_only_count": 1355,
+   "annotation_only_count": 2,
+   "committed_union_count": 1358,
+   "earliest_annotation_records": [
+    {
+     "id": "16555871",
+     "source": "MED",
+     "pmid": "16555871",
+     "doi": "10.1063/1.2173988",
+     "title": "The correlation consistent composite approach (ccCA): an alternative to the Gaussian-n methods.",
+     "journal": "J Chem Phys",
+     "year": "2006"
+    },
+    {
+     "id": "36399072",
+     "source": "MED",
+     "pmid": "36399072",
+     "doi": "10.1002/jcc.27033",
+     "title": "Influence of the complete basis set approximation, tight weighted-core, and diffuse functions on the DLPNO-CCSD(T1) atomization energies of neutral H,C,O-compounds.",
+     "journal": "J Comput Chem",
+     "year": "2023"
+    }
+   ]
+  },
+  {
+   "symbol": "COMP",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "cartilage oligomeric matrix protein"
+   ],
+   "names_only_count": 1418,
+   "annotation_only_count": 6791,
+   "committed_union_count": 6837,
+   "earliest_annotation_records": [
+    {
+     "id": "1248573",
+     "source": "MED",
+     "pmid": "1248573",
+     "doi": "10.1007/bf01932658",
+     "title": "Sexual steroids and monamine metabolism during gestation.",
+     "journal": "Experientia",
+     "year": "1976"
+    },
+    {
+     "id": "532722",
+     "source": "MED",
+     "pmid": "532722",
+     "doi": "10.1007/bf01401790",
+     "title": "Combination chemotherapy (COMP protocol) and radiotherapy of anaplastic supratentorial gliomas.",
+     "journal": "Acta Neurochir (Wien)",
+     "year": "1979"
+    },
+    {
+     "id": "6284360",
+     "source": "MED",
+     "pmid": "6284360",
+     "doi": null,
+     "title": "CCNU, vincristine, methotrexate, and procarbazine treatment of relapsed small cell lung carcinoma.",
+     "journal": "Cancer Treat Rep",
+     "year": "1982"
+    },
+    {
+     "id": "6366148",
+     "source": "MED",
+     "pmid": "6366148",
+     "doi": "10.1200/jco.1984.2.2.88",
+     "title": "The treatment of localized non-Hodgkin's lymphoma in children: a report from the Children's Cancer Study Group.",
+     "journal": "J Clin Oncol",
+     "year": "1984"
+    },
+    {
+     "id": "6086974",
+     "source": "MED",
+     "pmid": "6086974",
+     "doi": null,
+     "title": "[Combination chemotherapy with multimodality approaches for small cell carcinoma of the lung].",
+     "journal": "Gan No Rinsho",
+     "year": "1984"
+    },
+    {
+     "id": "3593856",
+     "source": "MED",
+     "pmid": "3593856",
+     "doi": "10.1095/biolreprod36.4.915",
+     "title": "Heterogeneity of sperm nuclear chromatin structure and its relationship to bull fertility.",
+     "journal": "Biol Reprod",
+     "year": "1987"
+    },
+    {
+     "id": "3327917",
+     "source": "MED",
+     "pmid": "3327917",
+     "doi": "10.1099/00221287-133-8-2217",
+     "title": "Hexagonal periodicity in the outer membrane of Bacteroides buccae.",
+     "journal": "J Gen Microbiol",
+     "year": "1987"
+    },
+    {
+     "id": "3352536",
+     "source": "MED",
+     "pmid": "3352536",
+     "doi": "10.1002/mpo.2950160213",
+     "title": "Clinical and pathological evolution of alpha chain disease to immunoblastic lymphoma and response to COMP chemotherapy.",
+     "journal": "Med Pediatr Oncol",
+     "year": "1988"
+    },
+    {
+     "id": "3062257",
+     "source": "MED",
+     "pmid": "3062257",
+     "doi": "10.1055/s-2008-1033710",
+     "title": "[Significance of procarbazine in the chemotherapy of Hodgkin's disease--a report of the Cooperative Therapy Study DAL-HD-85].",
+     "journal": "Klin Padiatr",
+     "year": "1988"
+    },
+    {
+     "id": "2642543",
+     "source": "MED",
+     "pmid": "2642543",
+     "doi": "10.1200/jco.1989.7.1.92",
+     "title": "Similar efficacy of 6 and 18 months of therapy with four drugs (COMP) for localized non-Hodgkin's lymphoma of children: a report from the Childrens Cancer Study Group.",
+     "journal": "J Clin Oncol",
+     "year": "1989"
+    }
+   ]
+  },
+  {
+   "symbol": "CP",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "ceruloplasmin"
+   ],
+   "names_only_count": 7014,
+   "annotation_only_count": 15378,
+   "committed_union_count": 21754,
+   "earliest_annotation_records": [
+    {
+     "id": "13022931",
+     "source": "MED",
+     "pmid": "13022931",
+     "doi": "10.1085/jgp.36.3.345",
+     "title": "Protection of bacteriophage against x-rays by high concentrations of a neutral salt.",
+     "journal": "J Gen Physiol",
+     "year": "1953"
+    },
+    {
+     "id": "5801463",
+     "source": "MED",
+     "pmid": "5801463",
+     "doi": "10.1136/jmg.6.2.174",
+     "title": "Familial transmission of a chromosomal translocation t(2q+;Cp-).",
+     "journal": "J Med Genet",
+     "year": "1969"
+    },
+    {
+     "id": "4978447",
+     "source": "MED",
+     "pmid": "4978447",
+     "doi": "10.1172/jci106085",
+     "title": "A lipoprotein characterizing obstructive jaundice. I. Method for quantitative separation and identification of lipoproteins in jaundiced subjects.",
+     "journal": "J Clin Invest",
+     "year": "1969"
+    },
+    {
+     "id": "5365946",
+     "source": "MED",
+     "pmid": "5365946",
+     "doi": "10.1136/jmg.6.4.382",
+     "title": "Occurrence of a presumptive C-B translocation carrier [46,XY,t (? Cp-; Bp+)] in a family of D-G translocation carriers [45,D-,G-,t (DqGq)+].",
+     "journal": "J Med Genet",
+     "year": "1969"
+    },
+    {
+     "id": "4320681",
+     "source": "MED",
+     "pmid": "4320681",
+     "doi": "10.1136/jcp.23.7.594",
+     "title": "A fluorimetric and enzymatic method for the estimation of serum total bile acids.",
+     "journal": "J Clin Pathol",
+     "year": "1970"
+    },
+    {
+     "id": "5480863",
+     "source": "MED",
+     "pmid": "5480863",
+     "doi": "10.1172/jci106459",
+     "title": "A lipoprotein characterizing obstructive jaundice. II. Isolation and partial characterization of the protein moieties of low density lipoproteins.",
+     "journal": "J Clin Invest",
+     "year": "1970"
+    },
+    {
+     "id": "4562752",
+     "source": "MED",
+     "pmid": "4562752",
+     "doi": "10.1073/pnas.69.10.3058",
+     "title": "Elongation factor T-dependent hydrolysis of guanosine triphosphate resistant to thiostrepton.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1972"
+    },
+    {
+     "id": "11344575",
+     "source": "MED",
+     "pmid": "11344575",
+     "doi": "10.1172/jci107595",
+     "title": "Fibrinogen Philadelphia. A hereditary hypodysfibrinogenemia characterized by fibrinogen hypercatabolism.",
+     "journal": "J Clin Invest",
+     "year": "1974"
+    },
+    {
+     "id": "11400440",
+     "source": "MED",
+     "pmid": "11400440",
+     "doi": "10.1016/0005-2787(74)90010-0",
+     "title": "The role of aminoacyl-tRNA binding site on the factor EF-T in uncoupled GTPase reaction.",
+     "journal": "Biochim Biophys Acta",
+     "year": "1974"
+    },
+    {
+     "id": "164686",
+     "source": "MED",
+     "pmid": "164686",
+     "doi": "10.1080/00365521.1975.12096916",
+     "title": "Quantitative determination of the abnormal lipoprotein of cholestasis, LP-X, in liver disease.",
+     "journal": "Scand J Gastroenterol",
+     "year": "1975"
+    }
+   ]
+  },
+  {
+   "symbol": "DES",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "desmin"
+   ],
+   "names_only_count": 11388,
+   "annotation_only_count": 3116,
+   "committed_union_count": 14470,
+   "earliest_annotation_records": [
+    {
+     "id": "127787",
+     "source": "MED",
+     "pmid": "127787",
+     "doi": "10.1128/jb.124.3.1615-1617.1975",
+     "title": "Linkage of six genes in Chlamydomonas reinhardtii and the construction of linkage test strains.",
+     "journal": "J Bacteriol",
+     "year": "1975"
+    },
+    {
+     "id": "321800",
+     "source": "MED",
+     "pmid": "321800",
+     "doi": null,
+     "title": "Microbial agents in stools of infants and young children with and without acute diarrhoeal disease.",
+     "journal": "J Trop Med Hyg",
+     "year": "1977"
+    },
+    {
+     "id": "302341",
+     "source": "MED",
+     "pmid": "302341",
+     "doi": "10.1093/jnci/59.3.833",
+     "title": "Cytogenetic study of a new Ph1-positive cell line (NALM-1).",
+     "journal": "J Natl Cancer Inst",
+     "year": "1977"
+    },
+    {
+     "id": "196831",
+     "source": "MED",
+     "pmid": "196831",
+     "doi": "10.1210/endo-101-3-717",
+     "title": "Stimulation of corticosteroid biosynthesis by angiotensin I [des-asp1]angiotensin I, angiotensin II and [des-asp1]-angiotensin II in bovine adrenal fasciculata cells.",
+     "journal": "Endocrinology",
+     "year": "1977"
+    },
+    {
+     "id": "6969097",
+     "source": "MED",
+     "pmid": "6969097",
+     "doi": "10.1182/blood.v56.6.1120.1120",
+     "title": "Immunologic classification of acute lymphoblastic leukemia. Implications for normal lymphoid differentiation.",
+     "journal": "Blood",
+     "year": "1980"
+    },
+    {
+     "id": "20313535",
+     "source": "MED",
+     "pmid": "20313535",
+     "doi": null,
+     "title": "[Not Available].",
+     "journal": "Can Med Assoc J",
+     "year": "1981"
+    },
+    {
+     "id": "7337690",
+     "source": "MED",
+     "pmid": "7337690",
+     "doi": "10.1007/bf00484568",
+     "title": "The genetics and biochemistry of urease in Ustilago violacea.",
+     "journal": "Biochem Genet",
+     "year": "1981"
+    },
+    {
+     "id": "6307553",
+     "source": "MED",
+     "pmid": "6307553",
+     "doi": "10.3109/10641958209037182",
+     "title": "Angiotensin-converting enzyme and the renin-angiotensin system in normotensive primigravid pregnancy.",
+     "journal": "Clin Exp Hypertens B",
+     "year": "1982"
+    },
+    {
+     "id": "6836447",
+     "source": "MED",
+     "pmid": "6836447",
+     "doi": "10.1007/bf01544045",
+     "title": "Origin, cellular expression, and cybrid transmission of mitochondrial CAP-R, PYR-IND, and OLI-R mutant phenotypes.",
+     "journal": "Somatic Cell Genet",
+     "year": "1983"
+    },
+    {
+     "id": "6572735",
+     "source": "MED",
+     "pmid": "6572735",
+     "doi": null,
+     "title": "Establishment of a Ph1-positive human cell line (BV173).",
+     "journal": "J Natl Cancer Inst",
+     "year": "1983"
+    }
+   ]
+  },
+  {
+   "symbol": "ESPN",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "espin"
+   ],
+   "names_only_count": 115,
+   "annotation_only_count": 1654,
+   "committed_union_count": 1713,
+   "earliest_annotation_records": [
+    {
+     "id": "293678",
+     "source": "MED",
+     "pmid": "293678",
+     "doi": "10.1073/pnas.76.11.5745",
+     "title": "Purification of cytoplasmic tubulin and microtubule organizing center proteins functioning in microtubule initiation from the alga Polytomella.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1979"
+    },
+    {
+     "id": "3024982",
+     "source": "MED",
+     "pmid": "3024982",
+     "doi": "10.1111/j.1432-1033.1986.tb10500.x",
+     "title": "Cooperative DNA binding by lambda integration protein--a key component of specificity.",
+     "journal": "Eur J Biochem",
+     "year": "1986"
+    },
+    {
+     "id": "3538017",
+     "source": "MED",
+     "pmid": "3538017",
+     "doi": "10.1073/pnas.83.23.9075",
+     "title": "Isolation of yeast mutants defective in protein targeting to the vacuole.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1986"
+    },
+    {
+     "id": "2555556",
+     "source": "MED",
+     "pmid": "2555556",
+     "doi": "10.1128/jvi.63.12.5319-5327.1989",
+     "title": "The avian retroviral integration protein cleaves the terminal sequences of linear viral DNA at the in vivo sites of integration.",
+     "journal": "J Virol",
+     "year": "1989"
+    },
+    {
+     "id": "2166782",
+     "source": "MED",
+     "pmid": "2166782",
+     "doi": null,
+     "title": "HIV DNA integration: observations and interferences.",
+     "journal": "J Acquir Immune Defic Syndr (1988)",
+     "year": "1990"
+    },
+    {
+     "id": "2164223",
+     "source": "MED",
+     "pmid": "2164223",
+     "doi": "10.1073/pnas.87.13.5119",
+     "title": "Human immunodeficiency virus integration protein expressed in Escherichia coli possesses selective DNA cleaving activity.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1990"
+    },
+    {
+     "id": "1973415",
+     "source": "MED",
+     "pmid": "1973415",
+     "doi": "10.1128/iai.58.8.2710-2714.1990",
+     "title": "Electron microscopic study of coexpression of adhesive protein capsules and polysaccharide capsules in Escherichia coli.",
+     "journal": "Infect Immun",
+     "year": "1990"
+    },
+    {
+     "id": "2091420",
+     "source": "MED",
+     "pmid": "2091420",
+     "doi": null,
+     "title": "[A novel group of nucleolar organizer region associating proteins].",
+     "journal": "Shi Yan Sheng Wu Xue Bao",
+     "year": "1990"
+    },
+    {
+     "id": "2171144",
+     "source": "MED",
+     "pmid": "2171144",
+     "doi": "10.1126/science.2171144",
+     "title": "Retroviral DNA integration directed by HIV integration protein in vitro.",
+     "journal": "Science",
+     "year": "1990"
+    },
+    {
+     "id": "2170022",
+     "source": "MED",
+     "pmid": "2170022",
+     "doi": "10.1016/0092-8674(90)90290-u",
+     "title": "The avian retroviral IN protein is both necessary and sufficient for integrative recombination in vitro.",
+     "journal": "Cell",
+     "year": "1990"
+    }
+   ]
+  },
+  {
+   "symbol": "FAS",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "Fas cell surface death receptor"
+   ],
+   "names_only_count": 106,
+   "annotation_only_count": 9943,
+   "committed_union_count": 10076,
+   "earliest_annotation_records": [
+    {
+     "id": "6025308",
+     "source": "MED",
+     "pmid": "6025308",
+     "doi": "10.1128/jb.93.6.1966-1971.1967",
+     "title": "Fatty acid synthetase of Saccharomyces cerevisiae.",
+     "journal": "J Bacteriol",
+     "year": "1967"
+    },
+    {
+     "id": "24549311",
+     "source": "MED",
+     "pmid": "24549311",
+     "doi": "10.1007/bf00386327",
+     "title": "Isolation of two new gibberellins from immature seeds of Canavalia.",
+     "journal": "Planta",
+     "year": "1967"
+    },
+    {
+     "id": "4392956",
+     "source": "MED",
+     "pmid": "4392956",
+     "doi": null,
+     "title": "Fatty acid synthetase from the liver of the plaice, Pleuronectes platessa.",
+     "journal": "Biochem J",
+     "year": "1970"
+    },
+    {
+     "id": "5276305",
+     "source": "MED",
+     "pmid": "5276305",
+     "doi": "10.1073/pnas.68.1.87",
+     "title": "Fatty acid synthetase activity in Mycobacterium phlei: regulation by polysaccharides.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1971"
+    },
+    {
+     "id": "4941952",
+     "source": "MED",
+     "pmid": "4941952",
+     "doi": "10.1016/s0022-2275(20)39457-8",
+     "title": "Effects of hyperoxia on composition and rate of synthesis of fatty acids in Escherichia coli.",
+     "journal": "J Lipid Res",
+     "year": "1971"
+    },
+    {
+     "id": "4643329",
+     "source": "MED",
+     "pmid": "4643329",
+     "doi": "10.1042/bj1290439",
+     "title": "Fatty acid synthetase activity in the liver and adipose tissue of rats fed with various carbohydrates.",
+     "journal": "Biochem J",
+     "year": "1972"
+    },
+    {
+     "id": "4354156",
+     "source": "MED",
+     "pmid": "4354156",
+     "doi": "10.1016/s0022-2275(20)36861-9",
+     "title": "Regulation by dietary choline of hepatic fatty acid synthetase in the rat.",
+     "journal": "J Lipid Res",
+     "year": "1973"
+    },
+    {
+     "id": "164981",
+     "source": "MED",
+     "pmid": "164981",
+     "doi": "10.1139/o75-021",
+     "title": "Mammalian fatty acid synthetase. II. Modification of purified human liver complex activity.",
+     "journal": "Can J Biochem",
+     "year": "1975"
+    },
+    {
+     "id": "1120138",
+     "source": "MED",
+     "pmid": "1120138",
+     "doi": "10.1016/0005-2760(75)90003-x",
+     "title": "Changes in the activities of de novo fatty acid synthesis and palmitoyl-CoA synthetase in relation to myelination in rabbit brain.",
+     "journal": "Biochim Biophys Acta",
+     "year": "1975"
+    },
+    {
+     "id": "235526",
+     "source": "MED",
+     "pmid": "235526",
+     "doi": "10.1016/s0021-9258(19)41660-8",
+     "title": "Fatty acid synthetase. A steady state kinetic analysis of the reaction catalyzed by the enzyme from pigeon liver.",
+     "journal": "J Biol Chem",
+     "year": "1975"
+    }
+   ]
+  },
+  {
+   "symbol": "FH",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "fumarate hydratase"
+   ],
+   "names_only_count": 1048,
+   "annotation_only_count": 226,
+   "committed_union_count": 1273,
+   "earliest_annotation_records": [
+    {
+     "id": "804697",
+     "source": "MED",
+     "pmid": "804697",
+     "doi": "10.1073/pnas.72.2.723",
+     "title": "Repetitive hinge region sequences in human IgG3: isolation of an 11,000-dalton fragment.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1975"
+    },
+    {
+     "id": "3803439",
+     "source": "MED",
+     "pmid": "3803439",
+     "doi": "10.1538/expanim1978.35.4_511",
+     "title": "Linkage studies on 13 biochemical loci and 2 coat color loci in a [(BN x TM) x TM] backcross progeny of the rat (Rattus norvegicus).",
+     "journal": "Jikken Dobutsu",
+     "year": "1986"
+    },
+    {
+     "id": "2163840",
+     "source": "MED",
+     "pmid": "2163840",
+     "doi": "10.1111/j.1432-1033.1990.tb15580.x",
+     "title": "Inhibition of L-lactate: cytochrome-c reductase (flavocytochrome b2) by product binding to the semiquinone transient. Loss of reactivity towards monoelectronic acceptors.",
+     "journal": "Eur J Biochem",
+     "year": "1990"
+    },
+    {
+     "id": "8719242",
+     "source": "MED",
+     "pmid": "8719242",
+     "doi": "10.1016/0166-6851(95)02478-6",
+     "title": "Characterisation of a novel Kunitz-type molecule from the trematode Fasciola hepatica.",
+     "journal": "Mol Biochem Parasitol",
+     "year": "1995"
+    },
+    {
+     "id": "11154270",
+     "source": "MED",
+     "pmid": "11154270",
+     "doi": "10.1128/mcb.21.3.827-839.2001",
+     "title": "Dynamic localization and function of Bni1p at the sites of directed growth in Saccharomyces cerevisiae.",
+     "journal": "Mol Cell Biol",
+     "year": "2001"
+    },
+    {
+     "id": "11557093",
+     "source": "MED",
+     "pmid": "11557093",
+     "doi": "10.1016/s0165-3806(01)00206-1",
+     "title": "Aberrant apoptosis in the neurological mutant Flathead is associated with defective cytokinesis of neural progenitor cells.",
+     "journal": "Brain Res Dev Brain Res",
+     "year": "2001"
+    },
+    {
+     "id": "15760659",
+     "source": "MED",
+     "pmid": "15760659",
+     "doi": "10.1016/j.molbiopara.2005.01.004",
+     "title": "Molecular and electrophysiological characterization of nucleotide-sensitive chloride current-inducing protein of Fasciola hepatica.",
+     "journal": "Mol Biochem Parasitol",
+     "year": "2005"
+    },
+    {
+     "id": "16645335",
+     "source": "MED",
+     "pmid": "16645335",
+     "doi": "10.4142/jvs.2006.7.2.123",
+     "title": "Effect of Fasciola gigantica excretory secretory antigen on rat hematological indices.",
+     "journal": "J Vet Sci",
+     "year": "2006"
+    },
+    {
+     "id": "18003812",
+     "source": "MED",
+     "pmid": "18003812",
+     "doi": "10.1128/cvi.00338-07",
+     "title": "Leucine aminopeptidase is an immunodominant antigen of Fasciola hepatica excretory and secretory products in human infections.",
+     "journal": "Clin Vaccine Immunol",
+     "year": "2008"
+    },
+    {
+     "id": "18612418",
+     "source": "MED",
+     "pmid": "18612418",
+     "doi": "10.1371/journal.pntd.0000260",
+     "title": "Development of functional genomic tools in trematodes: RNA interference and luciferase reporter gene activity in Fasciola hepatica.",
+     "journal": "PLoS Negl Trop Dis",
+     "year": "2008"
+    }
+   ]
+  },
+  {
+   "symbol": "GALE",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "UDP-galactose-4-epimerase"
+   ],
+   "names_only_count": 266,
+   "annotation_only_count": 610,
+   "committed_union_count": 812,
+   "earliest_annotation_records": [
+    {
+     "id": "477411",
+     "source": "MED",
+     "pmid": "477411",
+     "doi": "10.1159/000131369",
+     "title": "Assignment of a gene for uridine diphosphate galactose-4-epimerase to human chromosome 1 by somatic cell hybridization, with evidence for a regional assignment to 1pter yields 1p21.",
+     "journal": "Cytogenet Cell Genet",
+     "year": "1979"
+    },
+    {
+     "id": "2903027",
+     "source": "MED",
+     "pmid": "2903027",
+     "doi": "10.1016/s0090-9556(25)07008-4",
+     "title": "Foreign compound metabolism studies with human liver obtained as surgical waste. Relation to donor characteristics and effects of tissue storage.",
+     "journal": "Drug Metab Dispos",
+     "year": "1988"
+    },
+    {
+     "id": "1906977",
+     "source": "MED",
+     "pmid": "1906977",
+     "doi": "10.1016/s0026-895x(25)12863-0",
+     "title": "Purification and properties of a rat liver phenobarbital-inducible 4-hydroxybiphenyl UDP-glucuronosyltransferase.",
+     "journal": "Mol Pharmacol",
+     "year": "1991"
+    },
+    {
+     "id": "1478915",
+     "source": "MED",
+     "pmid": "1478915",
+     "doi": "10.1093/oxfordjournals.jbchem.a123943",
+     "title": "Purification and properties of 4-hydroxybiphenyl UDP-glucuronyltransferase from bovine liver microsomes.",
+     "journal": "J Biochem",
+     "year": "1992"
+    },
+    {
+     "id": "8593531",
+     "source": "MED",
+     "pmid": "8593531",
+     "doi": "10.1006/bmme.1995.1048",
+     "title": "Molecular cloning, characterization, and mapping of a full-length cDNA encoding human UDP-galactose 4'-epimerase.",
+     "journal": "Biochem Mol Med",
+     "year": "1995"
+    },
+    {
+     "id": "9326324",
+     "source": "MED",
+     "pmid": "9326324",
+     "doi": "10.1086/515517",
+     "title": "Characterization of two mutations associated with epimerase-deficiency galactosemia, by use of a yeast expression system for human UDP-galactose-4-epimerase.",
+     "journal": "Am J Hum Genet",
+     "year": "1997"
+    },
+    {
+     "id": "9538513",
+     "source": "MED",
+     "pmid": "9538513",
+     "doi": "10.1006/mgme.1997.2645",
+     "title": "Human UDP-galactose 4' epimerase (GALE) gene and identification of five missense mutations in patients with epimerase-deficiency galactosemia.",
+     "journal": "Mol Genet Metab",
+     "year": "1998"
+    },
+    {
+     "id": "9540406",
+     "source": "MED",
+     "pmid": "9540406",
+     "doi": "10.1016/s0168-9525(97)01379-6",
+     "title": "The fundamental importance of human galactose metabolism: lessons from genetics and biochemistry.",
+     "journal": "Trends Genet",
+     "year": "1998"
+    },
+    {
+     "id": "9700591",
+     "source": "MED",
+     "pmid": "9700591",
+     "doi": "10.1023/a:1005342306080",
+     "title": "Molecular characterization of a unique patient with epimerase-deficiency galactosaemia.",
+     "journal": "J Inherit Metab Dis",
+     "year": "1998"
+    },
+    {
+     "id": "9714549",
+     "source": "MED",
+     "pmid": "9714549",
+     "doi": "10.1016/s0014-5793(98)00796-0",
+     "title": "Differential UDP-galactose-4'-epimerase (GALE) enzymatic activity and mRNA expression in the rat mammary gland during lactation.",
+     "journal": "FEBS Lett",
+     "year": "1998"
+    }
+   ]
+  },
+  {
+   "symbol": "GAN",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "gigaxonin"
+   ],
+   "names_only_count": 86,
+   "annotation_only_count": 438,
+   "committed_union_count": 467,
+   "earliest_annotation_records": [
+    {
+     "id": "24264102",
+     "source": "MED",
+     "pmid": "24264102",
+     "doi": "10.1007/bf01537395",
+     "title": "The development of ego identity at adolescence among Israeli Jews and Arabs.",
+     "journal": "J Youth Adolesc",
+     "year": "1992"
+    },
+    {
+     "id": "11623966",
+     "source": "MED",
+     "pmid": "11623966",
+     "doi": null,
+     "title": "History of the Vessel Corkstopper for liquid medicines in Japan.",
+     "journal": "Yakushigaku Zasshi",
+     "year": "1999"
+    },
+    {
+     "id": "10359789",
+     "source": "MED",
+     "pmid": "10359789",
+     "doi": "10.1073/pnas.96.12.6781",
+     "title": "Chromosome healing in mouse embryonic stem cells.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1999"
+    },
+    {
+     "id": "11969953",
+     "source": "MED",
+     "pmid": "11969953",
+     "doi": "10.1103/physreve.60.1716",
+     "title": "Distribution functions of a simple fluid under shear: low shear rates.",
+     "journal": "Phys Rev E Stat Phys Plasmas Fluids Relat Interdiscip Topics",
+     "year": "1999"
+    },
+    {
+     "id": "11304248",
+     "source": "MED",
+     "pmid": "11304248",
+     "doi": "10.1103/physreve.63.011209",
+     "title": "Distribution functions of a simple fluid under shear. II. High shear rates.",
+     "journal": "Phys Rev E Stat Nonlin Soft Matter Phys",
+     "year": "2001"
+    },
+    {
+     "id": "11971098",
+     "source": "MED",
+     "pmid": "11971098",
+     "doi": "10.1212/wnl.58.8.1273",
+     "title": "Giant axonal neuropathy (GAN): case report and two novel mutations in the gigaxonin gene.",
+     "journal": "Neurology",
+     "year": "2002"
+    },
+    {
+     "id": "12052890",
+     "source": "MED",
+     "pmid": "12052890",
+     "doi": "10.1128/mcb.22.13.4836-4850.2002",
+     "title": "Chromosome instability as a result of double-strand breaks near telomeres in mouse embryonic stem cells.",
+     "journal": "Mol Cell Biol",
+     "year": "2002"
+    },
+    {
+     "id": "12147674",
+     "source": "MED",
+     "pmid": "12147674",
+     "doi": "10.1083/jcb.200202055",
+     "title": "Microtubule-associated protein 1B: a neuronal binding partner for gigaxonin.",
+     "journal": "J Cell Biol",
+     "year": "2002"
+    },
+    {
+     "id": "12398836",
+     "source": "MED",
+     "pmid": "12398836",
+     "doi": "10.1016/s0960-8966(02)00029-9",
+     "title": "Genetic heterogeneity in giant axonal neuropathy: an Algerian family not linked to chromosome 16q24.1.",
+     "journal": "Neuromuscul Disord",
+     "year": "2002"
+    },
+    {
+     "id": "12884740",
+     "source": "MED",
+     "pmid": "12884740",
+     "doi": null,
+     "title": "[Molecular mechanisms of hereditary neuropathy: genotype-phenotype correlation].",
+     "journal": "Rinsho Byori",
+     "year": "2003"
+    }
+   ]
+  },
+  {
+   "symbol": "GK",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "glycerol kinase"
+   ],
+   "names_only_count": 918,
+   "annotation_only_count": 858,
+   "committed_union_count": 1768,
+   "earliest_annotation_records": [
+    {
+     "id": "184752",
+     "source": "MED",
+     "pmid": "184752",
+     "doi": null,
+     "title": "[Tumor hyperacidulation through glucose infusion enhanced by nicotinamide adenine dinucleotide (author's transl)].",
+     "journal": "Arch Geschwulstforsch",
+     "year": "1976"
+    },
+    {
+     "id": "141272",
+     "source": "MED",
+     "pmid": "141272",
+     "doi": "10.1007/bf00484461",
+     "title": "Genetic control of glucokinase activity in mice.",
+     "journal": "Biochem Genet",
+     "year": "1977"
+    },
+    {
+     "id": "621492",
+     "source": "MED",
+     "pmid": "621492",
+     "doi": "10.1085/jgp.71.1.101",
+     "title": "Voltage-sensitive potassium channels in Limulus ventral photoreceptors.",
+     "journal": "J Gen Physiol",
+     "year": "1978"
+    },
+    {
+     "id": "439033",
+     "source": "MED",
+     "pmid": "439033",
+     "doi": "10.1113/jphysiol.1979.sp012606",
+     "title": "Calcium current in molluscan neurones: measurement under conditions which maximize its visibility.",
+     "journal": "J Physiol",
+     "year": "1979"
+    },
+    {
+     "id": "7471752",
+     "source": "MED",
+     "pmid": "7471752",
+     "doi": null,
+     "title": "Effects of moderate hypoxia on action potential and contraction of rabbit ventricular muscle.",
+     "journal": "Cor Vasa",
+     "year": "1980"
+    },
+    {
+     "id": "6271271",
+     "source": "MED",
+     "pmid": "6271271",
+     "doi": "10.1016/s0006-3495(80)85147-2",
+     "title": "Gating current and potassium channels in the giant axon of the squid.",
+     "journal": "Biophys J",
+     "year": "1980"
+    },
+    {
+     "id": "6249463",
+     "source": "MED",
+     "pmid": "6249463",
+     "doi": "10.1016/0165-0173(80)90003-x",
+     "title": "Two reciprocating current components underlying slow oscillations in Aplysia bursting neurons.",
+     "journal": "Brain Res",
+     "year": "1980"
+    },
+    {
+     "id": "6770992",
+     "source": "MED",
+     "pmid": "6770992",
+     "doi": "10.1002/1097-0142(19800701)46:1<50::aid-cncr2820460112>3.0.co;2-x",
+     "title": "Surface immunoglobulin, lectin-induced cap formation, and phagocytic function in five patients with the leukemic phase of hairy cell leukemia.",
+     "journal": "Cancer",
+     "year": "1980"
+    },
+    {
+     "id": "6259363",
+     "source": "MED",
+     "pmid": "6259363",
+     "doi": "10.1007/bf01869586",
+     "title": "The Cole-Moore effect in nodal membrane of the frog Rana ridibunda: evidence for fast and slow potassium channels.",
+     "journal": "J Membr Biol",
+     "year": "1980"
+    },
+    {
+     "id": "7304043",
+     "source": "MED",
+     "pmid": "7304043",
+     "doi": null,
+     "title": "[Properties of the premature extrasystolic action potentials in the rabbit atrial myocardium].",
+     "journal": "Acta Biol Med Ger",
+     "year": "1981"
+    }
+   ]
+  },
+  {
+   "symbol": "HAL",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "histidine ammonia-lyase"
+   ],
+   "names_only_count": 149,
+   "annotation_only_count": 0,
+   "committed_union_count": 150,
+   "earliest_annotation_records": []
+  },
+  {
+   "symbol": "HELLS",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "helicase, lymphoid specific"
+   ],
+   "names_only_count": 29,
+   "annotation_only_count": 3,
+   "committed_union_count": 32,
+   "earliest_annotation_records": [
+    {
+     "id": "26615423",
+     "source": "MED",
+     "pmid": "26615423",
+     "doi": "10.1007/s13277-015-4419-6",
+     "title": "Upregulation of centrosomal protein 55 is associated with unfavorable prognosis and tumor invasion in epithelial ovarian carcinoma.",
+     "journal": "Tumour Biol",
+     "year": "2016"
+    },
+    {
+     "id": "27077670",
+     "source": "MED",
+     "pmid": "27077670",
+     "doi": "10.1002/pbc.25998",
+     "title": "American Society of Pediatric Hematology/Oncology (ASPHO) Hyatt Regency Minneapolis Minneapolis, MN May 11-14, 2016.",
+     "journal": "Pediatr Blood Cancer",
+     "year": "2016"
+    },
+    {
+     "id": "31531974",
+     "source": "MED",
+     "pmid": "31531974",
+     "doi": "10.1002/ecy.2892",
+     "title": "Grasshopper consumption by grey wolves and implications for ecosystems.",
+     "journal": "Ecology",
+     "year": "2020"
+    }
+   ]
+  },
+  {
+   "symbol": "IDS",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "iduronate 2-sulfatase"
+   ],
+   "names_only_count": 463,
+   "annotation_only_count": 516,
+   "committed_union_count": 948,
+   "earliest_annotation_records": [
+    {
+     "id": "6190915",
+     "source": "MED",
+     "pmid": "6190915",
+     "doi": "10.4049/jimmunol.131.1.359",
+     "title": "Idiotypic and fluorometric analysis of the antibodies that distinguish the lesion of the I-A mutant B6.C-H-2bm12.",
+     "journal": "J Immunol",
+     "year": "1983"
+    },
+    {
+     "id": "3879805",
+     "source": "MED",
+     "pmid": "3879805",
+     "doi": "10.1016/0008-8749(85)90367-3",
+     "title": "Idiotypic analysis of anti-I-Ak monoclonal antibodies. III. T- and B-cell responses to anti-Ia idiotopes are not modulated by syngeneic anti-idiotypic monoclonal antibodies.",
+     "journal": "Cell Immunol",
+     "year": "1985"
+    },
+    {
+     "id": "3516988",
+     "source": "MED",
+     "pmid": "3516988",
+     "doi": "10.1016/s0021-9258(17)38488-0",
+     "title": "Denaturation of covalently closed circular DNA. Kinetics, comparison of several DNAs, mechanism and ionic effects.",
+     "journal": "J Biol Chem",
+     "year": "1986"
+    },
+    {
+     "id": "2428915",
+     "source": "MED",
+     "pmid": "2428915",
+     "doi": "10.1084/jem.164.4.1310",
+     "title": "Idiotypic network connectivity and a possible cause of myasthenia gravis.",
+     "journal": "J Exp Med",
+     "year": "1986"
+    },
+    {
+     "id": "3492443",
+     "source": "MED",
+     "pmid": "3492443",
+     "doi": "10.1016/0165-2478(86)90020-9",
+     "title": "A monoclonal anti-double stranded DNA antibody from an autoimmune MRL/Mp-lpr/lpr mouse: specificity and idiotype in serum immunoglobulins.",
+     "journal": "Immunol Lett",
+     "year": "1986"
+    },
+    {
+     "id": "3151084",
+     "source": "MED",
+     "pmid": "3151084",
+     "doi": "10.1590/s0074-02761987000800017",
+     "title": "Immunoregulation in human schistosomiasis by idiotypic interactions and lymphokine-mediated mechanisms.",
+     "journal": "Mem Inst Oswaldo Cruz",
+     "year": "1987"
+    },
+    {
+     "id": "3509677",
+     "source": "MED",
+     "pmid": "3509677",
+     "doi": "10.1089/vim.1987.1.207",
+     "title": "Modulation of murine coxsackievirus-induced myocarditis utilizing anti-idiotypes.",
+     "journal": "Viral Immunol",
+     "year": "1987"
+    },
+    {
+     "id": "3496600",
+     "source": "MED",
+     "pmid": "3496600",
+     "doi": "10.1073/pnas.84.14.4984",
+     "title": "Construction of an extended three-dimensional idiotope map by electron microscopic analysis of idiotope-anti-idiotope complexes.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1987"
+    },
+    {
+     "id": "3322615",
+     "source": "MED",
+     "pmid": "3322615",
+     "doi": null,
+     "title": "Study of idiotypes expressed by monoclonal antibodies to the 35 kD and 12 kD antigens of Mycobacterium leprae.",
+     "journal": "Clin Exp Immunol",
+     "year": "1987"
+    },
+    {
+     "id": "3267108",
+     "source": "MED",
+     "pmid": "3267108",
+     "doi": "10.1016/0896-8411(88)90076-5",
+     "title": "Idiotypic spreading promotes the production of pathogenic autoantibodies.",
+     "journal": "J Autoimmun",
+     "year": "1988"
+    }
+   ]
+  },
+  {
+   "symbol": "INS",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "insulin"
+   ],
+   "names_only_count": 449006,
+   "annotation_only_count": 124671,
+   "committed_union_count": 487686,
+   "earliest_annotation_records": [
+    {
+     "id": "21064877",
+     "source": "MED",
+     "pmid": "21064877",
+     "doi": null,
+     "title": "A case of acute melancholia treated with cardiazol and insulin.",
+     "journal": "Ind Med Gaz",
+     "year": "1946"
+    },
+    {
+     "id": "20786572",
+     "source": "MED",
+     "pmid": "20786572",
+     "doi": null,
+     "title": "Unusual Sequel of Large Overdose of Insulin.",
+     "journal": "Br Med J",
+     "year": "1946"
+    },
+    {
+     "id": "20786696",
+     "source": "MED",
+     "pmid": "20786696",
+     "doi": null,
+     "title": "Insulin Shock Treatment of Bronchial Asthma.",
+     "journal": "Br Med J",
+     "year": "1946"
+    },
+    {
+     "id": "20248263",
+     "source": "MED",
+     "pmid": "20248263",
+     "doi": null,
+     "title": "The action of toxic doses of insulin on the suprarenal medulla in rabbits.",
+     "journal": "Edinb Med J",
+     "year": "1947"
+    },
+    {
+     "id": "18917857",
+     "source": "MED",
+     "pmid": "18917857",
+     "doi": "10.1136/bmj.1.4540.46",
+     "title": "Eosinopenia caused by adrenaline infusion and by insulin hypoglycaemia.",
+     "journal": "Br Med J",
+     "year": "1948"
+    },
+    {
+     "id": "17247274",
+     "source": "MED",
+     "pmid": "17247274",
+     "doi": "10.1093/genetics/33.2.133",
+     "title": "The Phenotypic Modification of Hereditary Polydactylism of Fowl by Selection and by Insulin.",
+     "journal": "Genetics",
+     "year": "1948"
+    },
+    {
+     "id": "20476356",
+     "source": "MED",
+     "pmid": "20476356",
+     "doi": null,
+     "title": "Insulin Shock Therapy in Schizophrenic States.",
+     "journal": "Ulster Med J",
+     "year": "1948"
+    },
+    {
+     "id": "18869895",
+     "source": "MED",
+     "pmid": "18869895",
+     "doi": "10.1136/bmj.2.4568.191",
+     "title": "Globin insulin; a clinical study.",
+     "journal": "Br Med J",
+     "year": "1948"
+    },
+    {
+     "id": "18877766",
+     "source": "MED",
+     "pmid": "18877766",
+     "doi": "10.1136/pgmj.24.274.427",
+     "title": "Convulsion and insulin treatment.",
+     "journal": "Postgrad Med J",
+     "year": "1948"
+    },
+    {
+     "id": "18124960",
+     "source": "MED",
+     "pmid": "18124960",
+     "doi": "10.1136/bmj.1.4604.576",
+     "title": "A case of diabetic coma treated with 56,000 units of insulin.",
+     "journal": "Br Med J",
+     "year": "1949"
+    }
+   ]
+  },
+  {
+   "symbol": "KIT",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "KIT proto-oncogene, receptor tyrosine kinase"
+   ],
+   "names_only_count": 73,
+   "annotation_only_count": 46908,
+   "committed_union_count": 46986,
+   "earliest_annotation_records": [
+    {
+     "id": "25799",
+     "source": "MED",
+     "pmid": "25799",
+     "doi": "10.1002/j.1879-3479.1977.tb00695.x",
+     "title": "Rapid assays of urinary estriol in pregnant women.",
+     "journal": "Int J Gynaecol Obstet",
+     "year": "1978"
+    },
+    {
+     "id": "82631",
+     "source": "MED",
+     "pmid": "82631",
+     "doi": "10.1254/jjp.28.693",
+     "title": "Inhibition of compound 48/80-mediated histamine release from isolated rat mast cells by oosponol-related compounds (4-acyl-isocoumarins).",
+     "journal": "Jpn J Pharmacol",
+     "year": "1978"
+    },
+    {
+     "id": "6415906",
+     "source": "MED",
+     "pmid": "6415906",
+     "doi": "10.1007/bf00734843",
+     "title": "Ultrastructure of the congenital epulis.",
+     "journal": "Virchows Arch A Pathol Anat Histopathol",
+     "year": "1983"
+    },
+    {
+     "id": "6197783",
+     "source": "MED",
+     "pmid": "6197783",
+     "doi": "10.1161/01.str.14.4.518",
+     "title": "Usefulness of the measurement of plasma beta-thromboglobulin (beta-TG) in cerebrovascular disease.",
+     "journal": "Stroke",
+     "year": "1983"
+    },
+    {
+     "id": "4019248",
+     "source": "MED",
+     "pmid": "4019248",
+     "doi": "10.1007/bf01003217",
+     "title": "Chemical and histochemical studies of normal and diseased gastrointestinal tract. IV. A comparison of histochemical and chemical methods for the estimation of side chain O-acylated sialic acids.",
+     "journal": "Histochem J",
+     "year": "1985"
+    },
+    {
+     "id": "3007997",
+     "source": "MED",
+     "pmid": "3007997",
+     "doi": "10.1038/320415a0",
+     "title": "A new acute transforming feline retrovirus and relationship of its oncogene v-kit with the protein kinase gene family.",
+     "journal": "Nature",
+     "year": "1986"
+    },
+    {
+     "id": "3305823",
+     "source": "MED",
+     "pmid": "3305823",
+     "doi": null,
+     "title": "Role of the carrier solution in cyclosporine pharmacokinetics in the baboon.",
+     "journal": "J Heart Transplant",
+     "year": "1986"
+    },
+    {
+     "id": "3667145",
+     "source": "MED",
+     "pmid": "3667145",
+     "doi": null,
+     "title": "Numerical evaluation of the kidney invasion test.",
+     "journal": "Invasion Metastasis",
+     "year": "1987"
+    },
+    {
+     "id": "2441086",
+     "source": "MED",
+     "pmid": "2441086",
+     "doi": null,
+     "title": "[An immunohistochemical study of various breast tissues using CA15-3 (MAb 115D8 and MAb DF3)].",
+     "journal": "Gan No Rinsho",
+     "year": "1987"
+    },
+    {
+     "id": "2448137",
+     "source": "MED",
+     "pmid": "2448137",
+     "doi": "10.1002/j.1460-2075.1987.tb02655.x",
+     "title": "Human proto-oncogene c-kit: a new cell surface receptor tyrosine kinase for an unidentified ligand.",
+     "journal": "EMBO J",
+     "year": "1987"
+    }
+   ]
+  },
+  {
+   "symbol": "KL",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "klotho"
+   ],
+   "names_only_count": 4301,
+   "annotation_only_count": 8745,
+   "committed_union_count": 9450,
+   "earliest_annotation_records": [
+    {
+     "id": "778369",
+     "source": "MED",
+     "pmid": "778369",
+     "doi": "10.1016/s0022-3476(76)80939-0",
+     "title": "Fulminant neonatal sepsis and necrotizing enterocolitis associated with a \"nonenteropathogenic\" strain of Escherichia coli.",
+     "journal": "J Pediatr",
+     "year": "1976"
+    },
+    {
+     "id": "134126",
+     "source": "MED",
+     "pmid": "134126",
+     "doi": "10.1084/jem.144.2.358",
+     "title": "In vitro studies on the T-lymphocyte population of human milk.",
+     "journal": "J Exp Med",
+     "year": "1976"
+    },
+    {
+     "id": "201701",
+     "source": "MED",
+     "pmid": "201701",
+     "doi": null,
+     "title": "Activation of the kallikrein system in hyperbetalipoproteinemia.",
+     "journal": "J Lab Clin Med",
+     "year": "1978"
+    },
+    {
+     "id": "443371",
+     "source": "MED",
+     "pmid": "443371",
+     "doi": "10.1152/ajpendo.1979.236.5.e514",
+     "title": "alpha-Ketoisocaproate stimulates branched-chain amino acid transaminase in kidney and muscle.",
+     "journal": "Am J Physiol",
+     "year": "1979"
+    },
+    {
+     "id": "517884",
+     "source": "MED",
+     "pmid": "517884",
+     "doi": "10.7326/0003-4819-91-6-853",
+     "title": "Potassium iodide sensitivity in four patients with hypocomplementemic vasculitis.",
+     "journal": "Ann Intern Med",
+     "year": "1979"
+    },
+    {
+     "id": "7191556",
+     "source": "MED",
+     "pmid": "7191556",
+     "doi": "10.1542/peds.66.3.403",
+     "title": "Chronic granulomatous disease and McLeod syndrome in a black child.",
+     "journal": "Pediatrics",
+     "year": "1980"
+    },
+    {
+     "id": "17739223",
+     "source": "MED",
+     "pmid": "17739223",
+     "doi": "10.1126/science.230.4728.958",
+     "title": "Secretion of a bacterial cellulase by yeast.",
+     "journal": "Science",
+     "year": "1985"
+    },
+    {
+     "id": "3676490",
+     "source": "MED",
+     "pmid": "3676490",
+     "doi": null,
+     "title": "[Effect of thyroxine in vitro on the transmembrane potential of rat liver mitochondria].",
+     "journal": "Biull Eksp Biol Med",
+     "year": "1987"
+    },
+    {
+     "id": "3368935",
+     "source": "MED",
+     "pmid": "3368935",
+     "doi": "10.1046/j.1537-2995.1988.28388219149.x",
+     "title": "Kell blood group activity of gram-negative bacteria.",
+     "journal": "Transfusion",
+     "year": "1988"
+    },
+    {
+     "id": "2833871",
+     "source": "MED",
+     "pmid": "2833871",
+     "doi": "10.1001/archpsyc.1988.01800290099012",
+     "title": "Lymphocyte beta-adrenergic receptor modification in bulimia.",
+     "journal": "Arch Gen Psychiatry",
+     "year": "1988"
+    }
+   ]
+  },
+  {
+   "symbol": "LYN",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "LYN proto-oncogene, Src family tyrosine kinase"
+   ],
+   "names_only_count": 7,
+   "annotation_only_count": 6641,
+   "committed_union_count": 6661,
+   "earliest_annotation_records": [
+    {
+     "id": "6964044",
+     "source": "MED",
+     "pmid": "6964044",
+     "doi": null,
+     "title": "[Postoperative treatment of malignant brain tumors with ACNU and PSK-particularly immunological follow-up research].",
+     "journal": "Gan To Kagaku Ryoho",
+     "year": "1982"
+    },
+    {
+     "id": "2759422",
+     "source": "MED",
+     "pmid": "2759422",
+     "doi": "10.1093/genetics/122.3.669",
+     "title": "Recombinant inbred strain and interspecific backcross analysis of molecular markers flanking the murine agouti coat color locus.",
+     "journal": "Genetics",
+     "year": "1989"
+    },
+    {
+     "id": "2574141",
+     "source": "MED",
+     "pmid": "2574141",
+     "doi": "10.1016/0888-7543(89)90111-0",
+     "title": "A molecular genetic linkage map of mouse chromosome 4 including the localization of several proto-oncogenes.",
+     "journal": "Genomics",
+     "year": "1989"
+    },
+    {
+     "id": "1702903",
+     "source": "MED",
+     "pmid": "1702903",
+     "doi": "10.1126/science.1702903",
+     "title": "Association of B cell antigen receptor with protein tyrosine kinase Lyn.",
+     "journal": "Science",
+     "year": "1991"
+    },
+    {
+     "id": "1668889",
+     "source": "MED",
+     "pmid": "1668889",
+     "doi": null,
+     "title": "Role of src-like protooncogenes in lymphocyte proliferation.",
+     "journal": "Princess Takamatsu Symp",
+     "year": "1991"
+    },
+    {
+     "id": "1715582",
+     "source": "MED",
+     "pmid": "1715582",
+     "doi": "10.1073/pnas.88.17.7844",
+     "title": "Membrane glycoprotein IV (CD36) is physically associated with the Fyn, Lyn, and Yes protein-tyrosine kinases in human platelets.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1991"
+    },
+    {
+     "id": "1801928",
+     "source": "MED",
+     "pmid": "1801928",
+     "doi": "10.1091/mbc.2.12.979",
+     "title": "Differential responses of p56lyn and p53lyn, products of alternatively spliced lyn mRNA, on stimulation of B-cell antigen receptor.",
+     "journal": "Cell Regul",
+     "year": "1991"
+    },
+    {
+     "id": "1371009",
+     "source": "MED",
+     "pmid": "1371009",
+     "doi": "10.1073/pnas.89.3.1118",
+     "title": "Activation of Src-like protein-tyrosine kinase Lyn and its association with phosphatidylinositol 3-kinase upon B-cell antigen receptor-mediated signaling.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1992"
+    },
+    {
+     "id": "1544885",
+     "source": "MED",
+     "pmid": "1544885",
+     "doi": "10.1016/s0021-9258(18)42721-4",
+     "title": "p21rasGAP association with Fyn, Lyn, and Yes in thrombin-activated platelets.",
+     "journal": "J Biol Chem",
+     "year": "1992"
+    },
+    {
+     "id": "1599493",
+     "source": "MED",
+     "pmid": "1599493",
+     "doi": "10.1016/s0006-291x(05)80959-3",
+     "title": "Lyn, a src-like tyrosine-specific protein kinase, is expressed in HL60 cells induced to monocyte-like or granulocyte-like cells.",
+     "journal": "Biochem Biophys Res Commun",
+     "year": "1992"
+    }
+   ]
+  },
+  {
+   "symbol": "MAG",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "myelin associated glycoprotein"
+   ],
+   "names_only_count": 1723,
+   "annotation_only_count": 137,
+   "committed_union_count": 1864,
+   "earliest_annotation_records": [
+    {
+     "id": "16068158",
+     "source": "MED",
+     "pmid": "16068158",
+     "doi": "10.1038/279381a0",
+     "title": "0957 + 561 A, B: twin quasistellar objects or gravitational lens?",
+     "journal": "Nature",
+     "year": "1979"
+    },
+    {
+     "id": "3448995",
+     "source": "MED",
+     "pmid": "3448995",
+     "doi": null,
+     "title": "[Undergraduate and postgraduate studies in the biological sciences in Chile (1985)].",
+     "journal": "Arch Biol Med Exp",
+     "year": "1986"
+    },
+    {
+     "id": "3443609",
+     "source": "MED",
+     "pmid": "3443609",
+     "doi": "10.1016/s0021-9673(00)90064-5",
+     "title": "Comparison of packed column and capillary column supercritical fluid chromatography and high-performance liquid chromatography using representative herbicides and pesticides as typical moderate polarity and molecular weight range molecules.",
+     "journal": "J Chromatogr",
+     "year": "1987"
+    },
+    {
+     "id": "2677203",
+     "source": "MED",
+     "pmid": "2677203",
+     "doi": null,
+     "title": "PRO review. Part III: Quality review, intervention, and sanction.",
+     "journal": "J Med Assoc Ga",
+     "year": "1989"
+    },
+    {
+     "id": "20582081",
+     "source": "MED",
+     "pmid": "20582081",
+     "doi": "10.1364/ao.30.000912",
+     "title": "Fresnel zone approach to self-Fourier transforming.",
+     "journal": "Appl Opt",
+     "year": "1991"
+    },
+    {
+     "id": "8461884",
+     "source": "MED",
+     "pmid": "8461884",
+     "doi": "10.1016/0969-8051(93)90140-p",
+     "title": "Clearance and distribution parameters of 99mTc-EHIDA, -DTPA and -MAG-3 by dynamic liver/kidney scintigraphy.",
+     "journal": "Nucl Med Biol",
+     "year": "1993"
+    },
+    {
+     "id": "8449591",
+     "source": "MED",
+     "pmid": "8449591",
+     "doi": "10.1016/0020-7101(93)90052-8",
+     "title": "Flow of an elastico-viscous liquid in a curved pipe of slowly varying curvature.",
+     "journal": "Int J Biomed Comput",
+     "year": "1993"
+    },
+    {
+     "id": "9223052",
+     "source": "MED",
+     "pmid": "9223052",
+     "doi": "10.1016/s0730-725x(96)00384-0",
+     "title": "An improved robust hierarchical registration algorithm.",
+     "journal": "Magn Reson Imaging",
+     "year": "1997"
+    },
+    {
+     "id": "9704263",
+     "source": "MED",
+     "pmid": "9704263",
+     "doi": "10.1002/(sici)1097-0193(1998)6:4<239::aid-hbm4>3.0.co;2-4",
+     "title": "Effect of temporal autocorrelation due to physiological noise and stimulus paradigm on voxel-level false-positive rates in fMRI.",
+     "journal": "Hum Brain Mapp",
+     "year": "1998"
+    },
+    {
+     "id": "26971740",
+     "source": "MED",
+     "pmid": "26971740",
+     "doi": "10.1017/s0924270800036607",
+     "title": "Empirische indicatoren voor regressies en sprangen bij baby's.",
+     "journal": "Acta Neuropsychiatr",
+     "year": "1998"
+    }
+   ]
+  },
+  {
+   "symbol": "MAX",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "MYC associated transcriptional regulator X"
+   ],
+   "names_only_count": 0,
+   "annotation_only_count": 2860,
+   "committed_union_count": 2864,
+   "earliest_annotation_records": [
+    {
+     "id": "3044599",
+     "source": "MED",
+     "pmid": "3044599",
+     "doi": "10.1007/bf00222281",
+     "title": "Human macrophage maturation and heterogeneity: restricted expression of late differentiation antigens in situ.",
+     "journal": "Cell Tissue Res",
+     "year": "1988"
+    },
+    {
+     "id": "1668890",
+     "source": "MED",
+     "pmid": "1668890",
+     "doi": null,
+     "title": "myc, max, and a novel rlf-L-myc fusion protein in small-cell lung cancer.",
+     "journal": "Princess Takamatsu Symp",
+     "year": "1991"
+    },
+    {
+     "id": "2006410",
+     "source": "MED",
+     "pmid": "2006410",
+     "doi": "10.1126/science.2006410",
+     "title": "Max: a helix-loop-helix zipper protein that forms a sequence-specific DNA-binding complex with Myc.",
+     "journal": "Science",
+     "year": "1991"
+    },
+    {
+     "id": "1661167",
+     "source": "MED",
+     "pmid": "1661167",
+     "doi": "10.1097/00001622-199110000-00002",
+     "title": "Biology of the lymphomas: cytogenetics, molecular biology, and virology.",
+     "journal": "Curr Opin Oncol",
+     "year": "1991"
+    },
+    {
+     "id": "1751543",
+     "source": "MED",
+     "pmid": "1751543",
+     "doi": "10.1016/0304-419x(91)90009-a",
+     "title": "c-myc oncoprotein function.",
+     "journal": "Biochim Biophys Acta",
+     "year": "1991"
+    },
+    {
+     "id": "1935896",
+     "source": "MED",
+     "pmid": "1935896",
+     "doi": "10.1002/j.1460-2075.1991.tb04938.x",
+     "title": "The N-Myc oncoprotein is associated in vivo with the phosphoprotein Max(p20/22) in human neuroblastoma cells.",
+     "journal": "EMBO J",
+     "year": "1991"
+    },
+    {
+     "id": "1363364",
+     "source": "MED",
+     "pmid": "1363364",
+     "doi": "10.1007/978-1-4615-3088-6_16",
+     "title": "DNA binding by the Myc oncoproteins.",
+     "journal": "Cancer Treat Res",
+     "year": "1992"
+    },
+    {
+     "id": "1490382",
+     "source": "MED",
+     "pmid": "1490382",
+     "doi": "10.1007/978-3-642-77633-5_55",
+     "title": "Transcriptional activities of the Myc and Max proteins in mammalian cells.",
+     "journal": "Curr Top Microbiol Immunol",
+     "year": "1992"
+    },
+    {
+     "id": "1450663",
+     "source": "MED",
+     "pmid": "1450663",
+     "doi": null,
+     "title": "Members of the USF family of helix-loop-helix proteins bind DNA as homo- as well as heterodimers.",
+     "journal": "Gene Expr",
+     "year": "1992"
+    },
+    {
+     "id": "1730412",
+     "source": "MED",
+     "pmid": "1730412",
+     "doi": "10.1101/gad.6.1.81",
+     "title": "Max: functional domains and interaction with c-Myc.",
+     "journal": "Genes Dev",
+     "year": "1992"
+    }
+   ]
+  },
+  {
+   "symbol": "MET",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "MET proto-oncogene, receptor tyrosine kinase"
+   ],
+   "names_only_count": 82,
+   "annotation_only_count": 16842,
+   "committed_union_count": 16943,
+   "earliest_annotation_records": [
+    {
+     "id": "4113509",
+     "source": "MED",
+     "pmid": "4113509",
+     "doi": "10.1084/jem.136.1.175",
+     "title": "Genetic factors influencing C-type RNA virus induction.",
+     "journal": "J Exp Med",
+     "year": "1972"
+    },
+    {
+     "id": "780105",
+     "source": "MED",
+     "pmid": "780105",
+     "doi": "10.1111/j.1432-1033.1976.tb10346.x",
+     "title": "Dissociation kinetics of complexes between the antibiotic rifamycin and DNA-dependent RNA polymerase from Escherichia coli.",
+     "journal": "Eur J Biochem",
+     "year": "1976"
+    },
+    {
+     "id": "1064855",
+     "source": "MED",
+     "pmid": "1064855",
+     "doi": "10.1073/pnas.73.6.1821",
+     "title": "Opioid activity of a peptide, beta-lipotropin-(61-91), derived from beta-lipotropin.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1976"
+    },
+    {
+     "id": "59153",
+     "source": "MED",
+     "pmid": "59153",
+     "doi": "10.1016/s0140-6736(76)92289-3",
+     "title": "Peptide transmitters: a unifying hypothesis for euphoria, respiration, sleep, and the action of lithium.",
+     "journal": "Lancet",
+     "year": "1976"
+    },
+    {
+     "id": "11370520",
+     "source": "MED",
+     "pmid": "11370520",
+     "doi": "10.1016/0306-4522(76)90063-4",
+     "title": "Immunohistochemical studies using antibodies to leucine-enkephalin: initial observations on the nervous system of the rat.",
+     "journal": "Neuroscience",
+     "year": "1976"
+    },
+    {
+     "id": "61819",
+     "source": "MED",
+     "pmid": "61819",
+     "doi": "10.1007/bf00220234",
+     "title": "Fluorescence-microscopical demonstration of a population of gastro-intestinal nerve fibres with a selective affinity for quinacrine.",
+     "journal": "Cell Tissue Res",
+     "year": "1976"
+    },
+    {
+     "id": "974367",
+     "source": "MED",
+     "pmid": "974367",
+     "doi": "10.1111/j.1476-5381.1976.tb07697.x",
+     "title": "Morphine-naloxone interaction in the central cholinergic system: the influence of subcortical lesioning and electrical stimulation.",
+     "journal": "Br J Pharmacol",
+     "year": "1976"
+    },
+    {
+     "id": "10625",
+     "source": "MED",
+     "pmid": "10625",
+     "doi": "10.1126/science.10625",
+     "title": "Enkephalin-induced depression of single neurons in brain areas with opiate receptors--antagonism by naloxone.",
+     "journal": "Science",
+     "year": "1976"
+    },
+    {
+     "id": "185068",
+     "source": "MED",
+     "pmid": "185068",
+     "doi": "10.1016/0014-2999(76)90152-7",
+     "title": "Neuronal peptide (enkephalin) receptors in the ear artery of the rabbit.",
+     "journal": "Eur J Pharmacol",
+     "year": "1976"
+    },
+    {
+     "id": "10049",
+     "source": "MED",
+     "pmid": "10049",
+     "doi": "10.1016/0006-8993(76)90513-8",
+     "title": "Further characterization of morphine-like peptides (endorphins) from pituitary.",
+     "journal": "Brain Res",
+     "year": "1976"
+    }
+   ]
+  },
+  {
+   "symbol": "MUSK",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "muscle associated receptor tyrosine kinase"
+   ],
+   "names_only_count": 2,
+   "annotation_only_count": 11260,
+   "committed_union_count": 11277,
+   "earliest_annotation_records": [
+    {
+     "id": "4321856",
+     "source": "MED",
+     "pmid": "4321856",
+     "doi": "10.1042/bj1190787",
+     "title": "The apparent inhibition of phosphofrunctokinase by reduced nicotinamide-adenine dinucleotide: a problem of coupled-enzyme assays.",
+     "journal": "Biochem J",
+     "year": "1970"
+    },
+    {
+     "id": "162829",
+     "source": "MED",
+     "pmid": "162829",
+     "doi": "10.1021/bi00672a004",
+     "title": "Rabbit skeletal muscle protein kinase. Conversion from cAMP dependent to independent form by chemical perturbations.",
+     "journal": "Biochemistry",
+     "year": "1975"
+    },
+    {
+     "id": "163642",
+     "source": "MED",
+     "pmid": "163642",
+     "doi": "10.1021/bi00675a017",
+     "title": "General aspects of hydrophobic chromatography. Adsorption and elution characteristics of some skeletal muscle enzymes.",
+     "journal": "Biochemistry",
+     "year": "1975"
+    },
+    {
+     "id": "203342",
+     "source": "MED",
+     "pmid": "203342",
+     "doi": null,
+     "title": "[Separation of catalytic and regulatory subunits of pigeon breast muscle protein kinase].",
+     "journal": "Biokhimiia",
+     "year": "1978"
+    },
+    {
+     "id": "224550",
+     "source": "MED",
+     "pmid": "224550",
+     "doi": null,
+     "title": "Somatostatin: selective inhibition of cyclic AMP stimulated protein kinase.",
+     "journal": "Trans Assoc Am Physicians",
+     "year": "1978"
+    },
+    {
+     "id": "27235",
+     "source": "MED",
+     "pmid": "27235",
+     "doi": "10.1016/0304-4165(78)90234-9",
+     "title": "Effects of catecholamines and glucagon on glycogen metabolism in human polymorphonuclear leukocytes.",
+     "journal": "Biochim Biophys Acta",
+     "year": "1978"
+    },
+    {
+     "id": "218941",
+     "source": "MED",
+     "pmid": "218941",
+     "doi": "10.1016/s0021-9258(17)30250-8",
+     "title": "Resolution of the phosphorylated and dephosphorylated cAMP-binding proteins of bovine cardiac muscle by affinity labeling and two-dimensional electrophoresis.",
+     "journal": "J Biol Chem",
+     "year": "1979"
+    },
+    {
+     "id": "221200",
+     "source": "MED",
+     "pmid": "221200",
+     "doi": "10.1210/endo-105-1-204",
+     "title": "Cyclic nucleotide-dependent protein kinase modulators in thyroid tissue.",
+     "journal": "Endocrinology",
+     "year": "1979"
+    },
+    {
+     "id": "228656",
+     "source": "MED",
+     "pmid": "228656",
+     "doi": "10.1042/bj1820525",
+     "title": "Protein phosphorylation in human peripheral blood lymphocytes. Subcellular distribution and partial characterization of adenosine 3':5'-cyclic monophosphate-dependent protein kinase.",
+     "journal": "Biochem J",
+     "year": "1979"
+    },
+    {
+     "id": "6246981",
+     "source": "MED",
+     "pmid": "6246981",
+     "doi": null,
+     "title": "[Effects of some protein kinases, cyclic nucleotides and specific inhibitors of phosphorylation on the mitotic cycle of Physarum polycephalum].",
+     "journal": "Biokhimiia",
+     "year": "1980"
+    }
+   ]
+  },
+  {
+   "symbol": "NDP",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "norrin cystine knot growth factor NDP"
+   ],
+   "names_only_count": 4,
+   "annotation_only_count": 18,
+   "committed_union_count": 22,
+   "earliest_annotation_records": [
+    {
+     "id": "8339179",
+     "source": "MED",
+     "pmid": "8339179",
+     "doi": null,
+     "title": "The NDP does an abrupt about-face on user fees.",
+     "journal": "CMAJ",
+     "year": "1993"
+    },
+    {
+     "id": "14719486",
+     "source": "MED",
+     "pmid": "14719486",
+     "doi": null,
+     "title": "House of Commons committee releases report on Canada's drug strategy.",
+     "journal": "Can HIV AIDS Policy Law Rev",
+     "year": "2002"
+    },
+    {
+     "id": "15531225",
+     "source": "MED",
+     "pmid": "15531225",
+     "doi": "10.1016/j.ejpain.2004.02.001",
+     "title": "The role of the pain-evoked negative difference potential in dual-task response conflict.",
+     "journal": "Eur J Pain",
+     "year": "2004"
+    },
+    {
+     "id": "15647344",
+     "source": "MED",
+     "pmid": "15647344",
+     "doi": "10.1073/pnas.0408858102",
+     "title": "Accessorizing natural products: adding to nature's toolbox.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "2005"
+    },
+    {
+     "id": "18553155",
+     "source": "MED",
+     "pmid": "18553155",
+     "doi": "10.1007/s11302-008-9116-0",
+     "title": "Purines 2008 meeting 29 june - 2 july 2008, copenhagen, denmark.",
+     "journal": "Purinergic Signal",
+     "year": "2008"
+    },
+    {
+     "id": "20000552",
+     "source": "MED",
+     "pmid": "20000552",
+     "doi": "10.1021/jo901767e",
+     "title": "Organic chemistry and biology: chemical biology through the eyes of collaboration.",
+     "journal": "J Org Chem",
+     "year": "2009"
+    },
+    {
+     "id": "24358844",
+     "source": "MED",
+     "pmid": "24358844",
+     "doi": "10.12688/f1000research.2-15.v1",
+     "title": "Implementing a successful journal club in an anesthesiology residency program.",
+     "journal": "F1000Res",
+     "year": "2013"
+    },
+    {
+     "id": "23761712",
+     "source": "MED",
+     "pmid": "23761712",
+     "doi": "10.4103/0976-500x.110904",
+     "title": "Cross sectional surveillance of drug dispensing efficacy, availability and quality of labelling by patient care indicators in health care facilities.",
+     "journal": "J Pharmacol Pharmacother",
+     "year": "2013"
+    },
+    {
+     "id": "26285220",
+     "source": "MED",
+     "pmid": "26285220",
+     "doi": "10.1109/tnnls.2015.2453320",
+     "title": "Near Optimal Event-Triggered Control of Nonlinear Discrete-Time Systems Using Neurodynamic Programming.",
+     "journal": "IEEE Trans Neural Netw Learn Syst",
+     "year": "2016"
+    },
+    {
+     "id": "26452528",
+     "source": "MED",
+     "pmid": "26452528",
+     "doi": "10.1002/pro.2823",
+     "title": "The 29(th) Annual Symposium of the Protein Society, Barcelona, Spain, July 22-25, 2015.",
+     "journal": "Protein Sci",
+     "year": "2015"
+    }
+   ]
+  },
+  {
+   "symbol": "NHS",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "NHS actin remodeling regulator"
+   ],
+   "names_only_count": 2,
+   "annotation_only_count": 197,
+   "committed_union_count": 200,
+   "earliest_annotation_records": [
+    {
+     "id": "12230804",
+     "source": "MED",
+     "pmid": "12230804",
+     "doi": "10.2170/jjphysiol.52.277",
+     "title": "Functional evidence for intracellular acid extruders in human ventricular myocardium.",
+     "journal": "Jpn J Physiol",
+     "year": "2002"
+    },
+    {
+     "id": "12419900",
+     "source": "MED",
+     "pmid": "12419900",
+     "doi": "10.1266/ggs.77.277",
+     "title": "Generation of 919 expressed sequence tags from immature flower buds and gene expression analysis using expressed sequence tags in the model plant Lotus japonicus.",
+     "journal": "Genes Genet Syst",
+     "year": "2002"
+    },
+    {
+     "id": "14564667",
+     "source": "MED",
+     "pmid": "14564667",
+     "doi": "10.1086/379381",
+     "title": "Mutations in a novel gene, NHS, cause the pleiotropic effects of Nance-Horan syndrome, including severe congenital cataract, dental anomalies, and mental retardation.",
+     "journal": "Am J Hum Genet",
+     "year": "2003"
+    },
+    {
+     "id": "15466011",
+     "source": "MED",
+     "pmid": "15466011",
+     "doi": "10.1136/jmg.2004.022517",
+     "title": "Identification of the gene for Nance-Horan syndrome (NHS).",
+     "journal": "J Med Genet",
+     "year": "2004"
+    },
+    {
+     "id": "16269908",
+     "source": "MED",
+     "pmid": "16269908",
+     "doi": "10.1097/01.alc.0000183512.31705.74",
+     "title": "Effects of alcohol on intracellular pH regulators and electromechanical parameters in human myocardium.",
+     "journal": "Alcohol Clin Exp Res",
+     "year": "2005"
+    },
+    {
+     "id": "16675532",
+     "source": "MED",
+     "pmid": "16675532",
+     "doi": "10.1093/hmg/ddl120",
+     "title": "Nance-Horan syndrome protein, NHS, associates with epithelial cell junctions.",
+     "journal": "Hum Mol Genet",
+     "year": "2006"
+    },
+    {
+     "id": "16736028",
+     "source": "MED",
+     "pmid": "16736028",
+     "doi": "10.1038/sj.ejhg.5201671",
+     "title": "New mutations in the NHS gene in Nance-Horan Syndrome families from the Netherlands.",
+     "journal": "Eur J Hum Genet",
+     "year": "2006"
+    },
+    {
+     "id": "17256798",
+     "source": "MED",
+     "pmid": "17256798",
+     "doi": "10.1002/ajmg.a.31572",
+     "title": "Encephalopathy and bilateral cataract in a boy with an interstitial deletion of Xp22 comprising the CDKL5 and NHS genes.",
+     "journal": "Am J Med Genet A",
+     "year": "2007"
+    },
+    {
+     "id": "17417607",
+     "source": "MED",
+     "pmid": "17417607",
+     "doi": null,
+     "title": "Identification of three novel NHS mutations in families with Nance-Horan syndrome.",
+     "journal": "Mol Vis",
+     "year": "2007"
+    },
+    {
+     "id": "17888259",
+     "source": "MED",
+     "pmid": "17888259",
+     "doi": "10.3760/j.issn:1002-0098.2007.06.016",
+     "title": "[An experimental study on porcine fibroblasts transfected by dental matrix protein-1 gene].",
+     "journal": "Zhonghua Kou Qiang Yi Xue Za Zhi",
+     "year": "2007"
+    }
+   ]
+  },
+  {
+   "symbol": "NSF",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "N-ethylmaleimide sensitive factor, vesicle fusing ATPase"
+   ],
+   "names_only_count": 2,
+   "annotation_only_count": 2947,
+   "committed_union_count": 2957,
+   "earliest_annotation_records": [
+    {
+     "id": "1092612",
+     "source": "MED",
+     "pmid": "1092612",
+     "doi": null,
+     "title": "T cell-dependent mediator in the immune response. III. The role of non-specific factor (NSF) in the in vitro immune response.",
+     "journal": "Immunology",
+     "year": "1975"
+    },
+    {
+     "id": "6977824",
+     "source": "MED",
+     "pmid": "6977824",
+     "doi": null,
+     "title": "Non-specific T-cell replacing factor fails to promote a secondary response in vivo.",
+     "journal": "Scand J Immunol",
+     "year": "1981"
+    },
+    {
+     "id": "3877698",
+     "source": "MED",
+     "pmid": "3877698",
+     "doi": "10.1159/000233924",
+     "title": "Isolation of Schistosoma japonicum egg-derived neutrophil stimulating factor: its role on eosinophil chemotactic factor release from neutrophils.",
+     "journal": "Int Arch Allergy Appl Immunol",
+     "year": "1985"
+    },
+    {
+     "id": "3821906",
+     "source": "MED",
+     "pmid": "3821906",
+     "doi": "10.1038/326309a0",
+     "title": "Possible role for fatty acyl-coenzyme A in intracellular protein transport.",
+     "journal": "Nature",
+     "year": "1987"
+    },
+    {
+     "id": "3390865",
+     "source": "MED",
+     "pmid": "3390865",
+     "doi": "10.1016/0092-8674(88)90554-5",
+     "title": "Role of an N-ethylmaleimide-sensitive transport component in promoting fusion of transport vesicles with cisternae of the Golgi stack.",
+     "journal": "Cell",
+     "year": "1988"
+    },
+    {
+     "id": "3186695",
+     "source": "MED",
+     "pmid": "3186695",
+     "doi": "10.1073/pnas.85.21.7852",
+     "title": "Purification of an N-ethylmaleimide-sensitive protein catalyzing vesicular transport.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1988"
+    },
+    {
+     "id": "2541136",
+     "source": "MED",
+     "pmid": "2541136",
+     "doi": "10.1083/jcb.108.5.1589",
+     "title": "Binding of an N-ethylmaleimide-sensitive fusion protein to Golgi membranes requires both a soluble protein(s) and an integral membrane receptor.",
+     "journal": "J Cell Biol",
+     "year": "1989"
+    },
+    {
+     "id": "2542798",
+     "source": "MED",
+     "pmid": "2542798",
+     "doi": "10.1038/339397a0",
+     "title": "Vesicular transport between the endoplasmic reticulum and the Golgi stack requires the NEM-sensitive fusion protein.",
+     "journal": "Nature",
+     "year": "1989"
+    },
+    {
+     "id": "2127379",
+     "source": "MED",
+     "pmid": "2127379",
+     "doi": null,
+     "title": "Neuron-specific enolase (NSE)-like and neurofilament protein (NFP)-like immunoreactivities in the rat dorsal root ganglia and sciatic nerve.",
+     "journal": "Cell Mol Biol",
+     "year": "1990"
+    },
+    {
+     "id": "2324202",
+     "source": "MED",
+     "pmid": "2324202",
+     "doi": "10.1083/jcb.110.4.955",
+     "title": "Fatty acylation promotes fusion of transport vesicles with Golgi cisternae.",
+     "journal": "J Cell Biol",
+     "year": "1990"
+    }
+   ]
+  },
+  {
+   "symbol": "OTC",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "ornithine transcarbamylase"
+   ],
+   "names_only_count": 1608,
+   "annotation_only_count": 387,
+   "committed_union_count": 1973,
+   "earliest_annotation_records": [
+    {
+     "id": "20469353",
+     "source": "MED",
+     "pmid": "20469353",
+     "doi": null,
+     "title": "OTC drugs in pregnancy.",
+     "journal": "Can Fam Physician",
+     "year": "1981"
+    },
+    {
+     "id": "6556393",
+     "source": "MED",
+     "pmid": "6556393",
+     "doi": "10.1111/j.1746-1561.1983.tb03153.x",
+     "title": "Rx for OTC users: improved health education.",
+     "journal": "J Sch Health",
+     "year": "1983"
+    },
+    {
+     "id": "10272204",
+     "source": "MED",
+     "pmid": "10272204",
+     "doi": "10.1177/009286158501900221",
+     "title": "Pharmacists, pharmaceuticals, and drug information in the 21st century.",
+     "journal": "Drug Inf J",
+     "year": "1985"
+    },
+    {
+     "id": "3967579",
+     "source": "MED",
+     "pmid": "3967579",
+     "doi": "10.1177/106002808501900121",
+     "title": "A third class of drugs: an overview.",
+     "journal": "Drug Intell Clin Pharm",
+     "year": "1985"
+    },
+    {
+     "id": "10286984",
+     "source": "MED",
+     "pmid": "10286984",
+     "doi": "10.1016/s0002-9459(24)01200-2",
+     "title": "Evaluation of OTC self-medication reports as an instructional strategy for clinical education.",
+     "journal": "Am J Pharm Educ",
+     "year": "1987"
+    },
+    {
+     "id": "3658859",
+     "source": "MED",
+     "pmid": "3658859",
+     "doi": "10.1136/pgmj.63.741.519",
+     "title": "OTC medicines--are they 'open to criticism'?",
+     "journal": "Postgrad Med J",
+     "year": "1987"
+    },
+    {
+     "id": "3037543",
+     "source": "MED",
+     "pmid": "3037543",
+     "doi": "10.1073/pnas.84.15.5330",
+     "title": "Characterization of a panel of somatic cell hybrids for regional mapping of the mouse X chromosome.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1987"
+    },
+    {
+     "id": "2906327",
+     "source": "MED",
+     "pmid": "2906327",
+     "doi": "10.1016/0888-7543(88)90078-x",
+     "title": "Multilocus molecular mapping of the mouse X chromosome.",
+     "journal": "Genomics",
+     "year": "1988"
+    },
+    {
+     "id": "10293367",
+     "source": "MED",
+     "pmid": "10293367",
+     "doi": "10.1016/0167-6296(89)90011-8",
+     "title": "The effect of patient charges on the utilisation of prescription medicines.",
+     "journal": "J Health Econ",
+     "year": "1989"
+    },
+    {
+     "id": "2725084",
+     "source": "MED",
+     "pmid": "2725084",
+     "doi": "10.1097/00005650-198905000-00007",
+     "title": "Development and validation of an instrument to measure patient satisfaction with pharmacy services.",
+     "journal": "Med Care",
+     "year": "1989"
+    }
+   ]
+  },
+  {
+   "symbol": "PC",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "pyruvate carboxylase"
+   ],
+   "names_only_count": 2198,
+   "annotation_only_count": 8396,
+   "committed_union_count": 10074,
+   "earliest_annotation_records": [
+    {
+     "id": "5732499",
+     "source": "MED",
+     "pmid": "5732499",
+     "doi": "10.1128/jb.96.3.623-628.1968",
+     "title": "Carboxylase levels and carbon dioxide fixation in baker's yeast.",
+     "journal": "J Bacteriol",
+     "year": "1968"
+    },
+    {
+     "id": "5767892",
+     "source": "MED",
+     "pmid": "5767892",
+     "doi": "10.1113/jphysiol.1969.sp008786",
+     "title": "The nature and location of certain phasic mechanoreceptors in the cat's foot.",
+     "journal": "J Physiol",
+     "year": "1969"
+    },
+    {
+     "id": "4203578",
+     "source": "MED",
+     "pmid": "4203578",
+     "doi": "10.1093/genetics/75.2.279",
+     "title": "Homoeosis in Drosophila. I. Complementation studies with revertants of Nasobemia.",
+     "journal": "Genetics",
+     "year": "1973"
+    },
+    {
+     "id": "4808900",
+     "source": "MED",
+     "pmid": "4808900",
+     "doi": "10.1128/jb.117.1.1-7.1974",
+     "title": "Mercury and cadmium resistances mediated by the penicillinase plasmid in Staphylococcus aureus.",
+     "journal": "J Bacteriol",
+     "year": "1974"
+    },
+    {
+     "id": "1115133",
+     "source": "MED",
+     "pmid": "1115133",
+     "doi": "10.1016/0002-9378(75)90652-3",
+     "title": "Propionate metabolism in fetal livers of 15 to 19 weeks' gestation.",
+     "journal": "Am J Obstet Gynecol",
+     "year": "1975"
+    },
+    {
+     "id": "171802",
+     "source": "MED",
+     "pmid": "171802",
+     "doi": "10.1016/0300-483x(75)90073-6",
+     "title": "The effects of a polychlorinated biphenyl mixture (Aroclor 1254) on liver gluconeogenic enzymes of normal and alloxan-diabetic rats.",
+     "journal": "Toxicology",
+     "year": "1975"
+    },
+    {
+     "id": "797669",
+     "source": "MED",
+     "pmid": "797669",
+     "doi": null,
+     "title": "Studies on immune responses to parasite antigens in mice. IV. Inhibition of an anti-DNP antibody response with the antigen, DNP-Ficoll containing phosphorylcholine.",
+     "journal": "Int Arch Allergy Appl Immunol",
+     "year": "1976"
+    },
+    {
+     "id": "942746",
+     "source": "MED",
+     "pmid": "942746",
+     "doi": "10.1093/jn/106.1.103",
+     "title": "Influence of diet, cortisol and insulin on the activity of pyruvate carboxylase and phosphoenolpyruvate carboxykinase in the rat liver.",
+     "journal": "J Nutr",
+     "year": "1976"
+    },
+    {
+     "id": "943465",
+     "source": "MED",
+     "pmid": "943465",
+     "doi": "10.1099/00221287-92-2-237",
+     "title": "Carbon dioxide fixation in Helminthosporium cynodontis.",
+     "journal": "J Gen Microbiol",
+     "year": "1976"
+    },
+    {
+     "id": "1254963",
+     "source": "MED",
+     "pmid": "1254963",
+     "doi": null,
+     "title": "A phosphorylcholine idiotype related to TEPC 15 in mice infected with Ascaris suum.",
+     "journal": "J Immunol",
+     "year": "1976"
+    }
+   ]
+  },
+  {
+   "symbol": "POLE",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "DNA polymerase epsilon, catalytic subunit"
+   ],
+   "names_only_count": 16,
+   "annotation_only_count": 2,
+   "committed_union_count": 18,
+   "earliest_annotation_records": [
+    {
+     "id": "15263557",
+     "source": "MED",
+     "pmid": "15263557",
+     "doi": "10.1107/s0909049597017664",
+     "title": "Beamline 14: a new multipole wiggler beamline for protein crystallography on the SRS.",
+     "journal": "J Synchrotron Radiat",
+     "year": "1998"
+    },
+    {
+     "id": "34271330",
+     "source": "MED",
+     "pmid": "34271330",
+     "doi": "10.1016/j.jinorgbio.2021.111496",
+     "title": "Spectroscopic and computational investigations of organometallic complexation of group 12 transition metals by methanobactins from Methylocystis sp. SB2.",
+     "journal": "J Inorg Biochem",
+     "year": "2021"
+    }
+   ]
+  },
+  {
+   "symbol": "POR",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "cytochrome p450 oxidoreductase"
+   ],
+   "names_only_count": 433,
+   "annotation_only_count": 1544,
+   "committed_union_count": 1966,
+   "earliest_annotation_records": [
+    {
+     "id": "21279762",
+     "source": "MED",
+     "pmid": "21279762",
+     "doi": "10.2307/2060351",
+     "title": "Measurement and evaluation of national family planning programs.",
+     "journal": "Demography",
+     "year": "1967"
+    },
+    {
+     "id": "821543",
+     "source": "MED",
+     "pmid": "821543",
+     "doi": "10.1016/s0300-9084(76)80360-4",
+     "title": "Increased nitrate reductase A activity as a sign of membrane alteration in early blocked asporogenous mutants of Bacillus subtilis.",
+     "journal": "Biochimie",
+     "year": "1976"
+    },
+    {
+     "id": "1020872",
+     "source": "MED",
+     "pmid": "1020872",
+     "doi": null,
+     "title": "[A new, sporulating, denitrifying, mesophilic bacterium: Bacillus azotoformans N. SP. (author's transl)].",
+     "journal": "Ann Microbiol (Paris)",
+     "year": "1976"
+    },
+    {
+     "id": "797338",
+     "source": "MED",
+     "pmid": "797338",
+     "doi": "10.1007/bf00446547",
+     "title": "The correlation between the protein composition of cytoplasmic membranes and the formation of nitrate reductase A, chlorate reductase C and tetrathionate reductase in Proteus mirabilis wild type and some cholate resistant mutants.",
+     "journal": "Arch Microbiol",
+     "year": "1976"
+    },
+    {
+     "id": "797337",
+     "source": "MED",
+     "pmid": "797337",
+     "doi": "10.1007/bf00446546",
+     "title": "Characterization of purified nitrate reductase A and chlorate reductase C from Proteus mirabilis.",
+     "journal": "Arch Microbiol",
+     "year": "1976"
+    },
+    {
+     "id": "995503",
+     "source": "MED",
+     "pmid": "995503",
+     "doi": "10.1203/00006450-197612000-00009",
+     "title": "A simplified approach to the measurement of specific airway resistance.",
+     "journal": "Pediatr Res",
+     "year": "1976"
+    },
+    {
+     "id": "869407",
+     "source": "MED",
+     "pmid": "869407",
+     "doi": null,
+     "title": "[Study of 14 denitrifying soil bacteria of the \"pseudomonas stutzeri\" group isolated by enrichment culture in the presence of nitrous oxide (author's transl)].",
+     "journal": "Ann Microbiol (Paris)",
+     "year": "1977"
+    },
+    {
+     "id": "911109",
+     "source": "MED",
+     "pmid": "911109",
+     "doi": null,
+     "title": "[Denitrification in a sporulating thermophilic bacterium].",
+     "journal": "Ann Microbiol (Paris)",
+     "year": "1977"
+    },
+    {
+     "id": "754876",
+     "source": "MED",
+     "pmid": "754876",
+     "doi": "10.1139/m78-008",
+     "title": "[Denitrification by Bacillus licheniformis].",
+     "journal": "Can J Microbiol",
+     "year": "1978"
+    },
+    {
+     "id": "657012",
+     "source": "MED",
+     "pmid": "657012",
+     "doi": "10.1139/m78-099",
+     "title": "[Morphological, physiological and taxonomic studies of Bacillus azotoformans].",
+     "journal": "Can J Microbiol",
+     "year": "1978"
+    }
+   ]
+  },
+  {
+   "symbol": "PTS",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "6-pyruvoyltetrahydropterin synthase"
+   ],
+   "names_only_count": 71,
+   "annotation_only_count": 3208,
+   "committed_union_count": 3245,
+   "earliest_annotation_records": [
+    {
+     "id": "4298731",
+     "source": "MED",
+     "pmid": "4298731",
+     "doi": "10.1128/jb.96.1.51-54.1968",
+     "title": "Metabolism of D-fructose in Aerobacter aerogenes: analysis of mutants lacking D-fructose 6-phosphate kinase and D-fructose 1,6-diphosphatase.",
+     "journal": "J Bacteriol",
+     "year": "1968"
+    },
+    {
+     "id": "4562394",
+     "source": "MED",
+     "pmid": "4562394",
+     "doi": "10.1128/jb.112.1.17-29.1972",
+     "title": "Deletion mapping of the genes coding for HPr and enzyme I of the phosphoenolpyruvate: sugar phosphotransferase system in Salmonella typhimurium.",
+     "journal": "J Bacteriol",
+     "year": "1972"
+    },
+    {
+     "id": "4688137",
+     "source": "MED",
+     "pmid": "4688137",
+     "doi": "10.1128/jb.113.1.212-217.1973",
+     "title": "Distribution of a phosphoenolypyruvate-dependent sugar phosphotransferase system in mycoplasms.",
+     "journal": "J Bacteriol",
+     "year": "1973"
+    },
+    {
+     "id": "4277494",
+     "source": "MED",
+     "pmid": "4277494",
+     "doi": "10.1128/jb.119.3.698-704.1974",
+     "title": "Genetic evidence for the physiological significance of the D-tagatose 6-phosphate pathway of lactose and D-galactose degradation in staphylococcus aureus.",
+     "journal": "J Bacteriol",
+     "year": "1974"
+    },
+    {
+     "id": "1105147",
+     "source": "MED",
+     "pmid": "1105147",
+     "doi": "10.1007/bf02428116",
+     "title": "Transduction by phage P1CM clr-100 in Salmonella typhimurium.",
+     "journal": "Mol Gen Genet",
+     "year": "1975"
+    },
+    {
+     "id": "1105155",
+     "source": "MED",
+     "pmid": "1105155",
+     "doi": "10.1007/bf00329782",
+     "title": "Studies on a temperature sensitive nuclear petite mutant of Saccharomyces cerevisiae: phenotypic reversibility of the mitochondrial functions.",
+     "journal": "Mol Gen Genet",
+     "year": "1975"
+    },
+    {
+     "id": "1102954",
+     "source": "MED",
+     "pmid": "1102954",
+     "doi": "10.1007/bf00268991",
+     "title": "Catabolite repression in Escherichia coli K12 mutants defective in glucose transport.",
+     "journal": "Mol Gen Genet",
+     "year": "1975"
+    },
+    {
+     "id": "1100602",
+     "source": "MED",
+     "pmid": "1100602",
+     "doi": "10.1128/jb.124.1.26-38.1975",
+     "title": "Mutations affecting transport of the hexitols D-mannitol, D-glucitol, and galactitol in Escherichia coli K-12: isolation and mapping.",
+     "journal": "J Bacteriol",
+     "year": "1975"
+    },
+    {
+     "id": "170246",
+     "source": "MED",
+     "pmid": "170246",
+     "doi": "10.1128/jb.124.1.252-261.1975",
+     "title": "Genetic analysis of succinate utilization in enzyme I mutants of the phosphoenolpyruvate: sugar phosphotransferase system in Escherichia coli.",
+     "journal": "J Bacteriol",
+     "year": "1975"
+    },
+    {
+     "id": "785237",
+     "source": "MED",
+     "pmid": "785237",
+     "doi": null,
+     "title": "[Catabolyte repression of Escherichia coli K12 mutants with defects in different systems of glucose transport].",
+     "journal": "Mol Biol (Mosk)",
+     "year": "1976"
+    }
+   ]
+  },
+  {
+   "symbol": "REL",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "REL proto-oncogene, NF-kB subunit"
+   ],
+   "names_only_count": 3,
+   "annotation_only_count": 11947,
+   "committed_union_count": 11991,
+   "earliest_annotation_records": [
+    {
+     "id": "1107305",
+     "source": "MED",
+     "pmid": "1107305",
+     "doi": "10.1128/jb.125.1.205-210.1976",
+     "title": "Inhibition of nucleoside Q formation in transfer ribonucleic acid during methionine starvation of relaxed-control Escherichia coli.",
+     "journal": "J Bacteriol",
+     "year": "1976"
+    },
+    {
+     "id": "334722",
+     "source": "MED",
+     "pmid": "334722",
+     "doi": "10.1128/jb.132.1.174-179.1977",
+     "title": "Role of methionine in the synthesis of nucleoside Q in Escherichia coli transfer ribonucleic acid.",
+     "journal": "J Bacteriol",
+     "year": "1977"
+    },
+    {
+     "id": "341996",
+     "source": "MED",
+     "pmid": "341996",
+     "doi": null,
+     "title": "[Translation of poly U by ribosomes from rel+ and rel- E. coli strains].",
+     "journal": "Biokhimiia",
+     "year": "1978"
+    },
+    {
+     "id": "352805",
+     "source": "MED",
+     "pmid": "352805",
+     "doi": null,
+     "title": "[Partial suppression of the effect of gene re1A in Fusr-mutant Escherichia coli K-12 cells].",
+     "journal": "Genetika",
+     "year": "1978"
+    },
+    {
+     "id": "232164",
+     "source": "MED",
+     "pmid": "232164",
+     "doi": "10.1128/jvi.32.1.114-122.1979",
+     "title": "Characterization of the proteins of intracisternal type A and extracellular oncornavirus-like particles produced by MOPC-460 myeloma cells.",
+     "journal": "J Virol",
+     "year": "1979"
+    },
+    {
+     "id": "115847",
+     "source": "MED",
+     "pmid": "115847",
+     "doi": "10.1128/jb.140.2.671-679.1979",
+     "title": "Regulatory nucleotides involved in the Rel function of Bacillus subtilis.",
+     "journal": "J Bacteriol",
+     "year": "1979"
+    },
+    {
+     "id": "6247440",
+     "source": "MED",
+     "pmid": "6247440",
+     "doi": "10.1099/0022-1317-48-1-31",
+     "title": "Glycopeptide composition of hepatitis B surface antigen.",
+     "journal": "J Gen Virol",
+     "year": "1980"
+    },
+    {
+     "id": "6791707",
+     "source": "MED",
+     "pmid": "6791707",
+     "doi": null,
+     "title": "[Dependence of threonine operon expression on the relA gene allelic state and the level of guanosine tetraphosphate in E. coli].",
+     "journal": "Biokhimiia",
+     "year": "1981"
+    },
+    {
+     "id": "6270152",
+     "source": "MED",
+     "pmid": "6270152",
+     "doi": "10.1016/s0021-9258(19)68600-x",
+     "title": "Association of a 68,000-dalton protein with adrenocorticotropin-sensitive adenylate cyclase activity in Y1 adrenocortical tumor cells.",
+     "journal": "J Biol Chem",
+     "year": "1981"
+    },
+    {
+     "id": "6287174",
+     "source": "MED",
+     "pmid": "6287174",
+     "doi": "10.1007/bf00331860",
+     "title": "The regulation of the ammonia assimilatory enzymes in Rel+ and Rel- strains of Salmonella typhimurium.",
+     "journal": "Mol Gen Genet",
+     "year": "1982"
+    }
+   ]
+  },
+  {
+   "symbol": "RET",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "ret proto-oncogene"
+   ],
+   "names_only_count": 1323,
+   "annotation_only_count": 4044,
+   "committed_union_count": 5266,
+   "earliest_annotation_records": [
+    {
+     "id": "807315",
+     "source": "MED",
+     "pmid": "807315",
+     "doi": "10.1002/1097-0142(197506)35:6<1606::aid-cncr2820350620>3.0.co;2-n",
+     "title": "Biological effects evaluated as a function of patient thickness, beam quality, SSD,and treatment schedule.",
+     "journal": "Cancer",
+     "year": "1975"
+    },
+    {
+     "id": "1218306",
+     "source": "MED",
+     "pmid": "1218306",
+     "doi": "10.1259/0007-1285-48-575-929",
+     "title": "A table for the rapid determination of RET and TDF values.",
+     "journal": "Br J Radiol",
+     "year": "1975"
+    },
+    {
+     "id": "635945",
+     "source": "MED",
+     "pmid": "635945",
+     "doi": null,
+     "title": "CRE for brachytherapy.",
+     "journal": "Strahlentherapie",
+     "year": "1978"
+    },
+    {
+     "id": "438024",
+     "source": "MED",
+     "pmid": "438024",
+     "doi": "10.1152/jappl.1979.46.3.534",
+     "title": "Mean alveolar gases and alveolar-arterial gradients in pulmonary patients.",
+     "journal": "J Appl Physiol Respir Environ Exerc Physiol",
+     "year": "1979"
+    },
+    {
+     "id": "6257635",
+     "source": "MED",
+     "pmid": "6257635",
+     "doi": "10.1128/jb.145.1.375-381.1981",
+     "title": "Genetic variability in Halobacterium halobium.",
+     "journal": "J Bacteriol",
+     "year": "1981"
+    },
+    {
+     "id": "7159390",
+     "source": "MED",
+     "pmid": "7159390",
+     "doi": "10.1042/bj2080159",
+     "title": "Synthesis of retinyl phosphate mannose and dolichyl phosphate mannose from endogenous and exogenous retinyl phosphate and dolichyl phosphate in microsomal fraction. Specific decrease in endogenous retinyl phosphate mannose synthesis in vitamin A deficiency.",
+     "journal": "Biochem J",
+     "year": "1982"
+    },
+    {
+     "id": "3719002",
+     "source": "MED",
+     "pmid": "3719002",
+     "doi": "10.1016/0005-2760(86)90123-2",
+     "title": "Differential regulation of the synthesis of mannosylphosphoryl derivatives of dolichol and retinol in HeLa cells.",
+     "journal": "Biochim Biophys Acta",
+     "year": "1986"
+    },
+    {
+     "id": "3344544",
+     "source": "MED",
+     "pmid": "3344544",
+     "doi": null,
+     "title": "The pharyngeal lymphoid tissue of lampreys. A morpho-functional equivalent of the vertebrate thymus?",
+     "journal": "Thymus",
+     "year": "1988"
+    },
+    {
+     "id": "2165604",
+     "source": "MED",
+     "pmid": "2165604",
+     "doi": "10.1073/pnas.87.15.5812",
+     "title": "A distinctive family of embryonic protein-tyrosine kinase receptors.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1990"
+    },
+    {
+     "id": "1310422",
+     "source": "MED",
+     "pmid": "1310422",
+     "doi": "10.1021/bi00119a031",
+     "title": "Artificial pigments of halorhodopsin and their chloride pumping activities.",
+     "journal": "Biochemistry",
+     "year": "1992"
+    }
+   ]
+  },
+  {
+   "symbol": "SET",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "SET nuclear proto-oncogene"
+   ],
+   "names_only_count": 13,
+   "annotation_only_count": 4776,
+   "committed_union_count": 4791,
+   "earliest_annotation_records": [
+    {
+     "id": "20168547",
+     "source": "MED",
+     "pmid": "20168547",
+     "doi": "10.1364/ao.16.000587",
+     "title": "Triple grating polychromator for Thomson scattering.",
+     "journal": "Appl Opt",
+     "year": "1977"
+    },
+    {
+     "id": "6645860",
+     "source": "MED",
+     "pmid": "6645860",
+     "doi": "10.1249/00005768-198315050-00001",
+     "title": "Adaptations of forearm circulation to varied intensities and sets of heavy exercise.",
+     "journal": "Med Sci Sports Exerc",
+     "year": "1983"
+    },
+    {
+     "id": "14964294",
+     "source": "MED",
+     "pmid": "14964294",
+     "doi": "10.1002/gepi.1370010207",
+     "title": "Genetic Analysis Workshop II: segregation and three-locus linkage analysis.",
+     "journal": "Genet Epidemiol",
+     "year": "1984"
+    },
+    {
+     "id": "6700217",
+     "source": "MED",
+     "pmid": "6700217",
+     "doi": "10.1016/0022-4804(84)90099-4",
+     "title": "The relationship between temperature isotherms and skin blood flow in the ischemic limb.",
+     "journal": "J Surg Res",
+     "year": "1984"
+    },
+    {
+     "id": "10312394",
+     "source": "MED",
+     "pmid": "10312394",
+     "doi": null,
+     "title": "Medicaid hospital spending: effects of reimbursement and utilization control policies.",
+     "journal": "Health Care Financ Rev",
+     "year": "1987"
+    },
+    {
+     "id": "2611023",
+     "source": "MED",
+     "pmid": "2611023",
+     "doi": "10.1111/j.1699-0463.1989.tb00521.x",
+     "title": "Surface hydrophobicity and electrophoretic mobilities of staphylococcal exotoxins with special reference to toxic shock syndrome toxin-1.",
+     "journal": "APMIS",
+     "year": "1989"
+    },
+    {
+     "id": "2185123",
+     "source": "MED",
+     "pmid": "2185123",
+     "doi": "10.1111/j.1574-6968.1990.tb04141.x",
+     "title": "Increased vascular permeability, erythema, and leukocyte emigration induced in rabbit skin by streptococcal erythrogenic toxin type A.",
+     "journal": "FEMS Microbiol Lett",
+     "year": "1990"
+    },
+    {
+     "id": "1863720",
+     "source": "MED",
+     "pmid": "1863720",
+     "doi": "10.1016/0303-2647(91)90050-u",
+     "title": "Search for eukaryotic motility proteins in spirochetes: immunological detection of a tektin-like protein in Spirochaeta halophila.",
+     "journal": "Biosystems",
+     "year": "1991"
+    },
+    {
+     "id": "1886960",
+     "source": "MED",
+     "pmid": "1886960",
+     "doi": "10.1111/j.1469-8986.1991.tb03397.x",
+     "title": "Removal of the ocular artifact from the EEG: a comparison of time and frequency domain methods with simulated and real data.",
+     "journal": "Psychophysiology",
+     "year": "1991"
+    },
+    {
+     "id": "1885384",
+     "source": "MED",
+     "pmid": "1885384",
+     "doi": "10.2527/1991.6972711x",
+     "title": "Comparison of methods for predicting yearling scrotal circumference and correlations of scrotal circumference to growth traits in beef bulls.",
+     "journal": "J Anim Sci",
+     "year": "1991"
+    }
+   ]
+  },
+  {
+   "symbol": "SHH",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "sonic hedgehog signaling molecule"
+   ],
+   "names_only_count": 12,
+   "annotation_only_count": 47024,
+   "committed_union_count": 47311,
+   "earliest_annotation_records": [
+    {
+     "id": "2546031",
+     "source": "MED",
+     "pmid": "2546031",
+     "doi": null,
+     "title": "[Intracellular uptake and accumulation of metaiodobenzylguanidine in neuroblastoma cells and small cell carcinoma of the lung].",
+     "journal": "Minerva Pediatr",
+     "year": "1989"
+    },
+    {
+     "id": "2271602",
+     "source": "MED",
+     "pmid": "2271602",
+     "doi": "10.1021/bi00493a012",
+     "title": "Replacement of a labile aspartyl residue increases the stability of human epidermal growth factor.",
+     "journal": "Biochemistry",
+     "year": "1990"
+    },
+    {
+     "id": "8269519",
+     "source": "MED",
+     "pmid": "8269519",
+     "doi": "10.1016/0092-8674(93)90628-4",
+     "title": "A functionally conserved homolog of the Drosophila segment polarity gene hh is expressed in tissues with polarizing activity in zebrafish embryos.",
+     "journal": "Cell",
+     "year": "1993"
+    },
+    {
+     "id": "7935794",
+     "source": "MED",
+     "pmid": "7935794",
+     "doi": "10.1038/371609a0",
+     "title": "A positive feedback loop coordinates growth and patterning in the vertebrate limb.",
+     "journal": "Nature",
+     "year": "1994"
+    },
+    {
+     "id": "7720566",
+     "source": "MED",
+     "pmid": "7720566",
+     "doi": "10.1242/dev.120.11.3267",
+     "title": "Relationship between retinoic acid and sonic hedgehog, two polarizing signals in the chick wing bud.",
+     "journal": "Development",
+     "year": "1994"
+    },
+    {
+     "id": "8001153",
+     "source": "MED",
+     "pmid": "8001153",
+     "doi": "10.1016/0092-8674(94)90009-4",
+     "title": "Patterning of mammalian somites by surface ectoderm and notochord: evidence for sclerotome induction by a hedgehog homolog.",
+     "journal": "Cell",
+     "year": "1994"
+    },
+    {
+     "id": "7854454",
+     "source": "MED",
+     "pmid": "7854454",
+     "doi": "10.1038/373705a0",
+     "title": "Regulation of furrow progression in the Drosophila eye by cAMP-dependent protein kinase A.",
+     "journal": "Nature",
+     "year": "1995"
+    },
+    {
+     "id": "7697724",
+     "source": "MED",
+     "pmid": "7697724",
+     "doi": "10.1016/0092-8674(95)90297-x",
+     "title": "Interaction between the signaling molecules WNT7a and SHH during vertebrate limb development: dorsal signals regulate anteroposterior patterning.",
+     "journal": "Cell",
+     "year": "1995"
+    },
+    {
+     "id": "7677729",
+     "source": "MED",
+     "pmid": "7677729",
+     "doi": "10.1007/bf00557949",
+     "title": "Isolation of cDNAs for mouse phenol and bilirubin UDP-glucuronosyltransferases and mapping of the mouse gene for phenol UDP-glucuronosyltransferase (Ugtla1) to chromosome 1 by restriction fragment length variations.",
+     "journal": "Biochem Genet",
+     "year": "1995"
+    },
+    {
+     "id": "7551564",
+     "source": "MED",
+     "pmid": "7551564",
+     "doi": "10.1006/mcne.1995.1011",
+     "title": "Restrictions to floor plate induction by hedgehog and winged-helix genes in the neural tube of frog embryos.",
+     "journal": "Mol Cell Neurosci",
+     "year": "1995"
+    }
+   ]
+  },
+  {
+   "symbol": "SI",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "sucrase-isomaltase"
+   ],
+   "names_only_count": 961,
+   "annotation_only_count": 10767,
+   "committed_union_count": 10896,
+   "earliest_annotation_records": [
+    {
+     "id": "13159944",
+     "source": "MED",
+     "pmid": "13159944",
+     "doi": "10.1042/bj0570022",
+     "title": "Transfer reactions catalysed by some sucrase preparations.",
+     "journal": "Biochem J",
+     "year": "1954"
+    },
+    {
+     "id": "14086756",
+     "source": "MED",
+     "pmid": "14086756",
+     "doi": "10.1083/jcb.19.2.285",
+     "title": "POPULATION DYNAMICS OF INTESTINAL EPITHELIA IN THE RAT TWO MONTHS AFTER PARTIAL RESECTION OF THE ILEUM.",
+     "journal": "J Cell Biol",
+     "year": "1963"
+    },
+    {
+     "id": "14223655",
+     "source": "MED",
+     "pmid": "14223655",
+     "doi": "10.1136/adc.39.207.431",
+     "title": "HEREDITARY SUCROSE INTOLERANCE: LEVELS OF SUCRASE ACTIVITY IN JEJUNAL MUCOSA.",
+     "journal": "Arch Dis Child",
+     "year": "1964"
+    },
+    {
+     "id": "5847791",
+     "source": "MED",
+     "pmid": "5847791",
+     "doi": "10.1128/jb.90.4.1019-1025.1965",
+     "title": "Biochemical and cellular changes occuring during conjugation in Hansenula wingei.",
+     "journal": "J Bacteriol",
+     "year": "1965"
+    },
+    {
+     "id": "5850689",
+     "source": "MED",
+     "pmid": "5850689",
+     "doi": "10.1136/bmj.2.5472.1223",
+     "title": "Intestinal sucrase deficiency presenting as sucrose intolerance in adult life.",
+     "journal": "Br Med J",
+     "year": "1965"
+    },
+    {
+     "id": "6018758",
+     "source": "MED",
+     "pmid": "6018758",
+     "doi": "10.1172/jci105521",
+     "title": "Effect of diet upon intestinal disaccharidases and disaccharide absorption.",
+     "journal": "J Clin Invest",
+     "year": "1967"
+    },
+    {
+     "id": "24550047",
+     "source": "MED",
+     "pmid": "24550047",
+     "doi": "10.1007/bf00387128",
+     "title": "[Enzymes of carbohydrate metabolism in nectaries].",
+     "journal": "Planta",
+     "year": "1967"
+    },
+    {
+     "id": "6039726",
+     "source": "MED",
+     "pmid": "6039726",
+     "doi": "10.1136/gut.8.4.373",
+     "title": "Diarrhoea due to sucrase and isomaltase deficiency.",
+     "journal": "Gut",
+     "year": "1967"
+    },
+    {
+     "id": "16742542",
+     "source": "MED",
+     "pmid": "16742542",
+     "doi": "10.1042/bj1051163",
+     "title": "Influence of reagents reacting with metal, thiol and amino sites of catalytic activity and l-phenylalanine inhibition of rat intestinal alkaline phosphatase.",
+     "journal": "Biochem J",
+     "year": "1967"
+    },
+    {
+     "id": "5639922",
+     "source": "MED",
+     "pmid": "5639922",
+     "doi": "10.1042/bj1060645",
+     "title": "The biosynthesis of intestinal mucins. The effect of salicylate on glycoprotein biosynthesis by sheep colonic and human gastric mucosal tissues in vitro.",
+     "journal": "Biochem J",
+     "year": "1968"
+    }
+   ]
+  },
+  {
+   "symbol": "SKI",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "SKI proto-oncogene"
+   ],
+   "names_only_count": 31,
+   "annotation_only_count": 2137,
+   "committed_union_count": 2146,
+   "earliest_annotation_records": [
+    {
+     "id": "29278035",
+     "source": "MED",
+     "pmid": "29278035",
+     "doi": "10.1080/00913847.1977.11948348",
+     "title": "Ski Bindings-Do They Work?",
+     "journal": "Phys Sportsmed",
+     "year": "1977"
+    },
+    {
+     "id": "363683",
+     "source": "MED",
+     "pmid": "363683",
+     "doi": "10.1128/jb.136.3.1002-1007.1978",
+     "title": "Chromosomal superkiller mutants of Saccharomyces cerevisiae.",
+     "journal": "J Bacteriol",
+     "year": "1978"
+    },
+    {
+     "id": "17248905",
+     "source": "MED",
+     "pmid": "17248905",
+     "doi": "10.1093/genetics/91.4.673",
+     "title": "A mutant killer plasmid whose replication depends on a chromosomal \"superkiller\" mutation.",
+     "journal": "Genetics",
+     "year": "1979"
+    },
+    {
+     "id": "6987655",
+     "source": "MED",
+     "pmid": "6987655",
+     "doi": "10.1073/pnas.77.1.527",
+     "title": "\"Superkiller\" mutations suppress chromosomal mutations affecting double-stranded RNA killer plasmid replication in saccharomyces cerevisiae.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1980"
+    },
+    {
+     "id": "7049830",
+     "source": "MED",
+     "pmid": "7049830",
+     "doi": "10.1093/genetics/100.2.159",
+     "title": "[HOK], a new yeast non-Mendelian trait, enables a replication-defective killer plasmid to be maintained.",
+     "journal": "Genetics",
+     "year": "1982"
+    },
+    {
+     "id": "7041367",
+     "source": "MED",
+     "pmid": "7041367",
+     "doi": "10.1097/00007890-198204000-00013",
+     "title": "Cells mediating graft rejection in the mouse. III. Ly-1+ precursor T cells generate skin graft rejection.",
+     "journal": "Transplantation",
+     "year": "1982"
+    },
+    {
+     "id": "16789236",
+     "source": "MED",
+     "pmid": "16789236",
+     "doi": "10.1128/jvi.45.2.800-812.1983",
+     "title": "Defective Interference in the Killer System of Saccharomyces cerevisiae.",
+     "journal": "J Virol",
+     "year": "1983"
+    },
+    {
+     "id": "24173451",
+     "source": "MED",
+     "pmid": "24173451",
+     "doi": "10.1007/bf00377610",
+     "title": "Protein secretion in yeast: Two chromosomal mutants that oversecrete killer toxin in Saccharomyces cerevisiae.",
+     "journal": "Curr Genet",
+     "year": "1983"
+    },
+    {
+     "id": "6371496",
+     "source": "MED",
+     "pmid": "6371496",
+     "doi": "10.1128/mcb.4.4.761-770.1984",
+     "title": "Superkiller mutations in Saccharomyces cerevisiae suppress exclusion of M2 double-stranded RNA by L-A-HN and confer cold sensitivity in the presence of M and L-A-HN.",
+     "journal": "Mol Cell Biol",
+     "year": "1984"
+    },
+    {
+     "id": "3551912",
+     "source": "MED",
+     "pmid": "3551912",
+     "doi": "10.1007/978-1-4684-5251-8_13",
+     "title": "Molecular characterization of chromosomal genes affecting double-stranded RNA replication in Saccharomyces cerevisiae.",
+     "journal": "Basic Life Sci",
+     "year": "1986"
+    }
+   ]
+  },
+  {
+   "symbol": "SMS",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "spermine synthase"
+   ],
+   "names_only_count": 287,
+   "annotation_only_count": 1851,
+   "committed_union_count": 2029,
+   "earliest_annotation_records": [
+    {
+     "id": "362568",
+     "source": "MED",
+     "pmid": "362568",
+     "doi": null,
+     "title": "Plasma cortisol levels in normal volunteers receiving either betamethasone valerate or desoximetasone by topical application.",
+     "journal": "S Afr Med J",
+     "year": "1978"
+    },
+    {
+     "id": "520313",
+     "source": "MED",
+     "pmid": "520313",
+     "doi": "10.1111/j.1432-1033.1979.tb19756.x",
+     "title": "Polyamine synthesis in mammalian tissues. Isolation and characterization of spermine synthase from bovine brain.",
+     "journal": "Eur J Biochem",
+     "year": "1979"
+    },
+    {
+     "id": "7396856",
+     "source": "MED",
+     "pmid": "7396856",
+     "doi": "10.1042/bj1870419",
+     "title": "Studies of inhibition of rat spermidine synthase and spermine synthase.",
+     "journal": "Biochem J",
+     "year": "1980"
+    },
+    {
+     "id": "6449152",
+     "source": "MED",
+     "pmid": "6449152",
+     "doi": "10.1152/ajpendo.1980.239.5.e372",
+     "title": "Polyamine metabolism during cardiac hypertrophy.",
+     "journal": "Am J Physiol",
+     "year": "1980"
+    },
+    {
+     "id": "7419690",
+     "source": "MED",
+     "pmid": "7419690",
+     "doi": "10.1210/jcem-51-5-1166",
+     "title": "Stimulation of chick embryo cartilage sulfate and thymidine uptake: comparison of human serum, purified somatomedins, and other growth factors.",
+     "journal": "J Clin Endocrinol Metab",
+     "year": "1980"
+    },
+    {
+     "id": "6798961",
+     "source": "MED",
+     "pmid": "6798961",
+     "doi": "10.1042/bj1970315",
+     "title": "Specificity of mammalian spermidine synthase and spermine synthase.",
+     "journal": "Biochem J",
+     "year": "1981"
+    },
+    {
+     "id": "7035142",
+     "source": "MED",
+     "pmid": "7035142",
+     "doi": "10.1210/endo-110-2-575",
+     "title": "Measurement of somatomedin-related peptides in fetal, neonatal, and maternal rat serum by insulin-like growth factor (IGF) I radioimmunoassay, IGF-II radioreceptor assay (RRA), and multiplication-stimulating activity RRA after acid-ethanol extraction.",
+     "journal": "Endocrinology",
+     "year": "1982"
+    },
+    {
+     "id": "17808490",
+     "source": "MED",
+     "pmid": "17808490",
+     "doi": "10.1126/science.216.4550.1108",
+     "title": "Geostationary satellite observations of the april 1979 soufriere eruptions.",
+     "journal": "Science",
+     "year": "1982"
+    },
+    {
+     "id": "6313443",
+     "source": "MED",
+     "pmid": "6313443",
+     "doi": "10.1016/0020-711x(83)90208-2",
+     "title": "Recent advances in the biochemistry and physiology of the insulin-like growth factor/somatomedin family.",
+     "journal": "Int J Biochem",
+     "year": "1983"
+    },
+    {
+     "id": "6200313",
+     "source": "MED",
+     "pmid": "6200313",
+     "doi": "10.1210/endo-114-4-1141",
+     "title": "Affinity labeled somatomedin-C-binding proteins in rat sera.",
+     "journal": "Endocrinology",
+     "year": "1984"
+    }
+   ]
+  },
+  {
+   "symbol": "SON",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "SON DNA and RNA binding protein"
+   ],
+   "names_only_count": 0,
+   "annotation_only_count": 1,
+   "committed_union_count": 1,
+   "earliest_annotation_records": [
+    {
+     "id": "27122901",
+     "source": "MED",
+     "pmid": "27122901",
+     "doi": "10.6515/acs20141201c",
+     "title": "Stimulatory Influences of Far Infrared Therapy on the Transcriptome and Genetic Networks of Endothelial Progenitor Cells Receiving High Glucose Treatment.",
+     "journal": "Acta Cardiol Sin",
+     "year": "2015"
+    }
+   ]
+  },
+  {
+   "symbol": "STAR",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "steroidogenic acute regulatory protein"
+   ],
+   "names_only_count": 2012,
+   "annotation_only_count": 10714,
+   "committed_union_count": 10780,
+   "earliest_annotation_records": [
+    {
+     "id": "6977448",
+     "source": "MED",
+     "pmid": "6977448",
+     "doi": null,
+     "title": "Acute reactive stage proteins in gynaecologic cancers.",
+     "journal": "Eur J Gynaecol Oncol",
+     "year": "1980"
+    },
+    {
+     "id": "7288139",
+     "source": "MED",
+     "pmid": "7288139",
+     "doi": "10.1093/oxfordjournals.jhered.a109494",
+     "title": "Inherited activation-inactivation of the star gene in foxes: its bearing on the problem of domestication.",
+     "journal": "J Hered",
+     "year": "1981"
+    },
+    {
+     "id": "6844354",
+     "source": "MED",
+     "pmid": "6844354",
+     "doi": "10.3181/00379727-172-41585",
+     "title": "Depressed response of plasma iron and zinc to endotoxin and LEM in STZ-diabetic rat.",
+     "journal": "Proc Soc Exp Biol Med",
+     "year": "1983"
+    },
+    {
+     "id": "3917864",
+     "source": "MED",
+     "pmid": "3917864",
+     "doi": "10.1016/0008-8749(85)90205-9",
+     "title": "Down-regulation of Ia expression on macrophages by sea star factor.",
+     "journal": "Cell Immunol",
+     "year": "1985"
+    },
+    {
+     "id": "3476205",
+     "source": "MED",
+     "pmid": "3476205",
+     "doi": "10.1016/0092-8674(87)90513-7",
+     "title": "A multiplicity of CCAAT box-binding proteins.",
+     "journal": "Cell",
+     "year": "1987"
+    },
+    {
+     "id": "3686891",
+     "source": "MED",
+     "pmid": "3686891",
+     "doi": null,
+     "title": "[Pseudoexfoliative syndrome. Possible role of C-reactive protein and autoantibodies in the pathogenesis of the disease].",
+     "journal": "Vopr Med Khim",
+     "year": "1987"
+    },
+    {
+     "id": "3209069",
+     "source": "MED",
+     "pmid": "3209069",
+     "doi": "10.1101/gad.2.11.1496",
+     "title": "A group of genes required for pattern formation in the ventral ectoderm of the Drosophila embryo.",
+     "journal": "Genes Dev",
+     "year": "1988"
+    },
+    {
+     "id": "2485692",
+     "source": "MED",
+     "pmid": "2485692",
+     "doi": "10.1387/ijdb.2485692",
+     "title": "Development of progestin-specific response in the chicken oviduct.",
+     "journal": "Int J Dev Biol",
+     "year": "1989"
+    },
+    {
+     "id": "2158320",
+     "source": "MED",
+     "pmid": "2158320",
+     "doi": "10.1016/0006-291x(90)91675-i",
+     "title": "Staurosporine, a protein kinase inhibitor, up-regulates the stimulation of human neutrophil respiratory burst by N-formyl peptides and platelet activating factor.",
+     "journal": "Biochem Biophys Res Commun",
+     "year": "1990"
+    },
+    {
+     "id": "2191039",
+     "source": "MED",
+     "pmid": "2191039",
+     "doi": "10.4049/jimmunol.144.12.4657",
+     "title": "Gene-expression and release of macrophage-colony stimulating factor in quiescent and proliferating fibroblasts. Effects of serum, fibroblast growth-promoting factors, and IL-1.",
+     "journal": "J Immunol",
+     "year": "1990"
+    }
+   ]
+  },
+  {
+   "symbol": "STS",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "steroid sulfatase"
+   ],
+   "names_only_count": 900,
+   "annotation_only_count": 22634,
+   "committed_union_count": 23297,
+   "earliest_annotation_records": [
+    {
+     "id": "13252091",
+     "source": "MED",
+     "pmid": "13252091",
+     "doi": "10.1172/jci103193",
+     "title": "Paper electrophoresis as a quantitative method:  the staining of serum lipoproteins.",
+     "journal": "J Clin Invest",
+     "year": "1955"
+    },
+    {
+     "id": "13252090",
+     "source": "MED",
+     "pmid": "13252090",
+     "doi": "10.1172/jci103192",
+     "title": "Paper electrophoresis as a quantitative method:  measurement of alpha and beta lipoprotein cholesterol.",
+     "journal": "J Clin Invest",
+     "year": "1955"
+    },
+    {
+     "id": "13367194",
+     "source": "MED",
+     "pmid": "13367194",
+     "doi": "10.1172/jci103358",
+     "title": "A study of serum lipoproteins in normal and atherosclerotic patients by paper electrophoretic techniques.",
+     "journal": "J Clin Invest",
+     "year": "1956"
+    },
+    {
+     "id": "5901498",
+     "source": "MED",
+     "pmid": "5901498",
+     "doi": "10.1083/jcb.28.1.21",
+     "title": "The permeability of rat transitional epithelium. Kertinization and the barrier to water.",
+     "journal": "J Cell Biol",
+     "year": "1966"
+    },
+    {
+     "id": "11945396",
+     "source": "MED",
+     "pmid": "11945396",
+     "doi": "10.1016/0014-5793(70)80632-9",
+     "title": "The effect of a purified preparation of lecithinase C on iodide transport.",
+     "journal": "FEBS Lett",
+     "year": "1970"
+    },
+    {
+     "id": "4322282",
+     "source": "MED",
+     "pmid": "4322282",
+     "doi": "10.1128/am.21.1.98-103.1971",
+     "title": "Lecithin-agar assay for lecithinase antibodies in serum.",
+     "journal": "Appl Microbiol",
+     "year": "1971"
+    },
+    {
+     "id": "4205950",
+     "source": "MED",
+     "pmid": "4205950",
+     "doi": "10.1128/iai.9.2.419-429.1974",
+     "title": "Mechanism of adherence of Streptococcus mutans to smooth surfaces. II. Nature of the binding site and the adsorption of dextran-levan synthetase enzymes on the cell-wall surface of the streptococcus.",
+     "journal": "Infect Immun",
+     "year": "1974"
+    },
+    {
+     "id": "4205522",
+     "source": "MED",
+     "pmid": "4205522",
+     "doi": "10.1172/jci107642",
+     "title": "A serum component related to nonimmunoglobulin amyloid protein AS, a possible precursor of the fibrils.",
+     "journal": "J Clin Invest",
+     "year": "1974"
+    },
+    {
+     "id": "1105775",
+     "source": "MED",
+     "pmid": "1105775",
+     "doi": "10.3109/03009747509165254",
+     "title": "Occurrence of amyloid in the teeth-supporting tissues of patients with rheumatoid diseases. An immunohistochemical study.",
+     "journal": "Scand J Rheumatol",
+     "year": "1975"
+    },
+    {
+     "id": "804451",
+     "source": "MED",
+     "pmid": "804451",
+     "doi": "10.1128/iai.11.5.969-972.1975",
+     "title": "Amyloid-related serum component (protein ASC) IN LEPROSY PATIENTS.",
+     "journal": "Infect Immun",
+     "year": "1975"
+    }
+   ]
+  },
+  {
+   "symbol": "TAT",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "tyrosine aminotransferase"
+   ],
+   "names_only_count": 1682,
+   "annotation_only_count": 20556,
+   "committed_union_count": 22276,
+   "earliest_annotation_records": [
+    {
+     "id": "6693173",
+     "source": "MED",
+     "pmid": "6693173",
+     "doi": "10.1128/iai.43.2.735-738.1984",
+     "title": "Resistance of cattle to tsetse-transmitted challenge with Trypanosoma brucei or Trypanosoma congolense after spontaneous recovery from syringe-passaged infections.",
+     "journal": "Infect Immun",
+     "year": "1984"
+    },
+    {
+     "id": "3013614",
+     "source": "MED",
+     "pmid": "3013614",
+     "doi": "10.1002/j.1460-2075.1986.tb04323.x",
+     "title": "The use of incomplete genes for the construction of a Trypanosoma equiperdum variant surface glycoprotein gene.",
+     "journal": "EMBO J",
+     "year": "1986"
+    },
+    {
+     "id": "3444341",
+     "source": "MED",
+     "pmid": "3444341",
+     "doi": "10.1016/s0022-5193(87)80073-5",
+     "title": "Behavior-dependent contexts for repeated plays of the Prisoner's Dilemma: II. Dynamical aspects of the evolution of cooperation.",
+     "journal": "J Theor Biol",
+     "year": "1987"
+    },
+    {
+     "id": "2825027",
+     "source": "MED",
+     "pmid": "2825027",
+     "doi": "10.1038/330489a0",
+     "title": "Anti-termination of transcription within the long terminal repeat of HIV-1 by tat gene product.",
+     "journal": "Nature",
+     "year": "1987"
+    },
+    {
+     "id": "2832944",
+     "source": "MED",
+     "pmid": "2832944",
+     "doi": "10.1126/science.2832944",
+     "title": "Tat protein from human immunodeficiency virus forms a metal-linked dimer.",
+     "journal": "Science",
+     "year": "1988"
+    },
+    {
+     "id": "2897121",
+     "source": "MED",
+     "pmid": "2897121",
+     "doi": "10.1073/pnas.85.10.3489",
+     "title": "Chromosomal mapping of the structural gene coding for the mouse cell adhesion molecule uvomorulin.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1988"
+    },
+    {
+     "id": "2847959",
+     "source": "MED",
+     "pmid": "2847959",
+     "doi": "10.1101/gad.2.9.1101",
+     "title": "Structural arrangements of transcription control domains within the 5'-untranslated leader regions of the HIV-1 and HIV-2 promoters.",
+     "journal": "Genes Dev",
+     "year": "1988"
+    },
+    {
+     "id": "2848258",
+     "source": "MED",
+     "pmid": "2848258",
+     "doi": "10.1073/pnas.85.23.9263",
+     "title": "Even transcriptionally competent proviruses are silent in bovine leukemia virus-induced sheep tumor cells.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1988"
+    },
+    {
+     "id": "2601192",
+     "source": "MED",
+     "pmid": "2601192",
+     "doi": "10.2170/jjphysiol.39.537",
+     "title": "Metabolic and blood pressure response to feeding activity is enhanced in freely moving spontaneously hypertensive rats.",
+     "journal": "Jpn J Physiol",
+     "year": "1989"
+    },
+    {
+     "id": "2536163",
+     "source": "MED",
+     "pmid": "2536163",
+     "doi": "10.1073/pnas.86.2.414",
+     "title": "Characterization of a cDNA clone encoding the visna virus transactivating protein.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1989"
+    }
+   ]
+  },
+  {
+   "symbol": "TG",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "thyroglobulin"
+   ],
+   "names_only_count": 13886,
+   "annotation_only_count": 15975,
+   "committed_union_count": 24862,
+   "earliest_annotation_records": [
+    {
+     "id": "13714311",
+     "source": "MED",
+     "pmid": "13714311",
+     "doi": "10.1136/bmj.1.5242.1793",
+     "title": "Thyroglobulin antibodies in 1,297 patients without thyroid disease.",
+     "journal": "Br Med J",
+     "year": "1961"
+    },
+    {
+     "id": "13686328",
+     "source": "MED",
+     "pmid": "13686328",
+     "doi": null,
+     "title": "Fluorescent antibody studies in human thyroiditis: auto-antibodies to an antigen of the thyroid colloid distinct from thyroglobulin.",
+     "journal": "Br J Exp Pathol",
+     "year": "1961"
+    },
+    {
+     "id": "13892141",
+     "source": "MED",
+     "pmid": "13892141",
+     "doi": "10.1083/jcb.11.2.365",
+     "title": "Maturation of the rat fetal thyroid.",
+     "journal": "J Biophys Biochem Cytol",
+     "year": "1961"
+    },
+    {
+     "id": "5917084",
+     "source": "MED",
+     "pmid": "5917084",
+     "doi": "10.1126/science.153.3744.1671",
+     "title": "Thyroglobulin: evidence for crystallization and association.",
+     "journal": "Science",
+     "year": "1966"
+    },
+    {
+     "id": "4971602",
+     "source": "MED",
+     "pmid": "4971602",
+     "doi": "10.1084/jem.128.5.1129",
+     "title": "The ultrastructure of human thyroglobulin.",
+     "journal": "J Exp Med",
+     "year": "1968"
+    },
+    {
+     "id": "5821729",
+     "source": "MED",
+     "pmid": "5821729",
+     "doi": "10.1042/bj1120709",
+     "title": "Biosynthesis of thyroglobulin. Incorporation of [1-14C] galactose, [1-14C] manose and [4,5-3H2] leucine into soluble proteins by rat thyroids in vitro.",
+     "journal": "Biochem J",
+     "year": "1969"
+    },
+    {
+     "id": "4797893",
+     "source": "MED",
+     "pmid": "4797893",
+     "doi": "10.1186/bf03547393",
+     "title": "Determination of thyroglobulin antibodies in obese strain chicken sera using chromic chloride as a coupling reagent.",
+     "journal": "Acta Vet Scand",
+     "year": "1973"
+    },
+    {
+     "id": "4739914",
+     "source": "MED",
+     "pmid": "4739914",
+     "doi": "10.1172/jci107303",
+     "title": "Radioimmunoassay for measurement of thyroglobulin in human serum.",
+     "journal": "J Clin Invest",
+     "year": "1973"
+    },
+    {
+     "id": "4591173",
+     "source": "MED",
+     "pmid": "4591173",
+     "doi": "10.1084/jem.139.3.643",
+     "title": "Roles of T and B lymphocytes in the termination of unresponsiveness to autologous thyroglobulin in mice.",
+     "journal": "J Exp Med",
+     "year": "1974"
+    },
+    {
+     "id": "4279269",
+     "source": "MED",
+     "pmid": "4279269",
+     "doi": "10.1084/jem.140.6.1439",
+     "title": "Interstitial immune complex thyroiditis in mice: the role of autoantibody to thyroglobulin.",
+     "journal": "J Exp Med",
+     "year": "1974"
+    }
+   ]
+  },
+  {
+   "symbol": "TH",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "tyrosine hydroxylase"
+   ],
+   "names_only_count": 20673,
+   "annotation_only_count": 2905,
+   "committed_union_count": 23318,
+   "earliest_annotation_records": [
+    {
+     "id": "844251",
+     "source": "MED",
+     "pmid": "844251",
+     "doi": "10.1042/cs0520183",
+     "title": "The development of a radioimmunoassay procedure for the estimation of Tamm-Horsfall glycoprotein in human serum.",
+     "journal": "Clin Sci Mol Med",
+     "year": "1977"
+    },
+    {
+     "id": "738276",
+     "source": "MED",
+     "pmid": "738276",
+     "doi": "10.1111/j.1432-1033.1978.tb12770.x",
+     "title": "The isolation and characterization of elongation factor eEF-Ts from Krebs-II mouse-ascites-tumor cells and its role in the elongation process.",
+     "journal": "Eur J Biochem",
+     "year": "1978"
+    },
+    {
+     "id": "6254765",
+     "source": "MED",
+     "pmid": "6254765",
+     "doi": "10.1111/j.1432-1033.1980.tb04869.x",
+     "title": "Hydroxyl-ion-induced subunit dissociation of east cytoplasmic pyruvate decarboxylase. A circular dichroism study.",
+     "journal": "Eur J Biochem",
+     "year": "1980"
+    },
+    {
+     "id": "7213778",
+     "source": "MED",
+     "pmid": "7213778",
+     "doi": "10.1016/0005-2760(81)90170-3",
+     "title": "Uptake and degradation of rat chylomicron remnants, produced in vivo and in vitro, in rat hepatocyte monolayers.",
+     "journal": "Biochim Biophys Acta",
+     "year": "1981"
+    },
+    {
+     "id": "7017731",
+     "source": "MED",
+     "pmid": "7017731",
+     "doi": "10.1073/pnas.78.4.2340",
+     "title": "Released protease-nexin regulates cellular binding, internalization, and degradation of serine proteases.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1981"
+    },
+    {
+     "id": "6283720",
+     "source": "MED",
+     "pmid": "6283720",
+     "doi": "10.1016/0165-2427(81)90028-3",
+     "title": "Spontaneous rosette formation of pig and guinea pig thymocytes and peripheral blood lymphocytes: influence of proteases, oxidising and reducing agents, cytochalasin B and carbohydrates.",
+     "journal": "Vet Immunol Immunopathol",
+     "year": "1981"
+    },
+    {
+     "id": "6115031",
+     "source": "MED",
+     "pmid": "6115031",
+     "doi": "10.1111/j.2042-7158.1981.tb13830.x",
+     "title": "Whole brain tyrosine hydroxylase activity during the development of deoxycorticosterone acetate-1% sodium chloride-induced hypertension in rats.",
+     "journal": "J Pharm Pharmacol",
+     "year": "1981"
+    },
+    {
+     "id": "6284221",
+     "source": "MED",
+     "pmid": "6284221",
+     "doi": "10.1016/0005-2736(82)90554-5",
+     "title": "Effect of adenylate cyclase activators and Mg2+ on the binding and the electron spin resonance spectra of N-methylmaleimide nitroxide in membrane particles from the liver fluke Fasciola hepatica.",
+     "journal": "Biochim Biophys Acta",
+     "year": "1982"
+    },
+    {
+     "id": "7101429",
+     "source": "MED",
+     "pmid": "7101429",
+     "doi": "10.1046/j.1537-2995.1982.22482251225.x",
+     "title": "A \"new\" lectin for detection of T, Tn, and Th polyagglutination.",
+     "journal": "Transfusion",
+     "year": "1982"
+    },
+    {
+     "id": "6213733",
+     "source": "MED",
+     "pmid": "6213733",
+     "doi": "10.1084/jem.156.3.822",
+     "title": "H-2-controlled suppression of T cell response to lactate dehydrogenase B. Characterization of the lactate dehydrogenase B suppressor pathway.",
+     "journal": "J Exp Med",
+     "year": "1982"
+    }
+   ]
+  },
+  {
+   "symbol": "TRIO",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "trio Rho guanine nucleotide exchange factor"
+   ],
+   "names_only_count": 4,
+   "annotation_only_count": 3525,
+   "committed_union_count": 3542,
+   "earliest_annotation_records": [
+    {
+     "id": "3179264",
+     "source": "MED",
+     "pmid": "3179264",
+     "doi": "10.1021/bi00415a007",
+     "title": "Tyrosine hydrogen-bonding and environmental effects in proteins probed by ultraviolet resonance Raman spectroscopy.",
+     "journal": "Biochemistry",
+     "year": "1988"
+    },
+    {
+     "id": "1974228",
+     "source": "MED",
+     "pmid": "1974228",
+     "doi": "10.1101/gad.4.5.712",
+     "title": "The homeo domain protein rough is expressed in a subset of cells in the developing Drosophila eye where it can specify photoreceptor cell subtype.",
+     "journal": "Genes Dev",
+     "year": "1990"
+    },
+    {
+     "id": "1516825",
+     "source": "MED",
+     "pmid": "1516825",
+     "doi": "10.1101/gad.6.9.1589",
+     "title": "Pax-5 encodes the transcription factor BSAP and is expressed in B lymphocytes, the developing CNS, and adult testis.",
+     "journal": "Genes Dev",
+     "year": "1992"
+    },
+    {
+     "id": "8191037",
+     "source": "MED",
+     "pmid": "8191037",
+     "doi": "10.1016/0034-5687(94)90112-0",
+     "title": "Transfer of gas from the acinus during continuous flow and intermittent positive pressure ventilation.",
+     "journal": "Respir Physiol",
+     "year": "1994"
+    },
+    {
+     "id": "7666792",
+     "source": "MED",
+     "pmid": "7666792",
+     "doi": "10.1016/0026-0495(95)90012-8",
+     "title": "Increased abundance of specific skeletal muscle protein-tyrosine phosphatases in a genetic model of insulin-resistant obesity and diabetes mellitus.",
+     "journal": "Metabolism",
+     "year": "1995"
+    },
+    {
+     "id": "8643598",
+     "source": "MED",
+     "pmid": "8643598",
+     "doi": "10.1073/pnas.93.11.5466",
+     "title": "The multidomain protein Trio binds the LAR transmembrane tyrosine phosphatase, contains a protein kinase domain, and has separate rac-specific and rho-specific guanine nucleotide exchange factor domains.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "1996"
+    },
+    {
+     "id": "8629784",
+     "source": "MED",
+     "pmid": "8629784",
+     "doi": "10.1016/s0196-0644(96)70166-x",
+     "title": "Efficacy of several modes of continuous-flow insufflation for resuscitation of a canine model of acute respiratory arrest.",
+     "journal": "Ann Emerg Med",
+     "year": "1996"
+    },
+    {
+     "id": "9285789",
+     "source": "MED",
+     "pmid": "9285789",
+     "doi": "10.1093/hmg/6.9.1519",
+     "title": "Huntingtin-associated protein 1 (HAP1) binds to a Trio-like polypeptide, with a rac1 guanine nucleotide exchange factor domain.",
+     "journal": "Hum Mol Genet",
+     "year": "1997"
+    },
+    {
+     "id": "9464532",
+     "source": "MED",
+     "pmid": "9464532",
+     "doi": "10.1038/sj.onc.1201532",
+     "title": "The two guanine nucleotide exchange factor domains of Trio link the Rac1 and the RhoA pathways in vivo.",
+     "journal": "Oncogene",
+     "year": "1998"
+    },
+    {
+     "id": "9434156",
+     "source": "MED",
+     "pmid": "9434156",
+     "doi": "10.1016/s0167-4781(97)00129-2",
+     "title": "Cloning of a new Kunitz-type protease inhibitor with a putative transmembrane domain overexpressed in pancreatic cancer.",
+     "journal": "Biochim Biophys Acta",
+     "year": "1998"
+    }
+   ]
+  },
+  {
+   "symbol": "WAS",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "WASP actin nucleation promoting factor"
+   ],
+   "names_only_count": 2,
+   "annotation_only_count": 38466854,
+   "committed_union_count": 2,
+   "earliest_annotation_records": [
+    {
+     "id": "33943702",
+     "source": "MED",
+     "pmid": "33943702",
+     "doi": null,
+     "title": "Authors and Subjects.",
+     "journal": "Ann Med Hist",
+     "year": "1946"
+    },
+    {
+     "id": "33943700",
+     "source": "MED",
+     "pmid": "33943700",
+     "doi": null,
+     "title": "Authors and Subjects.",
+     "journal": "Ann Med Hist",
+     "year": "1946"
+    },
+    {
+     "id": "33943699",
+     "source": "MED",
+     "pmid": "33943699",
+     "doi": null,
+     "title": "Foreword.",
+     "journal": "Ann Med Hist",
+     "year": "1946"
+    },
+    {
+     "id": "33943698",
+     "source": "MED",
+     "pmid": "33943698",
+     "doi": null,
+     "title": "Portraits.",
+     "journal": "Ann Med Hist",
+     "year": "1946"
+    },
+    {
+     "id": "29015921",
+     "source": "MED",
+     "pmid": "29015921",
+     "doi": null,
+     "title": "Current Topics.",
+     "journal": "Ind Med Gaz",
+     "year": "1946"
+    },
+    {
+     "id": "29015920",
+     "source": "MED",
+     "pmid": "29015920",
+     "doi": null,
+     "title": "Parenteric Fever.",
+     "journal": "Ind Med Gaz",
+     "year": "1946"
+    },
+    {
+     "id": "29015918",
+     "source": "MED",
+     "pmid": "29015918",
+     "doi": null,
+     "title": "Medical News.",
+     "journal": "Ind Med Gaz",
+     "year": "1946"
+    },
+    {
+     "id": "29015917",
+     "source": "MED",
+     "pmid": "29015917",
+     "doi": null,
+     "title": "Abstracts from Reports.",
+     "journal": "Ind Med Gaz",
+     "year": "1946"
+    },
+    {
+     "id": "29015916",
+     "source": "MED",
+     "pmid": "29015916",
+     "doi": null,
+     "title": "Service Notes.",
+     "journal": "Ind Med Gaz",
+     "year": "1946"
+    },
+    {
+     "id": "29015915",
+     "source": "MED",
+     "pmid": "29015915",
+     "doi": null,
+     "title": "Pharmacy Bill.",
+     "journal": "Ind Med Gaz",
+     "year": "1946"
+    }
+   ]
+  },
+  {
+   "symbol": "XK",
+   "group": "held back by [P 21]",
+   "approved_names_searched": [
+    "X-linked Kx blood group antigen, Kell and VPS13A binding protein"
+   ],
+   "names_only_count": 0,
+   "annotation_only_count": 51,
+   "committed_union_count": 51,
+   "earliest_annotation_records": [
+    {
+     "id": "15684412",
+     "source": "MED",
+     "pmid": "15684412",
+     "doi": "10.1093/nar/gki213",
+     "title": "Inference of relationships in the 'twilight zone' of homology using a combination of bioinformatics and site-directed mutagenesis: a case study of restriction endonucleases Bsp6I and PvuII.",
+     "journal": "Nucleic Acids Res",
+     "year": "2005"
+    },
+    {
+     "id": "15720711",
+     "source": "MED",
+     "pmid": "15720711",
+     "doi": "10.1186/1471-2164-6-21",
+     "title": "Identification of a new family of putative PD-(D/E)XK nucleases with unusual phylogenomic distribution and a new type of the active site.",
+     "journal": "BMC Genomics",
+     "year": "2005"
+    },
+    {
+     "id": "16011798",
+     "source": "MED",
+     "pmid": "16011798",
+     "doi": "10.1186/1471-2105-6-172",
+     "title": "The PD-(D/E)XK superfamily revisited: identification of new members among proteins involved in DNA metabolism and functional predictions for domains of (hitherto) unknown function.",
+     "journal": "BMC Bioinformatics",
+     "year": "2005"
+    },
+    {
+     "id": "17242028",
+     "source": "MED",
+     "pmid": "17242028",
+     "doi": "10.1093/bioinformatics/btm007",
+     "title": "I-Ssp6803I: the first homing endonuclease from the PD-(D/E)XK superfamily exhibits an unusual mode of DNA recognition.",
+     "journal": "Bioinformatics",
+     "year": "2007"
+    },
+    {
+     "id": "17584917",
+     "source": "MED",
+     "pmid": "17584917",
+     "doi": "10.1186/1472-6807-7-40",
+     "title": "Realm of PD-(D/E)XK nuclease superfamily revisited: detection of novel families with modified transitive meta profile searches.",
+     "journal": "BMC Struct Biol",
+     "year": "2007"
+    },
+    {
+     "id": "18164032",
+     "source": "MED",
+     "pmid": "18164032",
+     "doi": "10.1016/j.jmb.2007.11.024",
+     "title": "HsdR subunit of the type I restriction-modification enzyme EcoR124I: biophysical characterisation and structural modelling.",
+     "journal": "J Mol Biol",
+     "year": "2008"
+    },
+    {
+     "id": "19706170",
+     "source": "MED",
+     "pmid": "19706170",
+     "doi": "10.1186/1745-6150-4-29",
+     "title": "Prokaryotic homologs of Argonaute proteins are predicted to function as key components of a novel system of defense against mobile genetic elements.",
+     "journal": "Biol Direct",
+     "year": "2009"
+    },
+    {
+     "id": "20071747",
+     "source": "MED",
+     "pmid": "20071747",
+     "doi": "10.1093/nar/gkp1221",
+     "title": "A putative mobile genetic element carrying a novel type IIF restriction-modification system (PluTI).",
+     "journal": "Nucleic Acids Res",
+     "year": "2010"
+    },
+    {
+     "id": "20587501",
+     "source": "MED",
+     "pmid": "20587501",
+     "doi": "10.1093/nar/gkq567",
+     "title": "BspRI restriction endonuclease: cloning, expression in Escherichia coli and sequential cleavage mechanism.",
+     "journal": "Nucleic Acids Res",
+     "year": "2010"
+    },
+    {
+     "id": "20961958",
+     "source": "MED",
+     "pmid": "20961958",
+     "doi": "10.1093/nar/gkq958",
+     "title": "Identification of new homologs of PD-(D/E)XK nucleases by support vector machines trained on data derived from profile-profile alignments.",
+     "journal": "Nucleic Acids Res",
+     "year": "2011"
+    }
+   ]
+  },
+  {
+   "symbol": "HYCC1",
+   "group": "symbol searched (control)",
+   "approved_names_searched": [
+    "HYCC1",
+    "hyccin PI4KA lipid kinase complex subunit 1"
+   ],
+   "names_only_count": 1,
+   "annotation_only_count": 0,
+   "committed_union_count": 1,
+   "earliest_annotation_records": []
+  },
+  {
+   "symbol": "ZFYVE26",
+   "group": "symbol searched (control)",
+   "approved_names_searched": [
+    "ZFYVE26",
+    "zinc finger FYVE-type containing 26"
+   ],
+   "names_only_count": 63,
+   "annotation_only_count": 25,
+   "committed_union_count": 78,
+   "earliest_annotation_records": [
+    {
+     "id": "18394578",
+     "source": "MED",
+     "pmid": "18394578",
+     "doi": "10.1016/j.ajhg.2008.03.004",
+     "title": "Identification of the SPG15 gene, encoding spastizin, as a frequent cause of complicated autosomal-recessive spastic paraplegia, including Kjellin syndrome.",
+     "journal": "Am J Hum Genet",
+     "year": "2008"
+    },
+    {
+     "id": "21691751",
+     "source": "MED",
+     "pmid": "21691751",
+     "doi": "10.1007/s00432-011-0990-4",
+     "title": "Assessing the value of CAN-gene mutations using MALDI-TOF MS.",
+     "journal": "J Cancer Res Clin Oncol",
+     "year": "2011"
+    },
+    {
+     "id": "24030950",
+     "source": "MED",
+     "pmid": "24030950",
+     "doi": "10.1093/brain/awt227",
+     "title": "Defective autophagy in spastizin mutated patients with hereditary spastic paraparesis type 15.",
+     "journal": "Brain",
+     "year": "2013"
+    },
+    {
+     "id": "24367272",
+     "source": "MED",
+     "pmid": "24367272",
+     "doi": "10.1371/journal.pgen.1003988",
+     "title": "A hereditary spastic paraplegia mouse model supports a role of ZFYVE26/SPASTIZIN for the endolysosomal system.",
+     "journal": "PLoS Genet",
+     "year": "2013"
+    },
+    {
+     "id": "24999486",
+     "source": "MED",
+     "pmid": "24999486",
+     "doi": "10.1002/acn3.64",
+     "title": "Lysosomal abnormalities in hereditary spastic paraplegia types SPG15 and SPG11.",
+     "journal": "Ann Clin Transl Neurol",
+     "year": "2014"
+    },
+    {
+     "id": "24967841",
+     "source": "MED",
+     "pmid": "24967841",
+     "doi": "10.1371/journal.pgen.1004449",
+     "title": "Souffle/Spastizin controls secretory vesicle maturation during zebrafish oogenesis.",
+     "journal": "PLoS Genet",
+     "year": "2014"
+    },
+    {
+     "id": "25365221",
+     "source": "MED",
+     "pmid": "25365221",
+     "doi": "10.1172/jci77598",
+     "title": "Spastic paraplegia proteins spastizin and spatacsin mediate autophagic lysosome reformation.",
+     "journal": "J Clin Invest",
+     "year": "2014"
+    },
+    {
+     "id": "26284655",
+     "source": "MED",
+     "pmid": "26284655",
+     "doi": "10.1371/journal.pgen.1005454",
+     "title": "In Vivo Evidence for Lysosome Depletion and Impaired Autophagic Clearance in Hereditary Spastic Paraplegia Type SPG11.",
+     "journal": "PLoS Genet",
+     "year": "2015"
+    },
+    {
+     "id": "26484344",
+     "source": "MED",
+     "pmid": "26484344",
+     "doi": "10.3389/fcell.2015.00061",
+     "title": "How PI3K-derived lipids control cell division.",
+     "journal": "Front Cell Dev Biol",
+     "year": "2015"
+    },
+    {
+     "id": "27149384",
+     "source": "MED",
+     "pmid": "27149384",
+     "doi": "10.1080/15384101.2016.1181235",
+     "title": "Beclin-1 knockdown shows abscission failure but not autophagy defect during oocyte meiotic maturation.",
+     "journal": "Cell Cycle",
+     "year": "2016"
+    }
+   ]
+  },
+  {
+   "symbol": "TINF2",
+   "group": "symbol searched (control)",
+   "approved_names_searched": [
+    "TINF2",
+    "TERF1 interacting nuclear factor 2"
+   ],
+   "names_only_count": 131,
+   "annotation_only_count": 6,
+   "committed_union_count": 142,
+   "earliest_annotation_records": [
+    {
+     "id": "23135002",
+     "source": "MED",
+     "pmid": "23135002",
+     "doi": "10.1242/jcs.106831",
+     "title": "Telomeres at a glance.",
+     "journal": "J Cell Sci",
+     "year": "2012"
+    },
+    {
+     "id": "23284015",
+     "source": "MED",
+     "pmid": "23284015",
+     "doi": "10.1373/clinchem.2012.192302",
+     "title": "Commentary.",
+     "journal": "Clin Chem",
+     "year": "2013"
+    },
+    {
+     "id": "27077670",
+     "source": "MED",
+     "pmid": "27077670",
+     "doi": "10.1002/pbc.25998",
+     "title": "American Society of Pediatric Hematology/Oncology (ASPHO) Hyatt Regency Minneapolis Minneapolis, MN May 11-14, 2016.",
+     "journal": "Pediatr Blood Cancer",
+     "year": "2016"
+    },
+    {
+     "id": "29686093",
+     "source": "MED",
+     "pmid": "29686093",
+     "doi": "10.1073/pnas.1805407115",
+     "title": "Correction for Alder et al., Diagnostic utility of telomere length testing in a hospital-based setting.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "2018"
+    },
+    {
+     "id": "31342511",
+     "source": "MED",
+     "pmid": "31342511",
+     "doi": "10.1111/dmcn.14323",
+     "title": "Reducing the burden of childhood cerebral visual impairment: another step forward.",
+     "journal": "Dev Med Child Neurol",
+     "year": "2020"
+    },
+    {
+     "id": "32374804",
+     "source": "MED",
+     "pmid": "32374804",
+     "doi": "10.1590/1984-0462/;2019;37;2;00020erratum",
+     "title": "ERRATUM.",
+     "journal": "Rev Paul Pediatr",
+     "year": "2020"
+    }
+   ]
+  },
+  {
+   "symbol": "IL12RB1",
+   "group": "symbol searched (control)",
+   "approved_names_searched": [
+    "IL12RB1",
+    "interleukin 12 receptor subunit beta 1"
+   ],
+   "names_only_count": 255,
+   "annotation_only_count": 1,
+   "committed_union_count": 257,
+   "earliest_annotation_records": [
+    {
+     "id": "27401342",
+     "source": "MED",
+     "pmid": "27401342",
+     "doi": "10.1084/jem.20151467",
+     "title": "Unique and shared signaling pathways cooperate to regulate the differentiation of human CD4+ T cells into distinct effector subsets.",
+     "journal": "J Exp Med",
+     "year": "2016"
+    }
+   ]
+  },
+  {
+   "symbol": "STX4",
+   "group": "symbol searched (control)",
+   "approved_names_searched": [
+    "STX4",
+    "syntaxin 4"
+   ],
+   "names_only_count": 415,
+   "annotation_only_count": 0,
+   "committed_union_count": 421,
+   "earliest_annotation_records": []
+  },
+  {
+   "symbol": "ABCB4",
+   "group": "symbol searched (control)",
+   "approved_names_searched": [
+    "ABCB4",
+    "ATP binding cassette subfamily B member 4"
+   ],
+   "names_only_count": 702,
+   "annotation_only_count": 13,
+   "committed_union_count": 716,
+   "earliest_annotation_records": [
+    {
+     "id": "25197547",
+     "source": "MED",
+     "pmid": "25197547",
+     "doi": null,
+     "title": "Clinical challenge in hepatology.",
+     "journal": "Middle East J Dig Dis",
+     "year": "2011"
+    },
+    {
+     "id": "25755558",
+     "source": "MED",
+     "pmid": "25755558",
+     "doi": "10.1016/j.jceh.2014.05.011",
+     "title": "Hepatobiliary quiz-10 (2014).",
+     "journal": "J Clin Exp Hepatol",
+     "year": "2014"
+    },
+    {
+     "id": "27006468",
+     "source": "MED",
+     "pmid": "27006468",
+     "doi": "10.18632/oncotarget.8209",
+     "title": "C-terminal truncated hepatitis B virus X protein promotes hepatocellular carcinogenesis through induction of cancer and stem cell-like properties.",
+     "journal": "Oncotarget",
+     "year": "2016"
+    },
+    {
+     "id": "27058731",
+     "source": "MED",
+     "pmid": "27058731",
+     "doi": "10.1371/journal.pone.0153246",
+     "title": "Genome-Wide Identification, Characterization and Phylogenetic Analysis of ATP-Binding Cassette (ABC) Transporter Genes in Common Carp (Cyprinus carpio).",
+     "journal": "PLoS One",
+     "year": "2016"
+    },
+    {
+     "id": "27241489",
+     "source": "MED",
+     "pmid": "27241489",
+     "doi": "10.1093/jxb/erw199",
+     "title": "2,4-D transport and herbicide resistance in weeds.",
+     "journal": "J Exp Bot",
+     "year": "2016"
+    },
+    {
+     "id": "30181712",
+     "source": "MED",
+     "pmid": "30181712",
+     "doi": "10.2478/intox-2018-0006",
+     "title": "23<sup>rd</sup> Interdisciplinary Toxicological Conference TOXCON 2018.",
+     "journal": "Interdiscip Toxicol",
+     "year": "2018"
+    },
+    {
+     "id": "31127640",
+     "source": "MED",
+     "pmid": "31127640",
+     "doi": "10.1002/hep.30783",
+     "title": "A Heterozygous ABCB4, RUNDC3B, and ABCB1 Deletion Associated With Severe Cholestatic Liver Disease in Adulthood.",
+     "journal": "Hepatology",
+     "year": "2019"
+    },
+    {
+     "id": "33236167",
+     "source": "MED",
+     "pmid": "33236167",
+     "doi": "10.1007/s00428-020-02938-x",
+     "title": "Abstracts : 32 <sup>nd</sup> Congress of the ESP and XXXIII International Congress of the IAP.",
+     "journal": "Virchows Arch",
+     "year": "2020"
+    },
+    {
+     "id": "33898678",
+     "source": "MED",
+     "pmid": "33898678",
+     "doi": "10.1016/j.jdcr.2021.03.014",
+     "title": "Generalized reticulated hyperpigmented patches interspersed with hypopigmented macules.",
+     "journal": "JAAD Case Rep",
+     "year": "2021"
+    },
+    {
+     "id": "35527321",
+     "source": "MED",
+     "pmid": "35527321",
+     "doi": "10.1007/s00428-022-03333-4",
+     "title": "Cancerization of ducts in hilar cholangiocarcinoma.",
+     "journal": "Virchows Arch",
+     "year": "2022"
+    }
+   ]
+  },
+  {
+   "symbol": "KCNE2",
+   "group": "symbol searched (control)",
+   "approved_names_searched": [
+    "KCNE2",
+    "potassium voltage-gated channel subfamily E regulatory subunit 2"
+   ],
+   "names_only_count": 300,
+   "annotation_only_count": 1181,
+   "committed_union_count": 1185,
+   "earliest_annotation_records": [
+    {
+     "id": "10219239",
+     "source": "MED",
+     "pmid": "10219239",
+     "doi": "10.1016/s0092-8674(00)80728-x",
+     "title": "MiRP1 forms IKr potassium channels with HERG and is associated with cardiac arrhythmia.",
+     "journal": "Cell",
+     "year": "1999"
+    },
+    {
+     "id": "10987356",
+     "source": "MED",
+     "pmid": "10987356",
+     "doi": "10.1536/jhj.41.399",
+     "title": "Identical twins with long QT syndrome associated with a missense mutation in the S4 region of the HERG.",
+     "journal": "Jpn Heart J",
+     "year": "2000"
+    },
+    {
+     "id": "10887935",
+     "source": "MED",
+     "pmid": "10887935",
+     "doi": "10.1254/jjp.83.1",
+     "title": "Drug-induced torsade de pointes: from molecular biology to bedside.",
+     "journal": "Jpn J Pharmacol",
+     "year": "2000"
+    },
+    {
+     "id": "11034315",
+     "source": "MED",
+     "pmid": "11034315",
+     "doi": "10.1016/s0014-5793(00)01918-9",
+     "title": "M-type KCNQ2-KCNQ3 potassium channels are modulated by the KCNE2 subunit.",
+     "journal": "FEBS Lett",
+     "year": "2000"
+    },
+    {
+     "id": "10984545",
+     "source": "MED",
+     "pmid": "10984545",
+     "doi": "10.1073/pnas.180223197",
+     "title": "A common polymorphism associated with antibiotic-induced cardiac arrhythmia.",
+     "journal": "Proc Natl Acad Sci U S A",
+     "year": "2000"
+    },
+    {
+     "id": "10973849",
+     "source": "MED",
+     "pmid": "10973849",
+     "doi": "10.1161/01.cir.102.10.1178",
+     "title": "Spectrum of mutations in long-QT syndrome genes. KVLQT1, HERG, SCN5A, KCNE1, and KCNE2.",
+     "journal": "Circulation",
+     "year": "2000"
+    },
+    {
+     "id": "10974018",
+     "source": "MED",
+     "pmid": "10974018",
+     "doi": "10.1172/jci9224",
+     "title": "Mutations in the human delta-sarcoglycan gene in familial and sporadic dilated cardiomyopathy.",
+     "journal": "J Clin Invest",
+     "year": "2000"
+    },
+    {
+     "id": "11101505",
+     "source": "MED",
+     "pmid": "11101505",
+     "doi": "10.1093/emboj/19.23.6326",
+     "title": "KCNE2 confers background current characteristics to the cardiac KCNQ1 potassium channel.",
+     "journal": "EMBO J",
+     "year": "2000"
+    },
+    {
+     "id": "11289718",
+     "source": "MED",
+     "pmid": "11289718",
+     "doi": "10.1007/s100380170123",
+     "title": "Correlation of genetic etiology with response to beta-adrenergic blockade among symptomatic patients with familial long-QT syndrome.",
+     "journal": "J Hum Genet",
+     "year": "2001"
+    },
+    {
+     "id": "11278781",
+     "source": "MED",
+     "pmid": "11278781",
+     "doi": "10.1074/jbc.m010904200",
+     "title": "Analysis of the cyclic nucleotide binding domain of the HERG potassium channel and interactions with KCNE2.",
+     "journal": "J Biol Chem",
+     "year": "2001"
+    }
+   ]
+  },
+  {
+   "symbol": "ETS1",
+   "group": "symbol searched (control)",
+   "approved_names_searched": [
+    "ETS1",
+    "ETS proto-oncogene 1, transcription factor"
+   ],
+   "names_only_count": 1432,
+   "annotation_only_count": 731,
+   "committed_union_count": 2174,
+   "earliest_annotation_records": [
+    {
+     "id": "6951964",
+     "source": "MED",
+     "pmid": "6951964",
+     "doi": null,
+     "title": "Use of tricatecholamide ligands to alter the biodistribution of gallium-67: concise communication.",
+     "journal": "J Nucl Med",
+     "year": "1982"
+    },
+    {
+     "id": "2853294",
+     "source": "MED",
+     "pmid": "2853294",
+     "doi": "10.1016/0161-5890(88)90039-9",
+     "title": "Phosphorylation of a C-SRC-related protein in macrophages activated in vitro with lymphokine.",
+     "journal": "Mol Immunol",
+     "year": "1988"
+    },
+    {
+     "id": "2681803",
+     "source": "MED",
+     "pmid": "2681803",
+     "doi": "10.1002/jnr.490240113",
+     "title": "Neuron-specific splicing of C-SRC RNA in human brain.",
+     "journal": "J Neurosci Res",
+     "year": "1989"
+    },
+    {
+     "id": "19210427",
+     "source": "MED",
+     "pmid": "19210427",
+     "doi": "10.1111/j.1365-2826.1989.tb00128.x",
+     "title": "Molecular Cloning and Characterization of c-erb-A mRNA Species in Mouse Neuroblastoma Cells.",
+     "journal": "J Neuroendocrinol",
+     "year": "1989"
+    },
+    {
+     "id": "2185686",
+     "source": "MED",
+     "pmid": "2185686",
+     "doi": null,
+     "title": "C-myc, N-myc, N-ras, and c-erb-B: lack of amplification or rearrangement in human medullary thyroid carcinoma and a derivative cell line.",
+     "journal": "Anticancer Res",
+     "year": "1990"
+    },
+    {
+     "id": "1691439",
+     "source": "MED",
+     "pmid": "1691439",
+     "doi": "10.1128/mcb.10.5.2035-2040.1990",
+     "title": "Identification of a novel neuronal C-SRC exon expressed in human brain.",
+     "journal": "Mol Cell Biol",
+     "year": "1990"
+    },
+    {
+     "id": "1572549",
+     "source": "MED",
+     "pmid": "1572549",
+     "doi": "10.1016/0378-1119(92)90407-g",
+     "title": "The genomic locus of the human hemopoietic-specific cell protein tyrosine kinase (PTK)-encoding gene (HCK) confirms conservation of exon-intron structure among human PTKs of the src family.",
+     "journal": "Gene",
+     "year": "1992"
+    },
+    {
+     "id": "8215779",
+     "source": "MED",
+     "pmid": "8215779",
+     "doi": null,
+     "title": "[Molecular mechanisms controlling cellular proliferation in the vascular system].",
+     "journal": "Arch Mal Coeur Vaiss",
+     "year": "1993"
+    },
+    {
+     "id": "8504806",
+     "source": "MED",
+     "pmid": "8504806",
+     "doi": "10.1111/j.1432-1033.1993.tb17860.x",
+     "title": "Different isoforms and stock-specific variants of the cell adhesion molecule C-CAM (cell-CAM 105) in rat liver.",
+     "journal": "Eur J Biochem",
+     "year": "1993"
+    },
+    {
+     "id": "7687567",
+     "source": "MED",
+     "pmid": "7687567",
+     "doi": "10.1016/0014-5793(93)81046-3",
+     "title": "Evidence for calmodulin binding to the cytoplasmic domains of two C-CAM isoforms.",
+     "journal": "FEBS Lett",
+     "year": "1993"
+    }
+   ]
+  },
+  {
+   "symbol": "CSRP3",
+   "group": "symbol searched (control)",
+   "approved_names_searched": [
+    "CSRP3",
+    "cysteine and glycine rich protein 3"
+   ],
+   "names_only_count": 144,
+   "annotation_only_count": 5915,
+   "committed_union_count": 6005,
+   "earliest_annotation_records": [
+    {
+     "id": "4144332",
+     "source": "MED",
+     "pmid": "4144332",
+     "doi": "10.1172/jci107237",
+     "title": "Pharmacodynamic studies of beta adrenergic antagonism induced in man by propranolol and practolol.",
+     "journal": "J Clin Invest",
+     "year": "1973"
+    },
+    {
+     "id": "172063",
+     "source": "MED",
+     "pmid": "172063",
+     "doi": "10.1007/bf01914332",
+     "title": "The contribution of atrial stretch receptors to salt and water homeostasis in the human.",
+     "journal": "Basic Res Cardiol",
+     "year": "1975"
+    },
+    {
+     "id": "1156058",
+     "source": "MED",
+     "pmid": "1156058",
+     "doi": "10.1001/archinte.1975.00330070100017",
+     "title": "Catecholamine-secreting paraganglioma. The problem of classification.",
+     "journal": "Arch Intern Med",
+     "year": "1975"
+    },
+    {
+     "id": "1251739",
+     "source": "MED",
+     "pmid": "1251739",
+     "doi": "10.1111/j.1748-1716.1976.tb10166.x",
+     "title": "Studies on the central integration of excitatory chemoreceptor influences and inhibitory baroreceptor and cardiac receptor influences.",
+     "journal": "Acta Physiol Scand",
+     "year": "1976"
+    },
+    {
+     "id": "953853",
+     "source": "MED",
+     "pmid": "953853",
+     "doi": "10.1139/y76-035",
+     "title": "Characterization of angiotensin receptors in rabbit isolated atria.",
+     "journal": "Can J Physiol Pharmacol",
+     "year": "1976"
+    },
+    {
+     "id": "181050",
+     "source": "MED",
+     "pmid": "181050",
+     "doi": "10.1021/bi00658a031",
+     "title": "Phosphorylation of the active, A1 component of cholera toxin by protein kinase.",
+     "journal": "Biochemistry",
+     "year": "1976"
+    },
+    {
+     "id": "994043",
+     "source": "MED",
+     "pmid": "994043",
+     "doi": "10.1113/jphysiol.1976.sp011603",
+     "title": "Atrial receptors in the cat.",
+     "journal": "J Physiol",
+     "year": "1976"
+    },
+    {
+     "id": "592216",
+     "source": "MED",
+     "pmid": "592216",
+     "doi": "10.1113/jphysiol.1977.sp012074",
+     "title": "Atrial receptors in the dog and rabbit.",
+     "journal": "J Physiol",
+     "year": "1977"
+    },
+    {
+     "id": "745091",
+     "source": "MED",
+     "pmid": "745091",
+     "doi": "10.1113/jphysiol.1978.sp012575",
+     "title": "Influence of atrial stretch receptors on hypothalamic neurosecretory neurones.",
+     "journal": "J Physiol",
+     "year": "1978"
+    },
+    {
+     "id": "463575",
+     "source": "MED",
+     "pmid": "463575",
+     "doi": "10.1111/j.1748-1716.1979.tb06364.x",
+     "title": "Inhibition of renal sympathetic nerve traffic from cardiac receptors in normotensive and spontaneously hypertensive rats.",
+     "journal": "Acta Physiol Scand",
+     "year": "1979"
+    }
+   ]
+  },
+  {
+   "symbol": "IL6",
+   "group": "symbol searched (control)",
+   "approved_names_searched": [
+    "IL6",
+    "interleukin 6"
+   ],
+   "names_only_count": 89551,
+   "annotation_only_count": 673924,
+   "committed_union_count": 695164,
+   "earliest_annotation_records": [
+    {
+     "id": "205535",
+     "source": "MED",
+     "pmid": "205535",
+     "doi": "10.1093/oxfordjournals.jbchem.a131976",
+     "title": "Characterization of electron transport enzymes in the envelope of rat liver nuclei.",
+     "journal": "J Biochem",
+     "year": "1978"
+    },
+    {
+     "id": "210291",
+     "source": "MED",
+     "pmid": "210291",
+     "doi": "10.1093/jnci/61.2.441",
+     "title": "Differential effects of beta-naphthoflavone and pregnenolone-16alpha-carbonitrile on dimethylnitrosamine-induced hepatocarcinogenesis.",
+     "journal": "J Natl Cancer Inst",
+     "year": "1978"
+    },
+    {
+     "id": "498363",
+     "source": "MED",
+     "pmid": "498363",
+     "doi": "10.1016/0009-2797(79)90118-2",
+     "title": "Role of dimethylnitrosamine-demethylase in the metabolic activation of dimethylinitrosamine.",
+     "journal": "Chem Biol Interact",
+     "year": "1979"
+    },
+    {
+     "id": "7255859",
+     "source": "MED",
+     "pmid": "7255859",
+     "doi": null,
+     "title": "Reduction in the transplacental carcinogenic effect of methylcholanthrene in mice by prior treatment with beta-naphthoflavone.",
+     "journal": "Res Commun Chem Pathol Pharmacol",
+     "year": "1980"
+    },
+    {
+     "id": "6816211",
+     "source": "MED",
+     "pmid": "6816211",
+     "doi": "10.1007/978-1-4684-4352-3_14",
+     "title": "Mechanisms of dietary modification of aflatoxin B1 carcinogenesis.",
+     "journal": "Basic Life Sci",
+     "year": "1982"
+    },
+    {
+     "id": "7133602",
+     "source": "MED",
+     "pmid": "7133602",
+     "doi": "10.1159/000225674",
+     "title": "Murine colonic mucosal metabolism and cytotoxicity of benzo [alpha] pyrene.",
+     "journal": "Oncology",
+     "year": "1982"
+    },
+    {
+     "id": "7059996",
+     "source": "MED",
+     "pmid": "7059996",
+     "doi": null,
+     "title": "Effect of butylated hydroxyanisole, alpha-angelica lactone, and beta-naphthoflavone on benzo(alpha)pyrene:DNA adduct formation in vivo in the forestomach, lung, and liver of mice.",
+     "journal": "Cancer Res",
+     "year": "1982"
+    },
+    {
+     "id": "6877256",
+     "source": "MED",
+     "pmid": "6877256",
+     "doi": "10.1016/0027-5107(83)90141-0",
+     "title": "Stability of microsomal mono-oxygenase during incubations for the liver microsomal assay with S9 fractions of mouse liver under various inductions.",
+     "journal": "Mutat Res",
+     "year": "1983"
+    },
+    {
+     "id": "6321017",
+     "source": "MED",
+     "pmid": "6321017",
+     "doi": "10.1016/0304-3835(83)90039-3",
+     "title": "Carcinogenic effects of intracolonic benzo[a]pyrene in beta-naphthoflavone-induced mice.",
+     "journal": "Cancer Lett",
+     "year": "1983"
+    },
+    {
+     "id": "6620170",
+     "source": "MED",
+     "pmid": "6620170",
+     "doi": "10.1016/s0022-3565(25)22014-6",
+     "title": "Effects of beta-naphthoflavone administration to pregnant rats on steroid hormone biosynthesis and metabolism in ovarian microsomes.",
+     "journal": "J Pharmacol Exp Ther",
+     "year": "1983"
+    }
+   ]
+  }
+ ]
+}
