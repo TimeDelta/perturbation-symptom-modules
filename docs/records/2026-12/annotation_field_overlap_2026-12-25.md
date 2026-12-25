@@ -75,7 +75,14 @@ and ten it searches as controls, the two counts and the earliest ten annotation 
 `annotation_field_overlap_2026-12-25/annotation_hits_2026-12-25.json`: 64 symbols and 565 records, collected
 between 01:50 and 02:05 UTC on 25 December 2026. Two counts from it, which judge nothing: the annotation side is
 larger than the name side for 39 of the 54 held-back symbols, and one symbol, HAL, has no annotation record at all.
-The pass on Fable that reads them files its report beside this record, and this section names it once it exists.
+The pass on Fable that read them filed its report beside this record as
+`annotation_field_overlap_2026-12-25.appraisal.md`, with its progress log beside that. Of 488 sampled records
+across 52 of the held-back symbols it judges 92 to be the gene and 374 not, finds that the field reintroduces
+ordinary-string matching for 41 of the 54 and that it carries a second fault `[P 21]` never addressed, a label
+put on a span that does not contain the symbol, which reaches the controls as well. It rules nothing and puts
+six questions to the owner, among them whether item 56 is repaired by correction or changed by amendment, its
+premise in 56(b) that the field "is neither the bare symbol nor the written-out name" being contradicted by
+the records.
 
 Two questions were put to the owner with this record and are open:
 
