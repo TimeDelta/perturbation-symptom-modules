@@ -102,11 +102,11 @@
         "item:38": "0f40169dd6b71f03c7d1110a0348976589ac22387f1a03e29a7aaf196b898a18",
         "file:experiments/score_confirmatory.py": "8ba9d1684c26d40ec8854228cdc0a2fecb64398a373921517571ecd9f47ab8a6",
         "file:experiments/run_main_model.py": "4ea581bc115710f81b1b328161482b6f75aae6c4a238686454a40585f5ef2cad",
-        "file:experiments/run_baselines.py": "dda04639702555c6518efac1b84bf5d393f1297b5774154354ad5b84172c4f44",
+        "file:experiments/run_baselines.py": "fec21f684f01a8e6a70a9a3052283393f7b381052a4bc432f779e3dee05ee1b3",
         "file:configs/registered_rules.json": "a55a5ed445ac1b7ef29317aee7945cbe8c161045fe78bd3ce9734ccb939ec34a"
       },
-      "checked": "2026-12-24",
-      "checked_at_commit": "145b0bd9",
+      "checked": "2026-12-25",
+      "checked_at_commit": "f0980692",
       "figure": "02_fit_and_test",
       "source_sha256": "5026461c3eb04854352587e918dede8d34d6de8199b9ade9ae743e06f7061216",
       "revision": 302
