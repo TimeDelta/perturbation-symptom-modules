@@ -1,0 +1,591 @@
+{
+ "ceiling": "2026-12-20",
+ "measured_utc_date": "2026-12-25",
+ "terms": [
+  {
+   "symbol": "AGA",
+   "term": "glycosylasparaginase",
+   "count_on_its_own": 70
+  },
+  {
+   "symbol": "AGA",
+   "term": "N(4)-(beta-N-acetylglucosaminyl)-L-asparaginase",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "ANG",
+   "term": "ribonuclease A family member 5",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "ANG",
+   "term": "Homo sapiens epididymis luminal protein 168",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "ANG",
+   "term": "angiogenin, ribonuclease, RNase A family, 5",
+   "count_on_its_own": 2
+  },
+  {
+   "symbol": "APC",
+   "term": "protein phosphatase 1, regulatory subunit 46",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "APC",
+   "term": "APC regulator of WNT signaling pathway",
+   "count_on_its_own": 14
+  },
+  {
+   "symbol": "APC",
+   "term": "adenomatosis polyposis coli",
+   "count_on_its_own": 80
+  },
+  {
+   "symbol": "APC",
+   "term": "adenomatous polyposis coli",
+   "count_on_its_own": 3504
+  },
+  {
+   "symbol": "APC",
+   "term": "APC, WNT signaling pathway regulator",
+   "count_on_its_own": 3
+  },
+  {
+   "symbol": "APP",
+   "term": "peptidase nexin-II",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "APP",
+   "term": "Alzheimer disease",
+   "count_on_its_own": 20406
+  },
+  {
+   "symbol": "APP",
+   "term": "amyloid beta (A4) precursor protein",
+   "count_on_its_own": 34
+  },
+  {
+   "symbol": "AR",
+   "term": "testicular feminization",
+   "count_on_its_own": 870
+  },
+  {
+   "symbol": "AR",
+   "term": "Kennedy disease",
+   "count_on_its_own": 130
+  },
+  {
+   "symbol": "AR",
+   "term": "dihydrotestosterone receptor",
+   "count_on_its_own": 73
+  },
+  {
+   "symbol": "AR",
+   "term": "spinal and bulbar muscular atrophy",
+   "count_on_its_own": 676
+  },
+  {
+   "symbol": "ATM",
+   "term": "TEL1, telomere maintenance 1, homolog (S. cerevisiae)",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "ATM",
+   "term": "ataxia telangiectasia mutated (includes complementation groups A, C and D)",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "ATM",
+   "term": "ataxia telangiectasia mutated",
+   "count_on_its_own": 3797
+  },
+  {
+   "symbol": "BLM",
+   "term": "Bloom syndrome",
+   "count_on_its_own": 734
+  },
+  {
+   "symbol": "BLM",
+   "term": "Bloom syndrome RecQ like helicase",
+   "count_on_its_own": 2
+  },
+  {
+   "symbol": "CBS",
+   "term": "cystathionine-beta-synthase",
+   "count_on_its_own": 1355
+  },
+  {
+   "symbol": "COMP",
+   "term": "thrombospondin-5",
+   "count_on_its_own": 38
+  },
+  {
+   "symbol": "COMP",
+   "term": "multiple epiphyseal dysplasia",
+   "count_on_its_own": 443
+  },
+  {
+   "symbol": "COMP",
+   "term": "cartilage oligomeric matrix protein (pseudoachondroplasia, epiphyseal dysplasia 1, multiple)",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "CP",
+   "term": "ferroxidase",
+   "count_on_its_own": 1175
+  },
+  {
+   "symbol": "CP",
+   "term": "caeruloplasmin",
+   "count_on_its_own": 524
+  },
+  {
+   "symbol": "CP",
+   "term": "ceruloplasmin (ferroxidase)",
+   "count_on_its_own": 66
+  },
+  {
+   "symbol": "DES",
+   "term": "intermediate filament protein",
+   "count_on_its_own": 1796
+  },
+  {
+   "symbol": "DES",
+   "term": "cardiomyopathy, dilated 1I",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "ESPN",
+   "term": "deafness, autosomal recessive 36",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "FAS",
+   "term": "TNF receptor superfamily member 6",
+   "count_on_its_own": 21
+  },
+  {
+   "symbol": "FAS",
+   "term": "tumor necrosis factor receptor superfamily, member 6",
+   "count_on_its_own": 29
+  },
+  {
+   "symbol": "FAS",
+   "term": "Fas (TNF receptor superfamily, member 6)",
+   "count_on_its_own": 5
+  },
+  {
+   "symbol": "FH",
+   "term": "fumarase hydratase",
+   "count_on_its_own": 8
+  },
+  {
+   "symbol": "FH",
+   "term": "fumarase",
+   "count_on_its_own": 997
+  },
+  {
+   "symbol": "GALE",
+   "term": "short chain dehydrogenase/reductase family 1E, member 1",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "GALE",
+   "term": "UDP-glucose 4-epimerase",
+   "count_on_its_own": 186
+  },
+  {
+   "symbol": "GALE",
+   "term": "galactose-4-epimerase, UDP-",
+   "count_on_its_own": 4
+  },
+  {
+   "symbol": "GAN",
+   "term": "kelch-like family member 16",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "GAN",
+   "term": "giant axonal neuropathy (gigaxonin)",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "HELLS",
+   "term": "SWI/SNF2-related, matrix-associated, actin-dependent regulator of chromatin, subfamily A, member 6",
+   "count_on_its_own": 2
+  },
+  {
+   "symbol": "HELLS",
+   "term": "proliferation-associated SNF2-like protein",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "HELLS",
+   "term": "Senescence Associated Long Non-coding RNA",
+   "count_on_its_own": 4
+  },
+  {
+   "symbol": "IDS",
+   "term": "Hunter syndrome",
+   "count_on_its_own": 693
+  },
+  {
+   "symbol": "INS",
+   "term": "insulin-dependent diabetes mellitus 2",
+   "count_on_its_own": 15
+  },
+  {
+   "symbol": "KIT",
+   "term": "mast/stem cell growth factor receptor Kit",
+   "count_on_its_own": 42
+  },
+  {
+   "symbol": "KIT",
+   "term": "piebald trait",
+   "count_on_its_own": 14
+  },
+  {
+   "symbol": "KIT",
+   "term": "v-kit Hardy-Zuckerman 4 feline sarcoma viral oncogene homolog",
+   "count_on_its_own": 37
+  },
+  {
+   "symbol": "KL",
+   "term": "beta-glucuronidase",
+   "count_on_its_own": 9512
+  },
+  {
+   "symbol": "KL",
+   "term": "alpha-klotho",
+   "count_on_its_own": 129
+  },
+  {
+   "symbol": "LYN",
+   "term": "v-yes-1 Yamaguchi sarcoma viral related oncogene homolog",
+   "count_on_its_own": 5
+  },
+  {
+   "symbol": "MAG",
+   "term": "sialic acid binding Ig-like lectin 4A",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "MAX",
+   "term": "MYC associated factor X",
+   "count_on_its_own": 86
+  },
+  {
+   "symbol": "MAX",
+   "term": "MAX protein",
+   "count_on_its_own": 108
+  },
+  {
+   "symbol": "MET",
+   "term": "hepatocyte growth factor receptor",
+   "count_on_its_own": 725
+  },
+  {
+   "symbol": "MET",
+   "term": "met proto-oncogene",
+   "count_on_its_own": 527
+  },
+  {
+   "symbol": "MUSK",
+   "term": "muscle, skeletal, receptor tyrosine kinase",
+   "count_on_its_own": 10
+  },
+  {
+   "symbol": "NDP",
+   "term": "exudative vitreoretinopathy 2 (X-linked)",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "NDP",
+   "term": "Norrie disease (pseudoglioma)",
+   "count_on_its_own": 17
+  },
+  {
+   "symbol": "NHS",
+   "term": "Nance-Horan syndrome (congenital cataracts and dental anomalies)",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "NSF",
+   "term": "N-ethylmaleimide-sensitive factor-like protein",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "NSF",
+   "term": "N-ethylmaleimide-sensitive factor",
+   "count_on_its_own": 1797
+  },
+  {
+   "symbol": "NSF",
+   "term": "N-ethylmaleimide sensitive factor",
+   "count_on_its_own": 1797
+  },
+  {
+   "symbol": "OTC",
+   "term": "ornithine transcarbamylase deficiency",
+   "count_on_its_own": 772
+  },
+  {
+   "symbol": "OTC",
+   "term": "ornithine carbamoyltransferase",
+   "count_on_its_own": 595
+  },
+  {
+   "symbol": "POLE",
+   "term": "DNA polymerase epsilon catalytic subunit A",
+   "count_on_its_own": 16
+  },
+  {
+   "symbol": "POLE",
+   "term": "polymerase (DNA directed), epsilon",
+   "count_on_its_own": 1
+  },
+  {
+   "symbol": "POLE",
+   "term": "polymerase (DNA) epsilon, catalytic subunit",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "POR",
+   "term": "NADPH--hemoprotein reductase",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "POR",
+   "term": "P450 (cytochrome) oxidoreductase",
+   "count_on_its_own": 10
+  },
+  {
+   "symbol": "REL",
+   "term": "v-rel avian reticuloendotheliosis viral oncogene homolog",
+   "count_on_its_own": 31
+  },
+  {
+   "symbol": "RET",
+   "term": "cadherin-related family member 16",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "RET",
+   "term": "RET receptor tyrosine kinase",
+   "count_on_its_own": 230
+  },
+  {
+   "symbol": "RET",
+   "term": "rearranged during transfection",
+   "count_on_its_own": 841
+  },
+  {
+   "symbol": "RET",
+   "term": "multiple endocrine neoplasia and medullary thyroid carcinoma 1",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "RET",
+   "term": "Hirschsprung disease 1",
+   "count_on_its_own": 5
+  },
+  {
+   "symbol": "SET",
+   "term": "protein phosphatase type 2A inhibitor",
+   "count_on_its_own": 3
+  },
+  {
+   "symbol": "SET",
+   "term": "Template-Activating Factor-I",
+   "count_on_its_own": 26
+  },
+  {
+   "symbol": "SET",
+   "term": "chromatin remodelling factor",
+   "count_on_its_own": 78
+  },
+  {
+   "symbol": "SET",
+   "term": "HLA-DR-associated protein II",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "SET",
+   "term": "inhibitor of granzyme A-activated DNase",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "SET",
+   "term": "SET translocation (myeloid leukemia-associated)",
+   "count_on_its_own": 1
+  },
+  {
+   "symbol": "SHH",
+   "term": "SHH signaling molecule",
+   "count_on_its_own": 7
+  },
+  {
+   "symbol": "SHH",
+   "term": "sonic hedgehog (Drosophila) homolog",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "SI",
+   "term": "Oligosaccharide alpha-1,6-glucosidase",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "SI",
+   "term": "Oligo-1,6-glucosidase",
+   "count_on_its_own": 63
+  },
+  {
+   "symbol": "SI",
+   "term": "alpha-glucosidase",
+   "count_on_its_own": 4540
+  },
+  {
+   "symbol": "SI",
+   "term": "Alpha-methylglucosidase",
+   "count_on_its_own": 2
+  },
+  {
+   "symbol": "SI",
+   "term": "sucrase-isomaltase (alpha-glucosidase)",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "SKI",
+   "term": "Sloan-Kettering Institute proto-oncogene",
+   "count_on_its_own": 6
+  },
+  {
+   "symbol": "SKI",
+   "term": "v-ski avian sarcoma viral oncogene homolog",
+   "count_on_its_own": 2
+  },
+  {
+   "symbol": "SMS",
+   "term": "Snyder-Robinson X-linked mental retardation syndrome",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "SON",
+   "term": "NRE-binding protein",
+   "count_on_its_own": 11
+  },
+  {
+   "symbol": "SON",
+   "term": "negative regulatory element-binding protein",
+   "count_on_its_own": 3
+  },
+  {
+   "symbol": "SON",
+   "term": "Bax antagonist selected in Saccharomyces 1",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "SON",
+   "term": "SON DNA binding protein",
+   "count_on_its_own": 5
+  },
+  {
+   "symbol": "STAR",
+   "term": "StAR related lipid transfer (START) domain containing 1",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "STAR",
+   "term": "steroidogenic acute regulator",
+   "count_on_its_own": 26
+  },
+  {
+   "symbol": "STS",
+   "term": "arylsulfatase C",
+   "count_on_its_own": 65
+  },
+  {
+   "symbol": "STS",
+   "term": "steryl-sulfatase",
+   "count_on_its_own": 12
+  },
+  {
+   "symbol": "STS",
+   "term": "steroid sulfatase (microsomal), arylsulfatase C, isozyme S",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "STS",
+   "term": "steroid sulfatase (microsomal), isozyme S",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "TH",
+   "term": "tyrosine 3-monooxygenase",
+   "count_on_its_own": 294
+  },
+  {
+   "symbol": "TRIO",
+   "term": "triple functional domain (PTPRF interacting)",
+   "count_on_its_own": 1
+  },
+  {
+   "symbol": "WAS",
+   "term": "eczema-thrombocytopenia",
+   "count_on_its_own": 31
+  },
+  {
+   "symbol": "WAS",
+   "term": "thrombocytopenia 1 (X-linked)",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "WAS",
+   "term": "Wiskott-Aldrich syndrome (eczema-thrombocytopenia)",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "WAS",
+   "term": "Wiskott-Aldrich syndrome",
+   "count_on_its_own": 2490
+  },
+  {
+   "symbol": "XK",
+   "term": "Kx antigen",
+   "count_on_its_own": 30
+  },
+  {
+   "symbol": "XK",
+   "term": "McLeod syndrome",
+   "count_on_its_own": 202
+  },
+  {
+   "symbol": "XK",
+   "term": "Kell blood group precursor (McLeod phenotype)",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "XK",
+   "term": "XK, Kell blood group complex subunit (McLeod syndrome)",
+   "count_on_its_own": 0
+  },
+  {
+   "symbol": "XK",
+   "term": "neuroacanthocytosis",
+   "count_on_its_own": 218
+  },
+  {
+   "symbol": "XK",
+   "term": "neurocanthocytosis",
+   "count_on_its_own": 1
+  },
+  {
+   "symbol": "XK",
+   "term": "X-linked Kx blood group",
+   "count_on_its_own": 4
+  }
+ ]
+}
