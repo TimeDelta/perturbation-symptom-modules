@@ -106,8 +106,8 @@
   "9.14": {
    "class": "record",
    "reason": "held on the owner's ruling of 24 December 2026 (\"Keep holding it\"); the recount it owed was taken on release v0.5 that day (2,988 encodes-only proteins, 8,385 catalyzed_by edges, 3,849 reactions, 1,523 of them keeping no other catalyst) and BRENDA is not behind the fall from 3,447; nothing owed",
-   "row_sha256": "4dff81efcd63f2226881bea9a718f0e1d9e76b53d79a626e6a81314879bffcc4",
-   "checked": "2026-12-24"
+   "row_sha256": "034e6d77a8b78cb2092eab350335301e499d9de2157a523ee439e2f0d958a05d",
+   "checked": "2026-12-25"
   },
   "9.15": {
    "class": "record",
@@ -122,9 +122,9 @@
    "checked": "2026-12-05"
   },
   "9.20": {
-   "class": "session",
-   "reason": "closed on the owner's side 25 December 2026; a session owes the provenance read of which edges are overexpression-derived, 9.99's unread citations and the tier's consumer",
-   "row_sha256": "5e793bef7eb6371d1c287d0dc7713b386ba87e1699fe5d5c5458e1c76514626f",
+   "class": "record",
+   "reason": "closed on the owner's side 25 December 2026; nothing owed on this row: the limit rides on 9.99's transducer_supplied tier, whose writing, registration and consumer are counted under 9.99",
+   "row_sha256": "8f841e627c63b62d86a8e60008ddc56652faa7edff4ae7567561b3d7f7adb1d4",
    "checked": "2026-12-25"
   },
   "9.21": {
@@ -268,8 +268,8 @@
   "9.51": {
    "class": "session",
    "reason": "the owner ruled on 24 December 2026 that both audits are owed on v5 (\"It's owed on v5\"), answering the question of 5 December; the physiology page is stamped 17 October 2026 on the v4 tables, and the run needs the raw inputs under data/raw, so it belongs to a machine that holds them",
-   "row_sha256": "a2ca7fd5fb466a975128ad8249f2af4bda06cf308c8c2a4a4c8a46a5e8723df9",
-   "checked": "2026-12-24"
+   "row_sha256": "31e64ab6b9789570a3be70361fed7d76cbccd8d70ebb66a9f376e6a8efa24ad5",
+   "checked": "2026-12-25"
   },
   "9.52": {
    "class": "owner",
@@ -417,8 +417,8 @@
   },
   "9.81": {
    "class": "session",
-   "reason": "count 3 defined 25 December 2026; it waits on growth built on v5, and a tolerance for the same total is owed with it",
-   "row_sha256": "b4bace3bd039aec6838163d455ef5461b26a3c4917caf00a2e45bc4d9169dc1e",
+   "reason": "count 3 defined on the modules grown from the current encoder (25 December 2026); owed: growth on v5, the four counts, the cycle count, and the amendment for the saturation wanted in the January test",
+   "row_sha256": "bb9313aed5b2f62a44863ecbc97b5a07b634246ad9bc26f1ac0f7b41a0d37e28",
    "checked": "2026-12-25"
   },
   "9.83": {
@@ -502,8 +502,8 @@
   "9.99": {
    "class": "owner",
    "reason": "the 27 November 2026 pass and the follow-up over all 49 all-fail units are both done and no row was removed (docs/records/2026-12/decision_9_99_followup_and_rulings_2026-12-24.md); waits on the owner: whether the family-level ruling carries the 6 rows whose own gene was tested and failed, a group of 28 that a full-text check of 24 December cut to about 7 and split into four other classes (section 7); and the tier's remaining consumer, the co-transfection case having been ruled on 25 December and its scope having been ruled on 24 December as every row of the table, the native question itself having been ruled on 24 December; the removal candidates stand at 30 rather than 8 (section 8), and the tier's design, being which consumer reads it and whether it covers the sourced rows or the whole table",
-   "row_sha256": "6aaa732d9911a58b82497f2e042b5fedfd855c2682f017aceaddc0ce3a4b5e66",
-   "checked": "2026-12-24"
+   "row_sha256": "a60df088b33d1926af6e24003e6b1125d1dc096687bfcf6246be426f29255899",
+   "checked": "2026-12-25"
   },
   "9.100": {
    "class": "owner",
@@ -550,7 +550,7 @@
   "9.110": {
    "class": "session",
    "reason": "ruled 25 December 2026; a session owes the amendment of robustness_models and the build of the reading",
-   "row_sha256": "25f7fb3bacaa1ce29839a8a9808dd1952556b3f965c27cdea8211c00bdf7d7ff",
+   "row_sha256": "f1e04df4efb053424f0ae4ad2c77740c62c97c89b0268738c48e93cc9ac0dc2e",
    "checked": "2026-12-25"
   },
   "9.111": {
@@ -585,8 +585,8 @@
   },
   "9.118": {
    "class": "session",
-   "reason": "the direction ruled 24 December 2026 with the build deferred past 21 January 2027; a session owes the two graph measurements and then the build",
-   "row_sha256": "4f44f70f97dd0a36ca9b679d148f66dc2a507b5010d10400e8697d6cafa46927",
+   "reason": "coordinate and direction ruled 24 December 2026, build left until after the exam; a session first owes the two graph measurements; the records' other questions go to the owner with the build",
+   "row_sha256": "3df7090a457c6e7d3d8eb0f63826e801a524cad4c60fc3823bab21603e24b36e",
    "checked": "2026-12-25"
   },
   "9.119": {
@@ -699,8 +699,8 @@
   },
   "9.139": {
    "class": "session",
-   "reason": "ruled 25 December 2026; a session owes the removal of the dead parameter and config entry, and a sourced prior for the reading",
-   "row_sha256": "0d98636022147a5628b0d7824a54c8641cc98ef4c8bb23d110801433f95371e4",
+   "reason": "ruled 25 December 2026: the outside prior is a reading on the scored fold; a session owes its sourced prior and its amendment before the folds are drawn; the removal rests on the thread's reading",
+   "row_sha256": "084fede43a0032ee628beb4cad9e78961d76fa08b2a1db5c293148c297b7a80a",
    "checked": "2026-12-25"
   },
   "9.150": {
@@ -748,13 +748,13 @@
   "9.157": {
    "class": "session",
    "reason": "the root-finder landed on main with the owner's 7 December 2026 ruling on the settle tolerance: no damping, rtol and atol 1e-12, and item 7's amendment registered as item 42; owed: item 37f's saturation commit and re-measuring M on v5",
-   "row_sha256": "812f83c30672e1694991b2ae881e0b3a67885870e97ce77579167e412b3f09e1",
-   "checked": "2026-12-09"
+   "row_sha256": "69a2f728d8602ff496874fb44658c0d220519f2a3869578380eb253b9922bcd6",
+   "checked": "2026-12-25"
   },
   "9.158": {
-   "class": "session",
-   "reason": "(20) to (23) ruled 25 December 2026, closing every part that was the owner's; the planted checks of (16) and (18) are rerun under 9.159",
-   "row_sha256": "6930cd25abeceea9f70956314436e503bd6399fb35d3d07bddc5cc3a5c4b8a0c",
+   "class": "owner",
+   "reason": "m of (1), which now sets (21)'s X, is the owner's to set, and (21)'s margin was proposed by the thread and not ruled; then the amendment before the folds are drawn, with (16) reconciled with 9.160",
+   "row_sha256": "b001a98da61be2f4c71819bcd39e72a2754e42f9d899959ef73d43854efff458",
    "checked": "2026-12-25"
   },
   "9.159": {
@@ -765,20 +765,20 @@
   },
   "9.160": {
    "class": "session",
-   "reason": "closed on the owner's side 25 December 2026; a session owes (18)'s crowding measurement, (20)'s sources half, the Fisher information for a strength and 9.158 (16)'s reconciliation",
-   "row_sha256": "8e71def89dfe648daa71ae76421ad1a856d8bc311fb84d48bdd93effbfe32477",
+   "reason": "ruled 25 December 2026; a session owes the head's amendment, the Fisher information derived, the sources pass, (18)'s measurement and 9.158 and 9.159 reconciled, with three questions for the owner",
+   "row_sha256": "22218102143c34395b63b3b367ea01c09dc29ee5722e9d3075b6e085791af22c",
    "checked": "2026-12-25"
   },
   "9.161": {
    "class": "session",
-   "reason": "closed on the owner's side 25 December 2026; a session owes the reference design step before the fold draw, the World 2 arms, the composed reading's arm and the subsample fraction",
-   "row_sha256": "209d8512fdb80ee890fe1d3185767bea56f13f42e8ba6fbaf9e95c4227c2d2ef",
+   "reason": "(i) and eight of the nine questions ruled 25 December 2026; Q8 was not put to the owner; a session owes the reference design step before the fold draw first, then the arms and the check's changes",
+   "row_sha256": "f613e90efd8e3aed00b125c27071a5c6c372460f4ba56a8f998073ab61a1ab3b",
    "checked": "2026-12-25"
   },
   "9.162": {
    "class": "owner",
-   "reason": "the exam's wording ruled 16 December 2026 (the combined wording), test 2's reading of a guideline's silence ruled 17 December 2026 (only what a guideline states), its rule for contrasts two guidelines draw in opposite directions ruled 24 December 2026 (left out of the score, the reading that keeps them reported beside it) and its sourced guideline table ruled off main and cited on 25 December 2026; all six questions of the 8 December reading of test 1 ruled 22 December 2026, and none of them nor the disagreement rule is built; still the owner's: whether a faculty member is asked now to be lead recipient for STAR*D and CATIE (9.182), whether test 2's guideline table is rebuilt at all before the exam, which needs the 17 guidelines read again, and the treatment-data records' questions (section 11 of docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md), other than question 3, question 4 and question 9, which are ruled",
-   "row_sha256": "464bf7ef313aeb7e3b3ce9485d2a7f7b942f6b65206b522a245805c982265e7c",
+   "reason": "the exam's wording ruled 16 December 2026 (the combined wording), test 2's reading of a guideline's silence ruled 17 December 2026 (only what a guideline states), its rule for contrasts two guidelines draw in opposite directions ruled 24 December 2026 (left out of the score, the reading that keeps them reported beside it) and its sourced guideline table ruled off main and cited on 25 December 2026; all six questions of the 8 December reading of test 1 ruled 22 December 2026, and none of them nor the disagreement rule is built; the faculty lead for STAR*D and CATIE is asked after the exam (ruled 24 December 2026, rows 9.131 and 9.182); still the owner's: whether test 2's guideline table is rebuilt at all before the exam, which needs the 17 guidelines read again, and the treatment-data records' questions (section 11 of docs/records/2026-12/treatment_data_precedent_and_sufficiency_2026-12-07.md), other than question 3, question 4 and question 9, which are ruled, and questions 12 and 13, which the owner answered on 24 December 2026 (the add-on rows are left out of test 3; a general line on peer review outside MEDLINE, its wording the thread's and still to be confirmed) and which no row holds yet (docs/records/2026-12/owner_rulings_checked_against_transcript_2026-12-25.md, section 14)",
+   "row_sha256": "35b5218dfa1c85856657d08b5c986650db3610db5d2e28455aa8f8ee5098e32e",
    "checked": "2026-12-25"
   },
   "9.164": {
@@ -796,14 +796,14 @@
   "9.166": {
    "class": "owner",
    "reason": "the wording was ruled on 24 December 2026 (\"The fuller passage\"), so the row carries the record's section 6 draft; what remains is the record's question 2, what is done for gene nodes GTEx holds under an older symbol, whose options are the owner's and one of which would change the build",
-   "row_sha256": "20f361527ac898e82d1aa9e1347b6cc157389e03b4f6adef480f626edf53bac1",
-   "checked": "2026-12-24"
+   "row_sha256": "b8818b2e44bf96f3360df5e3813cd4ef42de385de727ad8c573f16906e4cf81e",
+   "checked": "2026-12-25"
   },
   "9.167": {
    "class": "owner",
    "reason": "ruled 9 December 2026, not built; the owner's: BRENDA's release 2026.1 for the Km extraction (the owner's copy, or the owner accepting BRENDA's licence again, 9.88), what a node's headroom does and so whether 37f (4) stays, the class for a median Km, whether an edge with no sourced S0 takes a group value or stays linear, which nodes (2)'s integrator nodes are and whether the acceptance covers the loop gain reaching one, and whether the plan and (2) need an amendment of 37f; owed by a session: the Km extraction once the release is here, its mapping to edges, resting concentrations per node, and whether a class median predicts Km and which edges are single binding steps (Fable passes)",
-   "row_sha256": "e45a1fb3399b57b59f907bb35dd8245fd2a76ae42d635465983ce40f2a52c9d0",
-   "checked": "2026-12-09"
+   "row_sha256": "5573228e0013c19e626241fd65d27510c924b14280ad563c38b57ca95db9ca3b",
+   "checked": "2026-12-25"
   },
   "9.168": {
    "class": "owner",
@@ -813,14 +813,14 @@
   },
   "9.169": {
    "class": "session",
-   "reason": "ruled 25 December 2026; a session owes the recompute of the value and the flag in the rewiring control",
-   "row_sha256": "19f48f6800dbf705697332b13eae84cf5443997e26296b6ee7511fef11c1a621",
+   "reason": "ruled 25 December 2026: the rewiring control is to recompute a reaction's value and flag; not built; a session owes the build and its amendment before the first scored rewired fit (9.181's floor arm)",
+   "row_sha256": "654ce0b8e76f7e9c78469f55ce61ebc6c5e1b6a10847c593990cb908f85835ad",
    "checked": "2026-12-25"
   },
   "9.170": {
    "class": "session",
-   "reason": "closed on the owner's side 25 December 2026; X waits on the scaled supports measured on the v5 graph",
-   "row_sha256": "b026dbbdf4b9514539ea86faaf5d288e6c59612b782b0a073ac87f73d78942cf",
+   "reason": "ruled 9 and 25 December 2026, not built, not registered; owed by a session: the scaled supports measured on the v5 graph (X waits on them), the amendment, the build; a failure returns to the owner",
+   "row_sha256": "ebe4d101bdcd24f36cf92259324ab4b485227650ceee3a11e783e537074234d3",
    "checked": "2026-12-25"
   },
   "9.171": {
@@ -879,8 +879,8 @@
   },
   "9.181": {
    "class": "session",
-   "reason": "ruled in full 24 December 2026; a session owes the amendment, before the folds are drawn",
-   "row_sha256": "d4765e13f211997b268cea183091540d736f6531fd27195789dfec9fca6eeaed",
+   "reason": "ruled 24 December 2026; a session owes the amendment before the folds are drawn, putting to the owner what the frozen arm trains and what the second ablation freezes; the build waits on 9.158's head",
+   "row_sha256": "9d7c7dacc2ace704d9e6a76f7dbb995d0e1990d017b17e73fecffc2cd3c0ae0c",
    "checked": "2026-12-25"
   },
   "9.182": {
@@ -903,8 +903,8 @@
   },
   "9.185": {
    "class": "session",
-   "reason": "closed on the owner's side 24 December 2026; a session owes the correction of item 45 paragraph (3), whose 98, 147 and five are 99, 146 and four",
-   "row_sha256": "a0fb3fa0d87c1deed32d223a0131b295aac21124e0c5adc4d76ebf730539cbf1",
+   "reason": "ruled 24 December 2026; counts corrected 25 December; a session owes the addition to item 45 (fine level, per-row reading), putting the stratum rule and four unplaced constructs to the owner; unbuilt",
+   "row_sha256": "d49d993190dec01a169800c07342f6357ee8edcea890d2a369b5636c54c6d45f",
    "checked": "2026-12-25"
   },
   "9.186": {

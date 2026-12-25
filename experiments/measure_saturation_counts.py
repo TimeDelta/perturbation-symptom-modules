@@ -29,11 +29,14 @@ What is counted:
    limit does not show. Which margin a record should be read at is a question for the owner. The encoder is the registered propagation that
    experiments/measure_forward_cone_divisor.py builds (build_encoder: forward_cone, cofactor relations, reversible
    reactions, drug entry nodes, edge weights; no cell-class weights, edge gates or descriptors), one channel.
-3. **Not counted: the labelled contrasts.** Neither 9.81 nor the rulings draft says which pair or set of labelled
-   perturbations counts as a contrast (the same seeds at another signed magnitude, a gain against a loss of function, a
-   combination against its parts), nor which label pattern within one is informative under the registered
-   positive_unlabelled likelihood, where an outcome of 0 is unlabelled. So this script stops at it, and the definition is
-   a question for the owner.
+3. **Not counted: the labelled contrasts.** When this script was written (20 November 2026) neither 9.81 nor the
+   rulings draft said which pair or set of labelled perturbations counts as a contrast (the same seeds at another
+   signed magnitude, a gain against a loss of function, a combination against its parts), nor which label pattern
+   within one is informative under the registered positive_unlabelled likelihood, where an outcome of 0 is unlabelled,
+   and the definition was a question for the owner. On 25 December 2026 the owner ruled that count 3 is defined on
+   the modules, grown from the current encoder (decision 9.81). The wording of the pairs on the modules and the
+   informative label pattern are not ruled, and growth of the modules is not built (decision 9.161:
+   "No growth code exists"), so this script still stops at it.
 4. **Cones.** Forward cones reaching a proton node: one cone per seed under forward_cone (encoder.cone_columns), and
    whether it reaches any node named H+ (compartment_ph.PROTON_DISPLAY_NAME), a governing proton node of
    compartment_ph_inputs, and VM_c, with the cone sizes.
@@ -555,7 +558,8 @@ def main(argv: list[str] | None = None) -> None:
                                "headroom": {"kind": ceiling_kind, "nodes": 0 if headroom is None else len(headroom), "sourced": ceiling_kind == "table",
                                             "value": None if ceiling_kind != "uniform" else float(ceiling_value)},
                                "operators": {name: finished_tally(tally, node_ids) for name, tally in tallies.items()}}
-    record["count3_labelled_contrasts"] = "not taken: neither decision 9.81 nor the item 37 rulings draft defines the contrast (module docstring, count 3)"
+    record["count3_labelled_contrasts"] = ("not taken: decision 9.81 defines count 3 on the modules grown from the current encoder (ruled 25 December 2026), "
+                                           "and growth of the modules is not built (module docstring, count 3)")
     record["count4_cones"] = cone_summary(np.concatenate(cone_sizes), {name: np.concatenate(parts) for name, parts in cone_reaches.items()},
                                           cone_types, node_sets, len(node_ids))
 

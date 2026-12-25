@@ -10,7 +10,8 @@ synthetic world in which the modules are known. Nothing here is measured on the 
 The growth rule as implemented (grow_module, grow_modules):
   - A node's profile is its response over the n profile columns. In World 2 the columns are the training
     perturbations (9.158 (4)) and the response is the propagated response h, absolute values not taken, before any
-    scaling (the representation the session recommended under 9.158's open item, which (3)'s threshold also reads).
+    scaling (the representation the session recommended while it was 9.158's open item; the owner ruled it on 25
+    December 2026, 9.158 (20); (3)'s threshold also reads it).
   - Similarity is the absolute cosine between a candidate's profile and the module's centroid (9.158 (8)). The
     centroid is the mean of the members' profiles after each member is flipped to agree in sign with it: a member's
     sign is that of the inner product of its profile with the centroid, 0 counting as +1, and the centroid is formed
@@ -32,9 +33,11 @@ Arms for what 9.158 left open when the check was built (9.161 (d)). Since 4 Dece
 ruled, so on them this script and its page are history: 9.161 (g) adopts the correction for correlated columns in an
 adaptive form, removing principal components one at a time while the ratio it defines is above 1.25 and keeping the
 floor at n, which no arm below implements (`effective_n` replaces n, and `shared_factor` removes a fixed number of
-components); and 9.161 (h) drops 9.158's pruning, the `description_length` arm.
-  seeds: `local_peaks`, the candidates whose profile norm exceeds every candidate neighbour's (9.158's proposal), or
-    `every_node`, every candidate a seed; duplicates are removed in both.
+components); and 9.161 (h) drops 9.158's pruning, the `description_length` arm. On 25 December 2026 the owner ruled
+the seeds as well, at similarity maxima (9.158 (22)), which neither `seeds` arm below implements.
+  seeds: `local_peaks`, the candidates whose profile norm exceeds every candidate neighbour's (9.158's proposal of 30
+    November 2026, which the ruling of 25 December 2026 replaced), or `every_node`, every candidate a seed;
+    duplicates are removed in both.
   floor: `n`, the floor with n the number of profile columns as ruled in (10), or `effective_n`, with n replaced by
     the participation ratio (sum lambda)^2 / sum lambda^2 of the eigenvalues lambda of the columns' correlation matrix,
     the correlation taken across the candidate nodes; it equals n for uncorrelated columns and the number of
@@ -192,8 +195,10 @@ FLOOR_ARMS = ("n", "effective_n")
 #     squared minimum >= the floor (more restrictive than the centroid; see grow_module_min_to_members).
 ADMISSION_ARMS = ("centroid", "shared_factor", "min_to_members")
 PRUNING_ARMS = ("none", "description_length")
-# The follow-up of 9.161 (g), the ratio rule (RatioRule, ratio_rule_decision). Each open choice is a parameter; the
-# values the page runs are those row 9.161 or the 4 December 2026 Fable reading proposes, and none is picked here:
+# The follow-up of 9.161 (g), the ratio rule (RatioRule, ratio_rule_decision). Each choice open on 5 December 2026 is
+# a parameter; the values the page runs are those row 9.161 or the 4 December 2026 Fable reading proposes, and none
+# is picked here. Ruled on 25 December 2026 (9.161): the `no_decrease` test is dropped and 1.25 is kept;
+# `no_decrease` stays below as an arm the page of 5 December 2026 ran, until the check is changed:
 #   NEAR_COPY_TESTS: how the rule tells that removal does not bring R to the threshold (see ratio_rule_decision).
 #   RATIO_FALLBACKS: n_over_ratio is the follow-up's second half; remove_to_limit is 9.161 (g) as adopted, the reference.
 NEAR_COPY_TESTS = ("limit", "no_decrease")
@@ -374,8 +379,8 @@ def grow_module(seed: int, gram: np.ndarray, norms: np.ndarray, neighbours: list
 
 
 def local_peak_seeds(profiles: np.ndarray, neighbours: list[np.ndarray], candidates: np.ndarray) -> np.ndarray:
-    """The candidates whose profile norm exceeds every candidate neighbour's, strictly (9.158's proposal); a candidate
-    with no candidate neighbour is a seed."""
+    """The candidates whose profile norm exceeds every candidate neighbour's, strictly (9.158's proposal of 30 November
+    2026, which the ruling of 25 December 2026 replaced); a candidate with no candidate neighbour is a seed."""
     norms = np.linalg.norm(profiles, axis=1)
     seeds = []
     for node in np.flatnonzero(candidates):

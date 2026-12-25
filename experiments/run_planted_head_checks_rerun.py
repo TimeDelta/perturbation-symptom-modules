@@ -67,7 +67,7 @@ Check A, the links (9.158 (16), 9.159 (2), (8) to (10), (16), (17); 9.160 (1) to
   (the L0 expectation of HardConcreteNodeGate), and on the test-time open links in the deterministic objective:
     (a) `original`: (1/2) ln P per open link, P the training perturbations (the proposal beside 9.158 (11)).
     (b) the price as ruled (9.160 (1), (2), (7)): a choice cost plus a number cost.
-        Choice cost (9.160 (2)), by analogy with 9.158 (10)'s naming cost; its form is not ruled, so three readings:
+        Choice cost (9.160 (2)), by analogy with 9.158 (10)'s naming cost; three readings, the first ruled by (19):
         `log_candidates`, ln(K S) per open link (a link named among all candidate links, as a member among N nodes);
         `log_symptoms`, ln S per open link (a module names each of its links among the S symptoms); `subset_code`,
         ln(M + 1) + ln C(M, k) for k open links of M = K S candidates (Grunwald and Roos 2019, Example 4).
@@ -76,8 +76,9 @@ Check A, the links (9.158 (16), 9.159 (2), (8) to (10), (16), (17); 9.160 (1) to
         their test-time values, the module values, scales, biases and leak at their current values), on a 64-point
         midpoint grid with the prior's exact mass per cell, recomputed once per epoch and held fixed within it with no
         gradient through it; for a closed link it is the price it would pay if opened. The prior on a link's strength
-        is open, so two arms: `uniform`, Beta(1, 1), and `arcsine`, Beta(1/2, 1/2). Whether R is smoothed across
-        epochs is open: unsmoothed, and one arm with an exponential moving average.
+        was open until 25 December 2026, so two arms: `uniform`, Beta(1, 1), and `arcsine`, Beta(1/2, 1/2); the owner
+        then ruled Jeffreys' prior, with a bound (9.160). Whether R is smoothed across epochs was open until then too:
+        unsmoothed, and one arm with an exponential moving average; the owner ruled that it is not smoothed (9.160).
         P (9.160 (4)): counted over the training perturbations that reach the link's module (as read that epoch), from
         the symptom's yes and no labels there, in both forms, `min` = min(n_yes, n_no) and `harmonic` =
         n_yes n_no / n (P below 1 is taken as 1).
@@ -218,8 +219,8 @@ MOSTLY_OPEN_LOG_ALPHA = 2.0
 STARTS = ("half_open", "built_expected_link", "mostly_open")  # 9.159 (8); half_open is the ruled start
 SCHEDULES = ("none", "ramp", "delay_then_ramp")  # 9.159 (9); each ends at the full cost
 LINK_FORMS = ("gate", "gate_times_strength")  # 9.158 (16) and 9.159 (17)
-CHOICE_READINGS = ("log_candidates", "log_symptoms", "subset_code")  # 9.160 (2), the form not ruled
-STRENGTH_PRIORS = {"uniform": (1.0, 1.0), "arcsine": (0.5, 0.5)}  # 9.160 (7), the prior open: Beta(a, b)
+CHOICE_READINGS = ("log_candidates", "log_symptoms", "subset_code")  # 9.160 (2); (19) ruled log_candidates on 4 December 2026
+STRENGTH_PRIORS = {"uniform": (1.0, 1.0), "arcsine": (0.5, 0.5)}  # 9.160 (7) arms, Beta(a, b); Jeffreys with a bound ruled 25 December 2026
 P_FORMS = ("min", "harmonic")  # 9.160 (4)
 P_READINGS = ("P_cancels", "P_kept")  # whether (1/2) ln P stays beside an exact R; not settled here
 GRID_POINTS = 64
@@ -819,10 +820,10 @@ def module_number_costs(module_value: Tensor, labels: Tensor, fit: dict, reach_c
             "per_module_P_cancels": by_module.sum(axis=1).round(3).tolist()}
 
 
-FLOOR_CUTOFFS = (0.05, 0.25)  # 9.160 (17): illustrative, the cut-off being open (the weak-links pass's figures)
+FLOOR_CUTOFFS = (0.05, 0.25)  # 9.160 (17): 0.05 ruled on 25 December 2026, 0.25 reported beside it (the weak-links pass's figures)
 FLOOR_ALTERNATIVES = ("oracle", "mimic")
 FLOOR_REFERENCES = ("fitted", "truth")
-FLOOR_FORMS = ("half_exp", "sqrt")  # 1/2 exp(-2 B), the record's; 1 - sqrt(1 - exp(-2 B)), tighter; which is used is open
+FLOOR_FORMS = ("half_exp", "sqrt")  # 1/2 exp(-2 B), the record's; 1 - sqrt(1 - exp(-2 B)), tighter, ruled 25 December 2026; both reported
 
 
 def symptom_probability_np(activation: np.ndarray, links: np.ndarray, leak_cost: float) -> np.ndarray:
@@ -843,7 +844,8 @@ def two_point_floor(distance: float | np.ndarray, form: str = "half_exp") -> flo
     1/2 exp(-2 B), as section 2.3 of docs/records/2026-12/weak_links_2026-12-02.md derives it (by Cauchy-Schwarz from
     1 - TV), written as the record has it; a Fable check of 2 December 2026 left it standing. "sqrt" is the tighter
     1 - sqrt(1 - exp(-2 B)) from the same B (Polyanskiy and Wu, eq. 14.19; Sason and Verdu 2016, Theorem 19), which
-    that check reported; which form the readout uses is open (9.160 (17))."""
+    that check reported; on 25 December 2026 the owner ruled the tighter form for the readout, with both counts
+    reported (9.160 (17))."""
     overlap = np.exp(-2.0 * np.asarray(distance, dtype=float))
     if form == "half_exp":
         value = 0.5 * overlap

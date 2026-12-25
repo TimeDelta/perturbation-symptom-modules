@@ -730,6 +730,9 @@ pilots of the first family stay as they are and are reported as checks that each
   9.169) and the loader reads as structural node features, are not recomputed by
   --recompute-reaction-expression-on-rewired-graph, so a rewired run keeps the real catalysts' value and flag on each
   reaction; whether the control recomputes them is open under decision 9.169.)
+  (Ruled 25 December 2026: the control is to recompute both, the value and the flag; the owner: "Recompute both"
+  (decision 9.169). Not built: until it is, a rewired run keeps the real catalysts' value and flag, as the note
+  above says.)
 -  Two tested models instead of four (one from 22 October 2026, item 34b): one head per encoder, chosen on the
   development set before any lockbox run by experiments/choose_heads.py, written before any run it reads existed. For
   each encoder, the noisy-OR and the sigmoid configuration run on the five grouped development folds with seed 0, and so
@@ -3816,10 +3819,14 @@ the guards are in decision 9.185 and dated there. The comparison is one-sided in
 descriptively and spends no alpha, test 3 being graded descriptive under the exam's combined wording of 16 December
 2026. The statistic is reported for every construct beside the stratum comparison, and the stratum comparison is
 reported again with the largest construct of each stratum dropped, because insomnia carries 65 of the direct
-stratum's 98 relief rows and depressed mood 83 of the adaptive stratum's 147
-(`docs/generated/clinical_trial_outcome_evidence.md`). Constructs with no relief row in that extraction are named in
-9.185 as untestable from that source. Moving a construct between strata after any real relief has been scored is
-reported as a departure.
+stratum's 99 relief rows and depressed mood 83 of the adaptive stratum's 146
+(`docs/generated/clinical_trial_outcome_evidence.md`). (Corrected 25 December 2026, as in amendment item 45: this
+limitation read "the direct stratum's 98 relief rows" and "the adaptive stratum's 147", and the one relief row of
+aggressive_behavior had been counted in the adaptive stratum, though its coarse construct,
+irritability_or_aggression, is in decision 9.185's direct list. The 65 and the 83 are unchanged; what is corrected
+is the count of each stratum.) Constructs with no relief row in that extraction are named in 9.185 as untestable
+from that source. Moving a construct between strata after any real relief has been scored is reported as a
+departure.
 
 **g. A descriptive reading by the research available on the pair: every cell is searched first** (the owner, 23
 November 2026, asked "Do you want the per-pair research stratum registered as a descriptive reading?": "2 yes"; on
@@ -4432,12 +4439,20 @@ so it spends no alpha.
 twelve constructs decision 9.185 assigns to the direct stratum, whose relief is the direct pharmacodynamic consequence
 of the same mechanism at matched latency, and not to match them for the twelve it assigns to the adaptive stratum, whose
 relief depends on adaptation or on the state the compound is given in. The assignment, its rule and the constructs are
-decision 9.185's; five of the direct twelve have no trial relief row and are untestable.
+decision 9.185's; four of the direct twelve have no trial relief row and are untestable. (Corrected 25 December 2026:
+this item read "five of the direct twelve", and decision 9.185's list of the five held psychomotor_agitation, which
+carries the one relief row of its fine construct akathisia, a row the same decision counted in the direct stratum. The
+four are catatonia, increased_appetite, abnormal_dreams and psychomotor_retardation. The prediction and the assignment
+are unchanged; what is corrected is the count.)
 
 (3) **How it is read.** Every construct's statistic is reported, and the reading is repeated with the largest construct
-of each stratum dropped: insomnia holds 65 of the direct stratum's 98 trial relief rows and depressed mood 83 of the
-adaptive stratum's 147. Moving a construct between strata after any real relief has been scored is reported as a
-departure.
+of each stratum dropped: insomnia holds 65 of the direct stratum's 99 trial relief rows and depressed mood 83 of the
+adaptive stratum's 146. (Corrected 25 December 2026: this item read "the direct stratum's 98 trial relief rows" and "the
+adaptive stratum's 147", and the one relief row of aggressive_behavior had been counted in the adaptive stratum, though
+its coarse construct, irritability_or_aggression, is in decision 9.185's direct list. The 65, the 83 and the two lists
+of constructs are unchanged; what is corrected is the count of each stratum, a count of published trial rows, made
+before any real relief was scored.) Moving a construct between strata after any real relief has been scored is reported
+as a departure.
 
 It changes no label, split, baseline, head, threshold or level: relief is still derived and still untrained, and nothing
 about the training set, the loss or the tested family moves. It is outcome-blind: no relief has been scored against
@@ -5108,7 +5123,7 @@ endpoint kind, fitted as one logistic per perturbation kind that is flexible in 
 quantiles, both squares and their product). H1's reading, the model minus the best registered baseline, is from this
 item over seven baselines and not six** (the owner, 16 December 2026: "Seventh baseline", chosen over registering the
 measure as a descriptive reading of its own; the form, 17 December 2026: "Flexible fit in volume"; the set-aside
-convention, 17 December 2026: "Drop set-aside positives"; registered on his word of 24 December 2026).
+convention, 17 December 2026: "Drop set-aside positives"; registered on their word of 24 December 2026).
 
 **a. Why.** Item 38(b) closed the baseline set at six: `popularity`, `degree_popularity`, the two per-type baselines
 of item 32a, random walk with restart and TransE. The objection this one answers is among none of them: that a model
@@ -5455,7 +5470,7 @@ read at their abstracts; their full texts are not open and are on the owner's ac
 **(3) The cost, stated rather than resolved.** The gate on the carrier's sequestration edge now rests on conclusions
 drawn under the well-stirred form while the registered clearance model is the dispersion form. That is a mixed method
 inside one node's exposure, the kind CLAUDE.md's uniform-method rule warns about, and it is the recorded price of this
-item rather than an oversight: the owner was shown it in those terms before he ruled. The dispersion number that sets
+item rather than an oversight: the owner was shown it in those terms before they ruled. The dispersion number that sets
 the oral row's size is itself unsettled, between the 0.17 the project adopted, 0.25 to 0.46 from rat measurements, 0.5
 in a modified model aimed at humans (Fagerholm 2009, *Xenobiotica* 39(1):57-71, which is not the excluded preprint of
 decision 9.100) and 3.03 fitted from a binding perturbation.

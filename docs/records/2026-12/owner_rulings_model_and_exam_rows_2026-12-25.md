@@ -823,3 +823,34 @@ live proposals and points here for these.
 > test's first run; the Fable reading found that the gap it closed is a step the synthetic world itself puts at
 > the reach boundary, and an offset keyed to (3)'s threshold would make a symptom's probability jump at a
 > numerically nil response, the less physiological form.
+
+## Added 25 December 2026: checked against the transcript
+
+This record was written from a handover sheet, not from the chat transcript itself. The transcript was then read
+first-hand, row by row, and what it shows is in
+`docs/records/2026-12/owner_rulings_checked_against_transcript_2026-12-25.md`. **Where the two differ, that record
+governs**, and the decision rows were corrected to it in the same commit that adds this addition.
+
+The owner's pronouns are they/them (`CLAUDE.md`, 16 October 2026). This record, which is append only, holds
+twenty-five masculine pronouns for the owner; they are read as they/them. The record itself is left as written.
+
+The corrections a reader of this record most needs, with the sections of the checked record that carry them:
+
+- **The exam answers are not 9.118's.** Lines 132 and 133 read "Leave it until after the exam" and "But still
+  register it" as answers about receptor adaptation. They answered a different card, about asking an adviser to be
+  the lead recipient, and are recorded on rows 9.131 and 9.182 and in amendment item 57 (commit `4e8eca39`). What
+  the owner ruled for 9.118 is "Direction now, build after" (section 3).
+- **The null's 95th percentile was not ruled.** Line 630 gives it as what "Agreement, calibrated by a null"
+  settled. The owner's answer named the calibration; the 95th percentile is the thread's proposal, made after the
+  answer and on no card (section 4).
+- **Row 9.158 is missing from the opening's list.** Nine of its items were answered in this sitting (section 4).
+- **Q8 was not put to the owner.** Line 344 says an answer "also answers Q8"; the transcript holds no card and no
+  message on it (sections 4 and 10).
+- **The five-item gate and the wording of count 3's pairs** are the thread's, written after the owner's answers
+  and never put to them (sections 11 and 12).
+- **The looser floor's form.** The counts this record gives for the third nosology state are of the tighter form;
+  the looser form's figures, re-measured from the weak-links outputs of 2 December 2026, are in section 13.
+- **The transducer count and HRH2.** The coupling table holds no GNA14 or GNA15 row for HRH2, and the gene
+  perturbation count is 114 of 2,544 identifiers, not 114 of 2,480 (section 8).
+- **The form of the 9.110 reading** named here comes from the thread's reply and not from the card the owner
+  answered (section 7).

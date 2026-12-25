@@ -6539,6 +6539,36 @@
       "recorded": "2026-12-25",
       "append_only": true,
       "what": "the grounds, the measurements and the provenance behind the owner's rulings of 24 and 25 December 2026 on rows 9.185, 9.181, 9.118, 9.139, 9.169, 9.110, 9.20, 9.170, 9.161, 9.81 and 9.160, which those rows point to so that the rulings themselves fit under the 19,000-character ceiling of the decision log; it also carries, unchanged, the passages moved out of rows 9.81 and 9.158 on 25 December 2026 to make that room (appendices A and B)"
+    },
+    "docs/records/2026-12/owner_rulings_checked_against_transcript_2026-12-25.md": {
+      "class": "record",
+      "recorded": "2026-12-25",
+      "append_only": true,
+      "what": "the owner's rulings of 24 and 25 December 2026 read from the chat transcript itself, row by row: what was asked, what the owner answered word for word, what the handover sheet and docs/records/2026-12/owner_rulings_model_and_exam_rows_2026-12-25.md get wrong, what the thread proposed that the owner did not rule, and what is owed before the folds are drawn"
+    },
+    "docs/records/2026-12/owner_questions_2026-12-25.md": {
+      "class": "record",
+      "recorded": "2026-12-25",
+      "append_only": true,
+      "what": "the questions the sitting of 24 and 25 December 2026 leaves for the owner, compiled from the sections of docs/records/2026-12/owner_rulings_checked_against_transcript_2026-12-25.md and ordered by what each one blocks"
+    },
+    "docs/records/2026-12/owner_questions_2026-12-25.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-25",
+      "append_only": true,
+      "what": "the working log of the compilation of the owner question sheet of 25 December 2026"
+    },
+    "docs/records/2026-12/even_statistic_sources_recheck_2026-12-25.md": {
+      "class": "record",
+      "recorded": "2026-12-25",
+      "append_only": true,
+      "what": "the sources read for decision 9.158's even statistic and its monotone direction, checked after the rulings of 25 December 2026: what each work supports, what it does not, and the nine entries added to docs/references.bib"
+    },
+    "docs/records/2026-12/even_statistic_sources_recheck_2026-12-25.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-25",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/even_statistic_sources_recheck_2026-12-25.md"
     }
   }
 }

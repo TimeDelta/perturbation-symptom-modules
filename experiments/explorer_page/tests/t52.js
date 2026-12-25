@@ -27,7 +27,7 @@ const load = require('./harness');
   check('a node with edges says nothing of the kind', !/no edge anywhere/.test(p.text('[data-draw="neighbour-rows"]')), busy.name + ': ' + p.text('[data-draw="neighbour-rows"]').slice(0, 60));
 
   // A compartment the build gives no name for: the card should say that rather than show a bare letter beside the
-  // nine named ones. Naming it is his to decide; saying it has no name is not.
+  // nine named ones. Naming it is the owner's to decide; saying it has no name is not.
   const inV = idx.nodes.find((n) => String(n.comp) === 'v');
   if (inV) {
     w.pgSelectNode(inV.id);

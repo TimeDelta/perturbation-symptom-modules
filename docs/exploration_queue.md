@@ -819,7 +819,7 @@ reduce the module supports symptom parameters bears on this though".
 tardive dyskinesia is the held mechanism, not the only one proposed, and the pass should say which accounts the
 literature holds before a design is chosen for one of them.
 
-**Status.** Fable design pass done on 5 December 2026: `docs/records/2026-12/chronic_exposure_design_2026-12-05.md`, a recommendation (plateau readings), not a ruling; the design is the owner's (decision 9.118). Until 5 December 2026 this line read "Queued for a Fable pass; not started."
+**Status.** Fable design pass done on 5 December 2026: `docs/records/2026-12/chronic_exposure_design_2026-12-05.md`, a recommendation (plateau readings), not a ruling; the owner ruled the direction on 24 December 2026 (decision 9.118): this record's plateau readings together with item 12's process, the state at a receptor node kept a fraction of rest (not the logarithmic coordinate of this record's derivation), and the build left until after the exam. Until 5 December 2026 this line read "Queued for a Fable pass; not started."
 
 ---
 
@@ -847,7 +847,7 @@ to that receptor does: a change of gain, as the shunt of item 10 is, rather than
 most nodes, so a design that needs it per node needs a prior or a default, and the pass should say which nodes have any
 measurement at all.
 
-**Status.** Fable design pass done on 5 December 2026, in three passes, the first two stopped at a fallback from Fable: `docs/records/2026-12/receptor_plasticity_design_2026-12-05.md`, a recommendation (an amount node acting as the product of number and occupancy), not a ruling; the design is the owner's (decision 9.118). Until 5 December 2026 this line read "Queued for a Fable pass; not started."
+**Status.** Fable design pass done on 5 December 2026, in three passes, the first two stopped at a fallback from Fable: `docs/records/2026-12/receptor_plasticity_design_2026-12-05.md`, a recommendation (an amount node acting as the product of number and occupancy), not a ruling; the owner ruled the direction on 24 December 2026 (decision 9.118): this record's process together with item 11's plateau readings, the state at a receptor node kept a fraction of rest, and the build left until after the exam. Until 5 December 2026 this line read "Queued for a Fable pass; not started."
 
 ---
 

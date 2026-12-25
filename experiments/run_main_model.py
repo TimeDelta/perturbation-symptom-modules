@@ -425,7 +425,8 @@ def recompute_reaction_expression(data, edges_before: np.ndarray, edges_after: n
     (ExperimentData.node_brain_expression and node_brain_expressed): since 12 December 2026 the base build and the
     manganese and neuronal variants give each reaction of their finished tables the largest GTEx brain value over the
     genes that catalyse it and brain_expressed when any of them carries it (decision 9.169), and a rewired run keeps
-    the real catalysts' value and flag. Whether this control recomputes them is open (decision 9.169).
+    the real catalysts' value and flag. The owner ruled on 25 December 2026 that this control is to recompute both
+    ("Recompute both", decision 9.169); that is not built, so until it is a rewired run keeps them as they are.
 
     The flag keeps its name although it now reaches the complexes too, because experiments/
     evaluate_on_rewired_graph.py rebuilds a finished run from its recorded arguments and a rename would break that.

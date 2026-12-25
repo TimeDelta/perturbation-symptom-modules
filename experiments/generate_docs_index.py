@@ -130,7 +130,7 @@ TOPICS = (
                                              "docs/item37n_projection_pass_*.md", "docs/item37n_quotation_verification_*.md", "docs/item37n_registration_addition_*.md", "docs/amendment_fine_symptom_list_draft*.md", "docs/amendment_id_loss_weight_draft*.md", "docs/study_volume_zero_counts.md", "docs/annotation_field_overlap_*.md", "docs/hgnc_synonym_terms_*.md", "docs/code_review_findings_*.md", "docs/carrier_demand_check_*.md", "docs/bootstrap_level_*.md", "docs/code_review_wave*.md", "docs/pineal_9_156_bib_entries_*.md", "docs/owed_rechecks_for_the_owner_*.md",
                                              "docs/exploration_queue.md", "docs/hypothesis_mining_amendment_*.md", "docs/research_gaps_*.md", "docs/code_review_reproductions_*.md",
                                              "docs/item37a_gate_recount_*.md", "docs/item37h_p10_p11_sourcing_*.md", "docs/item37i_family_spread_p12_*.md", "docs/item37m_p17_sourcing_*.md",
-                                             "docs/comparative_checks.md", "docs/open_decision_triage_*.md", "docs/four_decisions_ruled_*.md", "docs/decision_9133_gate_kept_*.md", "docs/owner_rulings_model_and_exam_rows_*.md", "docs/status_cell_sweep_*.md", "docs/land_wave7_sweep_*.md", "docs/development_sessions.md",
+                                             "docs/comparative_checks.md", "docs/open_decision_triage_*.md", "docs/four_decisions_ruled_*.md", "docs/decision_9133_gate_kept_*.md", "docs/owner_rulings_model_and_exam_rows_*.md", "docs/owner_rulings_checked_against_transcript_*.md", "docs/owner_questions_*.md", "docs/status_cell_sweep_*.md", "docs/land_wave7_sweep_*.md", "docs/development_sessions.md",
                                              "docs/reconstruction_errata.md", "docs/research_summary.md", "docs/exam_real_world_problems_*.md", "docs/bio_decision_recommendations_*.md", "docs/bio_decision_recommendations_batch*.md", "README.md", "CLAUDE.md")),
     ("Documentation and jobs", ("docs/documentation_process.md", "docs/job_harness.md", "docs/held_branches_ready_*.md", "docs/figures.md", "docs/data_layer_rebuild.md", "docs/build_exclusion*.md", "docs/v5_rebuild_research_*.md",
                                 "docs/v5_small_items_*.md", "docs/v5_small_fixes_*.md", "docs/v5_rebuild_wiring_*.md", "docs/v5_blockers_for_the_owner_*.md", "docs/technology_audit.md", "docs/living_document_reviews_*.md",
@@ -180,7 +180,7 @@ TOPICS = (
                                     "docs/fixed_point_against_pharmacological_steady_state.md", "docs/deflation_multistart_*.md",
                                     "docs/exposure_ramp_pilot_*.md", "docs/root_finder_*.md",
                                     "docs/settle_point_as_*.md", "docs/settle_integrators_*.md", "docs/settle_loops_*.md", "docs/settle_products_*.md", "docs/settle_fixed_*.md", "docs/non_sum_aggregators_*.md", "docs/grouped_learned_parameters_*.md", "docs/set_and_graph_readouts_literature_*.md",
-                                    "docs/measurement_error_*.md", "docs/method_comparison_half_widths_*.md", "docs/seqout_gse100472_*.md")),
+                                    "docs/even_statistic_sources_recheck_*.md", "docs/measurement_error_*.md", "docs/method_comparison_half_widths_*.md", "docs/seqout_gse100472_*.md")),
 )
 OTHER_TOPIC = "Other documents"
 CARD_FAMILY = re.compile(r"^docs/mechanism_cards/([^/]+)/[^/]+\.md$")
