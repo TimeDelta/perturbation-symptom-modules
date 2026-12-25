@@ -5296,6 +5296,125 @@ items 51 and 53.
 Decision 9.134's discipline for these counts is unchanged: they enter no training, no constraint, no loss, no prior
 and no label selection, and the negative-control reading alone reads them.
 
+## Amendment, 24 December 2026 (the patient-level test in STAR\*D and CATIE)
+
+Amendment, 24 December 2026, written before access to either trial's participant-level data: no request has been
+filed, the data is not in hand (row 9.182), and the owner has left the request until after the exam of 21 January 2027.
+Numbered 57 in the one sequence; 54 is held for decision 9.61's loss weight.
+
+**57. The test in patients of decision 9.162 is registered before access: in CATIE phase 1 and in STAR\*D level 2,
+separately, whether the model's ranking of the treatments a patient could have been randomised to, made from the
+patient's symptoms before randomisation, interacts with the treatment assigned, one prespecified interaction per trial
+read one-sided at 0.05, outside the Holm family of H1, H2 and P1** (the owner, 24 December 2026, on asking a faculty
+member to be lead recipient: "Leave it until after the exam", then "But still register it"; on who drafts it, "Draft it
+here"; and on the draft, "Send it to be registered"; decisions 9.131, 9.162 and 9.182). The draft's trial-design points
+came from a session's general knowledge. They were checked at source on Fable before this item was written
+(`docs/records/2026-12/patient_test_trial_design_check_2026-12-24.md`), and (9) lists what the check changed.
+
+**(1) The sample.** Each trial's first randomised step, and only comparisons its randomisation supports.
+
+- **CATIE: phase 1.** Not every treatment was open to every patient. "Patients with TD were excluded from
+  randomization to perphenazine", and ziprasidone "was added after 40% of the patients had been enrolled" (Caroff et al.
+  2011). So a patient's available arms are those of their randomisation cohort, tardive dyskinesia or not and before or
+  after ziprasidone was added, and every comparison is made within cohort. The cohort is read from the archive's
+  randomisation variable and not rebuilt from a rating, because 12 patients with tardive dyskinesia "were randomly
+  assigned inadvertently to perphenazine" (the same paper).
+- **STAR\*D: level 2.** Level 1 is citalopram for everyone, so level 2 is the first randomised step. Patients accepted
+  or refused treatment strategies (switch, augmentation, cognitive therapy), not single medications, and were
+  randomised only among what they accepted; "1% accepted all treatment strategies" (Wisniewski et al. 2007). Every
+  comparison is made within equipoise stratum and within strategy: patients were "randomly assigned within these groups,
+  but not across these groups", so "the comparison of augment with switch is not based on random assignment" (Gaynes et
+  al. 2011). The medication arms are the switch to sertraline, bupropion or venlafaxine and the augmentation of
+  citalopram with bupropion or buspirone. The cognitive therapy arms are left out, the model having no perturbation for
+  them.
+- **Levels are not pooled, and neither are CATIE's phases.** Each later step has its own randomisation among other
+  treatments, its patients are selected on the outcome of the step before, and the same patients recur in it, which the
+  owner's ruling of 13 November 2026 that responses to successive treatments are not independent (9.131 (b)) already
+  bears on.
+
+**(2) The model's input.** Item scores taken before randomisation, mapped to the fine constructs of item 51, and nothing
+measured after it. In CATIE that is the baseline PANSS. In STAR\*D it is the QIDS at entry to level 2, which is not a
+medication-free state: it is measured on citalopram, and symptoms there may be effects of citalopram (Gaynes et al.
+2011 say so of their own clusters).
+
+**(3) The prediction.** For each patient and each arm available to them under (1), one predicted relief score: the match
+between that arm's derived per-symptom relief profile (item 45, route (b) of decision 9.131, with the `joint` weighting
+and the `activation_fall` unit ruled on 22 December 2026) and the patient's construct profile of (2). The arms are then
+ranked within the patient. No patient outcome enters the profile or the ranking.
+
+**(4) The outcome.** Change in item scores from (2) to the first follow-up the two trials have in common, read on the
+same constructs, so that the reading is at test 3's level and not a total score. The two schedules share no exact time
+point. STAR\*D's clinic visits, where the QIDS was taken, were at weeks 2, 4, 6, 9 and 12 (Gaynes et al. 2011); CATIE's
+ratings were at baseline, month 1, month 3 and quarterly after that (Caroff et al. 2011). The first pair that
+corresponds is **week 4 in STAR\*D and month 1 in CATIE**, and that pair is registered (the owner, 24 December 2026,
+offered week 4 or week 2: "Push it with week 4"). Week 2 of STAR\*D is earlier and has no counterpart in CATIE, and it
+is half the 4 weeks row 9.131 records from guidelines as the time an antidepressant trial takes. The scale is the QIDS
+in STAR\*D, the Hamilton scale having been rated only at entry to and exit from a level (Rush et al. 2004), and the
+PANSS in CATIE. A construct neither scale rates is not read, and how many that leaves
+is counted by the crosswalk of (6), not assumed here.
+
+**(5) The statistic.** One interaction per trial, between the ranking of (3) and the randomised assignment, in the
+direction that patients assigned a treatment the model ranks higher for them improve more, one-sided at 0.05. The two
+trials are reported separately and never pooled. The test sits outside the Holm family of H1, H2 and P1 and spends none
+of its alpha. The expectation recorded with it is the exam's ruled wording of 16 December 2026: "a null is the likelier
+result, and a null will be reported as one".
+
+**(6) What is fixed before access, and what this item leaves to be fixed.** The scoring code, the crosswalk from PANSS
+and QIDS items to the fine constructs, and this analysis are committed, and their hashes recorded, before the data
+request is filed. The draft does not settle the following. Each is settled by a dated addition to this item before the
+request is filed, and a choice made after access is reported as a departure:
+
+- the crosswalk itself, which does not exist: the project's crosswalks map MedDRA and SIDER terms, not trial instrument
+  items;
+- the match of (3) as a formula, and how the change on several constructs becomes the one number the interaction reads;
+- the model the interaction is estimated in, its covariates and how the strata of (1) enter it;
+- patients with no rating at the time point of (4), and patients who had already stopped the assigned treatment by then;
+- which QIDS is read in STAR\*D, the patient's own at the clinic or a clinician's, there being more than one;
+- whether an augmentation arm's profile is that of the added medication alone or of the pair with citalopram;
+- which result supports the claim of 9.162 when the two trials disagree. Two separate one-sided tests at 0.05 give a
+  chance of up to about 0.0975 that at least one is positive when neither effect exists (one minus 0.95 squared), so
+  "either trial" and "both trials" are different standards.
+
+**(7) What counts against the model.** A null or a reversed interaction in either trial, reported as such.
+
+**(8) Limits.**
+
+- **No power calculation for this statistic is possible before the data**, since the spread of the predicted relief
+  scores across patients and the reliability of the profiles of (2) are unknown. What published summary figures allow is
+  an estimate of the smallest difference a simpler design on total scores could detect, and that is not this statistic.
+- **Derived relief exists in planted form only** (`mechanistic_pathway_learning/models/derived_relief.py`, test 1 of
+  9.162), is validated on planted worlds only and is not applied to the registered head (row 9.131, 5 December 2026).
+- **The inverse step, assigning a patient to a class from presenting symptoms, is not built, and this analysis does not
+  use it.** Row 9.162 calls it "an inverse step no test covers yet", and the planted test hands the classes in. The
+  analysis scores a patient's symptoms against each treatment's profile directly. So a positive result would show that
+  the derived relief profiles carry information about who responds to which treatment. It would not by itself show that
+  the symptom classes differentiate treatment, which is the claim the exam's wording says is tested in patients.
+- **The treatments are not new to the model.** Each trial's medications may have `induces` labels in the training
+  evidence, so what is held out is the patients and every relief outcome, not the compounds (row 9.182 makes the same
+  point for CATIE).
+- **Symptom by treatment analyses of both trials are already published**, so this item is blind to the data and not to
+  the literature. In STAR\*D, Rush et al. 2008 found clinical features "of little value in recommending 1 medication vs
+  another", while Gaynes et al. 2011 found that "symptom clusters did distinguish among augmentation and switch
+  strategies" and Strobl 2025 reports differential effects of bupropion. In CATIE, Bareis and Stroup 2019, a
+  letter whose peer review was not established and on which nothing here rests, report that sex modified the effect on
+  discontinuation and baseline severity the effect on neurocognition. Strobl and Kim 2026
+  analysed the single items of both. Low energy, appetite and hostility in particular are not untouched hypotheses.
+
+**(9) What the check at source changed in the draft.** CATIE's randomisation cohorts were missing and are added in (1).
+The STAR\*D strata are strategies, not medications, and switch against augmentation is not a randomised comparison. The
+reason not to pool levels is the three points of (1), not that pooling breaks the randomisation inside a level. No time
+point is common to both trials, so (4) names the pair that corresponds. The draft said the inverse step exists in planted
+form; what exists in planted form is derived relief, and (8) states the two apart. Not verified, and so not relied on:
+the full texts of the trials' primary reports (Lieberman et al. 2005; Rush et al. 2006; Trivedi et al. 2006), the size of
+each randomisation cohort, and the archive's own documents, which are the authority on the schedule and on which
+variables are filled.
+
+**(10) What this item changes in the registration, and what it does not.** It adds one test, outside the tested family.
+It changes no hypothesis, model, baseline, split, label, threshold or level of the confirmatory test, and no registered
+rule: none of the fifteen entries of `configs/registered_rules.json` covers a test in patients, so the commit that
+registers this item carries no `Amends:` trailer. Nothing is built. It is outcome-blind: no participant-level data of
+either trial has been requested or seen.
+
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
 go/no-go; B5 language model and prompt; power statement for the
 GWAS enrichment test; the open questions 8 to 10 of design section 11 (frequency as weight or target;

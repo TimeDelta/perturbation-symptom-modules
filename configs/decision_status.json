@@ -657,9 +657,9 @@
   },
   "9.131": {
    "class": "owner",
-   "reason": "STAR*D and CATIE access through a faculty lead; the separate experiment comes later",
-   "row_sha256": "e59f45e37fc6cd2380e0ca649ae5eb9e19e8b92e66ba6ef224b88b327e58f7ed",
-   "checked": "2026-12-08"
+   "reason": "STAR*D and CATIE access through a faculty lead, left until after the exam of 21 January 2027 (24 December 2026); the separate experiment comes later",
+   "row_sha256": "775697bfd18677514cf2f1d74432ed9aba4f529d6d3b827ba2e03e7fcefb1724",
+   "checked": "2026-12-25"
   },
   "9.132": {
    "class": "session",
@@ -885,9 +885,9 @@
   },
   "9.182": {
    "class": "owner",
-   "reason": "whether the descriptor report is adopted at all and where it sits, whether it stays descriptive and item-level only, whether genotype is included, and whether a faculty lead recipient is asked now",
-   "row_sha256": "44da0728b37925c2d6af5a1e519fcdbd415e234504901d284a224a07a9c5aa75",
-   "checked": "2026-12-15"
+   "reason": "whether the descriptor report is adopted at all and where it sits, whether it stays descriptive and item-level only, and whether genotype is included; the faculty lead is asked after the exam",
+   "row_sha256": "8d38c95292a7cea40f32e639ac2babfed8587fd3555703e69d1d003b4205612c",
+   "checked": "2026-12-25"
   },
   "9.183": {
    "class": "session",

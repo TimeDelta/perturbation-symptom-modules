@@ -6480,6 +6480,18 @@
       "recorded": "2026-12-24",
       "append_only": true,
       "what": "the measurements and the grounds behind the owner's rulings of 24 December 2026 on four decisions found by reading the rows classed session, which the recommendation pass of that day did not cover: 9.14's orphan layer recounted on release v0.5 (2,988 encodes-only proteins, 8,385 catalyzed_by edges, 3,849 reactions, 1,523 of them keeping no other catalyst) and held on \"Keep holding it\", with BRENDA shown not to be behind the fall from 3,447 (4,121 BRENDA edges against 4,134); 9.51's two audits ruled owed on v5 on \"It's owed on v5\", the physiology page being stamped 17 October 2026 on the v4 tables; 9.166's wording ruled as the fuller passage of the recount check's section 6; and 9.7a ruled \"Record only\", the drug table's affinity columns left empty with no flag column added, no such column existing in the config or in the released edge table"
+    },
+    "docs/records/2026-12/patient_test_trial_design_check_2026-12-24.md": {
+      "class": "record",
+      "recorded": "2026-12-24",
+      "append_only": true,
+      "what": "a Fable pass of 24 December 2026 that checked at source the trial-design claims behind the patient-level test of amendment item 57: what CATIE phase 1 and STAR*D level 2 randomised and within which cohorts and strata, why levels are not pooled, when the QIDS, the Hamilton scale and the PANSS were rated, and which symptom by treatment analyses of the two trials are already published; it lists what a registration must not say and what stayed unverified"
+    },
+    "docs/records/2026-12/patient_test_trial_design_check_2026-12-24.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-24",
+      "append_only": true,
+      "what": "the working log of the pass that wrote docs/records/2026-12/patient_test_trial_design_check_2026-12-24.md"
     }
   }
 }
