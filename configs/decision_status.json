@@ -122,10 +122,10 @@
    "checked": "2026-12-05"
   },
   "9.20": {
-   "class": "owner",
-   "reason": "(b) whether transducer overexpression is the objection that applies, and (c) a +1 seed or gene dosage",
-   "row_sha256": "5690a8f4165e4010ba4b4b2642f9986e3f0e011f468d4ab1302ec97379df83de",
-   "checked": "2026-12-02"
+   "class": "session",
+   "reason": "closed on the owner's side 25 December 2026; a session owes the provenance read of which edges are overexpression-derived, 9.99's unread citations and the tier's consumer",
+   "row_sha256": "5e793bef7eb6371d1c287d0dc7713b386ba87e1699fe5d5c5458e1c76514626f",
+   "checked": "2026-12-25"
   },
   "9.21": {
    "class": "record",
@@ -416,10 +416,10 @@
    "checked": "2026-12-11"
   },
   "9.81": {
-   "class": "owner",
-   "reason": "the definition of count 3; the four counts and the positive-feedback cycle count are owed on the rebuild (the per-edge normalisation question has no object since 20 November 2026, corrected 7 December)",
-   "row_sha256": "df123ee3b35510d0f5df12f5fb363a8ac0c3ab27ca0bcb34575ec9868b0d1fe7",
-   "checked": "2026-12-13"
+   "class": "session",
+   "reason": "count 3 defined 25 December 2026; it waits on growth built on v5, and a tolerance for the same total is owed with it",
+   "row_sha256": "b4bace3bd039aec6838163d455ef5461b26a3c4917caf00a2e45bc4d9169dc1e",
+   "checked": "2026-12-25"
   },
   "9.83": {
    "class": "record",
@@ -548,10 +548,10 @@
    "checked": "2026-12-24"
   },
   "9.110": {
-   "class": "owner",
-   "reason": "whether a loss-gain asymmetry enters, and where",
-   "row_sha256": "d05df7239d09a25c131a673d25e34da3e940acc4846c85be8a710a6e991766a0",
-   "checked": "2026-12-02"
+   "class": "session",
+   "reason": "ruled 25 December 2026; a session owes the amendment of robustness_models and the build of the reading",
+   "row_sha256": "25f7fb3bacaa1ce29839a8a9808dd1952556b3f965c27cdea8211c00bdf7d7ff",
+   "checked": "2026-12-25"
   },
   "9.111": {
    "class": "session",
@@ -584,10 +584,10 @@
    "checked": "2026-12-24"
   },
   "9.118": {
-   "class": "owner",
-   "reason": "both Fable design passes have reported (items 11 and 12, records of 5 December 2026); the design is yours",
-   "row_sha256": "5842a97273cfac3059a9dcbd157626b2b7013ca4f194405572a6b87497397d2b",
-   "checked": "2026-12-05"
+   "class": "session",
+   "reason": "the direction ruled 24 December 2026 with the build deferred past 21 January 2027; a session owes the two graph measurements and then the build",
+   "row_sha256": "4f44f70f97dd0a36ca9b679d148f66dc2a507b5010d10400e8697d6cafa46927",
+   "checked": "2026-12-25"
   },
   "9.119": {
    "class": "owner",
@@ -698,10 +698,10 @@
    "checked": "2026-12-02"
   },
   "9.139": {
-   "class": "owner",
-   "reason": "the anchored prior on the module-to-symptom links",
-   "row_sha256": "2bd2e5d09c9abc0ed869e4668fe5648c41bc51e2b965af00d027af643fd65b5e",
-   "checked": "2026-12-02"
+   "class": "session",
+   "reason": "ruled 25 December 2026; a session owes the removal of the dead parameter and config entry, and a sourced prior for the reading",
+   "row_sha256": "0d98636022147a5628b0d7824a54c8641cc98ef4c8bb23d110801433f95371e4",
+   "checked": "2026-12-25"
   },
   "9.150": {
    "class": "session",
@@ -752,10 +752,10 @@
    "checked": "2026-12-09"
   },
   "9.158": {
-   "class": "owner",
-   "reason": "the profile, X and the stability test, the seeds, whether the reduce gains an even statistic or spread, and the others listed; 9.161 (g)'s follow-up was built, run and read on 5 December 2026, its questions counted in 9.161",
-   "row_sha256": "e01df9da113e084081f86d45fa3508e64dc19d4c49dc07c0b8b6fd70797815cb",
-   "checked": "2026-12-24"
+   "class": "session",
+   "reason": "(20) to (23) ruled 25 December 2026, closing every part that was the owner's; the planted checks of (16) and (18) are rerun under 9.159",
+   "row_sha256": "6930cd25abeceea9f70956314436e503bd6399fb35d3d07bddc5cc3a5c4b8a0c",
+   "checked": "2026-12-25"
   },
   "9.159": {
    "class": "session",
@@ -764,16 +764,16 @@
    "checked": "2026-12-05"
   },
   "9.160": {
-   "class": "owner",
-   "reason": "whether (7)'s remainder R is kept beside (19)'s price, tied by (20) to the form of a link (9.159 (17)); how (20)'s evidence for a link to a re-formed module is built; the form of (4); and (17)'s cut-off, the form of its floor, the model it is computed against and what the nosology does with a link in the third state; (18)'s measurement is owed on the rebuilt graph, which exists since 14 December 2026",
-   "row_sha256": "97d5b12bbf4d0ed9114868d0c66fd5bc7b48bb73ccf2f58fbd9d83f8f98d2941",
-   "checked": "2026-12-24"
+   "class": "session",
+   "reason": "closed on the owner's side 25 December 2026; a session owes (18)'s crowding measurement, (20)'s sources half, the Fisher information for a strength and 9.158 (16)'s reconciliation",
+   "row_sha256": "8e71def89dfe648daa71ae76421ad1a856d8bc311fb84d48bdd93effbfe32477",
+   "checked": "2026-12-25"
   },
   "9.161": {
-   "class": "owner",
-   "reason": "the follow-up of (g) was built, run and read on Fable on 5 December 2026 (docs/records/2026-12/growth_9161g_reading_2026-12-05.md), which recommends further arms before a rule is relied on; its nine questions are yours, as is how (i)'s one admission rule is chosen before the held-out evaluation",
-   "row_sha256": "716d0bd265e9ed0e254ce6d1d7a922f0b65800cd6df3baca78110ada67f4c8e5",
-   "checked": "2026-12-22"
+   "class": "session",
+   "reason": "closed on the owner's side 25 December 2026; a session owes the reference design step before the fold draw, the World 2 arms, the composed reading's arm and the subsample fraction",
+   "row_sha256": "209d8512fdb80ee890fe1d3185767bea56f13f42e8ba6fbaf9e95c4227c2d2ef",
+   "checked": "2026-12-25"
   },
   "9.162": {
    "class": "owner",
@@ -812,16 +812,16 @@
    "checked": "2026-12-09"
   },
   "9.169": {
-   "class": "owner",
-   "reason": "ruled 7 and 8 December 2026 and built on main 12 December 2026; the owner's: whether the rewiring control recomputes a reaction's brain-expression value and flag",
-   "row_sha256": "50fab30c6dad7d0c607038eeb55b66afdd1c529f9a7d0e4191926764d88022b7",
-   "checked": "2026-12-12"
+   "class": "session",
+   "reason": "ruled 25 December 2026; a session owes the recompute of the value and the flag in the rewiring control",
+   "row_sha256": "19f48f6800dbf705697332b13eae84cf5443997e26296b6ee7511fef11c1a621",
+   "checked": "2026-12-25"
   },
   "9.170": {
-   "class": "owner",
-   "reason": "ruled 9 December 2026, not built, not registered; the owner's: whether the criterion also admits 9.167's sourced saturation constants on the edges that pass it, and whether the values learned per edge or per pair before 9 December (37g, 37h, 37j) are tested under it; the threshold X is set once the scaled supports are measured on the v5 graph; per fold deferred by the owner until the Fable queue settles the treatment-differentiation test",
-   "row_sha256": "65981229f30f5b567ebed6f1c73016b9e8bd97ca60812cea2938a78505214db2",
-   "checked": "2026-12-09"
+   "class": "session",
+   "reason": "closed on the owner's side 25 December 2026; X waits on the scaled supports measured on the v5 graph",
+   "row_sha256": "b026dbbdf4b9514539ea86faaf5d288e6c59612b782b0a073ac87f73d78942cf",
+   "checked": "2026-12-25"
   },
   "9.171": {
    "class": "session",
@@ -878,10 +878,10 @@
    "checked": "2026-12-15"
   },
   "9.181": {
-   "class": "owner",
-   "reason": "whether the frozen comparison is added, and (a) to (d): what the frozen arm trains, how it is read, the seeds and the rewired-graph arm",
-   "row_sha256": "855dd9b42f6bfd940f3a7f350c99106d33f9bc2dee32273ef123a99bc94ac24a",
-   "checked": "2026-12-15"
+   "class": "session",
+   "reason": "ruled in full 24 December 2026; a session owes the amendment, before the folds are drawn",
+   "row_sha256": "d4765e13f211997b268cea183091540d736f6531fd27195789dfec9fca6eeaed",
+   "checked": "2026-12-25"
   },
   "9.182": {
    "class": "owner",
@@ -902,10 +902,10 @@
    "checked": "2026-12-17"
   },
   "9.185": {
-   "class": "owner",
-   "reason": "waits on the owner: whether the strata are assigned at the coarse or the fine construct level, the statistic test 3 reads on real data, and the four assignments he may move before any real relief is scored",
-   "row_sha256": "df9fe8accd272699f8100bac96d19d1bb6ec3497f0390035dae454048d2d0c48",
-   "checked": "2026-12-24"
+   "class": "session",
+   "reason": "closed on the owner's side 24 December 2026; a session owes the correction of item 45 paragraph (3), whose 98, 147 and five are 99, 146 and four",
+   "row_sha256": "a0fb3fa0d87c1deed32d223a0131b295aac21124e0c5adc4d76ebf730539cbf1",
+   "checked": "2026-12-25"
   },
   "9.186": {
    "class": "owner",

@@ -6521,6 +6521,12 @@
       "class": "draft",
       "recorded": "2026-12-25",
       "what": "amendment item 54, scaling intellectual disability's share of the training objective to a median construct's, from the owner's ruling of 23 December 2026 on decision 9.61 (option (c)); registered on 25 December 2026 on the owner's \"looks good. preregister it\", which took the readings R1 to R6 in it as confirmed, R1 being the rule recomputed per run rather than a fixed 0.0854"
+    },
+    "docs/records/2026-12/owner_rulings_model_and_exam_rows_2026-12-25.md": {
+      "class": "record",
+      "recorded": "2026-12-25",
+      "append_only": true,
+      "what": "the grounds, the measurements and the provenance behind the owner's rulings of 24 and 25 December 2026 on rows 9.185, 9.181, 9.118, 9.139, 9.169, 9.110, 9.20, 9.170, 9.161, 9.81 and 9.160, which those rows point to so that the rulings themselves fit under the 19,000-character ceiling of the decision log; it also carries, unchanged, the passages moved out of rows 9.81 and 9.158 on 25 December 2026 to make that room (appendices A and B)"
     }
   }
 }
