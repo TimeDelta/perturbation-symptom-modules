@@ -1,0 +1,401 @@
+{
+ "ceiling": "2026-12-20",
+ "measured": [
+  {
+   "symbol": "AARS1",
+   "term": "AARS1",
+   "other_gene": "METTL21C",
+   "other_name": "methyltransferase 21C, AARS1 lysine",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 128,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "ACER3",
+   "term": "alkaline ceramidase 3",
+   "other_gene": "ACER1",
+   "other_name": "N-acylsphingosine amidohydrolase (alkaline ceramidase) 3",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 55,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "ACTB",
+   "term": "actin beta",
+   "other_gene": "ACTBL2",
+   "other_name": "actin beta like 2",
+   "other_name_count": 5,
+   "endpoint_count_20_december": 2168,
+   "share_of_the_endpoint": 0.0023062730627306273
+  },
+  {
+   "symbol": "ACTB",
+   "term": "actin beta",
+   "other_gene": "POTEH",
+   "other_name": "actin, beta-like 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 2168,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "ACTB",
+   "term": "actin beta",
+   "other_gene": "POTEKP",
+   "other_name": "actin, beta-like 3",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 2168,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "ACY1",
+   "term": "aminoacylase 1",
+   "other_gene": "CCDC102B",
+   "other_name": "aminoacylase 1-like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 168,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "ACY1",
+   "term": "aminoacylase 1",
+   "other_gene": "PM20D2",
+   "other_name": "aminoacylase 1-like 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 168,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "ADA2",
+   "term": "ADA2",
+   "other_gene": "TADA2A",
+   "other_name": "transcriptional adaptor 2 (ADA2 homolog, yeast)-like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 733,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "ADAR",
+   "term": "adenosine deaminase RNA specific",
+   "other_gene": "ADARB1",
+   "other_name": "adenosine deaminase RNA specific B1",
+   "other_name_count": 8,
+   "endpoint_count_20_december": 1240,
+   "share_of_the_endpoint": 0.0064516129032258064
+  },
+  {
+   "symbol": "ADAR",
+   "term": "adenosine deaminase RNA specific",
+   "other_gene": "ADARB2",
+   "other_name": "adenosine deaminase RNA specific B2 (inactive)",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 1240,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "ADNP",
+   "term": "ADNP",
+   "other_gene": "ADNP2",
+   "other_name": "ADNP homeobox 2",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 411,
+   "share_of_the_endpoint": 0.0024330900243309003
+  },
+  {
+   "symbol": "AHCY",
+   "term": "adenosylhomocysteinase",
+   "other_gene": "AHCYL1",
+   "other_name": "adenosylhomocysteinase like 1",
+   "other_name_count": 8,
+   "endpoint_count_20_december": 325,
+   "share_of_the_endpoint": 0.024615384615384615
+  },
+  {
+   "symbol": "AHCY",
+   "term": "adenosylhomocysteinase",
+   "other_gene": "AHCYL2",
+   "other_name": "adenosylhomocysteinase like 2",
+   "other_name_count": 5,
+   "endpoint_count_20_december": 325,
+   "share_of_the_endpoint": 0.015384615384615385
+  },
+  {
+   "symbol": "AIP",
+   "term": "AIP",
+   "other_gene": "AIPL1",
+   "other_name": "AIP like 1 HSP90 co-chaperone",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5854,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "AKT1",
+   "term": "AKT1",
+   "other_gene": "AKT1S1",
+   "other_name": "AKT1 substrate 1",
+   "other_name_count": 12,
+   "endpoint_count_20_december": 10088,
+   "share_of_the_endpoint": 0.0011895321173671688
+  },
+  {
+   "symbol": "ALB",
+   "term": "albumin",
+   "other_gene": "AFM",
+   "other_name": "alpha-albumin",
+   "other_name_count": 48,
+   "endpoint_count_20_december": 207223,
+   "share_of_the_endpoint": 0.00023163451933424378
+  },
+  {
+   "symbol": "ALB",
+   "term": "albumin",
+   "other_gene": "DBP",
+   "other_name": "D site of albumin promoter (albumin D-box) binding protein",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 207223,
+   "share_of_the_endpoint": 4.825719152796746e-06
+  },
+  {
+   "symbol": "ALB",
+   "term": "albumin",
+   "other_gene": "HNF1A",
+   "other_name": "transcription factor 1, hepatic; LF-B1, hepatic nuclear factor (HNF1), albumin proximal factor",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 207223,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "ALB",
+   "term": "albumin",
+   "other_gene": "LCN1",
+   "other_name": "tear prealbumin",
+   "other_name_count": 17,
+   "endpoint_count_20_december": 207223,
+   "share_of_the_endpoint": 8.203722559754467e-05
+  },
+  {
+   "symbol": "ALDOA",
+   "term": "ALDOA",
+   "other_gene": "LINC00632",
+   "other_name": "ALDOA related specific transcript",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 484,
+   "share_of_the_endpoint": 0.002066115702479339
+  },
+  {
+   "symbol": "ALG1",
+   "term": "ALG1",
+   "other_gene": "ALG1L1P",
+   "other_name": "ALG1 chitobiosyldiphosphodolichol beta-mannosyltransferase like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 118,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "ALG1",
+   "term": "ALG1",
+   "other_gene": "ALG1L2",
+   "other_name": "ALG1 chitobiosyldiphosphodolichol beta-mannosyltransferase like 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 118,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "ALG1",
+   "term": "ALG1 chitobiosyldiphosphodolichol beta-mannosyltransferase",
+   "other_gene": "ALG1L1P",
+   "other_name": "ALG1 chitobiosyldiphosphodolichol beta-mannosyltransferase like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 118,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "ALG1",
+   "term": "ALG1 chitobiosyldiphosphodolichol beta-mannosyltransferase",
+   "other_gene": "ALG1L2",
+   "other_name": "ALG1 chitobiosyldiphosphodolichol beta-mannosyltransferase like 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 118,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "ALK",
+   "term": "ALK",
+   "other_gene": "ALKAL1",
+   "other_name": "ALK and LTK ligand 1",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 15321,
+   "share_of_the_endpoint": 0.00013053978199856407
+  },
+  {
+   "symbol": "ALK",
+   "term": "ALK",
+   "other_gene": "ALKAL2",
+   "other_name": "ALK and LTK ligand 2",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 15321,
+   "share_of_the_endpoint": 0.00013053978199856407
+  },
+  {
+   "symbol": "ALK",
+   "term": "ALK",
+   "other_gene": "RNF213",
+   "other_name": "ALK lymphoma oligomerization partner on chromosome 17",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 15321,
+   "share_of_the_endpoint": 6.526989099928203e-05
+  },
+  {
+   "symbol": "ALK",
+   "term": "ALK",
+   "other_gene": "ZC3HC1",
+   "other_name": "nuclear interaction partner of ALK",
+   "other_name_count": 8,
+   "endpoint_count_20_december": 15321,
+   "share_of_the_endpoint": 0.0005221591279942563
+  },
+  {
+   "symbol": "ALS2",
+   "term": "ALS2",
+   "other_gene": "ALS2CL",
+   "other_name": "ALS2 C-terminal like",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 246,
+   "share_of_the_endpoint": 0.008130081300813009
+  },
+  {
+   "symbol": "ALS2",
+   "term": "ALS2",
+   "other_gene": "FLACC1",
+   "other_name": "ALS2 chromosome region 12",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 246,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "AMMECR1",
+   "term": "AMMECR1",
+   "other_gene": "AMMECR1L",
+   "other_name": "AMMECR1 like",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 25,
+   "share_of_the_endpoint": 0.04
+  },
+  {
+   "symbol": "ANKRD1",
+   "term": "ankyrin repeat domain 1",
+   "other_gene": "MIB2",
+   "other_name": "zinc finger, ZZ type with ankyrin repeat domain 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 270,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "APOE",
+   "term": "apolipoprotein E",
+   "other_gene": "LRP8",
+   "other_name": "low density lipoprotein receptor-related protein 8, apolipoprotein e receptor",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 38204,
+   "share_of_the_endpoint": 2.6175269605276935e-05
+  },
+  {
+   "symbol": "APTX",
+   "term": "aprataxin",
+   "other_gene": "APLF",
+   "other_name": "aprataxin and PNKP like factor",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 216,
+   "share_of_the_endpoint": 0.013888888888888888
+  },
+  {
+   "symbol": "ARSA",
+   "term": "ARSA",
+   "other_gene": "GET3",
+   "other_name": "arsA (bacterial) arsenite transporter, ATP-binding, homolog 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 3089,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "ASCC3",
+   "term": "activating signal cointegrator 1 complex subunit 3",
+   "other_gene": "SNRNP200",
+   "other_name": "activating signal cointegrator 1 complex subunit 3-like 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 52,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "ASPA",
+   "term": "aspartoacylase",
+   "other_gene": "ACY3",
+   "other_name": "Aspartoacylase-2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 666,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "ATN1",
+   "term": "atrophin 1",
+   "other_gene": "WWP2",
+   "other_name": "atrophin-1-interacting protein 2",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 205,
+   "share_of_the_endpoint": 0.004878048780487805
+  },
+  {
+   "symbol": "ATP11A",
+   "term": "ATP11A",
+   "other_gene": "ATP11AUN",
+   "other_name": "ATP11A upstream neighbor lncRNA",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 85,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "ATP6AP1",
+   "term": "ATPase H+ transporting accessory protein 1",
+   "other_gene": "ATP6AP1L",
+   "other_name": "ATPase H+ transporting accessory protein 1 like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 96,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "ATR",
+   "term": "ATR",
+   "other_gene": "ATMIN",
+   "other_name": "ATM/ATR-Substrate Chk2-Interacting Zn++-finger protein",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 20750,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "ATR",
+   "term": "ATR",
+   "other_gene": "ATRIP",
+   "other_name": "ATR interacting protein",
+   "other_name_count": 62,
+   "endpoint_count_20_december": 20750,
+   "share_of_the_endpoint": 0.0029879518072289156
+  },
+  {
+   "symbol": "ATR",
+   "term": "ATR",
+   "other_gene": "ETAA1",
+   "other_name": "ETAA1 activator of ATR kinase",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 20750,
+   "share_of_the_endpoint": 4.819277108433735e-05
+  },
+  {
+   "symbol": "ATR",
+   "term": "ATR",
+   "other_gene": "SNHG29",
+   "other_name": "ATR and Chk1 interacting lncRNA",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 20750,
+   "share_of_the_endpoint": 4.819277108433735e-05
+  }
+ ]
+}
