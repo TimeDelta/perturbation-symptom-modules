@@ -21,6 +21,10 @@ import mechanistic_pathway_learning, torch, pytest, matplotlib, scipy, h5py, cob
 assert metadata.version('pandas') == '2.3.3' and metadata.version('pyarrow') == '25.0.1'
 " > /dev/null 2>&1; then
   echo "session-start: installing the package with every extra, pandas 2.3.3 and pyarrow 25.0.1"
+  # docrep ships only a legacy setup.py, whose build fails against the container's system setuptools
+  # ("AttributeError: install_layout", seen 24 December 2026) and stops the whole install; building it through
+  # PEP 517 first avoids that. A failure here is left to the install below to report.
+  pip install --quiet --use-pep517 docrep || true
   pip install --quiet -e ".[dev,descriptors,graph,experiments]" "pandas==2.3.3" "pyarrow==25.0.1" \
     || echo "session-start: dependency install failed; jobs are still resumed"
 fi
