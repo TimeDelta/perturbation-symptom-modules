@@ -496,3 +496,43 @@ The reading pass named five receptors from its own recollection rather than from
 read, and marked them as such: among them a reading that would move two MC4R rows onto MC3R.
 They are not recorded here and should not be relied on until checked. That it flagged them
 is the reason they can be set aside rather than quietly carried.
+
+## 14. Co-transfection counts, ruled 25 December 2026
+
+Asked in the thread for row 9.20 whether a G-alpha supplied by co-transfection belongs in
+the `transducer_supplied` value, the owner's words were **"Yes, it counts"**. The question
+put to him there was the one this record left open in sections 8 and 11, so it settles both
+rows at once and needs no third asking. Checked by reading that thread rather than taken
+second hand.
+
+So `transducer_supplied` covers a G-alpha that was purified, reconstituted **or
+co-transfected**, and the value takes 27 rows: the 11 named in section 8, and 16 from the
+second tranche recorded in section 12. On the strict reading it would have taken 3, which
+are GRM6, OPN5 and CHRM1. HRH2's own GNA14 and GNA15 rows fall inside it, which is where
+this row first drew the distinction in October.
+
+### A correction to figures this thread put out
+
+An earlier report of this thread's, at 05:18Z on 24 December, gave 138 rows in the lower
+tiers and 34 at full strength. Those figures are superseded twice over and should not be
+planned against.
+
+They counted the 172 rows the follow-up was then thought to have sourced. Section 8 cut that
+population to 149, because 22 of the 172 sat in five units no candidate paper rescued and one
+was a stated negative. And they split the rows two ways, before the per-row reading and
+before the owner ruled that a line carrying the receptor is its own tier.
+
+The figures that replace them, over the 149, are in section 8: 26 rows native in tissue or
+primary cells, 18 with the receptor endogenous in a cell line, 84 heterologous, 11
+heterologous with the G-alpha also co-transfected, and 10 whose system could not be read.
+Under the rulings of 24 and 25 December the 11 move to `transducer_supplied`. The thread
+reading row 9.20 reached the same 3 and 27 from the record independently, so the two agree;
+only the 138 and 34 were wrong.
+
+For scale, that thread counts 734 coupling edges in release v0.5, against the 1,972 rows of
+the admitted table.
+
+### What is left open on the tier
+
+Only which consumer reads it. Its scope, its four values, the place of cultured primary
+cells and the place of a co-transfected G-alpha are all now ruled.
