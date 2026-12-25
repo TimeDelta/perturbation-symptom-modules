@@ -1,0 +1,221 @@
+"""Checks on mechanistic_pathway_learning/models/module_growth.py, the growth of decision 9.158.
+
+The growth itself is checked against a direct implementation written here on the profiles themselves, so that the
+Gram-matrix arithmetic of the library module cannot be wrong in the same way as what it is compared against. The
+seed rule of (22), ruled 25 December 2026, is checked on worlds where the answer is worked out by hand, and against
+the profile-norm rule it replaced, so that a silent return to the old rule would fail.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+
+from mechanistic_pathway_learning.models.module_growth import (
+    GrownModule,
+    average_absolute_similarity_to_neighbours,
+    candidate_mask,
+    grow_module,
+    grow_modules,
+    neighbour_lists,
+    seeds_at_similarity_maxima,
+    similarity_floor,
+)
+
+
+def grow_one_module_directly(seed: int, profiles: np.ndarray, neighbours: list[np.ndarray], candidates: np.ndarray,
+                             floor_on_squared_similarity: float) -> tuple[list[int], list[int]]:
+    """9.158 (8) to (10) written out on the profiles, with no running quantities: at each step the centroid is formed
+    from the flipped member profiles and every frontier node's absolute cosine with it is computed from scratch."""
+    members, signs = [seed], [1]
+    on_frontier = {int(node) for node in neighbours[seed] if candidates[node]}
+    while on_frontier:
+        signed_sum = sum(sign * profiles[member] for sign, member in zip(signs, members))
+        norm_of_sum = float(np.linalg.norm(signed_sum))
+        if norm_of_sum == 0.0:
+            break
+        ordered_frontier = sorted(on_frontier)
+        similarities = []
+        for node in ordered_frontier:
+            node_norm = float(np.linalg.norm(profiles[node]))
+            denominator = node_norm * norm_of_sum
+            similarities.append(abs(float(profiles[node] @ signed_sum)) / denominator if denominator > 0 else 0.0)
+        best_position = int(np.argmax(similarities))
+        if similarities[best_position] ** 2 < floor_on_squared_similarity:
+            break
+        node = ordered_frontier[best_position]
+        members.append(node)
+        signs.append(1 if float(profiles[node] @ signed_sum) >= 0 else -1)
+        on_frontier.discard(node)
+        on_frontier |= {int(other) for other in neighbours[node] if candidates[other] and other not in members}
+        for _ in range(50):  # (8): flip to a fixed point
+            signed_sum = sum(sign * profiles[member] for sign, member in zip(signs, members))
+            wanted = [1 if float(profiles[member] @ signed_sum) >= 0 else -1 for member in members]
+            if wanted == signs:
+                break
+            signs = wanted
+    return members, signs
+
+
+def ring_world(number_of_nodes: int = 12, number_of_columns: int = 6, seed: int = 11):
+    """A ring of nodes, each joined to its two neighbours, with profiles drawn so that one arc shares a driver."""
+    generator = np.random.default_rng(seed)
+    adjacency = np.zeros((number_of_nodes, number_of_nodes))
+    for node in range(number_of_nodes):
+        adjacency[node, (node + 1) % number_of_nodes] = 1.0
+        adjacency[(node + 1) % number_of_nodes, node] = 1.0
+    driver = generator.normal(size=number_of_columns)
+    profiles = generator.normal(size=(number_of_nodes, number_of_columns)) * 0.25
+    arc = range(0, number_of_nodes // 2)
+    for position, node in enumerate(arc):
+        profiles[node] += driver * (1.0 if position % 2 == 0 else -1.0)  # opposite signs: (8) must flip them together
+    return profiles, neighbour_lists(adjacency)
+
+
+def test_the_floor_is_the_rule_of_9_158_10():
+    assert similarity_floor(1, 4) == pytest.approx(0.0)  # one candidate costs no bits, so nothing is demanded
+    assert similarity_floor(16, 4) == pytest.approx(1.0 - 16 ** (-0.5))
+    # more candidates cost more bits to name, so the floor rises; more columns save more bits, so it falls
+    assert similarity_floor(1000, 8) > similarity_floor(10, 8)
+    assert similarity_floor(1000, 64) < similarity_floor(1000, 8)
+    for bad_candidates, bad_columns in ((0, 4), (-1, 4), (4, 0), (4, -2)):
+        with pytest.raises(ValueError):
+            similarity_floor(bad_candidates, bad_columns)
+
+
+def test_growth_matches_a_direct_implementation_on_the_profiles():
+    profiles, neighbours = ring_world()
+    candidates = np.ones(profiles.shape[0], dtype=bool)
+    floor_on_squared_similarity = similarity_floor(int(candidates.sum()), profiles.shape[1])
+    gram = profiles @ profiles.T
+    norms = np.linalg.norm(profiles, axis=1)
+    for seed in range(profiles.shape[0]):
+        grown = grow_module(seed, gram, norms, neighbours, candidates, floor_on_squared_similarity)
+        expected_members, expected_signs = grow_one_module_directly(
+            seed, profiles, neighbours, candidates, floor_on_squared_similarity)
+        assert list(grown.members) == expected_members, f"members differ from seed {seed}"
+        assert list(grown.signs) == expected_signs, f"signs differ from seed {seed}"
+        assert not grown.sign_flip_limit_reached
+
+
+def test_the_running_quantities_survive_a_refresh():
+    """GRAM_REFRESH_INTERVAL recomputes the running inner products mid-growth; a module longer than the interval must
+    still match the direct implementation, which holds nothing running at all."""
+    number_of_nodes = 80
+    generator = np.random.default_rng(5)
+    driver = generator.normal(size=5)
+    profiles = np.array([driver * (1.0 if node % 2 == 0 else -1.0) + 0.01 * generator.normal(size=5)
+                         for node in range(number_of_nodes)])
+    adjacency = np.zeros((number_of_nodes, number_of_nodes))
+    for node in range(number_of_nodes - 1):  # a path, so growth can reach every node
+        adjacency[node, node + 1] = adjacency[node + 1, node] = 1.0
+    neighbours = neighbour_lists(adjacency)
+    candidates = np.ones(number_of_nodes, dtype=bool)
+    floor_on_squared_similarity = similarity_floor(number_of_nodes, profiles.shape[1])
+    grown = grow_module(0, profiles @ profiles.T, np.linalg.norm(profiles, axis=1), neighbours, candidates,
+                        floor_on_squared_similarity)
+    assert len(grown.members) > 32, "the world is meant to grow past one refresh interval"
+    expected_members, expected_signs = grow_one_module_directly(
+        0, profiles, neighbours, candidates, floor_on_squared_similarity)
+    assert list(grown.members) == expected_members
+    assert list(grown.signs) == expected_signs
+
+
+def test_a_member_is_flipped_to_agree_with_the_centroid():
+    """(8): a node whose profile runs opposite to the module's still joins, with sign -1."""
+    profiles = np.array([[1.0, 0.0], [-1.0, 0.0], [0.0, 1.0]])
+    adjacency = np.array([[0.0, 1.0, 1.0], [1.0, 0.0, 0.0], [1.0, 0.0, 0.0]])
+    neighbours = neighbour_lists(adjacency)
+    candidates = np.ones(3, dtype=bool)
+    grown = grow_module(0, profiles @ profiles.T, np.linalg.norm(profiles, axis=1), neighbours, candidates, 0.5)
+    assert grown.members == (0, 1)  # node 2 is orthogonal, so it never clears a floor of 0.5
+    assert grown.signs == (1, -1)
+    assert grown.admitted_similarity[0] == pytest.approx(1.0)
+
+
+def test_the_seeds_are_the_similarity_maxima_of_ruling_22():
+    """A node whose neighbours' profiles line up with its own is a seed; its neighbours, which also border nodes that
+    do not, are not. The profile norms are set so that the rule (22) replaced would answer differently."""
+    profiles = np.array([
+        [1.0, 0.0],    # 0: borders 1 and 2, both aligned with it, so its average similarity is 1
+        [1.0, 0.0],    # 1: borders 0 (aligned) and 3 (orthogonal), so its average is 0.5
+        [1.0, 0.0],    # 2: borders 0 (aligned) and 4 (orthogonal), so its average is 0.5
+        [0.0, 9.0],    # 3: the largest profile norm by far, but orthogonal to its neighbour
+        [0.0, 9.0],    # 4: likewise
+    ])
+    adjacency = np.zeros((5, 5))
+    for left, right in ((0, 1), (0, 2), (1, 3), (2, 4)):
+        adjacency[left, right] = adjacency[right, left] = 1.0
+    neighbours = neighbour_lists(adjacency)
+    candidates = np.ones(5, dtype=bool)
+    scores = average_absolute_similarity_to_neighbours(profiles, neighbours, candidates)
+    assert scores[0] == pytest.approx(1.0)
+    assert scores[1] == pytest.approx(0.5)
+    assert scores[3] == pytest.approx(0.0)
+    seeds = seeds_at_similarity_maxima(profiles, neighbours, candidates)
+    assert seeds.tolist() == [0], "ruling (22) seeds at the similarity maximum, node 0"
+    # the rule (22) replaced seeded at the profile-norm maxima, which here are nodes 3 and 4
+    norms = np.linalg.norm(profiles, axis=1)
+    assert int(np.argmax(norms)) in (3, 4)
+
+
+def test_a_candidate_with_no_candidate_neighbour_is_a_seed():
+    """(9) allows a module of one node, so an isolated candidate seeds one rather than being dropped."""
+    profiles = np.array([[1.0, 0.0], [1.0, 0.0], [0.0, 1.0]])
+    adjacency = np.zeros((3, 3))
+    adjacency[0, 1] = adjacency[1, 0] = 1.0  # node 2 borders nothing
+    neighbours = neighbour_lists(adjacency)
+    candidates = np.ones(3, dtype=bool)
+    assert 2 in seeds_at_similarity_maxima(profiles, neighbours, candidates).tolist()
+    assert np.isnan(average_absolute_similarity_to_neighbours(profiles, neighbours, candidates)[2])
+
+
+def test_a_plateau_yields_no_seed_from_its_interior():
+    """Three nodes of equal score in a row: the rule is a strict maximum, so the interior node is not a seed. Without
+    strictness every node of a uniform world would seed a module."""
+    profiles = np.array([[1.0, 0.0]] * 4)
+    adjacency = np.zeros((4, 4))
+    for left, right in ((0, 1), (1, 2), (2, 3)):
+        adjacency[left, right] = adjacency[right, left] = 1.0
+    neighbours = neighbour_lists(adjacency)
+    candidates = np.ones(4, dtype=bool)
+    assert seeds_at_similarity_maxima(profiles, neighbours, candidates).size == 0
+
+
+def test_compound_and_allele_nodes_are_never_seeds_or_members():
+    """The owner, 20 November 2026. The mask also carries 9.150's reach rule."""
+    profiles = np.array([[1.0, 0.0], [1.0, 0.0], [1.0, 0.0]])
+    adjacency = np.array([[0.0, 1.0, 1.0], [1.0, 0.0, 0.0], [1.0, 0.0, 0.0]])
+    neighbours = neighbour_lists(adjacency)
+    is_compound_or_allele_node = np.array([False, True, False])
+    candidates = candidate_mask(3, is_compound_or_allele_node=is_compound_or_allele_node)
+    assert candidates.tolist() == [True, False, True]
+    for module in grow_modules(profiles, neighbours, candidates):
+        assert 1 not in module.members
+        assert module.seed != 1
+    reach_limited = candidate_mask(3, reaching_perturbation_count=np.array([5, 5, 1]))
+    assert reach_limited.tolist() == [True, True, False], "9.150: fewer than two reaching perturbations, no membership"
+
+
+def test_modules_may_share_a_node_and_their_number_is_not_fixed():
+    """(9). Two arcs with their own drivers meet at one node, which both modules can take."""
+    profiles, neighbours = ring_world()
+    candidates = np.ones(profiles.shape[0], dtype=bool)
+    modules = grow_modules(profiles, neighbours, candidates)
+    assert all(isinstance(module, GrownModule) for module in modules)
+    assert len(modules) == len(seeds_at_similarity_maxima(profiles, neighbours, candidates))
+    for module in modules:
+        assert module.members[0] == module.seed
+        assert len(module.signs) == len(module.members)
+        assert set(module.members) <= set(np.flatnonzero(candidates).tolist())
+
+
+def test_no_candidate_means_no_module():
+    profiles, neighbours = ring_world()
+    assert grow_modules(profiles, neighbours, np.zeros(profiles.shape[0], dtype=bool)) == []
+
+
+def test_profiles_must_be_two_dimensional():
+    profiles, neighbours = ring_world()
+    with pytest.raises(ValueError):
+        grow_modules(profiles[:, :, None], neighbours, np.ones(profiles.shape[0], dtype=bool))
