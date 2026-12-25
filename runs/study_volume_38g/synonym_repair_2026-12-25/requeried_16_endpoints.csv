@@ -1,0 +1,17 @@
+endpoint_id,endpoint_kind,query_terms
+APP,gene,amyloid beta precursor protein|peptidase nexin-II|amyloid beta (A4) precursor protein
+AR,gene,androgen receptor|dihydrotestosterone receptor
+BLM,gene,BLM RecQ like helicase|Bloom syndrome RecQ like helicase
+COMP,gene,"cartilage oligomeric matrix protein|thrombospondin-5|cartilage oligomeric matrix protein (pseudoachondroplasia, epiphyseal dysplasia 1, multiple)"
+DES,gene,desmin|intermediate filament protein
+ESPN,gene,espin
+IDS,gene,iduronate 2-sulfatase
+INS,gene,insulin
+KIT,gene,"KIT proto-oncogene, receptor tyrosine kinase|mast/stem cell growth factor receptor Kit|v-kit Hardy-Zuckerman 4 feline sarcoma viral oncogene homolog"
+NDP,gene,norrin cystine knot growth factor NDP
+NHS,gene,NHS actin remodeling regulator
+OTC,gene,ornithine transcarbamylase|ornithine carbamoyltransferase
+RET,gene,ret proto-oncogene|cadherin-related family member 16|RET receptor tyrosine kinase|rearranged during transfection
+SMS,gene,spermine synthase
+WAS,gene,WASP actin nucleation promoting factor
+XK,gene,"X-linked Kx blood group antigen, Kell and VPS13A binding protein|Kx antigen|Kell blood group precursor (McLeod phenotype)|XK, Kell blood group complex subunit (McLeod syndrome)|X-linked Kx blood group"

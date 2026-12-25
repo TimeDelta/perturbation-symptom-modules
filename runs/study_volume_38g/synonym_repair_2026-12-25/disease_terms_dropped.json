@@ -1,0 +1,132 @@
+{
+ "rule": "a term goes only when its words, read on their own, name a disease or a phenotype; a term naming the protein or the gene entry stays even where a disease word appears inside it",
+ "ruling": "owner, 25 December 2026: Drop them and re-query",
+ "ceiling": "2026-12-20",
+ "dropped": [
+  {
+   "symbol": "APP",
+   "dropped_term": "Alzheimer disease",
+   "own_record_count": 20406
+  },
+  {
+   "symbol": "AR",
+   "dropped_term": "testicular feminization",
+   "own_record_count": 870
+  },
+  {
+   "symbol": "AR",
+   "dropped_term": "Kennedy disease",
+   "own_record_count": 130
+  },
+  {
+   "symbol": "AR",
+   "dropped_term": "spinal and bulbar muscular atrophy",
+   "own_record_count": 676
+  },
+  {
+   "symbol": "BLM",
+   "dropped_term": "Bloom syndrome",
+   "own_record_count": 734
+  },
+  {
+   "symbol": "COMP",
+   "dropped_term": "multiple epiphyseal dysplasia",
+   "own_record_count": 443
+  },
+  {
+   "symbol": "DES",
+   "dropped_term": "cardiomyopathy, dilated 1I",
+   "own_record_count": 0
+  },
+  {
+   "symbol": "ESPN",
+   "dropped_term": "deafness, autosomal recessive 36",
+   "own_record_count": 0
+  },
+  {
+   "symbol": "IDS",
+   "dropped_term": "Hunter syndrome",
+   "own_record_count": 693
+  },
+  {
+   "symbol": "INS",
+   "dropped_term": "insulin-dependent diabetes mellitus 2",
+   "own_record_count": 15
+  },
+  {
+   "symbol": "KIT",
+   "dropped_term": "piebald trait",
+   "own_record_count": 14
+  },
+  {
+   "symbol": "NDP",
+   "dropped_term": "exudative vitreoretinopathy 2 (X-linked)",
+   "own_record_count": 0
+  },
+  {
+   "symbol": "NDP",
+   "dropped_term": "Norrie disease (pseudoglioma)",
+   "own_record_count": 17
+  },
+  {
+   "symbol": "NHS",
+   "dropped_term": "Nance-Horan syndrome (congenital cataracts and dental anomalies)",
+   "own_record_count": 0
+  },
+  {
+   "symbol": "OTC",
+   "dropped_term": "ornithine transcarbamylase deficiency",
+   "own_record_count": 772
+  },
+  {
+   "symbol": "RET",
+   "dropped_term": "multiple endocrine neoplasia and medullary thyroid carcinoma 1",
+   "own_record_count": 0
+  },
+  {
+   "symbol": "RET",
+   "dropped_term": "Hirschsprung disease 1",
+   "own_record_count": 5
+  },
+  {
+   "symbol": "SMS",
+   "dropped_term": "Snyder-Robinson X-linked mental retardation syndrome",
+   "own_record_count": 0
+  },
+  {
+   "symbol": "WAS",
+   "dropped_term": "eczema-thrombocytopenia",
+   "own_record_count": 31
+  },
+  {
+   "symbol": "WAS",
+   "dropped_term": "thrombocytopenia 1 (X-linked)",
+   "own_record_count": 0
+  },
+  {
+   "symbol": "WAS",
+   "dropped_term": "Wiskott-Aldrich syndrome (eczema-thrombocytopenia)",
+   "own_record_count": 0
+  },
+  {
+   "symbol": "WAS",
+   "dropped_term": "Wiskott-Aldrich syndrome",
+   "own_record_count": 2490
+  },
+  {
+   "symbol": "XK",
+   "dropped_term": "McLeod syndrome",
+   "own_record_count": 202
+  },
+  {
+   "symbol": "XK",
+   "dropped_term": "neuroacanthocytosis",
+   "own_record_count": 218
+  },
+  {
+   "symbol": "XK",
+   "dropped_term": "neurocanthocytosis",
+   "own_record_count": 1
+  }
+ ]
+}
