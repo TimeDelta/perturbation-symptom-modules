@@ -5949,6 +5949,4470 @@
    "other_name_count": 1,
    "endpoint_count_20_december": 388,
    "share_of_the_endpoint": 0.002577319587628866
+  },
+  {
+   "symbol": "HUWE1",
+   "term": "HUWE1",
+   "other_gene": "HAPSTR2",
+   "other_name": "HUWE1 associated protein modifying stress responses 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 388,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "IFNG",
+   "term": "interferon gamma",
+   "other_gene": "AIF1",
+   "other_name": "interferon gamma responsive transcript",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 47275,
+   "share_of_the_endpoint": 2.1152829190904283e-05
+  },
+  {
+   "symbol": "IFNG",
+   "term": "interferon gamma",
+   "other_gene": "IFI16",
+   "other_name": "interferon gamma inducible protein 16",
+   "other_name_count": 50,
+   "endpoint_count_20_december": 47275,
+   "share_of_the_endpoint": 0.0010576414595452142
+  },
+  {
+   "symbol": "IFNG",
+   "term": "interferon gamma",
+   "other_gene": "IFI30",
+   "other_name": "interferon gamma-inducible protein 30 preproprotein",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 47275,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "IFNG",
+   "term": "interferon gamma",
+   "other_gene": "IFNGR1",
+   "other_name": "interferon gamma receptor 1",
+   "other_name_count": 135,
+   "endpoint_count_20_december": 47275,
+   "share_of_the_endpoint": 0.0028556319407720783
+  },
+  {
+   "symbol": "IFNG",
+   "term": "interferon gamma",
+   "other_gene": "IFNGR2",
+   "other_name": "interferon gamma receptor 2",
+   "other_name_count": 32,
+   "endpoint_count_20_december": 47275,
+   "share_of_the_endpoint": 0.0006768905341089371
+  },
+  {
+   "symbol": "IFNG",
+   "term": "interferon gamma",
+   "other_gene": "IL18",
+   "other_name": "interferon-gamma-inducing factor",
+   "other_name_count": 77,
+   "endpoint_count_20_december": 47275,
+   "share_of_the_endpoint": 0.0016287678476996298
+  },
+  {
+   "symbol": "IGBP1",
+   "term": "IGBP1",
+   "other_gene": "IGBP1C",
+   "other_name": "IGBP1 family member C",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 40,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "IGF1",
+   "term": "insulin like growth factor 1",
+   "other_gene": "IGF1R",
+   "other_name": "insulin like growth factor 1 receptor",
+   "other_name_count": 2623,
+   "endpoint_count_20_december": 23182,
+   "share_of_the_endpoint": 0.11314813217151239
+  },
+  {
+   "symbol": "IGF1R",
+   "term": "IGF1R",
+   "other_gene": "LUNAR1",
+   "other_name": "leukemia-associated non-coding IGF1R activator RNA 1",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 5447,
+   "share_of_the_endpoint": 0.00018358729575913347
+  },
+  {
+   "symbol": "IGF2",
+   "term": "IGF2",
+   "other_gene": "RPS10P7",
+   "other_name": "lncRNA mediated the chemosensitivity of ESCC by regulating IGF2",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 5711,
+   "share_of_the_endpoint": 0.0001751006828926633
+  },
+  {
+   "symbol": "IGF2",
+   "term": "insulin like growth factor 2",
+   "other_gene": "IGF2BP1",
+   "other_name": "insulin like growth factor 2 mRNA binding protein 1",
+   "other_name_count": 208,
+   "endpoint_count_20_december": 5711,
+   "share_of_the_endpoint": 0.03642094204167396
+  },
+  {
+   "symbol": "IGF2",
+   "term": "insulin like growth factor 2",
+   "other_gene": "IGF2BP2",
+   "other_name": "insulin like growth factor 2 mRNA binding protein 2",
+   "other_name_count": 259,
+   "endpoint_count_20_december": 5711,
+   "share_of_the_endpoint": 0.04535107686919979
+  },
+  {
+   "symbol": "IGF2",
+   "term": "insulin like growth factor 2",
+   "other_gene": "IGF2BP3",
+   "other_name": "insulin like growth factor 2 mRNA binding protein 3",
+   "other_name_count": 208,
+   "endpoint_count_20_december": 5711,
+   "share_of_the_endpoint": 0.03642094204167396
+  },
+  {
+   "symbol": "IGF2",
+   "term": "insulin like growth factor 2",
+   "other_gene": "IGF2R",
+   "other_name": "insulin like growth factor 2 receptor",
+   "other_name_count": 201,
+   "endpoint_count_20_december": 5711,
+   "share_of_the_endpoint": 0.035195237261425316
+  },
+  {
+   "symbol": "IGHM",
+   "term": "IGHM",
+   "other_gene": "TFE3",
+   "other_name": "transcription factor binding to IGHM enhancer 3",
+   "other_name_count": 51,
+   "endpoint_count_20_december": 279,
+   "share_of_the_endpoint": 0.1827956989247312
+  },
+  {
+   "symbol": "IL10",
+   "term": "interleukin 10",
+   "other_gene": "IL10RA",
+   "other_name": "interleukin 10 receptor subunit alpha",
+   "other_name_count": 13,
+   "endpoint_count_20_december": 24402,
+   "share_of_the_endpoint": 0.0005327432177690354
+  },
+  {
+   "symbol": "IL10",
+   "term": "interleukin 10",
+   "other_gene": "IL10RB",
+   "other_name": "interleukin 10 receptor subunit beta",
+   "other_name_count": 23,
+   "endpoint_count_20_december": 24402,
+   "share_of_the_endpoint": 0.0009425456929759856
+  },
+  {
+   "symbol": "IL21",
+   "term": "interleukin 21",
+   "other_gene": "IL21R",
+   "other_name": "interleukin 21 receptor",
+   "other_name_count": 72,
+   "endpoint_count_20_december": 1348,
+   "share_of_the_endpoint": 0.05341246290801187
+  },
+  {
+   "symbol": "IL6",
+   "term": "interleukin 6",
+   "other_gene": "CEBPB",
+   "other_name": "nuclear factor of interleukin 6",
+   "other_name_count": 40,
+   "endpoint_count_20_december": 90000,
+   "share_of_the_endpoint": 0.00044444444444444447
+  },
+  {
+   "symbol": "IL6",
+   "term": "interleukin 6",
+   "other_gene": "ENTPD6",
+   "other_name": "interleukin 6 signal transducer-2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 90000,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "IL6",
+   "term": "interleukin 6",
+   "other_gene": "IL6R",
+   "other_name": "interleukin 6 receptor",
+   "other_name_count": 2002,
+   "endpoint_count_20_december": 90000,
+   "share_of_the_endpoint": 0.022244444444444445
+  },
+  {
+   "symbol": "IL6",
+   "term": "interleukin 6",
+   "other_gene": "IL6RP1",
+   "other_name": "interleukin 6 receptor-like 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 90000,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "IL6",
+   "term": "interleukin 6",
+   "other_gene": "IL6ST",
+   "other_name": "interleukin 6 cytokine family signal transducer",
+   "other_name_count": 10,
+   "endpoint_count_20_december": 90000,
+   "share_of_the_endpoint": 0.00011111111111111112
+  },
+  {
+   "symbol": "IL6",
+   "term": "interleukin 6",
+   "other_gene": "LIF",
+   "other_name": "LIF interleukin 6 family cytokine",
+   "other_name_count": 5,
+   "endpoint_count_20_december": 90000,
+   "share_of_the_endpoint": 5.555555555555556e-05
+  },
+  {
+   "symbol": "INSR",
+   "term": "insulin receptor",
+   "other_gene": "BAIAP2",
+   "other_name": "insulin receptor substrate of 53 kDa",
+   "other_name_count": 7,
+   "endpoint_count_20_december": 19054,
+   "share_of_the_endpoint": 0.0003673769287288758
+  },
+  {
+   "symbol": "INSR",
+   "term": "insulin receptor",
+   "other_gene": "BAIAP2L1",
+   "other_name": "insulin receptor tyrosine kinase substrate",
+   "other_name_count": 42,
+   "endpoint_count_20_december": 19054,
+   "share_of_the_endpoint": 0.002204261572373255
+  },
+  {
+   "symbol": "INSR",
+   "term": "insulin receptor",
+   "other_gene": "INSRR",
+   "other_name": "insulin receptor related receptor",
+   "other_name_count": 80,
+   "endpoint_count_20_december": 19054,
+   "share_of_the_endpoint": 0.004198593471187152
+  },
+  {
+   "symbol": "INSR",
+   "term": "insulin receptor",
+   "other_gene": "IRS1",
+   "other_name": "insulin receptor substrate 1",
+   "other_name_count": 3695,
+   "endpoint_count_20_december": 19054,
+   "share_of_the_endpoint": 0.1939225359504566
+  },
+  {
+   "symbol": "INSR",
+   "term": "insulin receptor",
+   "other_gene": "IRS2",
+   "other_name": "insulin receptor substrate 2",
+   "other_name_count": 674,
+   "endpoint_count_20_december": 19054,
+   "share_of_the_endpoint": 0.03537314999475176
+  },
+  {
+   "symbol": "INSR",
+   "term": "insulin receptor",
+   "other_gene": "IRS3P",
+   "other_name": "insulin receptor substrate 3-like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 19054,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "INSR",
+   "term": "insulin receptor",
+   "other_gene": "IRS4",
+   "other_name": "insulin receptor substrate 4",
+   "other_name_count": 64,
+   "endpoint_count_20_december": 19054,
+   "share_of_the_endpoint": 0.003358874776949722
+  },
+  {
+   "symbol": "IRAK1",
+   "term": "interleukin 1 receptor associated kinase 1",
+   "other_gene": "IRAK1BP1",
+   "other_name": "interleukin 1 receptor associated kinase 1 binding protein 1",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 1389,
+   "share_of_the_endpoint": 0.0007199424046076314
+  },
+  {
+   "symbol": "IVD",
+   "term": "IVD",
+   "other_gene": "PLA2G4D",
+   "other_name": "phospholipase A2 group IVD",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 5142,
+   "share_of_the_endpoint": 0.00019447685725398678
+  },
+  {
+   "symbol": "KANSL1",
+   "term": "KAT8 regulatory NSL complex subunit 1",
+   "other_gene": "KANSL1L",
+   "other_name": "KAT8 regulatory NSL complex subunit 1 like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 178,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "KATNB1",
+   "term": "katanin regulatory subunit B1",
+   "other_gene": "KATNBL1",
+   "other_name": "katanin regulatory subunit B1 like 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 28,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "KCNQ1",
+   "term": "KCNQ1",
+   "other_gene": "KCNQ1DN",
+   "other_name": "KCNQ1 downstream neighbor",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 2372,
+   "share_of_the_endpoint": 0.0012647554806070826
+  },
+  {
+   "symbol": "KDM5C",
+   "term": "KDM5C",
+   "other_gene": "KANTR",
+   "other_name": "KDM5C adjacent non-coding transcript",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 360,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "KISS1",
+   "term": "KISS1",
+   "other_gene": "KISS1R",
+   "other_name": "KISS1 receptor",
+   "other_name_count": 80,
+   "endpoint_count_20_december": 1517,
+   "share_of_the_endpoint": 0.05273566249176005
+  },
+  {
+   "symbol": "KRAS",
+   "term": "KRAS",
+   "other_gene": "ITPRID2",
+   "other_name": "KRAS-induced actin-interacting protein",
+   "other_name_count": 10,
+   "endpoint_count_20_december": 25858,
+   "share_of_the_endpoint": 0.0003867275117951891
+  },
+  {
+   "symbol": "KRAS",
+   "term": "KRAS",
+   "other_gene": "NCBP2AS2",
+   "other_name": "KRAS-interacting microprotein",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 25858,
+   "share_of_the_endpoint": 3.867275117951891e-05
+  },
+  {
+   "symbol": "KRAS",
+   "term": "KRAS",
+   "other_gene": "SSPN",
+   "other_name": "Kras oncogene-associated gene",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 25858,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "L1CAM",
+   "term": "L1CAM",
+   "other_gene": "CHL1",
+   "other_name": "cell adhesion molecule with homology to L1CAM (close homologue of L1)",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 1316,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "LAMB2",
+   "term": "LAMB2",
+   "other_gene": "LAMC1",
+   "other_name": "laminin, gamma 1 (formerly LAMB2)",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 250,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "LBX1",
+   "term": "LBX1",
+   "other_gene": "SKOR1",
+   "other_name": "corepressor for LBX1",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 177,
+   "share_of_the_endpoint": 0.011299435028248588
+  },
+  {
+   "symbol": "LEP",
+   "term": "leptin",
+   "other_gene": "LEPR",
+   "other_name": "leptin receptor",
+   "other_name_count": 5136,
+   "endpoint_count_20_december": 46724,
+   "share_of_the_endpoint": 0.10992209571098364
+  },
+  {
+   "symbol": "LEP",
+   "term": "leptin",
+   "other_gene": "LEPROT",
+   "other_name": "leptin receptor gene related protein",
+   "other_name_count": 4,
+   "endpoint_count_20_december": 46724,
+   "share_of_the_endpoint": 8.56091088091773e-05
+  },
+  {
+   "symbol": "LEPR",
+   "term": "leptin receptor",
+   "other_gene": "LEPROT",
+   "other_name": "leptin receptor gene related protein",
+   "other_name_count": 4,
+   "endpoint_count_20_december": 6472,
+   "share_of_the_endpoint": 0.0006180469715698393
+  },
+  {
+   "symbol": "LETM1",
+   "term": "LETM1",
+   "other_gene": "LETMD1",
+   "other_name": "LETM1 domain containing 1",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 173,
+   "share_of_the_endpoint": 0.011560693641618497
+  },
+  {
+   "symbol": "LHX1",
+   "term": "LIM homeobox 1",
+   "other_gene": "ISL1",
+   "other_name": "ISL LIM homeobox 1",
+   "other_name_count": 32,
+   "endpoint_count_20_december": 303,
+   "share_of_the_endpoint": 0.10561056105610561
+  },
+  {
+   "symbol": "LMNA",
+   "term": "LMNA",
+   "other_gene": "MLIP",
+   "other_name": "muscular LMNA interacting protein",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 3505,
+   "share_of_the_endpoint": 0.0002853067047075606
+  },
+  {
+   "symbol": "LRAT",
+   "term": "LRAT",
+   "other_gene": "LRATD1",
+   "other_name": "LRAT domain containing 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 507,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "LRAT",
+   "term": "LRAT",
+   "other_gene": "LRATD2",
+   "other_name": "LRAT domain containing 2",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 507,
+   "share_of_the_endpoint": 0.0019723865877712033
+  },
+  {
+   "symbol": "LRP2",
+   "term": "LRP2",
+   "other_gene": "LRP2BP",
+   "other_name": "LRP2 binding protein",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 428,
+   "share_of_the_endpoint": 0.002336448598130841
+  },
+  {
+   "symbol": "LRP5",
+   "term": "LDL receptor related protein 5",
+   "other_gene": "LRP5L",
+   "other_name": "LDL receptor related protein 5 like",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 1653,
+   "share_of_the_endpoint": 0.0006049606775559589
+  },
+  {
+   "symbol": "LYST",
+   "term": "LYST",
+   "other_gene": "PCBP4",
+   "other_name": "LYST-interacting protein",
+   "other_name_count": 6,
+   "endpoint_count_20_december": 314,
+   "share_of_the_endpoint": 0.01910828025477707
+  },
+  {
+   "symbol": "MADD",
+   "term": "MADD",
+   "other_gene": "DENND1A",
+   "other_name": "DENN/MADD domain containing 1A",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 527,
+   "share_of_the_endpoint": 0.0056925996204933585
+  },
+  {
+   "symbol": "MADD",
+   "term": "MADD",
+   "other_gene": "DENND1B",
+   "other_name": "DENN/MADD domain containing 1B",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 527,
+   "share_of_the_endpoint": 0.0018975332068311196
+  },
+  {
+   "symbol": "MADD",
+   "term": "MADD",
+   "other_gene": "DENND1C",
+   "other_name": "DENN/MADD domain containing 1C",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 527,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MADD",
+   "term": "MADD",
+   "other_gene": "DENND2A",
+   "other_name": "DENN/MADD domain containing 2A",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 527,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MADD",
+   "term": "MADD",
+   "other_gene": "DENND2B",
+   "other_name": "DENN/MADD domain containing 2B",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 527,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MADD",
+   "term": "MADD",
+   "other_gene": "DENND2C",
+   "other_name": "DENN/MADD domain containing 2C",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 527,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MADD",
+   "term": "MADD",
+   "other_gene": "DENND2D",
+   "other_name": "DENN/MADD domain containing 2D",
+   "other_name_count": 4,
+   "endpoint_count_20_december": 527,
+   "share_of_the_endpoint": 0.007590132827324478
+  },
+  {
+   "symbol": "MADD",
+   "term": "MADD",
+   "other_gene": "DENND3",
+   "other_name": "DENN/MADD domain containing 3",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 527,
+   "share_of_the_endpoint": 0.0018975332068311196
+  },
+  {
+   "symbol": "MADD",
+   "term": "MADD",
+   "other_gene": "DENND4A",
+   "other_name": "DENN/MADD domain containing 4A",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 527,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MADD",
+   "term": "MADD",
+   "other_gene": "DENND4B",
+   "other_name": "DENN/MADD domain containing 4B",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 527,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MADD",
+   "term": "MADD",
+   "other_gene": "DENND4C",
+   "other_name": "DENN/MADD domain containing 4C",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 527,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MADD",
+   "term": "MADD",
+   "other_gene": "DENND5A",
+   "other_name": "DENN/MADD domain containing 5A",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 527,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MADD",
+   "term": "MADD",
+   "other_gene": "DENND5B",
+   "other_name": "DENN/MADD domain containing 5B",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 527,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MADD",
+   "term": "MADD",
+   "other_gene": "DENND6A",
+   "other_name": "DENN/MADD domain containing 6A",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 527,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MADD",
+   "term": "MADD",
+   "other_gene": "DENND6B",
+   "other_name": "DENN/MADD domain containing 6B",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 527,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MADD",
+   "term": "MADD",
+   "other_gene": "SBF1",
+   "other_name": "DENN/MADD domain containing 7A",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 527,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MADD",
+   "term": "MADD",
+   "other_gene": "SBF2",
+   "other_name": "DENN/MADD domain containing 7B",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 527,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MAF",
+   "term": "MAF",
+   "other_gene": "CMIP",
+   "other_name": "c-Maf inducing protein",
+   "other_name_count": 28,
+   "endpoint_count_20_december": 5352,
+   "share_of_the_endpoint": 0.00523168908819133
+  },
+  {
+   "symbol": "MAF",
+   "term": "MAF",
+   "other_gene": "MAFA",
+   "other_name": "MAF bZIP transcription factor A",
+   "other_name_count": 72,
+   "endpoint_count_20_december": 5352,
+   "share_of_the_endpoint": 0.013452914798206279
+  },
+  {
+   "symbol": "MAF",
+   "term": "MAF",
+   "other_gene": "MAFB",
+   "other_name": "MAF bZIP transcription factor B",
+   "other_name_count": 19,
+   "endpoint_count_20_december": 5352,
+   "share_of_the_endpoint": 0.0035500747384155456
+  },
+  {
+   "symbol": "MAF",
+   "term": "MAF",
+   "other_gene": "MAFF",
+   "other_name": "MAF bZIP transcription factor F",
+   "other_name_count": 13,
+   "endpoint_count_20_december": 5352,
+   "share_of_the_endpoint": 0.002428998505231689
+  },
+  {
+   "symbol": "MAF",
+   "term": "MAF",
+   "other_gene": "MAFG",
+   "other_name": "MAF bZIP transcription factor G",
+   "other_name_count": 23,
+   "endpoint_count_20_december": 5352,
+   "share_of_the_endpoint": 0.00429745889387145
+  },
+  {
+   "symbol": "MAF",
+   "term": "MAF",
+   "other_gene": "MAFK",
+   "other_name": "MAF bZIP transcription factor K",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 5352,
+   "share_of_the_endpoint": 0.0005605381165919282
+  },
+  {
+   "symbol": "MAF",
+   "term": "MAF",
+   "other_gene": "MAFTRR",
+   "other_name": "MAF transcriptional regulator RNA",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 5352,
+   "share_of_the_endpoint": 0.0005605381165919282
+  },
+  {
+   "symbol": "MAF",
+   "term": "MAF",
+   "other_gene": "NRL",
+   "other_name": "Maf-family bZIP transcription factor NRL",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 5352,
+   "share_of_the_endpoint": 0.0003736920777279522
+  },
+  {
+   "symbol": "MAF",
+   "term": "MAF bZIP transcription factor",
+   "other_gene": "MAFA",
+   "other_name": "MAF bZIP transcription factor A",
+   "other_name_count": 72,
+   "endpoint_count_20_december": 5352,
+   "share_of_the_endpoint": 0.013452914798206279
+  },
+  {
+   "symbol": "MAF",
+   "term": "MAF bZIP transcription factor",
+   "other_gene": "MAFB",
+   "other_name": "MAF bZIP transcription factor B",
+   "other_name_count": 19,
+   "endpoint_count_20_december": 5352,
+   "share_of_the_endpoint": 0.0035500747384155456
+  },
+  {
+   "symbol": "MAF",
+   "term": "MAF bZIP transcription factor",
+   "other_gene": "MAFF",
+   "other_name": "MAF bZIP transcription factor F",
+   "other_name_count": 13,
+   "endpoint_count_20_december": 5352,
+   "share_of_the_endpoint": 0.002428998505231689
+  },
+  {
+   "symbol": "MAF",
+   "term": "MAF bZIP transcription factor",
+   "other_gene": "MAFG",
+   "other_name": "MAF bZIP transcription factor G",
+   "other_name_count": 23,
+   "endpoint_count_20_december": 5352,
+   "share_of_the_endpoint": 0.00429745889387145
+  },
+  {
+   "symbol": "MAF",
+   "term": "MAF bZIP transcription factor",
+   "other_gene": "MAFK",
+   "other_name": "MAF bZIP transcription factor K",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 5352,
+   "share_of_the_endpoint": 0.0005605381165919282
+  },
+  {
+   "symbol": "MANBA",
+   "term": "mannosidase beta",
+   "other_gene": "MANBAL",
+   "other_name": "mannosidase beta like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 195,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MAP1B",
+   "term": "microtubule associated protein 1B",
+   "other_gene": "CIMAP1B",
+   "other_name": "ciliary microtubule associated protein 1B",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 699,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MAP2K1",
+   "term": "mitogen-activated protein kinase kinase 1",
+   "other_gene": "LAMTOR3",
+   "other_name": "mitogen-activated protein kinase kinase 1 interacting protein 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 1462,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MAP2K2",
+   "term": "MAP2K2",
+   "other_gene": "MAP2K1P2",
+   "other_name": "MAP2K2 like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 265,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MAP3K7",
+   "term": "MAP3K7",
+   "other_gene": "MAP3K7CL",
+   "other_name": "MAP3K7 C-terminal like",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 333,
+   "share_of_the_endpoint": 0.003003003003003003
+  },
+  {
+   "symbol": "MAP3K7",
+   "term": "MAP3K7",
+   "other_gene": "TAB1",
+   "other_name": "TGF-beta activated kinase 1 (MAP3K7) binding protein 1",
+   "other_name_count": 4,
+   "endpoint_count_20_december": 333,
+   "share_of_the_endpoint": 0.012012012012012012
+  },
+  {
+   "symbol": "MAP3K7",
+   "term": "MAP3K7",
+   "other_gene": "TAB2",
+   "other_name": "TGF-beta activated kinase 1 (MAP3K7) binding protein 2",
+   "other_name_count": 6,
+   "endpoint_count_20_december": 333,
+   "share_of_the_endpoint": 0.018018018018018018
+  },
+  {
+   "symbol": "MAP3K7",
+   "term": "MAP3K7",
+   "other_gene": "TAB3",
+   "other_name": "TGF-beta activated kinase 1 (MAP3K7) binding protein 3",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 333,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MAP3K7",
+   "term": "mitogen-activated protein kinase kinase kinase 7",
+   "other_gene": "TAB1",
+   "other_name": "mitogen-activated protein kinase kinase kinase 7 interacting protein 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 333,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MAP3K7",
+   "term": "mitogen-activated protein kinase kinase kinase 7",
+   "other_gene": "TAB2",
+   "other_name": "mitogen-activated protein kinase kinase kinase 7 interacting protein 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 333,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MAP3K7",
+   "term": "mitogen-activated protein kinase kinase kinase 7",
+   "other_gene": "TAB3",
+   "other_name": "mitogen-activated protein kinase kinase kinase 7 interacting protein 3",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 333,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MAPK1",
+   "term": "MAPK1",
+   "other_gene": "GAREM1",
+   "other_name": "GRB2 associated regulator of MAPK1 subtype 1",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 2851,
+   "share_of_the_endpoint": 0.00035075412136092597
+  },
+  {
+   "symbol": "MAPK1",
+   "term": "MAPK1",
+   "other_gene": "GAREM2",
+   "other_name": "GRB2 associated regulator of MAPK1 subtype 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 2851,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MAPK1",
+   "term": "mitogen-activated protein kinase 1",
+   "other_gene": "MAPK1IP1L",
+   "other_name": "mitogen-activated protein kinase 1 interacting protein 1 like",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 2851,
+   "share_of_the_endpoint": 0.00035075412136092597
+  },
+  {
+   "symbol": "MC2R",
+   "term": "melanocortin 2 receptor",
+   "other_gene": "MRAP",
+   "other_name": "melanocortin 2 receptor accessory protein",
+   "other_name_count": 78,
+   "endpoint_count_20_december": 578,
+   "share_of_the_endpoint": 0.13494809688581316
+  },
+  {
+   "symbol": "MC2R",
+   "term": "melanocortin 2 receptor",
+   "other_gene": "MRAP2",
+   "other_name": "melanocortin 2 receptor accessory protein 2",
+   "other_name_count": 22,
+   "endpoint_count_20_december": 578,
+   "share_of_the_endpoint": 0.03806228373702422
+  },
+  {
+   "symbol": "MDM4",
+   "term": "MDM4",
+   "other_gene": "SAXO6",
+   "other_name": "Mdm4, transformed 3T3 cell double minute 1, p53 binding protein (mouse)",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 733,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MED12",
+   "term": "mediator complex subunit 12",
+   "other_gene": "MED12L",
+   "other_name": "mediator complex subunit 12 like",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 676,
+   "share_of_the_endpoint": 0.0014792899408284023
+  },
+  {
+   "symbol": "MEF2C",
+   "term": "MEF2C",
+   "other_gene": "MIR9-2HG",
+   "other_name": "neural differentiation initiation of MEF2C expression",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 1831,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MEF2C",
+   "term": "MEF2C",
+   "other_gene": "MOV10L1",
+   "other_name": "cardiac helicase activated by MEF2C protein",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 1831,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MEN1",
+   "term": "MEN1",
+   "other_gene": "ZFPL1",
+   "other_name": "zinc-finger protein in MEN1 region",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 2629,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MID1",
+   "term": "MID1",
+   "other_gene": "CLCC1",
+   "other_name": "Mid1-related chloride channel (yeast)",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 478,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MID1",
+   "term": "MID1",
+   "other_gene": "MID1IP1",
+   "other_name": "MID1 interacting protein 1",
+   "other_name_count": 7,
+   "endpoint_count_20_december": 478,
+   "share_of_the_endpoint": 0.014644351464435146
+  },
+  {
+   "symbol": "MIF",
+   "term": "MIF",
+   "other_gene": "SUMO1",
+   "other_name": "SMT3 suppressor of mif two 3 homolog 1 (yeast)",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 8480,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MIF",
+   "term": "MIF",
+   "other_gene": "SUMO2",
+   "other_name": "SMT3 (suppressor of mif two 3, yeast) homolog 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 8480,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MIF",
+   "term": "MIF",
+   "other_gene": "SUMO3",
+   "other_name": "SMT3 (suppressor of mif two 3, yeast) homolog 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 8480,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MIF",
+   "term": "MIF",
+   "other_gene": "SUMO4",
+   "other_name": "SMT3 suppressor of mif two 3 homolog 4 (yeast)",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 8480,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MLX",
+   "term": "MLX",
+   "other_gene": "MLXIP",
+   "other_name": "MLX interacting protein",
+   "other_name_count": 21,
+   "endpoint_count_20_december": 330,
+   "share_of_the_endpoint": 0.06363636363636363
+  },
+  {
+   "symbol": "MLX",
+   "term": "MLX",
+   "other_gene": "MLXIPL",
+   "other_name": "MLX interacting protein like",
+   "other_name_count": 18,
+   "endpoint_count_20_december": 330,
+   "share_of_the_endpoint": 0.05454545454545454
+  },
+  {
+   "symbol": "MME",
+   "term": "membrane metalloendopeptidase",
+   "other_gene": "MMEL1",
+   "other_name": "membrane metalloendopeptidase like 1",
+   "other_name_count": 4,
+   "endpoint_count_20_december": 3047,
+   "share_of_the_endpoint": 0.0013127666557269445
+  },
+  {
+   "symbol": "MPL",
+   "term": "MPL",
+   "other_gene": "THPO",
+   "other_name": "MPL ligand",
+   "other_name_count": 191,
+   "endpoint_count_20_december": 4290,
+   "share_of_the_endpoint": 0.04452214452214452
+  },
+  {
+   "symbol": "MPV17",
+   "term": "MPV17",
+   "other_gene": "MPV17L",
+   "other_name": "MPV17 mitochondrial inner membrane protein like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 208,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MPV17",
+   "term": "MPV17",
+   "other_gene": "MPV17L2",
+   "other_name": "MPV17 mitochondrial inner membrane protein like 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 208,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MRAP",
+   "term": "melanocortin 2 receptor accessory protein",
+   "other_gene": "MRAP2",
+   "other_name": "melanocortin 2 receptor accessory protein 2",
+   "other_name_count": 22,
+   "endpoint_count_20_december": 323,
+   "share_of_the_endpoint": 0.06811145510835913
+  },
+  {
+   "symbol": "MRE11",
+   "term": "MRE11",
+   "other_gene": "MRE11P1",
+   "other_name": "MRE11 meiotic recombination 11 homolog B (S. cerevisiae)",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 2311,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MST1",
+   "term": "MST1",
+   "other_gene": "MNX1-AS1",
+   "other_name": "MST1/2-antagonizing lncRNA for YAP activation",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 1401,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MST1",
+   "term": "macrophage stimulating 1",
+   "other_gene": "MST1L",
+   "other_name": "macrophage stimulating 1 like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 1401,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MST1",
+   "term": "macrophage stimulating 1",
+   "other_gene": "MST1R",
+   "other_name": "macrophage stimulating 1 receptor",
+   "other_name_count": 16,
+   "endpoint_count_20_december": 1401,
+   "share_of_the_endpoint": 0.011420413990007138
+  },
+  {
+   "symbol": "MT-CO1",
+   "term": "mitochondrially encoded cytochrome c oxidase I",
+   "other_gene": "TACO1",
+   "other_name": "translational activator of mitochondrially encoded cytochrome c oxidase I",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 258,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MTHFS",
+   "term": "methenyltetrahydrofolate synthetase",
+   "other_gene": "MTHFSD",
+   "other_name": "methenyltetrahydrofolate synthetase domain containing",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 82,
+   "share_of_the_endpoint": 0.012195121951219513
+  },
+  {
+   "symbol": "MTOR",
+   "term": "MTOR",
+   "other_gene": "DEPTOR",
+   "other_name": "DEP domain containing MTOR interacting protein",
+   "other_name_count": 66,
+   "endpoint_count_20_december": 61258,
+   "share_of_the_endpoint": 0.0010774102974305396
+  },
+  {
+   "symbol": "MTOR",
+   "term": "MTOR",
+   "other_gene": "LAMTOR1",
+   "other_name": "late endosomal/lysosomal adaptor, MAPK and MTOR activator 1",
+   "other_name_count": 9,
+   "endpoint_count_20_december": 61258,
+   "share_of_the_endpoint": 0.0001469195860132554
+  },
+  {
+   "symbol": "MTOR",
+   "term": "MTOR",
+   "other_gene": "LAMTOR2",
+   "other_name": "late endosomal/lysosomal adaptor, MAPK and MTOR activator 2",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 61258,
+   "share_of_the_endpoint": 1.6324398445917266e-05
+  },
+  {
+   "symbol": "MTOR",
+   "term": "MTOR",
+   "other_gene": "LAMTOR3",
+   "other_name": "late endosomal/lysosomal adaptor, MAPK and MTOR activator 3",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 61258,
+   "share_of_the_endpoint": 1.6324398445917266e-05
+  },
+  {
+   "symbol": "MTOR",
+   "term": "MTOR",
+   "other_gene": "LAMTOR4",
+   "other_name": "late endosomal/lysosomal adaptor, MAPK and MTOR activator 4",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 61258,
+   "share_of_the_endpoint": 1.6324398445917266e-05
+  },
+  {
+   "symbol": "MTOR",
+   "term": "MTOR",
+   "other_gene": "LAMTOR5",
+   "other_name": "late endosomal/lysosomal adaptor, MAPK and MTOR activator 5",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 61258,
+   "share_of_the_endpoint": 3.264879689183453e-05
+  },
+  {
+   "symbol": "MTOR",
+   "term": "MTOR",
+   "other_gene": "MEAK7",
+   "other_name": "MTOR associated protein MEAK7",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 61258,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MTOR",
+   "term": "MTOR",
+   "other_gene": "MLST8",
+   "other_name": "MTOR associated protein MLST8",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 61258,
+   "share_of_the_endpoint": 1.6324398445917266e-05
+  },
+  {
+   "symbol": "MTOR",
+   "term": "MTOR",
+   "other_gene": "RICTOR",
+   "other_name": "RPTOR independent companion of MTOR complex 2",
+   "other_name_count": 12,
+   "endpoint_count_20_december": 61258,
+   "share_of_the_endpoint": 0.00019589278135100723
+  },
+  {
+   "symbol": "MTOR",
+   "term": "MTOR",
+   "other_gene": "RPTOR",
+   "other_name": "regulatory associated protein of MTOR complex 1",
+   "other_name_count": 33,
+   "endpoint_count_20_december": 61258,
+   "share_of_the_endpoint": 0.0005387051487152698
+  },
+  {
+   "symbol": "MTR",
+   "term": "5-methyltetrahydrofolate-homocysteine methyltransferase",
+   "other_gene": "MTRR",
+   "other_name": "5-methyltetrahydrofolate-homocysteine methyltransferase reductase",
+   "other_name_count": 28,
+   "endpoint_count_20_december": 3216,
+   "share_of_the_endpoint": 0.008706467661691543
+  },
+  {
+   "symbol": "MYCN",
+   "term": "MYCN",
+   "other_gene": "MYCNUT",
+   "other_name": "MYCN upstream neighbor",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 3856,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "MYD88",
+   "term": "MYD88",
+   "other_gene": "TIRAP",
+   "other_name": "MyD88 adapter-like",
+   "other_name_count": 51,
+   "endpoint_count_20_december": 13588,
+   "share_of_the_endpoint": 0.0037533117456579335
+  },
+  {
+   "symbol": "MYO7A",
+   "term": "myosin VIIA",
+   "other_gene": "MYRIP",
+   "other_name": "myosin VIIA and Rab interacting protein",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 715,
+   "share_of_the_endpoint": 0.004195804195804196
+  },
+  {
+   "symbol": "MYRF",
+   "term": "myelin regulatory factor",
+   "other_gene": "MYRFL",
+   "other_name": "myelin regulatory factor like",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 219,
+   "share_of_the_endpoint": 0.0045662100456621
+  },
+  {
+   "symbol": "NALCN",
+   "term": "NALCN",
+   "other_gene": "NALF1",
+   "other_name": "NALCN channel auxiliary factor 1",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 229,
+   "share_of_the_endpoint": 0.008733624454148471
+  },
+  {
+   "symbol": "NALCN",
+   "term": "NALCN",
+   "other_gene": "NALF2",
+   "other_name": "NALCN channel auxiliary factor 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 229,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "NALCN",
+   "term": "NALCN",
+   "other_gene": "UNC79",
+   "other_name": "unc-79 subunit of NALCN channel complex",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 229,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "NALCN",
+   "term": "NALCN",
+   "other_gene": "UNC80",
+   "other_name": "unc-80 subunit of NALCN channel complex",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 229,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "NBEA",
+   "term": "neurobeachin",
+   "other_gene": "NBEAL1",
+   "other_name": "neurobeachin like 1",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 140,
+   "share_of_the_endpoint": 0.014285714285714285
+  },
+  {
+   "symbol": "NBEA",
+   "term": "neurobeachin",
+   "other_gene": "NBEAL2",
+   "other_name": "neurobeachin like 2",
+   "other_name_count": 19,
+   "endpoint_count_20_december": 140,
+   "share_of_the_endpoint": 0.1357142857142857
+  },
+  {
+   "symbol": "NDE1",
+   "term": "nudE neurodevelopment protein 1",
+   "other_gene": "NDEL1",
+   "other_name": "nudE neurodevelopment protein 1 like 1",
+   "other_name_count": 7,
+   "endpoint_count_20_december": 177,
+   "share_of_the_endpoint": 0.03954802259887006
+  },
+  {
+   "symbol": "NEB",
+   "term": "nebulin",
+   "other_gene": "NRAP",
+   "other_name": "nebulin related anchoring protein",
+   "other_name_count": 18,
+   "endpoint_count_20_december": 2079,
+   "share_of_the_endpoint": 0.008658008658008658
+  },
+  {
+   "symbol": "NF1",
+   "term": "neurofibromin 1",
+   "other_gene": "NF1P3",
+   "other_name": "neurofibromin 1-like 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 9198,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "NF1",
+   "term": "neurofibromin 1",
+   "other_gene": "NF1P4",
+   "other_name": "neurofibromin 1-like 4",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 9198,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "NF1",
+   "term": "neurofibromin 1",
+   "other_gene": "NF1P5",
+   "other_name": "neurofibromin 1-like 5",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 9198,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "NF1",
+   "term": "neurofibromin 1",
+   "other_gene": "NF1P6",
+   "other_name": "neurofibromin 1-like 6",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 9198,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "NF1",
+   "term": "neurofibromin 1",
+   "other_gene": "NF1P7",
+   "other_name": "neurofibromin 1-like 7",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 9198,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "NF1",
+   "term": "neurofibromin 1",
+   "other_gene": "NF1P8",
+   "other_name": "neurofibromin 1-like 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 9198,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "NGF",
+   "term": "NGF",
+   "other_gene": "BTG2",
+   "other_name": "NGF-inducible anti-proliferative protein PC3",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 25665,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "NGF",
+   "term": "nerve growth factor",
+   "other_gene": "BEX3",
+   "other_name": "nerve growth factor receptor (TNFRSF16) associated protein 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 25665,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "NGF",
+   "term": "nerve growth factor",
+   "other_gene": "BTG2",
+   "other_name": "nerve growth factor-inducible anti-proliferative",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 25665,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "NGF",
+   "term": "nerve growth factor",
+   "other_gene": "EGR1",
+   "other_name": "nerve growth factor-induced protein A",
+   "other_name_count": 13,
+   "endpoint_count_20_december": 25665,
+   "share_of_the_endpoint": 0.0005065263978180401
+  },
+  {
+   "symbol": "NGF",
+   "term": "nerve growth factor",
+   "other_gene": "NGFR",
+   "other_name": "nerve growth factor receptor",
+   "other_name_count": 1458,
+   "endpoint_count_20_december": 25665,
+   "share_of_the_endpoint": 0.05680888369374635
+  },
+  {
+   "symbol": "NGF",
+   "term": "nerve growth factor",
+   "other_gene": "NTRK1",
+   "other_name": "high affinity nerve growth factor receptor",
+   "other_name_count": 55,
+   "endpoint_count_20_december": 25665,
+   "share_of_the_endpoint": 0.002142996298460939
+  },
+  {
+   "symbol": "NGF",
+   "term": "nerve growth factor",
+   "other_gene": "VGF",
+   "other_name": "VGF nerve growth factor inducible",
+   "other_name_count": 37,
+   "endpoint_count_20_december": 25665,
+   "share_of_the_endpoint": 0.001441652055328268
+  },
+  {
+   "symbol": "NHP2",
+   "term": "NHP2",
+   "other_gene": "SNU13",
+   "other_name": "NHP2 non-histone chromosome protein 2-like 1 (S. cerevisiae)",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 118,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "NIN",
+   "term": "NIN",
+   "other_gene": "NOB1",
+   "other_name": "NIN1 (RPN12) binding protein 1 homolog",
+   "other_name_count": 17,
+   "endpoint_count_20_december": 1300,
+   "share_of_the_endpoint": 0.013076923076923076
+  },
+  {
+   "symbol": "NIN",
+   "term": "ninein",
+   "other_gene": "AUNIP",
+   "other_name": "aurora kinase A and ninein interacting protein",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 1300,
+   "share_of_the_endpoint": 0.0007692307692307692
+  },
+  {
+   "symbol": "NIN",
+   "term": "ninein",
+   "other_gene": "NINL",
+   "other_name": "ninein like",
+   "other_name_count": 27,
+   "endpoint_count_20_december": 1300,
+   "share_of_the_endpoint": 0.02076923076923077
+  },
+  {
+   "symbol": "NKAP",
+   "term": "NKAP",
+   "other_gene": "NKAPD1",
+   "other_name": "NKAP domain containing 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 92,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "NKAP",
+   "term": "NFKB activating protein",
+   "other_gene": "NKAPL",
+   "other_name": "NFKB activating protein like",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 92,
+   "share_of_the_endpoint": 0.021739130434782608
+  },
+  {
+   "symbol": "NKX2-1",
+   "term": "NKX2-1",
+   "other_gene": "SFTA3",
+   "other_name": "NKX2.1 associated non-coding intergenic RNA",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 648,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "NODAL",
+   "term": "NODAL",
+   "other_gene": "NOMO1",
+   "other_name": "NODAL modulator 1",
+   "other_name_count": 6,
+   "endpoint_count_20_december": 63687,
+   "share_of_the_endpoint": 9.421074944651184e-05
+  },
+  {
+   "symbol": "NODAL",
+   "term": "NODAL",
+   "other_gene": "NOMO2",
+   "other_name": "NODAL modulator 2",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 63687,
+   "share_of_the_endpoint": 1.570179157441864e-05
+  },
+  {
+   "symbol": "NODAL",
+   "term": "NODAL",
+   "other_gene": "NOMO3",
+   "other_name": "NODAL modulator 3",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 63687,
+   "share_of_the_endpoint": 1.570179157441864e-05
+  },
+  {
+   "symbol": "NODAL",
+   "term": "NODAL",
+   "other_gene": "SMIM43",
+   "other_name": "Nodal Enhanced MEsendoderm Peptide",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 63687,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "NOTCH1",
+   "term": "NOTCH1",
+   "other_gene": "CRPPA",
+   "other_name": "notch1-induced protein",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 8919,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "NOTCH1",
+   "term": "NOTCH1",
+   "other_gene": "NALT1",
+   "other_name": "NOTCH1 associated lncRNA in T cell acute lymphoblastic leukemia 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 8919,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "NOTCH2",
+   "term": "NOTCH2",
+   "other_gene": "MINAR1",
+   "other_name": "membrane integral NOTCH2 associated receptor 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 2074,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "NOTCH2",
+   "term": "NOTCH2",
+   "other_gene": "MINAR2",
+   "other_name": "membrane integral NOTCH2 associated receptor 2",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 2074,
+   "share_of_the_endpoint": 0.00048216007714561236
+  },
+  {
+   "symbol": "NPC1",
+   "term": "NPC1",
+   "other_gene": "NPC1L1",
+   "other_name": "NPC1 like intracellular cholesterol transporter 1",
+   "other_name_count": 8,
+   "endpoint_count_20_december": 1761,
+   "share_of_the_endpoint": 0.004542873367404884
+  },
+  {
+   "symbol": "NPM1",
+   "term": "NPM1",
+   "other_gene": "H2BC20P",
+   "other_name": "lncRNA essential for tumor cell proliferation via NPM1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 3231,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "NPR2",
+   "term": "NPR2",
+   "other_gene": "NPRL2",
+   "other_name": "NPR2 like, GATOR1 complex subunit",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 344,
+   "share_of_the_endpoint": 0.0029069767441860465
+  },
+  {
+   "symbol": "NRAS",
+   "term": "NRAS",
+   "other_gene": "CSDE1",
+   "other_name": "upstream of NRAS",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 6354,
+   "share_of_the_endpoint": 0.0003147623544224111
+  },
+  {
+   "symbol": "NRCAM",
+   "term": "neuronal cell adhesion molecule",
+   "other_gene": "IGDCC3",
+   "other_name": "putative neuronal cell adhesion molecule",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 490,
+   "share_of_the_endpoint": 0.0020408163265306124
+  },
+  {
+   "symbol": "NSUN2",
+   "term": "NSUN2",
+   "other_gene": "LINC01672",
+   "other_name": "NSUN2 methylated lncRNA",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 433,
+   "share_of_the_endpoint": 0.004618937644341801
+  },
+  {
+   "symbol": "NT5C2",
+   "term": "5'-nucleotidase, cytosolic II",
+   "other_gene": "NT5DC1",
+   "other_name": "5'-nucleotidase, cytosolic II-like 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 158,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "NTN1",
+   "term": "netrin 1",
+   "other_gene": "DCC",
+   "other_name": "DCC netrin 1 receptor",
+   "other_name_count": 11,
+   "endpoint_count_20_december": 1545,
+   "share_of_the_endpoint": 0.007119741100323625
+  },
+  {
+   "symbol": "NUP62",
+   "term": "nucleoporin 62",
+   "other_gene": "NUP62CL",
+   "other_name": "nucleoporin 62 C-terminal like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 200,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "OCLN",
+   "term": "occludin",
+   "other_gene": "OCEL1",
+   "other_name": "occludin/ELL domain containing 1",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 12014,
+   "share_of_the_endpoint": 0.000166472448809722
+  },
+  {
+   "symbol": "ODC1",
+   "term": "ornithine decarboxylase 1",
+   "other_gene": "AZIN1",
+   "other_name": "ornithine decarboxylase 1-like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 350,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "OFD1",
+   "term": "OFD1",
+   "other_gene": "KIAA0753",
+   "other_name": "OFD1 and FOR20 interacting protein",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 237,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "OGT",
+   "term": "OGT",
+   "other_gene": "TRAK1",
+   "other_name": "OGT(O Glc NAc transferase) interacting protein 106 KDa",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 2047,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "OGT",
+   "term": "O-linked N-acetylglucosamine (GlcNAc) transferase",
+   "other_gene": "EOGT",
+   "other_name": "EGF domain-specific O-linked N-acetylglucosamine (GlcNAc) transferase",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 2047,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "ORC1",
+   "term": "ORC1",
+   "other_gene": "KAT7",
+   "other_name": "histone acetyltransferase binding to ORC1",
+   "other_name_count": 15,
+   "endpoint_count_20_december": 423,
+   "share_of_the_endpoint": 0.03546099290780142
+  },
+  {
+   "symbol": "OSGEP",
+   "term": "O-sialoglycoprotein endopeptidase",
+   "other_gene": "OSGEPL1",
+   "other_name": "O-sialoglycoprotein endopeptidase like 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 107,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "OTX2",
+   "term": "OTX2",
+   "other_gene": "OTX2-NT1",
+   "other_name": "OTX2 neighbouring transcript 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 1166,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PABPN1",
+   "term": "PABPN1",
+   "other_gene": "PABPN1L",
+   "other_name": "PABPN1 like, cytoplasmic",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 329,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PABPN1",
+   "term": "poly(A) binding protein nuclear 1",
+   "other_gene": "PABPN1L",
+   "other_name": "poly(A) binding protein nuclear 1 like (cytoplasmic)",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 329,
+   "share_of_the_endpoint": 0.00303951367781155
+  },
+  {
+   "symbol": "PACS1",
+   "term": "phosphofurin acidic cluster sorting protein 1",
+   "other_gene": "PACS2",
+   "other_name": "phosphofurin acidic cluster sorting protein 1-like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 96,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PAK1",
+   "term": "PAK1",
+   "other_gene": "PAK1IP1",
+   "other_name": "PAK1 interacting protein 1",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 1990,
+   "share_of_the_endpoint": 0.0010050251256281408
+  },
+  {
+   "symbol": "PAK2",
+   "term": "PAK2",
+   "other_gene": "PKN2",
+   "other_name": "cardiolipin-activated protein kinase Pak2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 584,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PARN",
+   "term": "PARN",
+   "other_gene": "PNLDC1",
+   "other_name": "PARN like ribonuclease domain containing exonuclease 1",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 263,
+   "share_of_the_endpoint": 0.0038022813688212928
+  },
+  {
+   "symbol": "PARN",
+   "term": "poly(A)-specific ribonuclease",
+   "other_gene": "PAN2",
+   "other_name": "poly(A) specific ribonuclease subunit PAN2",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 263,
+   "share_of_the_endpoint": 0.0038022813688212928
+  },
+  {
+   "symbol": "PARN",
+   "term": "poly(A)-specific ribonuclease",
+   "other_gene": "PAN3",
+   "other_name": "poly(A) specific ribonuclease subunit PAN3",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 263,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PARN",
+   "term": "poly(A)-specific ribonuclease",
+   "other_gene": "PNLDC1",
+   "other_name": "poly(A)-specific ribonuclease (PARN)-like domain containing 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 263,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PAX3",
+   "term": "PAX3",
+   "other_gene": "PAXBP1",
+   "other_name": "PAX3 and PAX7 binding protein 1",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 2034,
+   "share_of_the_endpoint": 0.0009832841691248771
+  },
+  {
+   "symbol": "PCNA",
+   "term": "PCNA",
+   "other_gene": "CCEPR",
+   "other_name": "cervical carcinoma expressed PCNA regulatory lncRNA",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 24334,
+   "share_of_the_endpoint": 0.0001232842935809978
+  },
+  {
+   "symbol": "PCNA",
+   "term": "PCNA",
+   "other_gene": "PCLAF",
+   "other_name": "PCNA clamp associated factor",
+   "other_name_count": 17,
+   "endpoint_count_20_december": 24334,
+   "share_of_the_endpoint": 0.0006986109969589874
+  },
+  {
+   "symbol": "PCSK1",
+   "term": "proprotein convertase subtilisin/kexin type 1",
+   "other_gene": "PCSK1N",
+   "other_name": "proprotein convertase subtilisin/kexin type 1 inhibitor",
+   "other_name_count": 9,
+   "endpoint_count_20_december": 354,
+   "share_of_the_endpoint": 0.025423728813559324
+  },
+  {
+   "symbol": "PDCD1",
+   "term": "PDCD1",
+   "other_gene": "VSIR",
+   "other_name": "PDCD1 homolog",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 6453,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PDCD1",
+   "term": "programmed cell death 1",
+   "other_gene": "CD274",
+   "other_name": "programmed cell death 1 ligand 1",
+   "other_name_count": 639,
+   "endpoint_count_20_december": 6453,
+   "share_of_the_endpoint": 0.09902370990237098
+  },
+  {
+   "symbol": "PDCD1",
+   "term": "programmed cell death 1",
+   "other_gene": "PDCD1LG2",
+   "other_name": "programmed cell death 1 ligand 2",
+   "other_name_count": 51,
+   "endpoint_count_20_december": 6453,
+   "share_of_the_endpoint": 0.00790330079033008
+  },
+  {
+   "symbol": "PDCD10",
+   "term": "PDCD10",
+   "other_gene": "PGCKA1",
+   "other_name": "PDCD10 and GCKIII kinases associated 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 315,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PDE4D",
+   "term": "phosphodiesterase 4D",
+   "other_gene": "PDE4DIP",
+   "other_name": "phosphodiesterase 4D interacting protein",
+   "other_name_count": 14,
+   "endpoint_count_20_december": 995,
+   "share_of_the_endpoint": 0.01407035175879397
+  },
+  {
+   "symbol": "PDX1",
+   "term": "PDX1",
+   "other_gene": "PCIF1",
+   "other_name": "PDX1 C-terminal inhibiting factor 1",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 2520,
+   "share_of_the_endpoint": 0.0003968253968253968
+  },
+  {
+   "symbol": "PDX1",
+   "term": "PDX1",
+   "other_gene": "PLUT",
+   "other_name": "PDX1 associated lncRNA, upregulator of transcription",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 2520,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PEX5",
+   "term": "peroxisomal biogenesis factor 5",
+   "other_gene": "PEX5L",
+   "other_name": "peroxisomal biogenesis factor 5 like",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 409,
+   "share_of_the_endpoint": 0.004889975550122249
+  },
+  {
+   "symbol": "PHC1",
+   "term": "polyhomeotic homolog 1",
+   "other_gene": "PHC1P1",
+   "other_name": "polyhomeotic homolog 1B (Drosophila)",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 51,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PHGDH",
+   "term": "phosphoglycerate dehydrogenase",
+   "other_gene": "UBAC2",
+   "other_name": "phosphoglycerate dehydrogenase like 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 1013,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PHYH",
+   "term": "phytanoyl-CoA 2-hydroxylase",
+   "other_gene": "PHYHIP",
+   "other_name": "phytanoyl-CoA 2-hydroxylase interacting protein",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 83,
+   "share_of_the_endpoint": 0.024096385542168676
+  },
+  {
+   "symbol": "PHYH",
+   "term": "phytanoyl-CoA 2-hydroxylase",
+   "other_gene": "PHYHIPL",
+   "other_name": "phytanoyl-CoA 2-hydroxylase interacting protein like",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 83,
+   "share_of_the_endpoint": 0.012048192771084338
+  },
+  {
+   "symbol": "PI4KA",
+   "term": "PI4KA",
+   "other_gene": "HYCC1",
+   "other_name": "hyccin PI4KA lipid kinase complex subunit 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 101,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PI4KA",
+   "term": "PI4KA",
+   "other_gene": "HYCC2",
+   "other_name": "hyccin PI4KA lipid kinase complex subunit 2",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 101,
+   "share_of_the_endpoint": 0.009900990099009901
+  },
+  {
+   "symbol": "PIGF",
+   "term": "PIGF",
+   "other_gene": "PIGFP1",
+   "other_name": "psi PIGF",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 525,
+   "share_of_the_endpoint": 0.0019047619047619048
+  },
+  {
+   "symbol": "PIGY",
+   "term": "PIGY",
+   "other_gene": "PYURF",
+   "other_name": "PIGY upstream open reading frame",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 23,
+   "share_of_the_endpoint": 0.043478260869565216
+  },
+  {
+   "symbol": "PITX2",
+   "term": "PITX2",
+   "other_gene": "PANCR",
+   "other_name": "PITX2 adjacent non-coding RNA",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 1206,
+   "share_of_the_endpoint": 0.0008291873963515755
+  },
+  {
+   "symbol": "PKHD1",
+   "term": "PKHD1",
+   "other_gene": "PKHD1L1",
+   "other_name": "PKHD1 like 1",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 493,
+   "share_of_the_endpoint": 0.004056795131845842
+  },
+  {
+   "symbol": "PLAAT3",
+   "term": "PLAAT3",
+   "other_gene": "LNCROPM",
+   "other_name": "lncRNA regulator of PLAAT3 mediated phospholipid metabolism",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 27,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PLAU",
+   "term": "plasminogen activator, urokinase",
+   "other_gene": "PLAUR",
+   "other_name": "plasminogen activator, urokinase receptor",
+   "other_name_count": 61,
+   "endpoint_count_20_december": 1030,
+   "share_of_the_endpoint": 0.059223300970873784
+  },
+  {
+   "symbol": "PML",
+   "term": "PML",
+   "other_gene": "PRAM1",
+   "other_name": "PML-RARA regulated adaptor molecule 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 7799,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PMS1",
+   "term": "PMS1",
+   "other_gene": "PMS2",
+   "other_name": "PMS1 homolog 2, mismatch repair system component",
+   "other_name_count": 12,
+   "endpoint_count_20_december": 441,
+   "share_of_the_endpoint": 0.027210884353741496
+  },
+  {
+   "symbol": "PNKP",
+   "term": "PNKP",
+   "other_gene": "APLF",
+   "other_name": "aprataxin and PNKP like factor",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 224,
+   "share_of_the_endpoint": 0.013392857142857142
+  },
+  {
+   "symbol": "PODXL",
+   "term": "podocalyxin like",
+   "other_gene": "PODXL2",
+   "other_name": "podocalyxin like 2",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 305,
+   "share_of_the_endpoint": 0.003278688524590164
+  },
+  {
+   "symbol": "POLG",
+   "term": "POLG",
+   "other_gene": "POLGARF",
+   "other_name": "POLG alternative reading frame",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 949,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "POLR1A",
+   "term": "RNA polymerase I subunit A",
+   "other_gene": "TAF1A",
+   "other_name": "TATA-box binding protein associated factor, RNA polymerase I subunit A",
+   "other_name_count": 9,
+   "endpoint_count_20_december": 99,
+   "share_of_the_endpoint": 0.09090909090909091
+  },
+  {
+   "symbol": "POLR1B",
+   "term": "RNA polymerase I subunit B",
+   "other_gene": "TAF1B",
+   "other_name": "TATA-box binding protein associated factor, RNA polymerase I subunit B",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 43,
+   "share_of_the_endpoint": 0.023255813953488372
+  },
+  {
+   "symbol": "POU3F3",
+   "term": "POU3F3",
+   "other_gene": "PANTR1",
+   "other_name": "POU3F3 adjacent non-coding transcript 1",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 86,
+   "share_of_the_endpoint": 0.011627906976744186
+  },
+  {
+   "symbol": "PPP2R1A",
+   "term": "PPP2R1A",
+   "other_gene": "PABIR1",
+   "other_name": "PP2A Aalpha (PPP2R1A) and B55A (PPP2R2A) interacting phosphatase regulator 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 246,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PPP2R5D",
+   "term": "protein phosphatase 2 regulatory subunit B'delta",
+   "other_gene": "PPP2R2D",
+   "other_name": "protein phosphatase 2, regulatory subunit B, delta isoform",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 87,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PQBP1",
+   "term": "PQBP1",
+   "other_gene": "WBP11",
+   "other_name": "splicing factor, PQBP1 and PP1 interacting",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 122,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PRKN",
+   "term": "PRKN",
+   "other_gene": "LNCR-SMAL",
+   "other_name": "lncRNA senescence and mitophagy associated regulator of PRKN",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 920,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PRPH",
+   "term": "peripherin",
+   "other_gene": "PRPH2",
+   "other_name": "peripherin 2",
+   "other_name_count": 102,
+   "endpoint_count_20_december": 1100,
+   "share_of_the_endpoint": 0.09272727272727273
+  },
+  {
+   "symbol": "PRPS1",
+   "term": "phosphoribosyl pyrophosphate synthetase 1",
+   "other_gene": "PRPS1L1",
+   "other_name": "phosphoribosyl pyrophosphate synthetase 1 like 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 179,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PRPS1",
+   "term": "phosphoribosyl pyrophosphate synthetase 1",
+   "other_gene": "PRPS1P2",
+   "other_name": "phosphoribosyl pyrophosphate synthetase 1-like 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 179,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PRSS12",
+   "term": "serine protease 12",
+   "other_gene": "TMPRSS12",
+   "other_name": "transmembrane serine protease 12",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 41,
+   "share_of_the_endpoint": 0.04878048780487805
+  },
+  {
+   "symbol": "PSAP",
+   "term": "prosaposin",
+   "other_gene": "PSAPL1",
+   "other_name": "prosaposin like 1",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 1028,
+   "share_of_the_endpoint": 0.0009727626459143969
+  },
+  {
+   "symbol": "PSMC3",
+   "term": "PSMC3",
+   "other_gene": "PSMC3IP",
+   "other_name": "PSMC3 interacting protein",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 65,
+   "share_of_the_endpoint": 0.015384615384615385
+  },
+  {
+   "symbol": "PSPH",
+   "term": "phosphoserine phosphatase",
+   "other_gene": "PSPHP1",
+   "other_name": "L-3-phosphoserine-phosphatase homolog",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 404,
+   "share_of_the_endpoint": 0.0024752475247524753
+  },
+  {
+   "symbol": "PTEN",
+   "term": "PTEN",
+   "other_gene": "MLDHR",
+   "other_name": "PTEN upstream open reading frame",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 25933,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PTEN",
+   "term": "PTEN",
+   "other_gene": "PINK1",
+   "other_name": "PTEN induced kinase 1",
+   "other_name_count": 713,
+   "endpoint_count_20_december": 25933,
+   "share_of_the_endpoint": 0.027493926657154975
+  },
+  {
+   "symbol": "PTEN",
+   "term": "PTEN",
+   "other_gene": "PTPMT1",
+   "other_name": "PTEN-like phosphatase",
+   "other_name_count": 5,
+   "endpoint_count_20_december": 25933,
+   "share_of_the_endpoint": 0.0001928045347626576
+  },
+  {
+   "symbol": "PTEN",
+   "term": "PTEN",
+   "other_gene": "TPTE",
+   "other_name": "PTEN-related tyrosine phosphatase",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 25933,
+   "share_of_the_endpoint": 3.8560906952531526e-05
+  },
+  {
+   "symbol": "PTEN",
+   "term": "phosphatase and tensin homolog",
+   "other_gene": "TPTE2",
+   "other_name": "transmembrane phosphoinositide 3-phosphatase and tensin homolog 2",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 25933,
+   "share_of_the_endpoint": 3.8560906952531526e-05
+  },
+  {
+   "symbol": "PTH",
+   "term": "PTH",
+   "other_gene": "ANKRD36C",
+   "other_name": "protein immuno-reactive with anti-PTH polyclonal antibodies",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 47775,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PTH",
+   "term": "parathyroid hormone",
+   "other_gene": "BBS9",
+   "other_name": "parathyroid hormone responsive B1 gene",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 47775,
+   "share_of_the_endpoint": 4.186289900575615e-05
+  },
+  {
+   "symbol": "PTH",
+   "term": "parathyroid hormone",
+   "other_gene": "PTH1R",
+   "other_name": "parathyroid hormone 1 receptor",
+   "other_name_count": 126,
+   "endpoint_count_20_december": 47775,
+   "share_of_the_endpoint": 0.0026373626373626374
+  },
+  {
+   "symbol": "PTH",
+   "term": "parathyroid hormone",
+   "other_gene": "PTH2",
+   "other_name": "parathyroid hormone 2",
+   "other_name_count": 82,
+   "endpoint_count_20_december": 47775,
+   "share_of_the_endpoint": 0.0017163788592360022
+  },
+  {
+   "symbol": "PTH",
+   "term": "parathyroid hormone",
+   "other_gene": "PTH2R",
+   "other_name": "parathyroid hormone 2 receptor",
+   "other_name_count": 46,
+   "endpoint_count_20_december": 47775,
+   "share_of_the_endpoint": 0.0009628466771323914
+  },
+  {
+   "symbol": "PTH",
+   "term": "parathyroid hormone",
+   "other_gene": "PTHLH",
+   "other_name": "parathyroid hormone like hormone",
+   "other_name_count": 96,
+   "endpoint_count_20_december": 47775,
+   "share_of_the_endpoint": 0.002009419152276295
+  },
+  {
+   "symbol": "PUS1",
+   "term": "pseudouridine synthase 1",
+   "other_gene": "DKC1",
+   "other_name": "dyskerin pseudouridine synthase 1",
+   "other_name_count": 20,
+   "endpoint_count_20_december": 141,
+   "share_of_the_endpoint": 0.14184397163120568
+  },
+  {
+   "symbol": "PUS1",
+   "term": "pseudouridine synthase 1",
+   "other_gene": "TRUB1",
+   "other_name": "probable tRNA pseudouridine synthase 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 141,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "PUS7",
+   "term": "pseudouridine synthase 7",
+   "other_gene": "PUS7L",
+   "other_name": "pseudouridine synthase 7 like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 85,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "QRICH1",
+   "term": "glutamine rich 1",
+   "other_gene": "SCPPPQ1",
+   "other_name": "secretory calcium-binding phosphoprotein proline-glutamine rich 1",
+   "other_name_count": 7,
+   "endpoint_count_20_december": 47,
+   "share_of_the_endpoint": 0.14893617021276595
+  },
+  {
+   "symbol": "RAB3A",
+   "term": "RAB3A",
+   "other_gene": "RAB3IL1",
+   "other_name": "RAB3A interacting protein like 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 683,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RAB3A",
+   "term": "RAB3A",
+   "other_gene": "RAB3IP",
+   "other_name": "RAB3A interacting protein",
+   "other_name_count": 7,
+   "endpoint_count_20_december": 683,
+   "share_of_the_endpoint": 0.010248901903367497
+  },
+  {
+   "symbol": "RAC1",
+   "term": "RAC1",
+   "other_gene": "CYRIA",
+   "other_name": "CYFIP related Rac1 interactor A",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 10296,
+   "share_of_the_endpoint": 0.0002913752913752914
+  },
+  {
+   "symbol": "RAC1",
+   "term": "RAC1",
+   "other_gene": "CYRIB",
+   "other_name": "CYFIP related Rac1 interactor B",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 10296,
+   "share_of_the_endpoint": 9.712509712509713e-05
+  },
+  {
+   "symbol": "RAC1",
+   "term": "RAC1",
+   "other_gene": "DGCR5",
+   "other_name": "Rac1 inactivated peptide",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 10296,
+   "share_of_the_endpoint": 9.712509712509713e-05
+  },
+  {
+   "symbol": "RAC1",
+   "term": "RAC1",
+   "other_gene": "PAK1",
+   "other_name": "p21 (RAC1) activated kinase 1",
+   "other_name_count": 21,
+   "endpoint_count_20_december": 10296,
+   "share_of_the_endpoint": 0.0020396270396270395
+  },
+  {
+   "symbol": "RAC1",
+   "term": "RAC1",
+   "other_gene": "PAK2",
+   "other_name": "p21 (RAC1) activated kinase 2",
+   "other_name_count": 4,
+   "endpoint_count_20_december": 10296,
+   "share_of_the_endpoint": 0.0003885003885003885
+  },
+  {
+   "symbol": "RAC1",
+   "term": "RAC1",
+   "other_gene": "PAK3",
+   "other_name": "p21 (RAC1) activated kinase 3",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 10296,
+   "share_of_the_endpoint": 9.712509712509713e-05
+  },
+  {
+   "symbol": "RAC1",
+   "term": "RAC1",
+   "other_gene": "PAK4",
+   "other_name": "p21 (RAC1) activated kinase 4",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 10296,
+   "share_of_the_endpoint": 0.0002913752913752914
+  },
+  {
+   "symbol": "RAC1",
+   "term": "RAC1",
+   "other_gene": "PAK5",
+   "other_name": "p21 (RAC1) activated kinase 5",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 10296,
+   "share_of_the_endpoint": 0.0002913752913752914
+  },
+  {
+   "symbol": "RAC1",
+   "term": "RAC1",
+   "other_gene": "PAK6",
+   "other_name": "p21 (RAC1) activated kinase 6",
+   "other_name_count": 4,
+   "endpoint_count_20_december": 10296,
+   "share_of_the_endpoint": 0.0003885003885003885
+  },
+  {
+   "symbol": "RAC1",
+   "term": "RAC1",
+   "other_gene": "TIAM1",
+   "other_name": "TIAM Rac1 associated GEF 1",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 10296,
+   "share_of_the_endpoint": 9.712509712509713e-05
+  },
+  {
+   "symbol": "RAC1",
+   "term": "RAC1",
+   "other_gene": "TIAM2",
+   "other_name": "TIAM Rac1 associated GEF 2",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 10296,
+   "share_of_the_endpoint": 0.00019425019425019425
+  },
+  {
+   "symbol": "RAD21",
+   "term": "RAD21",
+   "other_gene": "RAD21L1",
+   "other_name": "RAD21 cohesin complex component like 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 753,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RAD21",
+   "term": "RAD21 cohesin complex component",
+   "other_gene": "RAD21L1",
+   "other_name": "RAD21 cohesin complex component like 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 753,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RAD50",
+   "term": "RAD50",
+   "other_gene": "RINT1",
+   "other_name": "RAD50 interactor 1",
+   "other_name_count": 5,
+   "endpoint_count_20_december": 2063,
+   "share_of_the_endpoint": 0.0024236548715462916
+  },
+  {
+   "symbol": "RAD51",
+   "term": "RAD51",
+   "other_gene": "LNCRI",
+   "other_name": "lncRNA radiation induced regulator of PLK1 and RAD51",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 6331,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RAD51",
+   "term": "RAD51",
+   "other_gene": "RAD51-AS1",
+   "other_name": "transcribed in the opposite direction of RAD51",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 6331,
+   "share_of_the_endpoint": 0.000157952930026852
+  },
+  {
+   "symbol": "RAD51",
+   "term": "RAD51",
+   "other_gene": "RAD51AP1",
+   "other_name": "RAD51 associated protein 1",
+   "other_name_count": 34,
+   "endpoint_count_20_december": 6331,
+   "share_of_the_endpoint": 0.005370399620912968
+  },
+  {
+   "symbol": "RAD51",
+   "term": "RAD51",
+   "other_gene": "RAD51AP2",
+   "other_name": "RAD51 associated protein 2",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 6331,
+   "share_of_the_endpoint": 0.000157952930026852
+  },
+  {
+   "symbol": "RAD51",
+   "term": "RAD51",
+   "other_gene": "RAD51B",
+   "other_name": "RAD51 paralog B",
+   "other_name_count": 8,
+   "endpoint_count_20_december": 6331,
+   "share_of_the_endpoint": 0.001263623440214816
+  },
+  {
+   "symbol": "RAD51",
+   "term": "RAD51",
+   "other_gene": "RAD51C",
+   "other_name": "RAD51 paralog C",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 6331,
+   "share_of_the_endpoint": 0.000315905860053704
+  },
+  {
+   "symbol": "RAD51",
+   "term": "RAD51",
+   "other_gene": "RAD51D",
+   "other_name": "RAD51 paralog D",
+   "other_name_count": 4,
+   "endpoint_count_20_december": 6331,
+   "share_of_the_endpoint": 0.000631811720107408
+  },
+  {
+   "symbol": "RAD51",
+   "term": "RAD51",
+   "other_gene": "XRCC2",
+   "other_name": "RAD51-like",
+   "other_name_count": 38,
+   "endpoint_count_20_december": 6331,
+   "share_of_the_endpoint": 0.006002211341020376
+  },
+  {
+   "symbol": "RAD51",
+   "term": "RAD51",
+   "other_gene": "XRCC3",
+   "other_name": "RAD51-like",
+   "other_name_count": 38,
+   "endpoint_count_20_december": 6331,
+   "share_of_the_endpoint": 0.006002211341020376
+  },
+  {
+   "symbol": "RALA",
+   "term": "RALA",
+   "other_gene": "RALBP1",
+   "other_name": "ralA binding protein 1",
+   "other_name_count": 11,
+   "endpoint_count_20_december": 590,
+   "share_of_the_endpoint": 0.01864406779661017
+  },
+  {
+   "symbol": "RANBP2",
+   "term": "RANBP2",
+   "other_gene": "RBCK1",
+   "other_name": "RANBP2-type and C3HC4-type zinc finger containing 1",
+   "other_name_count": 12,
+   "endpoint_count_20_december": 518,
+   "share_of_the_endpoint": 0.023166023166023165
+  },
+  {
+   "symbol": "RANBP2",
+   "term": "RANBP2",
+   "other_gene": "RBM10",
+   "other_name": "zinc finger RANBP2-type containing 5",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 518,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RANBP2",
+   "term": "RANBP2",
+   "other_gene": "RGPD1",
+   "other_name": "RANBP2 like and GRIP domain containing 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 518,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RANBP2",
+   "term": "RANBP2",
+   "other_gene": "RGPD2",
+   "other_name": "RANBP2 like and GRIP domain containing 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 518,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RANBP2",
+   "term": "RANBP2",
+   "other_gene": "RGPD3",
+   "other_name": "RANBP2 like and GRIP domain containing 3",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 518,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RANBP2",
+   "term": "RANBP2",
+   "other_gene": "RGPD4",
+   "other_name": "RANBP2 like and GRIP domain containing 4",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 518,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RANBP2",
+   "term": "RANBP2",
+   "other_gene": "RGPD5",
+   "other_name": "RANBP2 like and GRIP domain containing 5",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 518,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RANBP2",
+   "term": "RANBP2",
+   "other_gene": "RGPD6",
+   "other_name": "RANBP2 like and GRIP domain containing 6",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 518,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RANBP2",
+   "term": "RANBP2",
+   "other_gene": "RGPD8",
+   "other_name": "RANBP2 like and GRIP domain containing 8",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 518,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RANBP2",
+   "term": "RANBP2",
+   "other_gene": "ZRANB1",
+   "other_name": "zinc finger RANBP2-type containing 1",
+   "other_name_count": 4,
+   "endpoint_count_20_december": 518,
+   "share_of_the_endpoint": 0.007722007722007722
+  },
+  {
+   "symbol": "RANBP2",
+   "term": "RANBP2",
+   "other_gene": "ZRANB2",
+   "other_name": "zinc finger RANBP2-type containing 2",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 518,
+   "share_of_the_endpoint": 0.0019305019305019305
+  },
+  {
+   "symbol": "RANBP2",
+   "term": "RANBP2",
+   "other_gene": "ZRANB3",
+   "other_name": "zinc finger RANBP2-type containing 3",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 518,
+   "share_of_the_endpoint": 0.003861003861003861
+  },
+  {
+   "symbol": "RANBP2",
+   "term": "RAN binding protein 2",
+   "other_gene": "RGPD8",
+   "other_name": "RAN binding protein 2-like 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 518,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RARA",
+   "term": "RARA",
+   "other_gene": "PRAM1",
+   "other_name": "PML-RARA regulated adaptor molecule 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 4259,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RB1",
+   "term": "RB1",
+   "other_gene": "RB1CC1",
+   "other_name": "RB1 inducible coiled-coil 1",
+   "other_name_count": 96,
+   "endpoint_count_20_december": 7509,
+   "share_of_the_endpoint": 0.01278465840990811
+  },
+  {
+   "symbol": "RBBP8",
+   "term": "RBBP8",
+   "other_gene": "RBBP8NL",
+   "other_name": "RBBP8 N-terminal like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 105,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RBMX",
+   "term": "RBMX",
+   "other_gene": "RBMXL1",
+   "other_name": "RBMX like 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 177,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RBMX",
+   "term": "RBMX",
+   "other_gene": "RBMXL2",
+   "other_name": "RBMX like 2",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 177,
+   "share_of_the_endpoint": 0.011299435028248588
+  },
+  {
+   "symbol": "RBMX",
+   "term": "RBMX",
+   "other_gene": "RBMXL3",
+   "other_name": "RBMX like 3",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 177,
+   "share_of_the_endpoint": 0.005649717514124294
+  },
+  {
+   "symbol": "RBMX",
+   "term": "RNA binding motif protein X-linked",
+   "other_gene": "RBMX2",
+   "other_name": "RNA binding motif protein X-linked 2",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 177,
+   "share_of_the_endpoint": 0.011299435028248588
+  },
+  {
+   "symbol": "RBMX",
+   "term": "RNA binding motif protein X-linked",
+   "other_gene": "RBMXL1",
+   "other_name": "RNA binding motif protein, X-linked like 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 177,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RBMX",
+   "term": "RNA binding motif protein X-linked",
+   "other_gene": "RBMXL2",
+   "other_name": "RNA binding motif protein, X-linked like 2",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 177,
+   "share_of_the_endpoint": 0.011299435028248588
+  },
+  {
+   "symbol": "RBMX",
+   "term": "RNA binding motif protein X-linked",
+   "other_gene": "RBMXL3",
+   "other_name": "RNA binding motif protein, X-linked like 3",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 177,
+   "share_of_the_endpoint": 0.005649717514124294
+  },
+  {
+   "symbol": "RBPJ",
+   "term": "RBPJ",
+   "other_gene": "CIRSR",
+   "other_name": "corepressor of RBPJ and splicing regulator",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 566,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RBPJ",
+   "term": "RBPJ",
+   "other_gene": "RITA1",
+   "other_name": "RBPJ interacting and tubulin associated 1",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 566,
+   "share_of_the_endpoint": 0.0017667844522968198
+  },
+  {
+   "symbol": "RBPJ",
+   "term": "recombination signal binding protein for immunoglobulin kappa J region",
+   "other_gene": "RBPJL",
+   "other_name": "recombination signal binding protein for immunoglobulin kappa J region like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 566,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "REEP2",
+   "term": "receptor accessory protein 2",
+   "other_gene": "MRAP2",
+   "other_name": "melanocortin 2 receptor accessory protein 2",
+   "other_name_count": 22,
+   "endpoint_count_20_december": 76,
+   "share_of_the_endpoint": 0.2894736842105263
+  },
+  {
+   "symbol": "RELN",
+   "term": "reelin",
+   "other_gene": "DAB1",
+   "other_name": "Dab reelin signal transducer 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 2252,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RHOA",
+   "term": "RHOA",
+   "other_gene": "LAMTOR1",
+   "other_name": "p27kip1 releasing factor from RhoA",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 13428,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RHOA",
+   "term": "RHOA",
+   "other_gene": "MRI1",
+   "other_name": "mediator of RhoA-dependent invasion",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 13428,
+   "share_of_the_endpoint": 0.00014894250819183795
+  },
+  {
+   "symbol": "RNF2",
+   "term": "ring finger protein 2",
+   "other_gene": "MKRN2",
+   "other_name": "makorin ring finger protein 2",
+   "other_name_count": 6,
+   "endpoint_count_20_december": 193,
+   "share_of_the_endpoint": 0.031088082901554404
+  },
+  {
+   "symbol": "RNF216",
+   "term": "ring finger protein 216",
+   "other_gene": "RNF216P1",
+   "other_name": "ring finger protein 216-like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 86,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RPGRIP1",
+   "term": "RPGRIP1",
+   "other_gene": "RPGRIP1L",
+   "other_name": "RPGRIP1 like",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 172,
+   "share_of_the_endpoint": 0.01744186046511628
+  },
+  {
+   "symbol": "RPL10",
+   "term": "ribosomal protein L10",
+   "other_gene": "MRPL10",
+   "other_name": "mitochondrial ribosomal protein L10",
+   "other_name_count": 5,
+   "endpoint_count_20_december": 253,
+   "share_of_the_endpoint": 0.019762845849802372
+  },
+  {
+   "symbol": "RPL10",
+   "term": "ribosomal protein L10",
+   "other_gene": "RPL10L",
+   "other_name": "ribosomal protein L10 like",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 253,
+   "share_of_the_endpoint": 0.007905138339920948
+  },
+  {
+   "symbol": "RPS19",
+   "term": "ribosomal protein S19",
+   "other_gene": "RPS19BP1",
+   "other_name": "ribosomal protein S19 binding protein 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 609,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RPS19",
+   "term": "ribosomal protein S19",
+   "other_gene": "RPS19P1",
+   "other_name": "ribosomal protein S19 psuedogene 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 609,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RRAS",
+   "term": "RAS related",
+   "other_gene": "DIRAS1",
+   "other_name": "Ras-related inhibitor of cell growth",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 2918,
+   "share_of_the_endpoint": 0.0003427004797806717
+  },
+  {
+   "symbol": "RRAS",
+   "term": "RAS related",
+   "other_gene": "RAB10",
+   "other_name": "ras-related GTP-binding protein",
+   "other_name_count": 94,
+   "endpoint_count_20_december": 2918,
+   "share_of_the_endpoint": 0.03221384509938314
+  },
+  {
+   "symbol": "RRAS",
+   "term": "RAS related",
+   "other_gene": "RAB4B",
+   "other_name": "ras-related GTP-binding protein 4b",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 2918,
+   "share_of_the_endpoint": 0.0006854009595613434
+  },
+  {
+   "symbol": "RRAS",
+   "term": "RAS related",
+   "other_gene": "RAC1",
+   "other_name": "ras-related C3 botulinum toxin substrate 1 (rho family, small GTP binding protein Rac1)",
+   "other_name_count": 4,
+   "endpoint_count_20_december": 2918,
+   "share_of_the_endpoint": 0.0013708019191226869
+  },
+  {
+   "symbol": "RRAS",
+   "term": "RAS related",
+   "other_gene": "RAC1P4",
+   "other_name": "ras-related C3 botulinum toxin substrate family member 4",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 2918,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RRAS",
+   "term": "RAS related",
+   "other_gene": "RAC2",
+   "other_name": "ras-related C3 botulinum toxin substrate 2 (rho family, small GTP binding protein Rac2)",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 2918,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RRAS",
+   "term": "RAS related",
+   "other_gene": "RAC3",
+   "other_name": "ras-related C3 botulinum toxin substrate 3 (rho family, small GTP binding protein Rac3)",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 2918,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RRAS",
+   "term": "RAS related",
+   "other_gene": "RALA",
+   "other_name": "Ras-related protein Ral-A",
+   "other_name_count": 9,
+   "endpoint_count_20_december": 2918,
+   "share_of_the_endpoint": 0.003084304318026045
+  },
+  {
+   "symbol": "RRAS",
+   "term": "RAS related",
+   "other_gene": "RALB",
+   "other_name": "ras related GTP binding protein B",
+   "other_name_count": 5,
+   "endpoint_count_20_december": 2918,
+   "share_of_the_endpoint": 0.0017135023989033585
+  },
+  {
+   "symbol": "RRAS",
+   "term": "RAS related",
+   "other_gene": "RAP2B",
+   "other_name": "Ras-related protein RAP-2B",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 2918,
+   "share_of_the_endpoint": 0.0003427004797806717
+  },
+  {
+   "symbol": "RRAS",
+   "term": "RAS related",
+   "other_gene": "RASD1",
+   "other_name": "ras related dexamethasone induced 1",
+   "other_name_count": 9,
+   "endpoint_count_20_december": 2918,
+   "share_of_the_endpoint": 0.003084304318026045
+  },
+  {
+   "symbol": "RRAS",
+   "term": "RAS related",
+   "other_gene": "RRAD",
+   "other_name": "RRAD, Ras related glycolysis inhibitor and calcium channel regulator",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 2918,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RRAS",
+   "term": "RAS related",
+   "other_gene": "RRAGA",
+   "other_name": "Ras related GTP binding A",
+   "other_name_count": 183,
+   "endpoint_count_20_december": 2918,
+   "share_of_the_endpoint": 0.06271418779986292
+  },
+  {
+   "symbol": "RRAS",
+   "term": "RAS related",
+   "other_gene": "RRAGB",
+   "other_name": "Ras related GTP binding B",
+   "other_name_count": 6,
+   "endpoint_count_20_december": 2918,
+   "share_of_the_endpoint": 0.00205620287868403
+  },
+  {
+   "symbol": "RRAS",
+   "term": "RAS related",
+   "other_gene": "RRAGC",
+   "other_name": "Ras related GTP binding C",
+   "other_name_count": 9,
+   "endpoint_count_20_december": 2918,
+   "share_of_the_endpoint": 0.003084304318026045
+  },
+  {
+   "symbol": "RRAS",
+   "term": "RAS related",
+   "other_gene": "RRAGD",
+   "other_name": "Ras related GTP binding D",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 2918,
+   "share_of_the_endpoint": 0.0006854009595613434
+  },
+  {
+   "symbol": "RRAS",
+   "term": "RAS related",
+   "other_gene": "RRAS2",
+   "other_name": "RAS related 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 2918,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RRAS",
+   "term": "RAS related",
+   "other_gene": "SAR1A",
+   "other_name": "secretion associated Ras related GTPase 1A",
+   "other_name_count": 5,
+   "endpoint_count_20_december": 2918,
+   "share_of_the_endpoint": 0.0017135023989033585
+  },
+  {
+   "symbol": "RRAS",
+   "term": "RAS related",
+   "other_gene": "SAR1B",
+   "other_name": "secretion associated Ras related GTPase 1B",
+   "other_name_count": 5,
+   "endpoint_count_20_december": 2918,
+   "share_of_the_endpoint": 0.0017135023989033585
+  },
+  {
+   "symbol": "RTN4R",
+   "term": "reticulon 4 receptor",
+   "other_gene": "RTN4RL1",
+   "other_name": "reticulon 4 receptor like 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 61,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RTN4R",
+   "term": "reticulon 4 receptor",
+   "other_gene": "RTN4RL2",
+   "other_name": "reticulon 4 receptor like 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 61,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RUNX1",
+   "term": "RUNX1",
+   "other_gene": "CBFA2T2",
+   "other_name": "CBFA2/RUNX1 partner transcriptional co-repressor 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5146,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "RUNX1",
+   "term": "RUNX1",
+   "other_gene": "CBFA2T3",
+   "other_name": "CBFA2/RUNX1 partner transcriptional co-repressor 3",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 5146,
+   "share_of_the_endpoint": 0.000582977069568597
+  },
+  {
+   "symbol": "RUNX1",
+   "term": "RUNX1",
+   "other_gene": "RUNX1T1",
+   "other_name": "RUNX1 partner transcriptional co-repressor 1",
+   "other_name_count": 5,
+   "endpoint_count_20_december": 5146,
+   "share_of_the_endpoint": 0.000971628449280995
+  },
+  {
+   "symbol": "SCO2",
+   "term": "SCO2",
+   "other_gene": "ZNF568",
+   "other_name": "p53 inhibitor of SCO2 activation",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 347,
+   "share_of_the_endpoint": 0.002881844380403458
+  },
+  {
+   "symbol": "SDHA",
+   "term": "SDHA",
+   "other_gene": "SDHAP3",
+   "other_name": "SDHA C-terminal like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 1276,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SECISBP2",
+   "term": "SECIS binding protein 2",
+   "other_gene": "SECISBP2L",
+   "other_name": "SECIS binding protein 2 like",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 117,
+   "share_of_the_endpoint": 0.017094017094017096
+  },
+  {
+   "symbol": "SEL1L",
+   "term": "SEL1L",
+   "other_gene": "SEL1L3",
+   "other_name": "SEL1L family member 3",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 283,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SHOX",
+   "term": "SHOX",
+   "other_gene": "SHOX2",
+   "other_name": "SHOX homeobox 2",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 525,
+   "share_of_the_endpoint": 0.0019047619047619048
+  },
+  {
+   "symbol": "SHOX",
+   "term": "SHOX homeobox",
+   "other_gene": "SHOX2",
+   "other_name": "SHOX homeobox 2",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 525,
+   "share_of_the_endpoint": 0.0019047619047619048
+  },
+  {
+   "symbol": "SIN3A",
+   "term": "SIN3A",
+   "other_gene": "SAP130",
+   "other_name": "Sin3A associated protein 130",
+   "other_name_count": 6,
+   "endpoint_count_20_december": 520,
+   "share_of_the_endpoint": 0.011538461538461539
+  },
+  {
+   "symbol": "SIN3A",
+   "term": "SIN3A",
+   "other_gene": "SAP18",
+   "other_name": "Sin3A associated protein 18",
+   "other_name_count": 5,
+   "endpoint_count_20_december": 520,
+   "share_of_the_endpoint": 0.009615384615384616
+  },
+  {
+   "symbol": "SIN3A",
+   "term": "SIN3A",
+   "other_gene": "SAP25",
+   "other_name": "Sin3A associated protein 25",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 520,
+   "share_of_the_endpoint": 0.0057692307692307696
+  },
+  {
+   "symbol": "SIN3A",
+   "term": "SIN3A",
+   "other_gene": "SAP30",
+   "other_name": "Sin3A associated protein 30",
+   "other_name_count": 6,
+   "endpoint_count_20_december": 520,
+   "share_of_the_endpoint": 0.011538461538461539
+  },
+  {
+   "symbol": "SIN3A",
+   "term": "SIN3A",
+   "other_gene": "SUDS3",
+   "other_name": "SIN3A corepressor complex component SDS3",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 520,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SLC9A3",
+   "term": "SLC9A3",
+   "other_gene": "NHERF1",
+   "other_name": "SLC9A3 regulator 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 162,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SLC9A3",
+   "term": "SLC9A3",
+   "other_gene": "NHERF2",
+   "other_name": "SLC9A3 regulator 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 162,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SLX4",
+   "term": "SLX4",
+   "other_gene": "SLX4IP",
+   "other_name": "SLX4 interacting protein",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 324,
+   "share_of_the_endpoint": 0.0030864197530864196
+  },
+  {
+   "symbol": "SMAD3",
+   "term": "SMAD3",
+   "other_gene": "LNCTSI",
+   "other_name": "lncRNA TGF-beta/SMAD3 pathway interacting",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 9255,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SMAD3",
+   "term": "SMAD3",
+   "other_gene": "SMASR",
+   "other_name": "SMAD3 associated long non-coding RNA",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 9255,
+   "share_of_the_endpoint": 0.00010804970286331713
+  },
+  {
+   "symbol": "SMARCA2",
+   "term": "SMARCA2",
+   "other_gene": "LNCBRM",
+   "other_name": "lncRNA SMARCA2 (BRM) associated",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 514,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SMARCA4",
+   "term": "SMARCA4",
+   "other_gene": "SMANTIS",
+   "other_name": "SMARCA4 interacting SWI/SNF chromatin remodeling complex scaffold lncRNA",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 1722,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SMC5",
+   "term": "SMC5",
+   "other_gene": "NSMCE1",
+   "other_name": "NSE1 component of SMC5/6 complex",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 419,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SMC5",
+   "term": "SMC5",
+   "other_gene": "NSMCE2",
+   "other_name": "NSE2 SUMO ligase component of SMC5/6 complex",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 419,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SMC5",
+   "term": "SMC5",
+   "other_gene": "NSMCE3",
+   "other_name": "NSE3 component of SMC5/6 complex",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 419,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SMC5",
+   "term": "SMC5",
+   "other_gene": "NSMCE4A",
+   "other_name": "NSE4A component of SMC5/6 complex",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 419,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SMC5",
+   "term": "SMC5",
+   "other_gene": "SLF1",
+   "other_name": "SMC5/6 complex localization factor 1",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 419,
+   "share_of_the_endpoint": 0.002386634844868735
+  },
+  {
+   "symbol": "SMC5",
+   "term": "SMC5",
+   "other_gene": "SLF2",
+   "other_name": "SMC5/6 complex localization factor 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 419,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SNCA",
+   "term": "synuclein alpha",
+   "other_gene": "SNCAIP",
+   "other_name": "synuclein alpha interacting protein",
+   "other_name_count": 4,
+   "endpoint_count_20_december": 2379,
+   "share_of_the_endpoint": 0.0016813787305590584
+  },
+  {
+   "symbol": "SNRPN",
+   "term": "SNRPN",
+   "other_gene": "PWARSN",
+   "other_name": "Prader Willi/Angelman region RNA, SNRPN neighbor",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 729,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SNRPN",
+   "term": "SNRPN",
+   "other_gene": "SNURF",
+   "other_name": "SNRPN upstream open reading frame",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 729,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SNRPN",
+   "term": "SNRPN",
+   "other_gene": "SNURFL",
+   "other_name": "SNRPN upstream reading frame-like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 729,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SOST",
+   "term": "sclerostin",
+   "other_gene": "SOSTDC1",
+   "other_name": "sclerostin domain containing 1",
+   "other_name_count": 22,
+   "endpoint_count_20_december": 3669,
+   "share_of_the_endpoint": 0.005996184246388662
+  },
+  {
+   "symbol": "SOX11",
+   "term": "SOX11",
+   "other_gene": "SILC1",
+   "other_name": "sciatic injury induced lincRNA upregulator of SOX11",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 752,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SOX2",
+   "term": "SOX2",
+   "other_gene": "LINC01994",
+   "other_name": "cancer stem cell associated distal enhancer of SOX2",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 11825,
+   "share_of_the_endpoint": 8.456659619450317e-05
+  },
+  {
+   "symbol": "SPEG",
+   "term": "SPEG",
+   "other_gene": "SPEGNB",
+   "other_name": "SPEG neighbor",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 340,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SPI1",
+   "term": "SPI1",
+   "other_gene": "PIRAT1",
+   "other_name": "PU.1 (SPI1) induced regulator of S100A8 and S100A9 alarmin transcription 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 1042,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SPI1",
+   "term": "SPI1",
+   "other_gene": "SLC39A13-AS1",
+   "other_name": "SPI1 Upstream lncRNA",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 1042,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SPOP",
+   "term": "speckle type BTB/POZ protein",
+   "other_gene": "SPOPL",
+   "other_name": "speckle type BTB/POZ protein like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 637,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SPTLC2",
+   "term": "serine palmitoyltransferase long chain base subunit 2",
+   "other_gene": "SPTLC3",
+   "other_name": "serine palmitoyltransferase, long chain base subunit 2-like (aminotransferase 2)",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 162,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SRY",
+   "term": "SRY",
+   "other_gene": "NHERF2",
+   "other_name": "SRY-interacting protein 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SRY",
+   "term": "SRY",
+   "other_gene": "SOX1",
+   "other_name": "SRY-box transcription factor 1",
+   "other_name_count": 10,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0014907573047107932
+  },
+  {
+   "symbol": "SRY",
+   "term": "SRY",
+   "other_gene": "SOX10",
+   "other_name": "SRY-box transcription factor 10",
+   "other_name_count": 52,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.007751937984496124
+  },
+  {
+   "symbol": "SRY",
+   "term": "SRY",
+   "other_gene": "SOX11",
+   "other_name": "SRY-box transcription factor 11",
+   "other_name_count": 22,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.003279666070363745
+  },
+  {
+   "symbol": "SRY",
+   "term": "SRY",
+   "other_gene": "SOX12",
+   "other_name": "SRY-box transcription factor 12",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0002981514609421586
+  },
+  {
+   "symbol": "SRY",
+   "term": "SRY",
+   "other_gene": "SOX13",
+   "other_name": "SRY-box transcription factor 13",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0002981514609421586
+  },
+  {
+   "symbol": "SRY",
+   "term": "SRY",
+   "other_gene": "SOX14",
+   "other_name": "SRY-box transcription factor 14",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0001490757304710793
+  },
+  {
+   "symbol": "SRY",
+   "term": "SRY",
+   "other_gene": "SOX15",
+   "other_name": "SRY-box transcription factor 15",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0002981514609421586
+  },
+  {
+   "symbol": "SRY",
+   "term": "SRY",
+   "other_gene": "SOX17",
+   "other_name": "SRY-box transcription factor 17",
+   "other_name_count": 30,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.004472271914132379
+  },
+  {
+   "symbol": "SRY",
+   "term": "SRY",
+   "other_gene": "SOX18",
+   "other_name": "SRY-box transcription factor 18",
+   "other_name_count": 10,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0014907573047107932
+  },
+  {
+   "symbol": "SRY",
+   "term": "SRY",
+   "other_gene": "SOX2",
+   "other_name": "SRY-box transcription factor 2",
+   "other_name_count": 139,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.020721526535480025
+  },
+  {
+   "symbol": "SRY",
+   "term": "SRY",
+   "other_gene": "SOX21",
+   "other_name": "SRY-box transcription factor 21",
+   "other_name_count": 8,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0011926058437686344
+  },
+  {
+   "symbol": "SRY",
+   "term": "SRY",
+   "other_gene": "SOX3",
+   "other_name": "SRY-box transcription factor 3",
+   "other_name_count": 7,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0010435301132975551
+  },
+  {
+   "symbol": "SRY",
+   "term": "SRY",
+   "other_gene": "SOX30",
+   "other_name": "SRY-box transcription factor 30",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0002981514609421586
+  },
+  {
+   "symbol": "SRY",
+   "term": "SRY",
+   "other_gene": "SOX4",
+   "other_name": "SRY-box transcription factor 4",
+   "other_name_count": 51,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.007602862254025045
+  },
+  {
+   "symbol": "SRY",
+   "term": "SRY",
+   "other_gene": "SOX5",
+   "other_name": "SRY-box transcription factor 5",
+   "other_name_count": 14,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0020870602265951103
+  },
+  {
+   "symbol": "SRY",
+   "term": "SRY",
+   "other_gene": "SOX6",
+   "other_name": "SRY-box transcription factor 6",
+   "other_name_count": 24,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0035778175313059034
+  },
+  {
+   "symbol": "SRY",
+   "term": "SRY",
+   "other_gene": "SOX7",
+   "other_name": "SRY-box transcription factor 7",
+   "other_name_count": 6,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0008944543828264759
+  },
+  {
+   "symbol": "SRY",
+   "term": "SRY",
+   "other_gene": "SOX8",
+   "other_name": "SRY-box transcription factor 8",
+   "other_name_count": 6,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0008944543828264759
+  },
+  {
+   "symbol": "SRY",
+   "term": "SRY",
+   "other_gene": "SOX9",
+   "other_name": "SRY-box transcription factor 9",
+   "other_name_count": 231,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.03443649373881932
+  },
+  {
+   "symbol": "SRY",
+   "term": "sex determining region Y",
+   "other_gene": "SOX1",
+   "other_name": "SRY (sex determining region Y)-box 1",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0004472271914132379
+  },
+  {
+   "symbol": "SRY",
+   "term": "sex determining region Y",
+   "other_gene": "SOX10",
+   "other_name": "SRY (sex determining region Y)-box 10",
+   "other_name_count": 4,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0005963029218843172
+  },
+  {
+   "symbol": "SRY",
+   "term": "sex determining region Y",
+   "other_gene": "SOX11",
+   "other_name": "SRY (sex determining region Y)-box 11",
+   "other_name_count": 4,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0005963029218843172
+  },
+  {
+   "symbol": "SRY",
+   "term": "sex determining region Y",
+   "other_gene": "SOX12",
+   "other_name": "SRY (sex determining region Y)-box 22",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SRY",
+   "term": "sex determining region Y",
+   "other_gene": "SOX13",
+   "other_name": "SRY (sex determining region Y)-box 13",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0001490757304710793
+  },
+  {
+   "symbol": "SRY",
+   "term": "sex determining region Y",
+   "other_gene": "SOX14",
+   "other_name": "SRY (sex determining region Y)-box 14",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SRY",
+   "term": "sex determining region Y",
+   "other_gene": "SOX15",
+   "other_name": "SRY (sex determining region Y)-box 20",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SRY",
+   "term": "sex determining region Y",
+   "other_gene": "SOX17",
+   "other_name": "SRY (sex determining region Y)-box 17",
+   "other_name_count": 9,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0013416815742397137
+  },
+  {
+   "symbol": "SRY",
+   "term": "sex determining region Y",
+   "other_gene": "SOX18",
+   "other_name": "SRY (sex determining region Y)-box 18",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0001490757304710793
+  },
+  {
+   "symbol": "SRY",
+   "term": "sex determining region Y",
+   "other_gene": "SOX2",
+   "other_name": "SRY (sex determining region Y)-box 2",
+   "other_name_count": 95,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.014162194394752534
+  },
+  {
+   "symbol": "SRY",
+   "term": "sex determining region Y",
+   "other_gene": "SOX21",
+   "other_name": "SRY (sex determining region Y)-box 21",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SRY",
+   "term": "sex determining region Y",
+   "other_gene": "SOX3",
+   "other_name": "SRY (sex determining region Y)-box 3",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0004472271914132379
+  },
+  {
+   "symbol": "SRY",
+   "term": "sex determining region Y",
+   "other_gene": "SOX30",
+   "other_name": "SRY (sex determining region Y)-box 30",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0001490757304710793
+  },
+  {
+   "symbol": "SRY",
+   "term": "sex determining region Y",
+   "other_gene": "SOX4",
+   "other_name": "SRY (sex determining region Y)-box 4",
+   "other_name_count": 5,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0007453786523553966
+  },
+  {
+   "symbol": "SRY",
+   "term": "sex determining region Y",
+   "other_gene": "SOX5",
+   "other_name": "SRY (sex determining region Y)-box 5",
+   "other_name_count": 5,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0007453786523553966
+  },
+  {
+   "symbol": "SRY",
+   "term": "sex determining region Y",
+   "other_gene": "SOX6",
+   "other_name": "SRY (sex determining region Y)-box 6",
+   "other_name_count": 5,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0007453786523553966
+  },
+  {
+   "symbol": "SRY",
+   "term": "sex determining region Y",
+   "other_gene": "SOX7",
+   "other_name": "SRY (sex determining region Y)-box 7",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SRY",
+   "term": "sex determining region Y",
+   "other_gene": "SOX8",
+   "other_name": "SRY (sex determining region Y)-box 8",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SRY",
+   "term": "sex determining region Y",
+   "other_gene": "SOX9",
+   "other_name": "SRY (sex determining region Y)-box 9",
+   "other_name_count": 69,
+   "endpoint_count_20_december": 6708,
+   "share_of_the_endpoint": 0.010286225402504472
+  },
+  {
+   "symbol": "STAT1",
+   "term": "STAT1",
+   "other_gene": "SLEAR",
+   "other_name": "STAT1 regulated ILF2 complex interacting lncRNA",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 13369,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "STAT3",
+   "term": "STAT3",
+   "other_gene": "FAM220A",
+   "other_name": "STAT3-interacting protein as a repressor",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 44129,
+   "share_of_the_endpoint": 4.532167055677672e-05
+  },
+  {
+   "symbol": "STAT3",
+   "term": "STAT3",
+   "other_gene": "LEISA1",
+   "other_name": "lncRNA enhancing IL-6/STAT3 signaling activation 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 44129,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "STAT3",
+   "term": "STAT3",
+   "other_gene": "LINC00908",
+   "other_name": "a small regulatory peptide of STAT3",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 44129,
+   "share_of_the_endpoint": 2.266083527838836e-05
+  },
+  {
+   "symbol": "STAT3",
+   "term": "STAT3",
+   "other_gene": "PRECSIT",
+   "other_name": "p53 regulated carcinoma associated Stat3 activating long intergenic non-protein coding transcript",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 44129,
+   "share_of_the_endpoint": 2.266083527838836e-05
+  },
+  {
+   "symbol": "STAT3",
+   "term": "STAT3",
+   "other_gene": "TMZR1",
+   "other_name": "temozolomide resistance associated STAT3 regulator 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 44129,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "STAT3",
+   "term": "signal transducer and activator of transcription 3",
+   "other_gene": "ELP2",
+   "other_name": "signal transducer and activator of transcription 3 interacting protein 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 44129,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SYP",
+   "term": "synaptophysin",
+   "other_gene": "SYPL1",
+   "other_name": "synaptophysin like 1",
+   "other_name_count": 12,
+   "endpoint_count_20_december": 11158,
+   "share_of_the_endpoint": 0.0010754615522495072
+  },
+  {
+   "symbol": "SYP",
+   "term": "synaptophysin",
+   "other_gene": "SYPL2",
+   "other_name": "synaptophysin like 2",
+   "other_name_count": 4,
+   "endpoint_count_20_december": 11158,
+   "share_of_the_endpoint": 0.000358487184083169
+  },
+  {
+   "symbol": "SYT1",
+   "term": "SYT1",
+   "other_gene": "DNTTIP1",
+   "other_name": "novel protein similar to synaptotagmin 1 (SYT1, P65) (isoform 1)",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 1030,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SYT1",
+   "term": "synaptotagmin 1",
+   "other_gene": "DNTTIP1",
+   "other_name": "novel protein similar to synaptotagmin 1 (SYT1, P65) (isoform 1)",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 1030,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "SYT1",
+   "term": "synaptotagmin 1",
+   "other_gene": "ESYT1",
+   "other_name": "extended synaptotagmin 1",
+   "other_name_count": 28,
+   "endpoint_count_20_december": 1030,
+   "share_of_the_endpoint": 0.027184466019417475
+  },
+  {
+   "symbol": "TAF1",
+   "term": "TAF1",
+   "other_gene": "TAF1L",
+   "other_name": "TAF1-like RNA polymerase II, TATA box binding protein (TBP)-associated factor, 210kDa",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 386,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TAF1",
+   "term": "TATA-box binding protein associated factor 1",
+   "other_gene": "BTAF1",
+   "other_name": "B-TFIID TATA-box binding protein associated factor 1",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 386,
+   "share_of_the_endpoint": 0.0025906735751295338
+  },
+  {
+   "symbol": "TAF1",
+   "term": "TATA-box binding protein associated factor 1",
+   "other_gene": "TAF1L",
+   "other_name": "TATA-box binding protein associated factor 1 like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 386,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TAF6",
+   "term": "TAF6",
+   "other_gene": "TAF6L",
+   "other_name": "TAF6-like RNA polymerase II, p300/CBP-associated factor (PCAF)-associated factor, 65 kD",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 48,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TAF6",
+   "term": "TATA-box binding protein associated factor 6",
+   "other_gene": "TAF6L",
+   "other_name": "TATA-box binding protein associated factor 6 like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 48,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TARDBP",
+   "term": "TAR DNA binding protein",
+   "other_gene": "TARDBPP1",
+   "other_name": "TAR DNA binding protein-like",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 2442,
+   "share_of_the_endpoint": 0.0004095004095004095
+  },
+  {
+   "symbol": "TBCE",
+   "term": "tubulin folding cofactor E",
+   "other_gene": "TBCEL",
+   "other_name": "tubulin folding cofactor E like",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 98,
+   "share_of_the_endpoint": 0.01020408163265306
+  },
+  {
+   "symbol": "TBK1",
+   "term": "TBK1",
+   "other_gene": "CC2D1A",
+   "other_name": "TBK1-associated protein in endolysosomes",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 3427,
+   "share_of_the_endpoint": 0.0005836008170411438
+  },
+  {
+   "symbol": "TBK1",
+   "term": "TBK1",
+   "other_gene": "TBKBP1",
+   "other_name": "TBK1 binding protein 1",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 3427,
+   "share_of_the_endpoint": 0.0008754012255617158
+  },
+  {
+   "symbol": "TBL1X",
+   "term": "TBL1X",
+   "other_gene": "TBL1XR1",
+   "other_name": "TBL1X/Y related 1",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 83,
+   "share_of_the_endpoint": 0.012048192771084338
+  },
+  {
+   "symbol": "TBL1X",
+   "term": "transducin beta like 1 X-linked",
+   "other_gene": "TBL1XR1",
+   "other_name": "transducin beta like 1 X-linked receptor 1",
+   "other_name_count": 9,
+   "endpoint_count_20_december": 83,
+   "share_of_the_endpoint": 0.10843373493975904
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "ARRDC3",
+   "other_name": "TBP-2-like inducible membrane protein",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.00017247326664367022
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "BDP1",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase III, GTF3B subunit 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "BRF1",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase III, GTF3B subunit 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "CAND1",
+   "other_name": "TBP interacting protein",
+   "other_name_count": 16,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0027595722662987236
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "CAND2",
+   "other_name": "TBP interacting protein",
+   "other_name_count": 16,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0027595722662987236
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "DR1",
+   "other_name": "down-regulator of transcription 1, TBP-binding (negative cofactor 2)",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "PSMC3IP",
+   "other_name": "TBP-1 interacting protein",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0005174197999310107
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF1",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase II, A, 250kD",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF10",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase II, H, 30kD",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF11",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase II, I, 28kD",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF12",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase II, J, 20kD",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF13",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase II, K, 18kD",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF15",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase II, N, 68kD (RNA-binding protein 56)",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF1A",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase I, A, 48kD",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF1B",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase I, B, 63kD",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF1C",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase I, C, 110kD",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF1D",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase I, D, 41kDa",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF1L",
+   "other_name": "TAF1-like RNA polymerase II, TATA box binding protein (TBP)-associated factor, 210kDa",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF2",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase II, B, 150kD",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF3",
+   "other_name": "TAF3 RNA polymerase II, TATA box binding protein (TBP)-associated factor, 140 kD",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF4",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase II, C1, 130kD",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF4B",
+   "other_name": "TATA box binding protein (TBP)-associated factor 4B",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF5",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase II, D, 100kD",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF6",
+   "other_name": "TAF6 RNA polymerase II, TATA box binding protein (TBP)-associated factor, 80 kD",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF7",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase II, F, 55kD",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF7L",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase II, Q",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF8",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase II, A, 45/50kDa",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF9",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase II, G, 32kD",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TAF9B",
+   "other_name": "TAF9-like RNA polymerase II, TATA box binding protein (TBP)-associated factor, 31kDa",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TBPL1",
+   "other_name": "TBP-like factor",
+   "other_name_count": 17,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.002932045532942394
+  },
+  {
+   "symbol": "TBP",
+   "term": "TBP",
+   "other_gene": "TCERG1",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase II, S, 150kD",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TATA-box binding protein",
+   "other_gene": "BDP1",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase III, GTF3B subunit 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TATA-box binding protein",
+   "other_gene": "BRF1",
+   "other_name": "TATA box binding protein (TBP)-associated factor, RNA polymerase III, GTF3B subunit 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TATA-box binding protein",
+   "other_gene": "BTAF1",
+   "other_name": "B-TFIID TATA-box binding protein associated factor 1",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.00017247326664367022
+  },
+  {
+   "symbol": "TBP",
+   "term": "TATA-box binding protein",
+   "other_gene": "TAF1",
+   "other_name": "TATA-box binding protein associated factor 1",
+   "other_name_count": 34,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.005864091065884788
+  },
+  {
+   "symbol": "TBP",
+   "term": "TATA-box binding protein",
+   "other_gene": "TAF10",
+   "other_name": "TATA-box binding protein associated factor 10",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0005174197999310107
+  },
+  {
+   "symbol": "TBP",
+   "term": "TATA-box binding protein",
+   "other_gene": "TAF11",
+   "other_name": "TATA-box binding protein associated factor 11",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TATA-box binding protein",
+   "other_gene": "TAF11L1",
+   "other_name": "TATA-box binding protein associated factor 11 like 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TATA-box binding protein",
+   "other_gene": "TAF11L10",
+   "other_name": "TATA-box binding protein associated factor 11 like 10",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TATA-box binding protein",
+   "other_gene": "TAF11L11",
+   "other_name": "TATA-box binding protein associated factor 11 like 11",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TATA-box binding protein",
+   "other_gene": "TAF11L12",
+   "other_name": "TATA-box binding protein associated factor 11 like 12",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TATA-box binding protein",
+   "other_gene": "TAF11L13",
+   "other_name": "TATA-box binding protein associated factor 11 like 13",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TATA-box binding protein",
+   "other_gene": "TAF11L14",
+   "other_name": "TATA-box binding protein associated factor 11 like 14",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TATA-box binding protein",
+   "other_gene": "TAF11L2",
+   "other_name": "TATA-box binding protein associated factor 11 like 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TATA-box binding protein",
+   "other_gene": "TAF11L3",
+   "other_name": "TATA-box binding protein associated factor 11 like 3",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TATA-box binding protein",
+   "other_gene": "TAF11L4",
+   "other_name": "TATA-box binding protein associated factor 11 like 4",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TATA-box binding protein",
+   "other_gene": "TAF11L5",
+   "other_name": "TATA-box binding protein associated factor 11 like 5",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TATA-box binding protein",
+   "other_gene": "TAF11L6",
+   "other_name": "TATA-box binding protein associated factor 11 like 6",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TATA-box binding protein",
+   "other_gene": "TAF11L7",
+   "other_name": "TATA-box binding protein associated factor 11 like 7",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "TBP",
+   "term": "TATA-box binding protein",
+   "other_gene": "TAF11L8",
+   "other_name": "TATA-box binding protein associated factor 11 like 8",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 5798,
+   "share_of_the_endpoint": 0.0
   }
  ]
 }
