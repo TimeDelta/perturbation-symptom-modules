@@ -536,3 +536,44 @@ the admitted table.
 
 Only which consumer reads it. Its scope, its four values, the place of cultured primary
 cells and the place of a co-transfected G-alpha are all now ruled.
+
+## 15. What reads the tier, ruled 25 December 2026
+
+Asked what should read the evidence tier once it is written, the owner's words were **"the
+weight on coupling edge unless you can think of a better idea"**. So the tier is registered
+as feeding the weight on a coupling edge rather than the filter of 9.23, and rather than
+nothing.
+
+### The dependency this runs into, which he should know before it is built
+
+The weight a coupling edge carries is not settled. Row 9.81's continuation lists, among the
+things that come before the learned values, "the settle-point analysis's open choices O4
+(physiological edge weights) and O6 (absolute occupancy), which come first". So an edge
+weight that the tier could modify does not yet exist to be modified, and O4 is the choice
+that would create it.
+
+That does not make the ruling wrong. It fixes what the tier is for, which is what the column
+needed, and it rules out the two readings that would have made it either a change to a
+registered filter or a comment. It does mean the column can be written and populated now,
+while what consumes it waits on O4.
+
+### The alternative I considered and will not recommend
+
+The obvious candidate for a consumer that already exists is the reliability fit. On 13
+October the owner ruled that an evidence class takes its weight from the Dawid-Skene fit
+estimates rather than from a fixed number, leaving 0.45 as a fallback labelled a convention.
+That is the same shape the tier wants: a class of evidence whose weight is estimated rather
+than asserted.
+
+I am not recommending it, because I cannot confirm from the decision sheets that a coupling
+edge carries an evidence class at all. The grade and reliability machinery I can see in them
+sits on `evidence_records` and the symptom labels, and whether the coupling table's rows
+enter that machinery is not something these sheets answer. Settling it would mean reading
+the build, which this repository's standing instruction says not to treat as current. So it
+is recorded as a possibility to check rather than as advice, and the owner's ruling stands.
+
+### What this leaves
+
+Nothing on the tier's design. Its scope, its four values, the place of cultured primary
+cells, the place of a co-transfected G-alpha and its consumer are all ruled. The amendment
+can be drafted, and the rows marked, with the note that the consumer waits on O4.
