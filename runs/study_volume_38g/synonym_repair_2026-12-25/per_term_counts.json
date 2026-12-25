@@ -1,0 +1,94 @@
+{
+ "WAS": [
+  {
+   "term": "eczema-thrombocytopenia",
+   "count": 31
+  },
+  {
+   "term": "thrombocytopenia 1 (X-linked)",
+   "count": 0
+  },
+  {
+   "term": "Wiskott-Aldrich syndrome (eczema-thrombocytopenia)",
+   "count": 0
+  },
+  {
+   "term": "Wiskott-Aldrich syndrome",
+   "count": 2490
+  }
+ ],
+ "NSF": [
+  {
+   "term": "N-ethylmaleimide-sensitive factor-like protein",
+   "count": 0
+  },
+  {
+   "term": "N-ethylmaleimide-sensitive factor",
+   "count": 1797
+  },
+  {
+   "term": "N-ethylmaleimide sensitive factor",
+   "count": 1797
+  }
+ ],
+ "APC": [
+  {
+   "term": "protein phosphatase 1, regulatory subunit 46",
+   "count": 0
+  },
+  {
+   "term": "APC regulator of WNT signaling pathway",
+   "count": 14
+  },
+  {
+   "term": "adenomatosis polyposis coli",
+   "count": 80
+  },
+  {
+   "term": "adenomatous polyposis coli",
+   "count": 3504
+  },
+  {
+   "term": "APC, WNT signaling pathway regulator",
+   "count": 3
+  }
+ ],
+ "BLM": [
+  {
+   "term": "Bloom syndrome",
+   "count": 734
+  },
+  {
+   "term": "Bloom syndrome RecQ like helicase",
+   "count": 2
+  }
+ ],
+ "ATM": [
+  {
+   "term": "TEL1, telomere maintenance 1, homolog (S. cerevisiae)",
+   "count": 0
+  },
+  {
+   "term": "ataxia telangiectasia mutated (includes complementation groups A, C and D)",
+   "count": 0
+  },
+  {
+   "term": "ataxia telangiectasia mutated",
+   "count": 3797
+  }
+ ],
+ "APP": [
+  {
+   "term": "peptidase nexin-II",
+   "count": 0
+  },
+  {
+   "term": "Alzheimer disease",
+   "count": 20406
+  },
+  {
+   "term": "amyloid beta (A4) precursor protein",
+   "count": 34
+  }
+ ]
+}
