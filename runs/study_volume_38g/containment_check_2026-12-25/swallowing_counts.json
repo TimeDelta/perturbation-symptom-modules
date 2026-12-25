@@ -396,6 +396,996 @@
    "other_name_count": 1,
    "endpoint_count_20_december": 20750,
    "share_of_the_endpoint": 4.819277108433735e-05
+  },
+  {
+   "symbol": "ATXN1",
+   "term": "ataxin 1",
+   "other_gene": "ATXN1L",
+   "other_name": "ataxin 1 like",
+   "other_name_count": 10,
+   "endpoint_count_20_december": 575,
+   "share_of_the_endpoint": 0.017391304347826087
+  },
+  {
+   "symbol": "ATXN1",
+   "term": "ataxin 1",
+   "other_gene": "UBQLN4",
+   "other_name": "ataxin-1 ubiquitin-like interacting protein",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 575,
+   "share_of_the_endpoint": 0.0017391304347826088
+  },
+  {
+   "symbol": "ATXN2",
+   "term": "ataxin 2",
+   "other_gene": "ATXN2L",
+   "other_name": "ataxin 2 like",
+   "other_name_count": 18,
+   "endpoint_count_20_december": 724,
+   "share_of_the_endpoint": 0.024861878453038673
+  },
+  {
+   "symbol": "ATXN2",
+   "term": "ataxin 2",
+   "other_gene": "RBFOX1",
+   "other_name": "ataxin 2-binding protein 1",
+   "other_name_count": 18,
+   "endpoint_count_20_december": 724,
+   "share_of_the_endpoint": 0.024861878453038673
+  },
+  {
+   "symbol": "ATXN3",
+   "term": "ataxin 3",
+   "other_gene": "ATXN3L",
+   "other_name": "ataxin 3 like",
+   "other_name_count": 6,
+   "endpoint_count_20_december": 1001,
+   "share_of_the_endpoint": 0.005994005994005994
+  },
+  {
+   "symbol": "ATXN7",
+   "term": "ataxin 7",
+   "other_gene": "ATXN7L1",
+   "other_name": "ataxin 7 like 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 260,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "ATXN7",
+   "term": "ataxin 7",
+   "other_gene": "ATXN7L2",
+   "other_name": "ataxin 7 like 2",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 260,
+   "share_of_the_endpoint": 0.0038461538461538464
+  },
+  {
+   "symbol": "ATXN7",
+   "term": "ataxin 7",
+   "other_gene": "ATXN7L3",
+   "other_name": "ataxin 7 like 3",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 260,
+   "share_of_the_endpoint": 0.0038461538461538464
+  },
+  {
+   "symbol": "ATXN7",
+   "term": "ataxin 7",
+   "other_gene": "ATXN7L3B",
+   "other_name": "ataxin 7 like 3B",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 260,
+   "share_of_the_endpoint": 0.0038461538461538464
+  },
+  {
+   "symbol": "AVP",
+   "term": "arginine vasopressin",
+   "other_gene": "AVPI1",
+   "other_name": "arginine vasopressin induced 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 16252,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "AVP",
+   "term": "arginine vasopressin",
+   "other_gene": "AVPR1A",
+   "other_name": "arginine vasopressin receptor 1A",
+   "other_name_count": 75,
+   "endpoint_count_20_december": 16252,
+   "share_of_the_endpoint": 0.004614816637952252
+  },
+  {
+   "symbol": "AVP",
+   "term": "arginine vasopressin",
+   "other_gene": "AVPR1B",
+   "other_name": "arginine vasopressin receptor 1B",
+   "other_name_count": 10,
+   "endpoint_count_20_december": 16252,
+   "share_of_the_endpoint": 0.0006153088850603003
+  },
+  {
+   "symbol": "AVP",
+   "term": "arginine vasopressin",
+   "other_gene": "AVPR2",
+   "other_name": "arginine vasopressin receptor 2",
+   "other_name_count": 86,
+   "endpoint_count_20_december": 16252,
+   "share_of_the_endpoint": 0.005291656411518583
+  },
+  {
+   "symbol": "BAIAP2",
+   "term": "BAIAP2",
+   "other_gene": "MTSS2",
+   "other_name": "actin-bundling protein with BAIAP2 homology",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 87,
+   "share_of_the_endpoint": 0.011494252873563218
+  },
+  {
+   "symbol": "BAIAP2",
+   "term": "BAR/IMD domain containing adaptor protein 2",
+   "other_gene": "BAIAP2L1",
+   "other_name": "BAR/IMD domain containing adaptor protein 2 like 1",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 87,
+   "share_of_the_endpoint": 0.011494252873563218
+  },
+  {
+   "symbol": "BAIAP2",
+   "term": "BAR/IMD domain containing adaptor protein 2",
+   "other_gene": "BAIAP2L2",
+   "other_name": "BAR/IMD domain containing adaptor protein 2 like 2",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 87,
+   "share_of_the_endpoint": 0.022988505747126436
+  },
+  {
+   "symbol": "BCL10",
+   "term": "BCL10",
+   "other_gene": "CARD11",
+   "other_name": "bcl10-interacting maguk protein 3",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 700,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BCL10",
+   "term": "BCL10",
+   "other_gene": "CARD19",
+   "other_name": "Bcl10-interacting protein with CARD",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 700,
+   "share_of_the_endpoint": 0.002857142857142857
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BAD",
+   "other_name": "BCL2 associated agonist of cell death",
+   "other_name_count": 75,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.004048145949155287
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BAG1",
+   "other_name": "BCL2 associated athanogene",
+   "other_name_count": 218,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.011766610892211368
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BAG2",
+   "other_name": "BCL2 associated athanogene 2",
+   "other_name_count": 19,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.0010255303071193393
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BAG3",
+   "other_name": "BCL2 associated athanogene 3",
+   "other_name_count": 121,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.0065310087979705295
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BAG4",
+   "other_name": "BCL2 associated athanogene 4",
+   "other_name_count": 5,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.00026987639661035247
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BAG5",
+   "other_name": "BCL2 associated athanogene 5",
+   "other_name_count": 9,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.00048577751389863443
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BAG6",
+   "other_name": "BCL2 associated athanogene 6",
+   "other_name_count": 22,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.001187456145085551
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BAK1",
+   "other_name": "BCL2 antagonist/killer 1",
+   "other_name_count": 38,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.0020510606142386785
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BAX",
+   "other_name": "BCL2 associated X, apoptosis regulator",
+   "other_name_count": 98,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.005289577373562908
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BBC3",
+   "other_name": "BCL2 binding component 3",
+   "other_name_count": 27,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.0014573325416959032
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BCL2A1",
+   "other_name": "BCL2 related protein A1",
+   "other_name_count": 19,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.0010255303071193393
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BCL2L1",
+   "other_name": "BCL2 like 1",
+   "other_name_count": 83,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.004479948183731851
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BCL2L10",
+   "other_name": "BCL2 like 10",
+   "other_name_count": 7,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.00037782695525449345
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BCL2L11",
+   "other_name": "BCL2 like 11",
+   "other_name_count": 44,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.002374912290171102
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BCL2L12",
+   "other_name": "BCL2 like 12",
+   "other_name_count": 20,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.0010795055864414099
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BCL2L13",
+   "other_name": "BCL2 like 13",
+   "other_name_count": 27,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.0014573325416959032
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BCL2L14",
+   "other_name": "BCL2 like 14",
+   "other_name_count": 5,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.00026987639661035247
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BCL2L15",
+   "other_name": "BCL2 like 15",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 5.397527932207049e-05
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BCL2L2",
+   "other_name": "BCL2 like 2",
+   "other_name_count": 14,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.0007556539105089869
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BCLAF1",
+   "other_name": "BCL2 associated transcription factor 1",
+   "other_name_count": 14,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.0007556539105089869
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BECN1",
+   "other_name": "beclin 1 (coiled-coil, moesin-like BCL2 interacting protein)",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BIK",
+   "other_name": "BCL2 interacting killer",
+   "other_name_count": 27,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.0014573325416959032
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BMF",
+   "other_name": "Bcl2 modifying factor",
+   "other_name_count": 25,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.0013493819830517624
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BNIP1",
+   "other_name": "BCL2 interacting protein 1",
+   "other_name_count": 7,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.00037782695525449345
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BNIP2",
+   "other_name": "BCL2 interacting protein 2",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 5.397527932207049e-05
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BNIP3",
+   "other_name": "BCL2 interacting protein 3",
+   "other_name_count": 180,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.009715550277972688
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BNIP3L",
+   "other_name": "BCL2 interacting protein 3 like",
+   "other_name_count": 73,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.003940195390511146
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BNIP5",
+   "other_name": "BCL2 interacting protein 5",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BNIPL",
+   "other_name": "BCL2 interacting protein like",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 5.397527932207049e-05
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "BOK",
+   "other_name": "BCL2 family apoptosis regulator BOK",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "HRK",
+   "other_name": "harakiri, BCL2 interacting protein",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 5.397527932207049e-05
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "MCL1",
+   "other_name": "MCL1 apoptosis regulator, BCL2 family member",
+   "other_name_count": 12,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.0006477033518648459
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "PAPPA",
+   "other_name": "aspecific BCL2 ARE-binding protein 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BCL2",
+   "term": "BCL2",
+   "other_gene": "TMEM259",
+   "other_name": "aspecific BCL2 ARE-binding protein 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 18527,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BCL6",
+   "term": "BCL6",
+   "other_gene": "BCOR",
+   "other_name": "BCL6 corepressor",
+   "other_name_count": 69,
+   "endpoint_count_20_december": 3248,
+   "share_of_the_endpoint": 0.021243842364532018
+  },
+  {
+   "symbol": "BCL6",
+   "term": "BCL6",
+   "other_gene": "BCORL1",
+   "other_name": "BCL6 corepressor like 1",
+   "other_name_count": 11,
+   "endpoint_count_20_december": 3248,
+   "share_of_the_endpoint": 0.0033866995073891628
+  },
+  {
+   "symbol": "BCL6",
+   "term": "BCL6",
+   "other_gene": "BCORP1",
+   "other_name": "BCL6 co-repressor-like 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 3248,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BCL6",
+   "term": "BCL6",
+   "other_gene": "LINC00205",
+   "other_name": "lncRNA regulation via BCL6/urea cycle",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 3248,
+   "share_of_the_endpoint": 0.0003078817733990148
+  },
+  {
+   "symbol": "BCOR",
+   "term": "BCL6 corepressor",
+   "other_gene": "BCORL1",
+   "other_name": "BCL6 corepressor like 1",
+   "other_name_count": 11,
+   "endpoint_count_20_december": 981,
+   "share_of_the_endpoint": 0.011213047910295617
+  },
+  {
+   "symbol": "BCOR",
+   "term": "BCL6 corepressor",
+   "other_gene": "BCORP1",
+   "other_name": "BCL6 corepressor-like 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 981,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BCR",
+   "term": "BCR",
+   "other_gene": "ABR",
+   "other_name": "active BCR-related gene",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 25053,
+   "share_of_the_endpoint": 7.983075879136232e-05
+  },
+  {
+   "symbol": "BCR",
+   "term": "BCR",
+   "other_gene": "STAP1",
+   "other_name": "BCR downstream signaling 1",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 25053,
+   "share_of_the_endpoint": 7.983075879136232e-05
+  },
+  {
+   "symbol": "BDNF",
+   "term": "BDNF",
+   "other_gene": "NTRK2",
+   "other_name": "BDNF/NT-3 growth factors receptor",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 37385,
+   "share_of_the_endpoint": 5.3497392002139895e-05
+  },
+  {
+   "symbol": "BLNK",
+   "term": "BLNK",
+   "other_gene": "SH2D6",
+   "other_name": "SH2 linker protein related to BLNK",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 336,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BMP2",
+   "term": "BMP2",
+   "other_gene": "BMP2K",
+   "other_name": "BMP2 inducible kinase",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 11128,
+   "share_of_the_endpoint": 0.0002695902228612509
+  },
+  {
+   "symbol": "BMP2",
+   "term": "BMP2",
+   "other_gene": "BMP2KL",
+   "other_name": "BMP2 inducible kinase-like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 11128,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BPTF",
+   "term": "BPTF",
+   "other_gene": "BACC1",
+   "other_name": "BPTF associated chromatin complex component 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 227,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BRAF",
+   "term": "BRAF",
+   "other_gene": "AKAP9",
+   "other_name": "AKAP9-BRAF fusion protein",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 25255,
+   "share_of_the_endpoint": 3.9596119580281134e-05
+  },
+  {
+   "symbol": "BRAF",
+   "term": "BRAF",
+   "other_gene": "BANCR",
+   "other_name": "BRAF-activated non-protein coding RNA",
+   "other_name_count": 9,
+   "endpoint_count_20_december": 25255,
+   "share_of_the_endpoint": 0.00035636507622253017
+  },
+  {
+   "symbol": "BRCA1",
+   "term": "BRCA1",
+   "other_gene": "ABRAXAS1",
+   "other_name": "abraxas 1, BRCA1 A complex subunit",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 22304,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BRCA1",
+   "term": "BRCA1",
+   "other_gene": "BABAM1",
+   "other_name": "BRISC and BRCA1 A complex member 1",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 22304,
+   "share_of_the_endpoint": 4.483500717360115e-05
+  },
+  {
+   "symbol": "BRCA1",
+   "term": "BRCA1",
+   "other_gene": "BABAM2",
+   "other_name": "BRISC and BRCA1 A complex member 2",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 22304,
+   "share_of_the_endpoint": 8.96700143472023e-05
+  },
+  {
+   "symbol": "BRCA1",
+   "term": "BRCA1",
+   "other_gene": "BAP1",
+   "other_name": "BRCA1 associated deubiquitinase 1",
+   "other_name_count": 3,
+   "endpoint_count_20_december": 22304,
+   "share_of_the_endpoint": 0.00013450502152080344
+  },
+  {
+   "symbol": "BRCA1",
+   "term": "BRCA1",
+   "other_gene": "BARD1",
+   "other_name": "BRCA1 associated RING domain 1",
+   "other_name_count": 47,
+   "endpoint_count_20_december": 22304,
+   "share_of_the_endpoint": 0.002107245337159254
+  },
+  {
+   "symbol": "BRCA1",
+   "term": "BRCA1",
+   "other_gene": "BRAP",
+   "other_name": "BRCA1 associated protein",
+   "other_name_count": 513,
+   "endpoint_count_20_december": 22304,
+   "share_of_the_endpoint": 0.023000358680057387
+  },
+  {
+   "symbol": "BRCA1",
+   "term": "BRCA1",
+   "other_gene": "BRAT1",
+   "other_name": "BRCA1 associated ATM activator 1",
+   "other_name_count": 12,
+   "endpoint_count_20_december": 22304,
+   "share_of_the_endpoint": 0.0005380200860832137
+  },
+  {
+   "symbol": "BRCA1",
+   "term": "BRCA1",
+   "other_gene": "BRCA1P1",
+   "other_name": "like-BRCA1",
+   "other_name_count": 88,
+   "endpoint_count_20_december": 22304,
+   "share_of_the_endpoint": 0.003945480631276901
+  },
+  {
+   "symbol": "BRCA1",
+   "term": "BRCA1",
+   "other_gene": "BRCA2",
+   "other_name": "BRCA1/BRCA2-containing complex, subunit 2",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 22304,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BRCA1",
+   "term": "BRCA1",
+   "other_gene": "BRCC3",
+   "other_name": "BRCA1/BRCA2-containing complex subunit 3",
+   "other_name_count": 20,
+   "endpoint_count_20_december": 22304,
+   "share_of_the_endpoint": 0.000896700143472023
+  },
+  {
+   "symbol": "BRCA1",
+   "term": "BRCA1",
+   "other_gene": "BRIP1",
+   "other_name": "BRCA1 interacting DNA helicase 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 22304,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BRCA1",
+   "term": "BRCA1",
+   "other_gene": "NBR1",
+   "other_name": "neighbor of BRCA1 gene 1",
+   "other_name_count": 34,
+   "endpoint_count_20_december": 22304,
+   "share_of_the_endpoint": 0.001524390243902439
+  },
+  {
+   "symbol": "BRCA1",
+   "term": "BRCA1",
+   "other_gene": "NBR2",
+   "other_name": "neighbor of BRCA1 lncRNA 2",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 22304,
+   "share_of_the_endpoint": 4.483500717360115e-05
+  },
+  {
+   "symbol": "BRCA1",
+   "term": "BRCA1",
+   "other_gene": "NELFB",
+   "other_name": "cofactor of BRCA1",
+   "other_name_count": 17,
+   "endpoint_count_20_december": 22304,
+   "share_of_the_endpoint": 0.0007621951219512195
+  },
+  {
+   "symbol": "BRCA1",
+   "term": "BRCA1",
+   "other_gene": "RAD51",
+   "other_name": "BRCA1/BRCA2-containing complex, subunit 5",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 22304,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BRCA1",
+   "term": "BRCA1",
+   "other_gene": "ZNF350",
+   "other_name": "Zinc finger and BRCA1-interacting protein with a KRAB domain 1",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 22304,
+   "share_of_the_endpoint": 4.483500717360115e-05
+  },
+  {
+   "symbol": "BRCA2",
+   "term": "BRCA2",
+   "other_gene": "BABAM2",
+   "other_name": "BRCA1/BRCA2-containing complex, subunit 4",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 12649,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BRCA2",
+   "term": "BRCA2",
+   "other_gene": "BCCIP",
+   "other_name": "BRCA2 and CDKN1A interacting protein",
+   "other_name_count": 16,
+   "endpoint_count_20_december": 12649,
+   "share_of_the_endpoint": 0.0012649221282314807
+  },
+  {
+   "symbol": "BRCA2",
+   "term": "BRCA2",
+   "other_gene": "BRCA1",
+   "other_name": "BRCA1/BRCA2-containing complex, subunit 1",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 12649,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BRCA2",
+   "term": "BRCA2",
+   "other_gene": "BRCC3",
+   "other_name": "BRCA1/BRCA2-containing complex subunit 3",
+   "other_name_count": 20,
+   "endpoint_count_20_december": 12649,
+   "share_of_the_endpoint": 0.001581152660289351
+  },
+  {
+   "symbol": "BRCA2",
+   "term": "BRCA2",
+   "other_gene": "BRIP1",
+   "other_name": "BRCA1/BRCA2-associated helicase 1",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 12649,
+   "share_of_the_endpoint": 7.905763301446754e-05
+  },
+  {
+   "symbol": "BRCA2",
+   "term": "BRCA2",
+   "other_gene": "BRME1",
+   "other_name": "BRCA2 and MEILB2-associating protein 1",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 12649,
+   "share_of_the_endpoint": 7.905763301446754e-05
+  },
+  {
+   "symbol": "BRCA2",
+   "term": "BRCA2",
+   "other_gene": "CNTROB",
+   "other_name": "centrobin, centrosomal BRCA2 interacting protein",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 12649,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BRCA2",
+   "term": "BRCA2",
+   "other_gene": "EMSY",
+   "other_name": "EMSY transcriptional repressor, BRCA2 interacting",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 12649,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BRCA2",
+   "term": "BRCA2",
+   "other_gene": "HSF2BP",
+   "other_name": "meiotic localizer of BRCA2",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 12649,
+   "share_of_the_endpoint": 7.905763301446754e-05
+  },
+  {
+   "symbol": "BRCA2",
+   "term": "BRCA2",
+   "other_gene": "PALB2",
+   "other_name": "partner and localizer of BRCA2",
+   "other_name_count": 84,
+   "endpoint_count_20_december": 12649,
+   "share_of_the_endpoint": 0.006640841173215274
+  },
+  {
+   "symbol": "BRCA2",
+   "term": "BRCA2",
+   "other_gene": "RAD51",
+   "other_name": "BRCA1/BRCA2-containing complex, subunit 5",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 12649,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BRD4",
+   "term": "BRD4",
+   "other_gene": "BICRA",
+   "other_name": "BRD4 interacting chromatin remodeling complex associated protein",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 3512,
+   "share_of_the_endpoint": 0.0005694760820045558
+  },
+  {
+   "symbol": "BRD4",
+   "term": "BRD4",
+   "other_gene": "BICRAL",
+   "other_name": "BRD4 interacting chromatin remodeling complex associated protein like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 3512,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BRF1",
+   "term": "BRF1",
+   "other_gene": "BRF2",
+   "other_name": "BRF2, subunit of RNA polymerase III transcription initiation factor, BRF1-like",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 190,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BTK",
+   "term": "BTK",
+   "other_gene": "BMX",
+   "other_name": "BTK-like on X chromosome",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 6018,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "BTK",
+   "term": "BTK",
+   "other_gene": "SH3BP5",
+   "other_name": "SH3-domain binding protein 5 (BTK-associated)",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 6018,
+   "share_of_the_endpoint": 0.00016616816218012627
+  },
+  {
+   "symbol": "BTK",
+   "term": "Bruton tyrosine kinase",
+   "other_gene": "IBTK",
+   "other_name": "inhibitor of Bruton tyrosine kinase",
+   "other_name_count": 62,
+   "endpoint_count_20_december": 6018,
+   "share_of_the_endpoint": 0.01030242605516783
+  },
+  {
+   "symbol": "BUB1",
+   "term": "BUB1",
+   "other_gene": "BUB1B",
+   "other_name": "BUB1 mitotic checkpoint serine/threonine kinase B",
+   "other_name_count": 44,
+   "endpoint_count_20_december": 1080,
+   "share_of_the_endpoint": 0.040740740740740744
+  },
+  {
+   "symbol": "BUB1",
+   "term": "BUB1 mitotic checkpoint serine/threonine kinase",
+   "other_gene": "BUB1B",
+   "other_name": "BUB1 mitotic checkpoint serine/threonine kinase B",
+   "other_name_count": 44,
+   "endpoint_count_20_december": 1080,
+   "share_of_the_endpoint": 0.040740740740740744
+  },
+  {
+   "symbol": "BUB3",
+   "term": "BUB3",
+   "other_gene": "ZNF207",
+   "other_name": "BUB3-interacting and GLEBS motif-containing protein ZNF207",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 346,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "C1R",
+   "term": "C1R",
+   "other_gene": "C1RL",
+   "other_name": "complement C1r subcomponent like",
+   "other_name_count": 6,
+   "endpoint_count_20_december": 1120,
+   "share_of_the_endpoint": 0.005357142857142857
+  },
+  {
+   "symbol": "C1R",
+   "term": "complement C1r",
+   "other_gene": "C1RL",
+   "other_name": "complement C1r subcomponent like",
+   "other_name_count": 6,
+   "endpoint_count_20_december": 1120,
+   "share_of_the_endpoint": 0.005357142857142857
+  },
+  {
+   "symbol": "C4B",
+   "term": "C4B",
+   "other_gene": "C4BPB",
+   "other_name": "C4b binding protein, beta chain",
+   "other_name_count": 8,
+   "endpoint_count_20_december": 2554,
+   "share_of_the_endpoint": 0.0031323414252153485
+  },
+  {
+   "symbol": "C4B",
+   "term": "C4B",
+   "other_gene": "CR1",
+   "other_name": "complement C3b/C4b receptor 1 (Knops blood group)",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 2554,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "C4B",
+   "term": "C4B",
+   "other_gene": "CR1L",
+   "other_name": "complement C3b/C4b receptor 1 like",
+   "other_name_count": 1,
+   "endpoint_count_20_december": 2554,
+   "share_of_the_endpoint": 0.00039154267815191856
+  },
+  {
+   "symbol": "C9orf72",
+   "term": "C9orf72",
+   "other_gene": "EMICERI",
+   "other_name": "EQTN MOB3B IFNK C9orf72 enhancer RNA I",
+   "other_name_count": 0,
+   "endpoint_count_20_december": 2882,
+   "share_of_the_endpoint": 0.0
+  },
+  {
+   "symbol": "C9orf72",
+   "term": "C9orf72",
+   "other_gene": "SMCR8",
+   "other_name": "SMCR8-C9orf72 complex subunit",
+   "other_name_count": 2,
+   "endpoint_count_20_december": 2882,
+   "share_of_the_endpoint": 0.0006939625260235947
   }
  ]
 }
