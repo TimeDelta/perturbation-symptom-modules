@@ -143,7 +143,7 @@
         "decision:9.106": "3d62b8fd1e088c61c418a0504a9d8032b683a96fe6b0f23fabe1698a13340789",
         "decision:9.112": "7fafe5b75b16584ce37d7d604abe24a644dcce3302d9e4fa0276025cb1dce2ec",
         "decision:9.107": "4856033d98b2c5621e4ca6cb9bd066f81493d7391081439bea87452a6e42d96e",
-        "decision:9.133": "b20acbaf93ab276fd3e70af30313b790a784d671f9659e19b35515de792e6f6b",
+        "decision:9.133": "09cf00cbcecc0c0b22152793c991076e66e1ba47b2b0c4bbaa60a50735073f37",
         "decision:9.151": "bb8001ff34a0ceaf8b5ca23ea4f0ea435054b4fc4af8ab204067b5f5a623f02b",
         "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
         "item:37j": "5ff99353307ff5d80b3458a5b847d2f1f1bec623215078a2efdcdcbf77b877e2",
@@ -158,12 +158,12 @@
         "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09",
         "file:mechanistic_pathway_learning/graph/reactome_import.py": "64530df1fb91321852d9adb6441af4e1b03c732f309e3127ea071247169c7ee8"
       },
-      "checked": "2026-12-24",
-      "checked_at_commit": "bdf32727",
+      "checked": "2026-12-25",
+      "checked_at_commit": "517002de",
       "partner": "a7538790-dcbd",
       "figure": "04_graph_as_decided",
       "source_sha256": "6ce03759f6cade84e92ef0340e4e096d569e56b84d0dd4b7910b7d437f4e1476",
-      "revision": 298
+      "revision": 302
     },
     "081c3c6e-6907": {
       "title": "The encoder settles one linear field, then scales it",
@@ -1014,7 +1014,7 @@
         ]
       },
       "fingerprints": {
-        "decision:9.133": "b20acbaf93ab276fd3e70af30313b790a784d671f9659e19b35515de792e6f6b",
+        "decision:9.133": "09cf00cbcecc0c0b22152793c991076e66e1ba47b2b0c4bbaa60a50735073f37",
         "decision:9.107": "4856033d98b2c5621e4ca6cb9bd066f81493d7391081439bea87452a6e42d96e",
         "item:37h": "c2549846cedc442d3f02bf370e810ca6bde9b57872c2fe0b230f340052211407",
         "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
@@ -1029,11 +1029,11 @@
         "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09",
         "file:scripts/rebuild_data_layer.sh": "231bb381e12ebddb9aba09b7e1d50a09a4e530053ef0ee3d80e8391938fa9c5e"
       },
-      "checked": "2026-12-21",
-      "checked_at_commit": "bdbd173e",
+      "checked": "2026-12-25",
+      "checked_at_commit": "517002de",
       "figure": "04b_drug_exposure_as_decided",
       "source_sha256": "bbe87e23ed8fa29eb943fc9f2d2aec0fcc4f0610abb42cacaa85a44234c987fb",
-      "revision": 297
+      "revision": 302
     }
   },
   "records": {
