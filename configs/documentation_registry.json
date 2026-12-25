@@ -1625,6 +1625,12 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/hpa_per_cluster_file_licence_2026-12-04.md"
     },
+    "docs/records/2026-12/study_sheet_copy_ahead_of_doc_2026-12-25.md": {
+      "class": "record",
+      "recorded": "2026-12-25",
+      "append_only": true,
+      "what": "why docs/study_sheet.md and the saved diagram sources hold content the owner's study sheet doc does not, after commit 8e4fc1e4 wrote 62 prose passages and twelve redrawn diagrams into the repository without publishing them to the doc: the owner's instruction of 25 December 2026 to keep the repository current and leave the doc, the measured differences, the five labels and two prose lines that were set in the doc that day, and a warning not to rebuild the copy from the doc's export until the doc is brought up, since that deletes the newer content and was reverted unpushed once already"
+    },
     "docs/records/2026-12/hgnc_synonym_terms_2026-12-25.md": {
       "class": "record",
       "recorded": "2026-12-25",

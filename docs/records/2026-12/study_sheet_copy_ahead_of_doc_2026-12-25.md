@@ -1,0 +1,46 @@
+# The study sheet's repository copy is ahead of the doc, and stays that way for now
+
+On 25 December 2026 the owner was shown that `docs/study_sheet.md` and the diagram sources under
+`docs/study_sheet_figures/sources/` hold content the owner's Claude Docs study sheet does not, and was
+asked which way to reconcile them. Their answer, after first asking for the reconciliation and then
+withdrawing it: "Actually, just keep the repo updated". So the repository is kept current and the doc is
+left as it stands.
+
+**This record exists to stop a later session "fixing" the copy.** Rebuilding `docs/study_sheet.md` from
+the doc's Markdown export, which is what `docs/documentation_process.md` describes and what the usual
+rule asks for, would delete the newer content listed below. It was run once on 25 December 2026 and
+reverted unpushed when the diff showed what it removed. Do not run it until the doc has been brought up
+to the repository, and do not read the mismatch as the copy being stale.
+
+## What the repository holds that the doc does not
+
+Commit `8e4fc1e4` of 25 December 2026 wrote into the copy and the saved sources directly, without
+publishing the same text to the doc:
+
+- **62 prose passages**, among them the Start-here checklist items on 9.90's positive-unlabelled
+  likelihood, what 9.158 leaves open after the rulings of 25 December and 9.124's label selection; and
+  the count of decisions waiting on the owner, "47 of the 154 open on 25 December 2026", which
+  `configs/decision_status.json` confirms exactly (47 of class `owner`, 154 rows). The doc still reads
+  "63 of the 143 open on 14 December 2026".
+- **Twelve redrawn diagrams.** Three measured on 25 December: `713638b8-497a` is 1,172 tall in the
+  repository against 892 in the doc, carrying six lines that record 9.160's rulings (the tighter floor at
+  0.05 for "not determinable", the nosology built from determinate links only, a link's price counted as
+  n_yes·n_no/n, and a link's evidence as the share of members carrying evidence); `a93e9443-3774` is 824
+  against 740, with "adds 84" and `2K(S + 1) + S` where the doc has "adds 43" and `K × S + S`;
+  `28b5ac4a-e053` reads "its only neighbour, L" where the doc reads "its best neighbour, C".
+- The nine others are `012dc8f5-8ee9`, `15dbd45a-f218`, `236f9823-56fb`, `2d0e94ac-2bbc`,
+  `64d7b2e6-81e2`, `a2c305c9-428b`, `a644aab5-1739`, `d282955a-f81a` and `e14e5c78-5ab9`.
+
+## What was done to the doc on 25 December, and what was not
+
+Five labels were set in the doc to the repository's own wording, so that where the two speak of the same
+thing they now say the same words: `grow-d`, `stop-a` and `head-links` of `713638b8-497a`, `note-seeds`
+of `28b5ac4a-e053` and `learn-9170-d` of `a93e9443-3774`. Two prose edits were also made there: the
+Start-here line on 9.81's count 3, which the ruling of 25 December closed, and a grammar fix beside it.
+Nothing else in the doc was touched, and the twelve modules were not republished into it.
+
+## What finishing would take
+
+The doc takes the repository's twelve modules, each republished whole through the docs connector, and the
+62 passages; then one export brings the copy back into step and the usual guard holds again. Until then
+an edit made in the doc builds on text a day behind the repository, which is the cost of leaving it.
