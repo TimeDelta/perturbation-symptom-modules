@@ -5243,6 +5243,59 @@ Neither divisor enters any decision, so none of this moves a p-value or a confir
 
 **f. Timing.** Registered before the draw of decision 1.1 and before any confirmatory run. No `lockbox_scores.json`
 exists, so no measurement changed and nothing was read out of a held-out set to choose the level.
+**56. A gene endpoint of item 38(g)'s endpoint search is matched on Europe PMC's gene annotation field as well as
+on the title and abstract: its query ORs `GENE_PROTEIN:"<approved symbol>"` with the names `[P 21]` leaves it, in the
+journal query and the preprint query alike. Drug and construct endpoints are unchanged, the field being gene
+annotation alone. This amends the query form `[P 22]`, which was fixed and verified before the first request of the
+run of 20 December 2026** (the owner's ruling of 24 December 2026, taken after they were shown the measurement of (b).
+No verbatim wording of that ruling is in the repository: it is recorded in the message of commit `3157a441`, which
+built the flag that day, and it was relayed from another of the owner's own chats, with their allowance, on 24
+December 2026).
+
+**a. What it changes, and what it leaves alone.** `[P 22]` fixes the query form before the first request, so a change
+to it is an amendment and not a correction: the counts of 20 December 2026 and those of 24 December are two
+measurements and not one. The rest of item 38(g) stands. The ceiling `[P 20]` is still one fixed date so that a count
+can be reproduced; `[P 21]`'s list of symbols searched by approved name alone is unchanged and was not edited after
+counts were seen; the counting rule, the preprint rule, the earliest-record rule and the reporting of `[P 23]` are
+untouched; and the query string of every cell is still written to the output with its counts, so any count can be
+checked by reading. The flag is off unless given (`--gene-annotation-field` of
+`runs/study_volume_38g/fetch_endpoint_study_volume.py`, commit `3157a441`), so the counts of 20 December stay
+reproducible by the same script.
+
+**b. Why: three genes counted zero on the name alone.** `[P 21]` holds back a symbol that is an ordinary English word
+and searches that gene by its approved name. MAX, SON and XK are on that list, and those approved names are almost
+never written out in a title or an abstract, so all three counted zero on 20 December, while the symbol alone returns
+102,512 records for MAX, nearly all of them the English word
+(`docs/records/2026-12/study_volume_zero_counts.md`). The annotation field is a third route, the service's own gene
+annotation, so it is neither the bare symbol nor the written-out name. On the measurement put to the owner before the
+ruling, over ten genes, it raised a gene's count by between 1.00x and 8.73x, unevenly and with no steady relation to
+the count the gene already had.
+
+**c. The run this registers.** 2,783 endpoints, none recorded as not searched, the ceiling fixed at 2026-12-24, the
+day the run started, and not moved when the run crossed midnight; one request a second to Europe PMC with the backoff
+item 38(g) registers; 19:19:53Z on 24 December to 01:13:13Z on 25 December. The counts are
+`runs/study_volume_38g/endpoint_study_volume_2026-12-24.csv`, sha256
+`03dece537ee5facee40f06604fa780de4e68d4c0fa359173717fa6d2d67d1039`, committed as `db19a291` on the branch
+`claude/study-volume-counts-2026-12-24`. They are not on `main`: this item registers the query form, not a
+replacement of the counts the study-volume baseline of item 53 reads. The three zeros are gone, MAX 0 to 2,864, SON 0
+to 1 and XK 0 to 51, and no gene endpoint counts zero.
+
+**d. What the comparison with 20 December does and does not show.** That run's ceiling was 2026-12-20 and this one's
+is four days later, so the difference between the two files carries both changes at once. Genes: 2,225 higher, 251
+unchanged, 4 lower. Drugs: 118 higher, 142 unchanged, 1 lower. Constructs: 27 higher, 15 unchanged. The field reaches
+gene endpoints alone, so every move among the drugs and the constructs is the later ceiling and the service's own
+drift, which is about a tenth of a per cent. Five endpoints came back lower than on 20 December despite the later
+ceiling, by 0.1 to 1.4 per cent, which is that drift in the other direction. So a re-run at a fixed ceiling does not
+reproduce an earlier file exactly, which is why each output's hash is recorded with the date it was taken.
+
+**e. No `Amends:` trailer.** `configs/registered_rules.json` holds fifteen rules and none of them names item 38(g)'s
+query form, its counts or a baseline, so the commit that registers this item carries no trailer, on the footing of
+items 51 and 53.
+
+**f. Timing and the hold-out discipline.** Registered before the draw of decision 1.1 and before any confirmatory run.
+Decision 9.134's discipline for these counts is unchanged: they enter no training, no constraint, no loss, no prior
+and no label selection, and the negative-control reading alone reads them.
+
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
 go/no-go; B5 language model and prompt; power statement for the
 GWAS enrichment test; the open questions 8 to 10 of design section 11 (frequency as weight or target;
