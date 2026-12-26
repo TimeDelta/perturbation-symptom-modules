@@ -1,0 +1,127 @@
+"""Checks on mechanistic_pathway_learning/models/link_determinability.py, decision 9.160 (17) and (4).
+
+The two floors are checked against the inequality they come from rather than against themselves: the tighter form
+must never sit below the looser one, both must fall to zero as the two models part, and each must take the value at
+B = 0 that its algebra gives. The 1/2 at B = 0 is checked explicitly, because row 9.160 records that the thread
+first wrote 1/4 there and corrected itself from the transcript: a quarter is that bound restated for the average
+error, not for the sum of the two errors.
+"""
+
+from __future__ import annotations
+
+import math
+
+import pytest
+
+from mechanistic_pathway_learning.models.link_determinability import (
+    REPORTED_BESIDE_CUT_OFF,
+    RULED_DETERMINABILITY_CUT_OFF,
+    determinable_counts,
+    is_determinable,
+    label_information_about_a_log_odds,
+    link_state,
+    smallest_achievable_total_error_looser,
+    smallest_achievable_total_error_tighter,
+    smallest_distance_that_is_determinable,
+)
+
+
+def test_the_two_floors_take_their_algebraic_values_where_the_models_coincide():
+    """At B = 0 the two models are the same, so no test can do better than guessing."""
+    assert smallest_achievable_total_error_tighter(0.0) == pytest.approx(1.0)
+    assert smallest_achievable_total_error_looser(0.0) == pytest.approx(0.5)
+    # the correction row 9.160 records: the looser form's cap is a half, not a quarter
+    assert smallest_achievable_total_error_looser(0.0) != pytest.approx(0.25)
+
+
+def test_the_tighter_form_is_never_the_smaller_one():
+    """"Tighter" means it demands more evidence, so its floor is the higher of the two everywhere."""
+    for distance in [0.0, 0.01, 0.1, 0.5, 1.0, 1.1639, 2.0, 5.0, 20.0]:
+        tighter = smallest_achievable_total_error_tighter(distance)
+        looser = smallest_achievable_total_error_looser(distance)
+        assert tighter >= looser - 1e-12, f"the tighter floor fell below the looser one at B = {distance}"
+
+
+def test_both_floors_fall_as_the_models_part_and_meet_in_the_limit():
+    distances = [0.5, 1.0, 2.0, 4.0, 8.0]
+    for earlier, later in zip(distances, distances[1:]):
+        assert smallest_achievable_total_error_tighter(later) < smallest_achievable_total_error_tighter(earlier)
+        assert smallest_achievable_total_error_looser(later) < smallest_achievable_total_error_looser(earlier)
+    # as B grows, 1 - sqrt(1 - x) -> x/2 and the looser form is x/2 exactly, so the two agree
+    far = 12.0
+    assert (smallest_achievable_total_error_tighter(far) / smallest_achievable_total_error_looser(far)
+            == pytest.approx(1.0, rel=1e-5))
+
+
+def test_the_threshold_distance_inverts_the_floor():
+    for use_the_tighter_form in (True, False):
+        threshold = smallest_distance_that_is_determinable(RULED_DETERMINABILITY_CUT_OFF, use_the_tighter_form)
+        floor = (smallest_achievable_total_error_tighter if use_the_tighter_form
+                 else smallest_achievable_total_error_looser)(threshold)
+        assert floor == pytest.approx(RULED_DETERMINABILITY_CUT_OFF)
+        assert is_determinable(threshold + 1e-9, RULED_DETERMINABILITY_CUT_OFF, use_the_tighter_form)
+        assert not is_determinable(threshold - 1e-6, RULED_DETERMINABILITY_CUT_OFF, use_the_tighter_form)
+
+
+def test_the_ruled_form_costs_about_one_percent_more_evidence():
+    """Both thresholds sit near 1.15 nats, so the choice of form moves what counts as determinable only a little.
+    Written out so that a change to either formula shows up as a number, not as a passing inequality."""
+    tighter_threshold = smallest_distance_that_is_determinable(0.05, True)
+    looser_threshold = smallest_distance_that_is_determinable(0.05, False)
+    assert tighter_threshold == pytest.approx(-0.5 * math.log(1.0 - 0.95 ** 2))
+    assert looser_threshold == pytest.approx(-0.5 * math.log(0.1))
+    assert tighter_threshold == pytest.approx(1.1643, abs=1e-3)
+    assert looser_threshold == pytest.approx(1.1513, abs=1e-3)
+    assert 1.0 < tighter_threshold / looser_threshold < 1.02
+
+
+def test_a_link_the_labels_cannot_settle_is_not_determinable_however_the_fit_came_out():
+    """The floor comes first: 9.160 reports such a link as not determinable, not as closed."""
+    indistinguishable = 0.1  # a floor far above the cut-off
+    for fit in (True, False):
+        assert link_state(fit, indistinguishable).state == "not determinable"
+    well_separated = 3.0
+    assert link_state(True, well_separated).state == "open"
+    assert link_state(False, well_separated).state == "closed"
+    reported = link_state(True, well_separated)
+    assert reported.floor_under_the_ruled_form >= reported.floor_under_the_other_form
+
+
+def test_the_three_counts_reported_together():
+    distances = [0.0, 0.5, 1.0, 1.155, 1.2, 3.0]
+    counts = determinable_counts(distances)
+    assert counts["links"] == len(distances)
+    # the looser form admits at least as many links as the ruled one, since its floor is the lower
+    assert counts["determinable_looser_at_0.05"] >= counts["determinable_tighter_at_0.05"]
+    # a laxer cut-off admits at least as many again
+    assert counts["determinable_tighter_at_0.25"] >= counts["determinable_tighter_at_0.05"]
+    assert REPORTED_BESIDE_CUT_OFF == 0.25 and RULED_DETERMINABILITY_CUT_OFF == 0.05
+    # B = 1.155 sits between the two thresholds, so exactly there the two forms disagree
+    assert is_determinable(1.155, 0.05, False) and not is_determinable(1.155, 0.05, True)
+
+
+def test_the_information_form_of_p():
+    """9.160 (4) as ruled 25 December 2026: n_yes n_no / n, not the smaller of the two counts."""
+    assert label_information_about_a_log_odds(50, 50) == pytest.approx(25.0)
+    assert label_information_about_a_log_odds(10, 90) == pytest.approx(9.0)
+    # the smaller count would give 10 here, so the two forms are not the same quantity
+    assert label_information_about_a_log_odds(10, 90) != pytest.approx(min(10, 90))
+    # it is largest when the labels are balanced, which is what makes it an information
+    balanced = label_information_about_a_log_odds(50, 50)
+    for yes in (1, 10, 25, 40, 49):
+        assert label_information_about_a_log_odds(yes, 100 - yes) < balanced
+    assert label_information_about_a_log_odds(0, 40) == 0.0  # no information about a log-odds from one class alone
+    assert label_information_about_a_log_odds(0, 0) == 0.0
+
+
+def test_the_arguments_are_checked():
+    for bad_distance in (-0.1, -5.0):
+        with pytest.raises(ValueError):
+            smallest_achievable_total_error_tighter(bad_distance)
+        with pytest.raises(ValueError):
+            smallest_achievable_total_error_looser(bad_distance)
+    for bad_cut_off in (0.0, 1.0, -0.5, 2.0):
+        with pytest.raises(ValueError):
+            smallest_distance_that_is_determinable(bad_cut_off)
+    with pytest.raises(ValueError):
+        label_information_about_a_log_odds(-1, 5)
