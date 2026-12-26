@@ -243,6 +243,13 @@ def test_the_module_support_minimum_reach_is_two_for_the_tested_model(registered
     position = V4_LINEAR_RESPONSE_MODEL.index("--module-support-minimum-reach")
     assert V4_LINEAR_RESPONSE_MODEL[position + 1] == str(registered), "the v4 linear-response model states the registered minimum reach"
     assert "--module-support-minimum-reach" not in V4_MESSAGE_PASSING_MODEL, "the robustness model runs without the rule (item 39 g)"
+    # The second copy of the value. models/module_growth.py holds the rule again as a constant, because growth
+    # applies it when it builds its candidate mask and takes no argparse namespace. It was unbound by this test
+    # until 26 December 2026, so the registered value and the growth constant could drift apart silently.
+    from mechanistic_pathway_learning.models.module_growth import MINIMUM_REACHING_PERTURBATIONS
+    assert MINIMUM_REACHING_PERTURBATIONS == registered, (
+        "models/module_growth.MINIMUM_REACHING_PERTURBATIONS is the same registered rule as the trainer's flag "
+        "(amendment item 39, decision 9.150) and has to carry the same value")
     assert '"--module-support-minimum-reach", "2"' in batch_source
 
 

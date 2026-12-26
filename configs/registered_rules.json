@@ -93,7 +93,7 @@
     "module_support_minimum_reach": {
       "value": 2,
       "means": "No module of the tested model holds a node that fewer than 2 distinct seed nodes of the run's training rows (the refit's rows in a refit) can reach, walking the edges the linear-response encoder propagates along, through nodes some cell class expresses and never into an entry node; a gene's loss and its gain are one source. Reachability ignores signs, gains, divisors and edge gates, so it is an upper bound on the nodes a field can change. 0 leaves the rule off, which is what every run before this entry did and what an encoder without walked edges and the sigmoid head take. Amendment item 39; decision 9.150, the owner's ruling of 22 November 2026. AMENDED 24 December 2026 by amendment item 52 (decision 9.165): unchanged at 2. Its training rows are now the six folds on the training side of the fold being scored.",
-      "code_location": "experiments/run_main_model.py --module-support-minimum-reach, resolved by resolve_registered_defaults to 2 for the linear-response encoder with the noisy-OR head and to 0 otherwise"
+      "code_location": "experiments/run_main_model.py --module-support-minimum-reach, resolved by resolve_registered_defaults to 2 for the linear-response encoder with the noisy-OR head and to 0 otherwise; and mechanistic_pathway_learning/models/module_growth.py MINIMUM_REACHING_PERTURBATIONS, which applies the same rule where growth builds its candidate mask and takes no argparse namespace"
     },
     "stoichiometric_demand_yield_relations": {
       "value": [
