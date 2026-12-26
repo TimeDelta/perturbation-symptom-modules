@@ -100,6 +100,38 @@ def test_the_three_counts_reported_together():
     assert is_determinable(1.155, 0.05, False) and not is_determinable(1.155, 0.05, True)
 
 
+def test_both_floors_hold_against_exactly_computed_models():
+    """The strongest check available: build two simple hypotheses whose total error can be computed exactly, and
+    see that neither floor is ever below it. For two simple hypotheses the best test's total error is exactly
+    1 - TV(P, Q), so this checks the formulas against the quantity they bound rather than against themselves. The
+    tighter floor turns out to be attained to floating-point precision on at least one pair, which is what makes it
+    the smallest achievable error rather than a loose claim."""
+    def exact_total_error_and_distance(symptom_rate_with_link, symptom_rate_without_link, rows):
+        def binomial_mass(successes, rate):
+            return math.comb(rows, successes) * rate ** successes * (1 - rate) ** (rows - successes)
+        outcomes = range(rows + 1)
+        total_variation = 0.5 * sum(
+            abs(binomial_mass(k, symptom_rate_with_link) - binomial_mass(k, symptom_rate_without_link))
+            for k in outcomes)
+        bhattacharyya_coefficient = sum(
+            math.sqrt(binomial_mass(k, symptom_rate_with_link) * binomial_mass(k, symptom_rate_without_link))
+            for k in outcomes)
+        return 1.0 - total_variation, -math.log(bhattacharyya_coefficient)
+
+    smallest_slack = 1.0
+    for rate_with in (0.1, 0.3, 0.5, 0.7):
+        for rate_without in (0.15, 0.4, 0.6, 0.9):
+            if rate_with == rate_without:
+                continue
+            for rows in (1, 3, 10, 40):
+                exact_error, distance = exact_total_error_and_distance(rate_with, rate_without, rows)
+                assert exact_error >= smallest_achievable_total_error_tighter(distance) - 1e-12, (
+                    f"the tighter floor exceeded the exact error at {rate_with}, {rate_without}, {rows} rows")
+                assert exact_error >= smallest_achievable_total_error_looser(distance) - 1e-12
+                smallest_slack = min(smallest_slack, exact_error - smallest_achievable_total_error_tighter(distance))
+    assert smallest_slack < 1e-9, "the tighter floor should be attained somewhere, or it is not the smallest"
+
+
 def test_the_information_form_of_p():
     """9.160 (4) as ruled 25 December 2026: n_yes n_no / n, not the smaller of the two counts."""
     assert label_information_about_a_log_odds(50, 50) == pytest.approx(25.0)
