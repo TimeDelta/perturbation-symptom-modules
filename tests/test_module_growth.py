@@ -18,6 +18,7 @@ from mechanistic_pathway_learning.models.module_growth import (
     grow_module,
     grow_modules,
     neighbour_lists,
+    neighbour_lists_from_edges,
     seeds_at_similarity_maxima,
     similarity_floor,
 )
@@ -321,3 +322,51 @@ def test_the_flip_is_repeated_to_a_fixed_point_and_not_done_once():
     # the direct implementation, which flips to a fixed point too, must agree with the Gram-matrix one
     expected_members, expected_signs = grow_one_module_directly(0, profiles, neighbours, candidates, 0.0)
     assert list(grown.members) == expected_members and list(grown.signs) == expected_signs
+
+
+def test_the_edge_list_neighbours_are_the_dense_neighbours() -> None:
+    """neighbour_lists_from_edges exists because the dense form's argument cannot be built on the project's graph:
+    release v0.5 has 49,392 nodes, so a dense [N, N] float64 adjacency is 18.2 GB against 15 GB of memory. It has to
+    be the same function, not a second rule, so it is checked against the dense one on random graphs."""
+    generator = np.random.default_rng(20261226)
+    for _ in range(8):
+        number_of_nodes = int(generator.integers(4, 40))
+        dense = (generator.random((number_of_nodes, number_of_nodes)) < 0.15) * generator.normal(size=(number_of_nodes, number_of_nodes))
+        np.fill_diagonal(dense, 0.0)
+        source, target = np.nonzero(dense)
+        from_dense = neighbour_lists(dense)
+        from_edges = neighbour_lists_from_edges(source, target, number_of_nodes)
+        assert len(from_edges) == number_of_nodes
+        for node in range(number_of_nodes):
+            assert np.array_equal(np.sort(from_dense[node]), from_edges[node])
+
+
+def test_the_edge_list_neighbours_ignore_direction_drop_self_edges_and_refuse_a_node_outside_the_graph() -> None:
+    """Direction is ignored, as 9.158 says nothing that distinguishes an in-edge from an out-edge; a node is not its
+    own neighbour; and an edge outside the node range is refused rather than wrapped or dropped, since a dropped edge
+    silently removes a neighbour and changes which modules can grow."""
+    source = np.array([0, 1, 2, 2])
+    target = np.array([1, 2, 2, 0])  # 2 -> 2 is a self-edge, 2 -> 0 the only reverse pair
+    neighbours = neighbour_lists_from_edges(source, target, 3)
+    assert [list(entry) for entry in neighbours] == [[1, 2], [0, 2], [0, 1]]
+    assert list(neighbour_lists_from_edges(np.array([], dtype=int), np.array([], dtype=int), 2)[0]) == []
+    with pytest.raises(ValueError, match="outside the 3 nodes"):
+        neighbour_lists_from_edges(np.array([0]), np.array([3]), 3)
+    with pytest.raises(ValueError, match="they are one list"):
+        neighbour_lists_from_edges(np.array([0, 1]), np.array([1]), 3)
+
+
+def test_growth_through_the_edge_list_neighbours_grows_the_same_modules() -> None:
+    """The point of the function is that growth can be called on a graph whose dense adjacency does not fit, so the
+    modules it grows have to be the modules the dense form grows."""
+    generator = np.random.default_rng(7)
+    number_of_nodes, columns = 30, 12
+    dense = (generator.random((number_of_nodes, number_of_nodes)) < 0.2) * 1.0
+    np.fill_diagonal(dense, 0.0)
+    profiles = generator.normal(size=(number_of_nodes, columns))
+    candidates = np.ones(number_of_nodes, dtype=bool)
+    source, target = np.nonzero(dense)
+    from_dense = grow_modules(profiles, neighbour_lists(dense), candidates)
+    from_edges = grow_modules(profiles, neighbour_lists_from_edges(source, target, number_of_nodes), candidates)
+    assert [module.members for module in from_dense] == [module.members for module in from_edges]
+    assert [module.signs for module in from_dense] == [module.signs for module in from_edges]

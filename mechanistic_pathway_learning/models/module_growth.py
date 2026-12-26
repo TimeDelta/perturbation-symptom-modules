@@ -85,6 +85,42 @@ def neighbour_lists(adjacency: np.ndarray) -> list[np.ndarray]:
     return [np.flatnonzero(row) for row in (is_edge | is_edge.T)]
 
 
+def neighbour_lists_from_edges(edge_source: np.ndarray, edge_target: np.ndarray, number_of_nodes: int) -> list[np.ndarray]:
+    """neighbour_lists from an edge list instead of a dense matrix, for a graph too large to hold one.
+
+    **This is the only form that can be used on the project's own graph.** neighbour_lists above takes a dense
+    [N, N] array, and release v0.5 has 49,392 nodes, so that array is 19.5 GB as float64 or 2.4 GB even as bool,
+    against this container's 15 GB of memory: the caller cannot build the argument, let alone pass it. The encoder
+    holds the edges as two index arrays (`bottleneck_edge_source` and `bottleneck_edge_target` of
+    models/linear_response_encoder.py), which is what this takes.
+
+    It is the same function as neighbour_lists, not a different rule: both ignore the direction and the gain, both
+    symmetrise, and a test grows the same modules through each. An edge to or from a node outside [0, number_of_nodes)
+    is refused rather than wrapped or dropped, since a silently dropped edge removes a neighbour and so changes which
+    modules can grow. Self-edges are dropped: a node is not its own neighbour, and growth would otherwise offer a
+    member to itself as a candidate.
+    """
+    source = np.asarray(edge_source).reshape(-1)
+    target = np.asarray(edge_target).reshape(-1)
+    if source.shape != target.shape:
+        raise ValueError(f"edge_source holds {source.size} edges and edge_target {target.size}; they are one list")
+    if number_of_nodes < 0:
+        raise ValueError("number_of_nodes cannot be negative")
+    if source.size:
+        out_of_range = ((source < 0) | (source >= number_of_nodes) | (target < 0) | (target >= number_of_nodes))
+        if out_of_range.any():
+            first = int(np.flatnonzero(out_of_range)[0])
+            raise ValueError(f"edge {first} runs between nodes {int(source[first])} and {int(target[first])}, "
+                             f"outside the {number_of_nodes} nodes this graph has")
+    keep = source != target  # a node is not its own neighbour
+    both_ways_source = np.concatenate([source[keep], target[keep]])
+    both_ways_target = np.concatenate([target[keep], source[keep]])
+    order = np.argsort(both_ways_source, kind="stable")
+    sorted_source, sorted_target = both_ways_source[order], both_ways_target[order]
+    boundaries = np.searchsorted(sorted_source, np.arange(number_of_nodes + 1))
+    return [np.unique(sorted_target[boundaries[node]:boundaries[node + 1]]) for node in range(number_of_nodes)]
+
+
 def candidate_mask(number_of_nodes: int, reaching_perturbation_count: np.ndarray | None = None,
                    is_compound_or_allele_node: np.ndarray | None = None,
                    minimum_reaching_perturbations: int = MINIMUM_REACHING_PERTURBATIONS) -> np.ndarray:
