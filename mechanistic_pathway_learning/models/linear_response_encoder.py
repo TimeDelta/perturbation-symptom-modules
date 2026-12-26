@@ -75,11 +75,17 @@ it changes no channel's sign (a gain-versus-loss mirror is not a property the mo
 
 Cell classes enter as channels (cell_class_weights, [N, K] in [0, 1], from
 mechanistic_pathway_learning/graph/brain_expression_weights.py): with them the response propagates on K groups of
-channels_per_cell_class channels over the same adjacency, and in class k each node's new state, input included, is
-multiplied by its weight w_k at every step, h_k(t + 1) = w_k * (messages + u) under the default of no damping (with a
-damping d set, (1 - d) * h_k(t) + d * w_k * (messages + u)). A
-node a class does not express then neither holds nor passes that class's response, and the per-class diagonal scaling
-by weights at most one keeps the contraction. extracellular_pool_nodes makes chosen nodes (extracellular metabolites)
+channels_per_cell_class channels over the same adjacency. **How the weights enter depends on
+class_weight_rule, whose default is `limiting_step`, not `product`.** Under `product` each node's new state, input
+included, is multiplied by its weight w_k at every step, h_k(t + 1) = w_k * (messages + u) under the default of no
+damping (with a damping d set, (1 - d) * h_k(t) + d * w_k * (messages + u)); a node a class does not express then
+neither holds nor passes that class's response, and the per-class diagonal scaling by weights at most one keeps the
+contraction. Under the default `limiting_step` the weights do not enter the loop at all - node_weight is forced to
+None - and the settled state is multiplied once, after the loop, by the bottleneck of the route that reached each
+node. A node a class does not express then still holds nothing of that class's response, but it does PASS it: a
+message routed through such a node reaches the far side credited at the wide route's ceiling. **This paragraph
+described the `product` rule alone until 26 December 2026**, after `limiting_step` became the default, so it stated
+as the behaviour something the default does not do. extracellular_pool_nodes makes chosen nodes (extracellular metabolites)
 one pool shared by the classes in shared_pool_classes: after each step their state is the mean over those classes, so
 a transmitter released in one class reaches every other. With an all-ones class among the K, the original propagation
 is one of the channel groups. The readout expands the K * channels_per_cell_class channels to node_state_dim as before.

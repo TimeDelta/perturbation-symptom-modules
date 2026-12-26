@@ -29,7 +29,10 @@ The best baseline is chosen per reading by its seed-mean score on the lockbox, w
 
 Inference: a paired bootstrap over the lockbox's leakage groups (--bootstrap-unit group, the user's decision of 8 October
 2026: whole groups are drawn with replacement, the same resampled rows for every model, seed, baseline and labelling),
-one-sided p = (1 + #{resampled difference <= 0}) / (B + 1). The bootstrap over single perturbations, which understates
+one-sided p = (1 + #{resampled difference <= 0}) / (F + 1), where F is the number of resamples whose difference
+is finite, which is B unless a resample left a reading undefined (no positive or no negative among its labelled
+rows). This line read "(B + 1)" until 26 December 2026, which is the same number only when every resample is
+finite. The bootstrap over single perturbations, which understates
 the variance when perturbations of one group co-vary, is reported beside it as a sensitivity reading.
 It resamples two levels (--bootstrap-level seed_and_row, the registered rule bootstrap_level): with the groups it draws
 as many composite seed positions as there are seeds, with replacement, reusing the per-seed predictions with no

@@ -226,3 +226,30 @@ def test_an_exclusion_mask_of_the_wrong_length_is_refused():
     import pytest
     with pytest.raises(ValueError):
         HardConcreteNodeGate(2, 5, excluded_node_mask=torch.zeros(4, dtype=torch.bool))
+
+
+def test_the_expected_gate_quadrature_floors_at_zero_in_the_far_tail() -> None:
+    """Pins the floor the docstring records, so it is a known property and not a surprise: below about
+    log_alpha -6.44 the 64-point midpoint quadrature returns exactly 0.0 while the closed form behind
+    expected_active_node_count still reads a small positive probability. No caller tests the gate against zero
+    (diagnose_module_supports thresholds it), and this test exists so that one cannot start to without noticing."""
+    import math
+
+    import torch
+
+    from mechanistic_pathway_learning.models.noisy_or_pathway_module_model import (
+        HARD_CONCRETE_STRETCH_HIGH,
+        HARD_CONCRETE_STRETCH_LOW,
+        HardConcreteNodeGate,
+    )
+
+    gate = HardConcreteNodeGate(num_pathway_modules=1, num_graph_nodes=4, initial_log_alpha=0.0)
+    with torch.no_grad():
+        gate.log_alpha.copy_(torch.tensor([[-6.0, -6.4, -6.5, -8.0]]))
+    expected = gate.expected_gate()[0]
+    assert float(expected[0]) > 0.0 and float(expected[1]) > 0.0, "above the floor the tail is resolved"
+    assert float(expected[2]) == 0.0 and float(expected[3]) == 0.0, "below it every quadrature point clamps to zero"
+
+    shift = float(gate.temperature) * math.log(-HARD_CONCRETE_STRETCH_LOW / HARD_CONCRETE_STRETCH_HIGH)
+    probability_nonzero = torch.sigmoid(gate.log_alpha - shift)[0]
+    assert float(probability_nonzero[3]) > 0.0, "the closed form disagrees with the quadrature in the far tail"

@@ -122,7 +122,21 @@ class HardConcreteNodeGate(nn.Module):
 
     def expected_gate(self, quadrature_points: int = EXPECTED_GATE_QUADRATURE_POINTS) -> Tensor:
         """Mean of the training gate distribution, by midpoint quadrature over the quantiles of the logistic noise
-        (deterministic, so evaluation is reproducible); shape [num_pathway_modules, num_graph_nodes]."""
+        (deterministic, so evaluation is reproducible); shape [num_pathway_modules, num_graph_nodes].
+
+        **It returns exactly 0.0 once log_alpha is at or below about -6.44, where the true mean is small but
+        positive.** With 64 midpoint points the largest quantile is 63.5/64, whose logistic quantile is about 4.852,
+        and every point's stretched value clamps to 0 below that log_alpha, so their mean is 0 rather than the 1e-4
+        or less the tail holds. expected_active_node_count does not share the floor: it uses the closed form
+        sigmoid(log_alpha - T log(-low/high)) and still reads 0.0078 at -6.44 and 0.0017 at -8, so the two
+        disagree there.
+
+        No caller is affected as the code stands, which is why the quadrature is left as it is: the one consumer
+        that selects nodes, experiments/diagnose_module_supports.py, thresholds the gate (`>= support_threshold`)
+        rather than testing it against zero. **A caller that reads `expected_gate() > 0` as membership would be
+        wrong below that log_alpha**; it should take expected_active_node_count's closed form, or raise
+        quadrature_points.
+        """
         expected = torch.zeros_like(self.log_alpha)
         for point in range(quadrature_points):
             quantile = (point + 0.5) / quadrature_points

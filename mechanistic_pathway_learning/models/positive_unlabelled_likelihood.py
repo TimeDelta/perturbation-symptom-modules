@@ -224,7 +224,12 @@ class PositiveUnlabelledLabels:
     labelled_positive: Tensor  # [P, S] 1.0 where a counted pair is a labelled positive
     evidenced_negative: Tensor  # [P, S] 1.0 where a pair was assessed and found absent
     assessment_power: Tensor  # [P, S] a; read only where evidenced_negative is 1
-    false_report_rate: Tensor  # [P, 1] b of the row's evidence class
+    # [P, S] b per label pair (amendment item 47): experiments/run_main_model.label_false_report_rate_matrix
+    # builds a [perturbation, symptom] array from configs/label_false_report_rates.csv, NaN where no
+    # placebo-controlled comparison covers the pair, and such a pair takes its symptom's fallback. Until
+    # 26 December 2026 this comment read "[P, 1] b of the row's evidence class", which is what the field
+    # held before item 47 made the rate per pair.
+    false_report_rate: Tensor
     propensity: LabellingPropensity
 
     def inputs(self, rows, device, detach_propensity: bool = False) -> dict:
