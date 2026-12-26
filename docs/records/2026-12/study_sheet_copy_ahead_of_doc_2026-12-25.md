@@ -44,3 +44,23 @@ Nothing else in the doc was touched, and the twelve modules were not republished
 The doc takes the repository's twelve modules, each republished whole through the docs connector, and the
 62 passages; then one export brings the copy back into step and the usual guard holds again. Until then
 an edit made in the doc builds on text a day behind the repository, which is the cost of leaving it.
+
+## Superseded the same night (addition of 26 December 2026)
+
+Commit `3c3033e2`, pushed at 23:47Z, did the reconciliation this record said was owed: twelve diagrams and four
+prose passages were written into the doc, which went to revision 308, and `docs/study_sheet.md` was rebuilt from
+that revision's export and view, so the doc and the copy agree. `09c_module_growth_as_decided.png` was re-rendered
+from the doc's own source and its registry entry re-stamped at revision 308.
+
+So **the hazard this record was written against is gone**: the copy is once again the doc's export, rebuilding it
+from the export no longer deletes anything, and the usual rule in `docs/documentation_process.md` applies without
+the exception above. Checked at commit `3c3033e2` just after midnight UTC on 26 December 2026: the copy carries "47 of the 154 open on 25
+December 2026", and `experiments/check_study_sheet_diagrams.py` reports every diagram and passage current with what
+it depicts.
+
+Two places were settled the other way, in the doc's favour, because the owner wrote them there: the Saturation
+checklist item, added in the doc after revision 302 and missing from the copy, and the seed note of the
+module-growth diagram, which the owner left in the secondary colour. The five labels and two prose lines this
+record names as set on 25 December were made before that commit and stand within it.
+
+The record is kept because it holds the measured account of the divergence, which nothing else does.
