@@ -1563,6 +1563,12 @@ def label_likelihood_labels(data, label_mask, arguments, fit_rows: np.ndarray, p
                "popularity": popularity_record,
                "groups_on_the_fit_rows": group_weights(data.outcomes, label_mask, evidenced, weighted, counted, fit_rows,
                                                        torch.sigmoid(propensity.anchor_logit).numpy())}
+    # amendment item 54 (b): w is "written into the run's provenance with the two counts it came from". It goes here
+    # because this summary is built on the same fit_rows the objective's weights are, so the w recorded is the w the
+    # run used; None when the flag is off, or when the construct is absent or too small to be scored.
+    scaled_construct = (intellectual_disability_loss_weight(data, label_mask, fit_rows)
+                        if getattr(arguments, "scale_intellectual_disability_loss", False) else None)
+    summary["intellectual_disability_loss_weight"] = scaled_construct.as_provenance() if scaled_construct else None
     return labels, log_popularity, summary
 
 
@@ -2200,7 +2206,7 @@ def build_argument_parser() -> argparse.ArgumentParser:
                              "nodes (graph/compartment_ph.py). Left out, on for the linear-response encoder wherever the graph names a proton "
                              "node in a single compartment (registered)")
     parser.add_argument("--scale-intellectual-disability-loss", action=argparse.BooleanOptionalAction, default=True,
-                        help="amendment item 54 (decision 9.61): multiply the loss weight of intellectual disability's labelled positives by w = the median kept-positive count over the other scored constructs divided by its own, computed on the table the run trains on and written into the run record. Registered, so on by default; --no-scale-intellectual-disability-loss reproduces a run made before 26 December 2026")
+                        help="amendment item 54 (decision 9.61): multiply the loss weight of intellectual disability's labelled positives by w = the median kept-positive count over the other scored constructs divided by its own, computed on the table the run trains on and written into the run record under the positive-unlabelled summary's intellectual_disability_loss_weight. Registered, so on by default; --no-scale-intellectual-disability-loss reproduces a run made before 26 December 2026")
     parser.add_argument("--calcium-stores", action=argparse.BooleanOptionalAction, default=False,
                         help="linear-response encoder: the settled deviation of each organelle calcium store becomes a driving-force multiplier on the "
                              "reactions that draw on it (graph/calcium_stores.py, decision 9.75). Off until registered; needs a graph built with the store pools")

@@ -247,3 +247,49 @@ def test_profiles_must_be_two_dimensional():
     profiles, neighbours = ring_world()
     with pytest.raises(ValueError):
         grow_modules(profiles[:, :, None], neighbours, np.ones(profiles.shape[0], dtype=bool))
+
+
+def test_the_seed_rule_reads_the_absolute_similarity():
+    """9.158 (8)'s similarity is absolute. Two nodes whose profiles run exactly opposite are as similar as two that
+    agree, so dropping the absolute value would score this pair 0 and change which node seeds."""
+    profiles = np.array([[1.0, 0.0], [-1.0, 0.0], [0.0, 1.0]])
+    adjacency = np.zeros((3, 3))
+    adjacency[0, 1] = adjacency[1, 0] = 1.0
+    adjacency[1, 2] = adjacency[2, 1] = 1.0
+    neighbours = neighbour_lists(adjacency)
+    candidates = np.ones(3, dtype=bool)
+    scores = average_absolute_similarity_to_neighbours(profiles, neighbours, candidates)
+    assert scores[0] == pytest.approx(1.0), "an opposite-running neighbour must score 1, not 0 and not -1"
+    assert scores[1] == pytest.approx(0.5)
+    assert seeds_at_similarity_maxima(profiles, neighbours, candidates).tolist() == [0]
+
+
+def test_the_floor_counts_candidates_and_not_every_node():
+    """9.158 (10) prices naming a member as log2 N "for N candidate nodes". A world with many non-candidates has a
+    much lower floor than its node count would give, so the two are not interchangeable."""
+    number_of_nodes, number_of_columns = 400, 6
+    candidates = np.zeros(number_of_nodes, dtype=bool)
+    candidates[:8] = True
+    from_candidates = similarity_floor(int(candidates.sum()), number_of_columns)
+    from_every_node = similarity_floor(number_of_nodes, number_of_columns)
+    assert from_candidates < from_every_node
+    assert from_candidates == pytest.approx(1.0 - 8 ** (-2.0 / number_of_columns))
+
+
+def test_the_admission_threshold_is_inclusive():
+    """9.150 admits a node that exactly two training perturbations reach, so the comparison is >= and not >."""
+    exactly_at_the_minimum = candidate_mask(3, reaching_perturbation_count=np.array([2, 1, 5]))
+    assert exactly_at_the_minimum.tolist() == [True, False, True]
+
+
+def test_the_admitted_similarity_is_the_cosine_and_not_its_square():
+    """Documented as "|cosine| with the centroid at each admission". A squared value would stay in [0, 1] and pass
+    every other assertion, so it is pinned against the floor it was compared with."""
+    profiles = np.array([[1.0, 0.0], [0.8, 0.6], [0.0, 1.0]])
+    adjacency = np.zeros((3, 3))
+    adjacency[0, 1] = adjacency[1, 0] = 1.0
+    neighbours = neighbour_lists(adjacency)
+    candidates = np.ones(3, dtype=bool)
+    grown = grow_module(0, profiles @ profiles.T, np.linalg.norm(profiles, axis=1), neighbours, candidates, 0.5)
+    assert grown.members == (0, 1)
+    assert grown.admitted_similarity[0] == pytest.approx(0.8), "0.8 is the cosine; 0.64 would be its square"

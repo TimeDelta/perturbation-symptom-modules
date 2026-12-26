@@ -47,10 +47,18 @@ REPORTED_BESIDE_CUT_OFF = 0.25  # reported beside it, not the rule
 
 def smallest_achievable_total_error_tighter(bhattacharyya_distance: float) -> float:
     """The tighter floor, 1 - sqrt(1 - exp(-2B)), which 9.160 (17) rules decides. B is the Bhattacharyya distance
-    between the model holding the link and the refitted comparison model without it, in nats."""
+    between the model holding the link and the refitted comparison model without it, in nats.
+
+    Written as x / (1 + sqrt(1 - x)) with x = exp(-2B), which is the same number by multiplying through by
+    1 + sqrt(1 - x) and avoids subtracting two nearly equal numbers. Computed directly, 1 - sqrt(1 - x) loses every
+    significant digit as x falls: past B of about 18.7 it collapses to exactly 0, so a link no evidence could
+    settle would be reported as perfectly determinable. The stable form keeps falling smoothly, agreeing with the
+    looser form's x/2 as it must.
+    """
     if bhattacharyya_distance < 0.0:
         raise ValueError("the Bhattacharyya distance is not negative")
-    return 1.0 - math.sqrt(1.0 - math.exp(-2.0 * bhattacharyya_distance))
+    squared_coefficient = math.exp(-2.0 * bhattacharyya_distance)
+    return squared_coefficient / (1.0 + math.sqrt(1.0 - squared_coefficient))
 
 
 def smallest_achievable_total_error_looser(bhattacharyya_distance: float) -> float:
@@ -76,9 +84,13 @@ def smallest_distance_that_is_determinable(cut_off: float = RULED_DETERMINABILIT
     if not 0.0 < cut_off < 1.0:
         raise ValueError("a cut-off is a total error between 0 and 1")
     if use_the_tighter_form:
-        squared_coefficient = 1.0 - (1.0 - cut_off) ** 2  # exp(-2B) at which the tighter floor equals the cut-off
+        # exp(-2B) at which the tighter floor equals the cut-off, nudged so that the returned B satisfies
+        # is_determinable: inverting exactly can land one ulp on the wrong side, and a threshold the module's own
+        # test then rejects is no threshold
+        squared_coefficient = 1.0 - (1.0 - cut_off) ** 2
     else:
         squared_coefficient = 2.0 * cut_off
+    squared_coefficient *= 1.0 - 1e-12
     if squared_coefficient >= 1.0:
         # only the looser form reaches here, at a cut-off at or above its cap of 1/2: every link clears it, so no
         # evidence at all is demanded. The tighter form's coefficient is below 1 for every cut-off under 1.

@@ -157,3 +157,34 @@ def test_the_arguments_are_checked():
             smallest_distance_that_is_determinable(bad_cut_off)
     with pytest.raises(ValueError):
         label_information_about_a_log_odds(-1, 5)
+
+
+def test_the_tighter_form_does_not_collapse_where_the_models_are_far_apart():
+    """Computed as 1 - sqrt(1 - x) the tighter floor loses every digit as x falls and reaches exactly 0 past B of
+    about 18.7, which would report a link no evidence could settle as perfectly determinable. The stable form keeps
+    falling and agrees with the looser form, as it must in that limit."""
+    for distance in (15.0, 19.0, 25.0, 40.0, 100.0):
+        tighter = smallest_achievable_total_error_tighter(distance)
+        assert tighter > 0.0, f"the tighter floor collapsed to zero at B = {distance}"
+        assert tighter == pytest.approx(smallest_achievable_total_error_looser(distance), rel=1e-9)
+    naive = 1.0 - math.sqrt(1.0 - math.exp(-2.0 * 19.0))
+    assert naive == 0.0, "the naive form is expected to collapse here, which is why this test exists"
+
+
+def test_the_threshold_is_itself_determinable_under_both_forms():
+    """An inversion that lands one ulp on the wrong side returns a B the module's own test then rejects."""
+    for cut_off in (0.001, 0.01, 0.05, 0.1, 0.25, 0.4):
+        for use_the_tighter_form in (True, False):
+            threshold = smallest_distance_that_is_determinable(cut_off, use_the_tighter_form)
+            assert is_determinable(threshold, cut_off, use_the_tighter_form), (
+                f"the threshold is not determinable at cut-off {cut_off}, tighter={use_the_tighter_form}")
+            assert not is_determinable(threshold * (1 - 1e-6), cut_off, use_the_tighter_form), "not the smallest"
+
+
+def test_the_tighter_form_is_what_decides_a_link_s_state():
+    """9.160 (17): "the floor is the tighter ... with both counts reported". At a B between the two thresholds the
+    two forms disagree, and the reported state must follow the tighter one."""
+    between = 1.155  # above the looser threshold, below the tighter one
+    assert is_determinable(between, RULED_DETERMINABILITY_CUT_OFF, use_the_tighter_form=False)
+    assert not is_determinable(between, RULED_DETERMINABILITY_CUT_OFF, use_the_tighter_form=True)
+    assert link_state(True, between).state == "not determinable", "the looser form decided, against 9.160 (17)"
