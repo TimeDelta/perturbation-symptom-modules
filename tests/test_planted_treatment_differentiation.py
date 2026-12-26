@@ -266,8 +266,16 @@ def test_agreement_with_the_truth_is_the_mean_spearman_and_the_share_of_top_comp
     assert record["classes_compared"] == 2  # the constant truth row is left out of the correlation
     assert record["spearman"] == pytest.approx(np.mean([0.5, -1.0]))
     assert record["top_agrees"] == pytest.approx(2 / 3)  # a tie in the truth counts every tied compound as its top
-    assert agreement_with_truth(truth[:2], truth[:2]) == {"spearman": 1.0, "classes_compared": 2, "top_agrees": 1.0}
+    # regret, decision 9.162 (4): the truth's best relief of a class minus the truth's relief of the row's own top
+    # compound, mean over classes. Class 0 picks the truth's best (3 - 3 = 0); class 1 picks the truth's worst
+    # (3 - 1 = 2); class 2's truth is flat, so nothing is given up (0 - 0 = 0).
+    assert record["regret"] == pytest.approx(2 / 3)
+    assert agreement_with_truth(truth[:2], truth[:2]) == {"spearman": 1.0, "classes_compared": 2, "top_agrees": 1.0,
+                                                          "regret": 0.0}
     assert agreement_with_truth(np.ones((2, 3)), truth[:2])["spearman"] is None
+    # a row that always picks the truth's worst gives up the whole span of each class
+    worst = np.array([[1.0, 2.0, 3.0], [3.0, 2.0, 1.0]])
+    assert agreement_with_truth(worst, truth[:2])["regret"] == pytest.approx(2.0)
 
 
 # ---------------------------------------------------------------------------------------------------------------------

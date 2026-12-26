@@ -457,13 +457,19 @@ def agreement_with_truth(relief: np.ndarray, truth: np.ndarray) -> dict:
     (ruled 7 December 2026 beside the own rank): `spearman`, the Spearman correlation over the compounds between a
     class's row and the truth's, averaged over the classes where neither row is constant (None when no class is
     left), with `classes_compared` their number; and `top_agrees`, the share of classes whose highest-relief compound
-    is among the truth's highest (ties in the truth all count as its highest)."""
+    is among the truth's highest (ties in the truth all count as its highest); and `regret`, decision 9.162 (4),
+    the mean over classes of the truth's best relief minus the truth's relief of the row's own top compound, so 0
+    says the row's first choice is as good as the truth's and a larger number says how much relief choosing by this
+    row gives up. `top_agrees` says how often the row picks the truth's best; `regret` says what it costs when it
+    does not, which the share alone cannot (the definition is the reading of 8 December 2026,
+    docs/records/2026-12/planted_treatment_differentiation_reading_2026-12-08/extra_tables.py)."""
     relief, truth = np.asarray(relief, dtype=float), np.asarray(truth, dtype=float)
     values = [spearmanr(row, truth_row).statistic for row, truth_row in zip(relief, truth)
               if np.ptp(row) > 0 and np.ptp(truth_row) > 0]
     top = [truth_row[np.argmax(row)] == truth_row.max() for row, truth_row in zip(relief, truth)]
+    chosen = truth[np.arange(len(truth)), relief.argmax(axis=1)]
     return {"spearman": float(np.mean(values)) if values else None, "classes_compared": len(values),
-            "top_agrees": float(np.mean(top))}
+            "top_agrees": float(np.mean(top)), "regret": float(np.mean(truth.max(axis=1) - chosen))}
 
 
 def rank_matrix(relief: np.ndarray) -> np.ndarray:
@@ -632,6 +638,10 @@ LEFT_OUT = [
     "other seed and floor arms and the random-group control of the growth check are not run here.",
     "Modules are formed once from fixed profiles (9.161 (e)), as in the growth check.",
     "One training size per run; the constructs are the planted symptom sets, not sets the method finds.",
+    # decision 9.162 (4) (iii), the fourth sentence
+    "Every class is one module and every construct that module's whole symptom set, so no world run here could "
+    "favour `mean_link` over `joint`: the two weightings differ only where a class spans modules or a construct is "
+    "part of one, and neither happens in these worlds.",
 ]
 
 CHOICES = [
@@ -661,6 +671,21 @@ CHOICES = [
     "The planted truth: a class's patient is its module half active and every other module at rest.",
     "The statistic: the mean rank of each class's own reliever, ties averaged, against every assignment of relievers to "
     "classes (exact at 8 classes); pooled over the worlds of a coupling against independent random assignments per world.",
+    # decision 9.162 (4) (iv), the second carried-over note of 5 December 2026: the history of the two choices
+    "How these two were chosen is history the page did not carry: the readings were compared on seeds 0 to 2 at "
+    "coupling 4 before the primary one was named, and the dose was matched only after a fixed dose gave the planted "
+    "model a mean own rank of 1.75 (`docs/drafts/planted_treatment_differentiation_build.progress.md`, steps 4 and 5).",
+]
+
+# decision 9.162 (4) (iii), the first three sentences: what a reader would otherwise have to infer from the code
+READING_THE_TABLES = [
+    "A seed's potency factors are the same at both couplings, so a difference between the couplings is the "
+    "coupling's and not a different draw of doses.",
+    "The module-free reading does not see dose: it reads the compound's own field against the training rows, so the "
+    "potency-varied set changes its input only through what the dose does to that field.",
+    "The p printed for the reversed-sign set is the lower tail, the share of draws at or below the observed mean "
+    "rank, with the upper tail beside it, since a reversed set is expected to rank its own compounds badly and it is "
+    "the upper tail that would say so.",
 ]
 
 
@@ -755,20 +780,33 @@ def direction_rows(runs: list[dict], pooled: dict) -> list[str]:
     return lines
 
 
-def agreement_rows(runs: list[dict]) -> list[str]:
-    """Agreement with the planted truth, primary reading: mean (sd) over worlds of the mean Spearman correlation over
-    classes, and of the share of classes whose top compound is the truth's, beside the mean own rank."""
+def agreement_rows(runs: list[dict], reading: tuple[str, str] | str = PRIMARY_READING) -> list[str]:
+    """Agreement with the planted truth under one reading: mean (sd) over worlds of the mean Spearman correlation
+    over classes, of the share of classes whose top compound is the truth's and of the regret, beside the mean own
+    rank. Decision 9.162 (4) puts this on the page for EVERY reading and for the sign-blind derivation, not for the
+    primary reading alone, with the regret column."""
     lines = ["| kappa | arm | compounds | mean own rank (sd) | Spearman with the truth (sd) | top compound is the truth's, "
-             "share of classes (sd) |", "|---" * 6 + "|"]
+             "share of classes (sd) | regret (sd) |", "|---" * 7 + "|"]
     for kappa in sorted({run["kappa"] for run in runs}):
         cell_runs = [run for run in runs if run["kappa"] == kappa]
         for name in ("one_module_each", "potency_varied"):
             for row in (PLANTED_TRUTH,) + ARMS + (MODULE_FREE,):
-                records = [measure_of(run, row, PRIMARY_READING, name) for run in cell_runs]
+                records = [measure_of(run, row, reading, name) for run in cell_runs]
                 agreements = [record["agreement_with_truth"] for record in records]
                 lines.append(f"| {kappa:g} | {row} | {name} | {formatted(mean_and_spread([r['mean_rank'] for r in records]), 2)} "
                              f"| {formatted(mean_and_spread([a['spearman'] for a in agreements]), 2)} "
-                             f"| {formatted(mean_and_spread([a['top_agrees'] for a in agreements]), 2)} |")
+                             f"| {formatted(mean_and_spread([a['top_agrees'] for a in agreements]), 2)} "
+                             f"| {formatted(mean_and_spread([a['regret'] for a in agreements]), 3)} |")
+    return lines
+
+
+def agreement_sections(runs: list[dict]) -> list[str]:
+    """Decision 9.162 (4): one agreement table per reading, and one for the sign-blind derivation."""
+    lines: list[str] = []
+    for reading in READINGS + (SIGN_BLIND,):
+        name = "sign-blind derivation" if reading == SIGN_BLIND else f"reading {reading[0]}, {reading[1]}"
+        primary = " (the primary reading)" if reading == PRIMARY_READING else ""
+        lines += [f"", f"#### {name}{primary}", ""] + agreement_rows(runs, reading)
     return lines
 
 
@@ -877,6 +915,19 @@ def render(runs: list[dict], pooled: dict, arguments: argparse.Namespace, stamp:
     lines += [f"- {item}" for item in RULED_ON_7_DECEMBER]
     lines += ["", "## Choices the session made", "", "No ruling fixes these; each is the session's, for the owner to review.", ""]
     lines += [f"- {item}" for item in CHOICES]
+    # decision 9.162 (4) (iii) and (iv): how to read the tables, and the first carried-over note of 5 December 2026
+    worlds_per_coupling = len({run["seed"] for run in runs})
+    below_the_sample_sd = 100.0 * (1.0 - math.sqrt((worlds_per_coupling - 1) / worlds_per_coupling)) \
+        if worlds_per_coupling > 1 else 0.0
+    lines += ["", "## Reading the tables", ""]
+    lines += [f"- {item}" for item in READING_THE_TABLES]
+    lines += [f"- A pooled p of {1 / (settings.pooled_permutations + 1):.0e} is 1 / {settings.pooled_permutations + 1:,}, "
+              f"the smallest value {settings.pooled_permutations:,} draws can give, and an exact p of "
+              f"{1 / math.factorial(8):.1e} is 1 / {math.factorial(8):,}, the smallest eight classes can give. Each "
+              "says \"as extreme as this design can show\", not a measured tail.",
+              f"- \"(sd)\" is the population standard deviation over the {worlds_per_coupling} worlds of a coupling "
+              f"(`mean_and_spread`, `np.std` with no correction), about {below_the_sample_sd:.0f} per cent below the "
+              "sample standard deviation."]
     lines += ["", f"## Differentiation, primary reading ({reading_key(PRIMARY_READING)})", "",
               "For each class, the rank of its own compound among the 8 by the row's relief (derived relief for the "
               "arms, the planted truth's and the module-free reading's for those rows; 1 the highest, ties "
@@ -900,12 +951,17 @@ def render(runs: list[dict], pooled: dict, arguments: argparse.Namespace, stamp:
               "compound and its reversed-sign twin the same relief; with the planted truth and the module-free reading.", ""]
     lines += direction_rows(runs, pooled)
     lines += ["", "## Agreement with the planted truth", "",
-              "Primary reading. For each class, the Spearman correlation over the 8 compounds between the class's relief "
+              "For each class, the Spearman correlation over the 8 compounds between the class's relief "
               "and the planted truth's relief of the same compounds, mean over classes (classes where either row is "
-              "constant left out), then mean (sd) over worlds; and the share of classes whose highest-relief compound is "
-              "among the truth's highest, mean (sd) over worlds. Beside the mean own rank, for the relievers at the "
-              "matched dose and at the varied dose. The planted truth's own row is 1 by construction.", ""]
-    lines += agreement_rows(runs)
+              "constant left out), then mean (sd) over worlds; the share of classes whose highest-relief compound is "
+              "among the truth's highest, mean (sd) over worlds; and the regret, the truth's best relief of a class "
+              "minus the truth's relief of the row's own top compound, mean over classes and then over worlds, so 0 "
+              "says the row's first choice is as good as the truth's. Beside the mean own rank, for the relievers at "
+              "the matched dose and at the varied dose. The planted truth's own row is 1 by construction and its "
+              "regret 0. Decision 9.162 (4) puts a table here for every reading and for the sign-blind derivation, "
+              "not for the primary reading alone: the share says how often a row picks the truth's best, the regret "
+              "what it gives up when it does not.", ""]
+    lines += agreement_sections(runs)
     lines += ["", "## The negative control's planted drive", "",
               "The planted drive of a control compound on a module, over the worlds of a coupling: each module's three "
               "sources alone give it the last column's value; added together, the modules' sources reach each other's "
