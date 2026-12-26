@@ -469,18 +469,6 @@
    "row_sha256": "b042fc0c9a9dc939877a311e7749ec28004641fefe43f85131fbee46178ec1eb",
    "checked": "2026-12-24"
   },
-  "9.93": {
-   "class": "owner",
-   "reason": "the bar of 20 cells, the penalty and five reading questions on the mouse sources",
-   "row_sha256": "e710e43031a477d6d4be8f640f1ef723007914cb6beb2246d3424e25f42dd10d",
-   "checked": "2026-12-02"
-  },
-  "9.94": {
-   "class": "owner",
-   "reason": "the species bar and priority, fly RNAi, the off-by-default classes and RGD's licence",
-   "row_sha256": "1d10f21cec6bbf9770a79c3acd8589f61f6ff5f73392973146a57dd19d5b0bbb",
-   "checked": "2026-12-02"
-  },
   "9.96": {
    "class": "owner",
    "reason": "(a) malformation terms and the questions after it",
@@ -604,8 +592,8 @@
   "9.121": {
    "class": "owner",
    "reason": "lisuride, aspirin, diflunisal, C1 and the wrong targets; C2 waits on the own-indication pass",
-   "row_sha256": "ee900eadf7718be3b01c0832408d2579ead3c26313a345c4588147c837c667a9",
-   "checked": "2026-12-22"
+   "row_sha256": "d2e3729623be36ac3e88ddfec60bd05341d8a48ab454383268006f77b2a7df47",
+   "checked": "2026-12-26"
   },
   "9.122": {
    "class": "session",
@@ -930,6 +918,12 @@
    "reason": "ruled and built 24 December 2026: carriers take their stated demand and coproduct_of joins the yield rule; owed by a session when the cell-class weights are next built: the same bottleneck measurement in the other classes",
    "row_sha256": "e5a48d73619b8e8bee443ec05badb894fb801a150e725cbe7f5c7b54ee57cea0",
    "checked": "2026-12-24"
+  },
+  "9.190": {
+   "class": "session",
+   "reason": "ruled 26 December 2026; the build is owed (a crosswalk, a loader and a licence notice naming Thyme et al. 2018), and before any mapping is called sourced a Fable pass owes the curation from the paper, with the screen's licence still to be verified on Opus",
+   "row_sha256": "1c406a67195ba72ea61d6ece559db6263b3cd815fbba7e56ecac969ec81b211b",
+   "checked": "2026-12-26"
   }
  }
 }
