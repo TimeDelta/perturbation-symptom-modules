@@ -112,3 +112,27 @@ defect of the score.
 **Still open after this**, and the owner's: whether the table is rebuilt at all before the
 qualifying exam of 21 January 2027, which needs the 17 guidelines read again, since section 5(a) of
 this record finds the 5 December 2026 table on no reachable ref.
+
+## Added 26 December 2026: the machine does not hold the sourced input
+
+(a) of section 3 left the sourced input's fate on whether the
+machine that made the worktree still held it. It does not. Checked on the container running on 26 December 2026,
+with the repository at `c7a71a0f`:
+
+- `git worktree list` holds two worktrees, `main` and `runs/worktrees/study_volume_2026-12-24`; no directory whose
+  name carries `a73345b3e4eebce00` exists anywhere on the disk.
+- Neither `0d9e8533` nor `ce21a0cd` is in the object store (`git cat-file -e` fails for both), neither appears in
+  any reflog, and `git fsck --lost-found` finds neither dangling.
+- All three session-only branches the 9 December inventory names are absent, not just this one:
+  `worktree-agent-abd4b2171043eaba3` (the item 37a Nax build) and `contraction-comments-1208` as well. None of the
+  four scratch folders that inventory places "on the same disk" (`build_37a_nax_b`, `build_37a_nax_c`,
+  `settle_point_1208`, `fable_queue_order_1208`) exists either.
+- No guideline CSV, no 5 December record and none of the six VA/DoD PDFs is anywhere on the disk. What `main` holds
+  for test 2 is the scoring code (`evaluation/guideline_distinctions.py`, its test and its runner) and the synthetic
+  rows the scoring was checked against.
+
+So this is a different container from the one the inventory describes, and the 9 December disk is gone entirely
+rather than the one worktree being removed from it. The 73 sourced rows from 17 guidelines, their record and the 49
+saved page bodies are on no reachable ref and on no disk this project can read. Nothing was reconstructed or
+re-read: whether the 5 December reading is re-done before the 21 January exam is the owner's own open question on
+row 9.162, which (a) above already states.
