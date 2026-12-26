@@ -508,6 +508,7 @@ VALUES_BEFORE_THE_V4_DEFAULTS = {
     "compartment_ph": False, "relation_parameterisation": "per_layer_dense", "reversible_reactions": False,
     "soft_prior_strength": 0.0, "soft_prior_reports": [], "permute_soft_priors": False, "soft_prior_probability": "tier",
     "edge_prior_strength": 0.0, "permute_edge_priors": False, "label_likelihood": "weighted",
+    "scale_intellectual_disability_loss": False,
 }
 
 
@@ -1361,6 +1362,55 @@ def check_frequency_targets_are_measurable(data, arguments) -> None:
         "lets only a measured frequency set a target. Reassemble the evidence table so it carries those two columns, or drop the flag")
 
 
+def intellectual_disability_loss_weight(data, label_mask, fit_indices: np.ndarray):
+    """Amendment item 54's w for the table this run trains on, or None when the construct is absent from the symptom
+    list or carries too few kept positives to be scored.
+
+    The counts are the kept positives of the rows being fitted: a pair counts when it is positive and the label
+    selection kept it, which is the same `kept` that scoring admits a column on
+    (`score_confirmatory.MINIMUM_POSITIVES_TO_SCORE`), so the median is taken over the constructs that are scored.
+    """
+    from score_confirmatory import MINIMUM_POSITIVES_TO_SCORE  # experiments/ is on the path, as elsewhere here
+    from mechanistic_pathway_learning.models.construct_loss_weight import SCALED_CONSTRUCT, construct_loss_weight
+
+    symptoms = list(data.symptoms)
+    if SCALED_CONSTRUCT not in symptoms:
+        return None
+    rows = np.asarray(fit_indices, dtype=int)
+    kept = (data.outcomes > 0) if label_mask is None else ((data.outcomes > 0) & np.asarray(label_mask, dtype=bool))
+    kept_positive_count_by_construct = {name: int(kept[rows, column].sum()) for column, name in enumerate(symptoms)}
+    try:
+        return construct_loss_weight(kept_positive_count_by_construct, MINIMUM_POSITIVES_TO_SCORE)
+    except ValueError:
+        return None  # not scored in this table, or no other admitted construct: the rule does not apply
+
+
+def _scaled_for_intellectual_disability(weights: np.ndarray, data, label_mask, arguments,
+                                        fit_indices: np.ndarray) -> np.ndarray:
+    """Item 54: multiply the per-record loss weight of intellectual disability's labelled positives by w.
+
+    Applied after `equal_drug_loss_shares`. **The order was measured, not assumed**: scaling the column before the
+    rescale and scaling it after give the same weights, on 200 random tables including ones where a third of the
+    perturbations carry the construct as their only label (which is the real table's case - item 54 (a) records 848
+    of 2,805). The first reading of this code said the rescale would undo w for those perturbations; that was wrong
+    and the check in tests/test_intellectual_disability_loss_scaling.py holds the two orders equal, so a change to
+    the rescale that made the order matter would fail there rather than pass silently. It is applied last because
+    that is where the item's sentence puts it, not because the arithmetic demands it.
+    """
+    from mechanistic_pathway_learning.models.construct_loss_weight import SCALED_CONSTRUCT
+
+    if not getattr(arguments, "scale_intellectual_disability_loss", False):
+        return weights
+    scaled = intellectual_disability_loss_weight(data, label_mask, fit_indices)
+    if scaled is None:
+        return weights
+    column = list(data.symptoms).index(SCALED_CONSTRUCT)
+    weights = np.array(weights, dtype=float, copy=True)
+    is_positive_here = data.outcomes[:, column] > 0
+    weights[is_positive_here, column] = weights[is_positive_here, column] * scaled.weight
+    return weights
+
+
 def loss_pair_weights(data, label_mask, arguments, fit_indices: np.ndarray, frequency_targets: bool = False) -> np.ndarray:
     """The loss's weight per (perturbation, symptom): a positive at its evidence weight (at 1 when the frequency is the
     target), a negative at --negative-weight, a pair set aside by the selection at zero; under --equal-drug-shares each
@@ -1380,6 +1430,11 @@ def loss_pair_weights(data, label_mask, arguments, fit_indices: np.ndarray, freq
     code lengths (models/positive_unlabelled_likelihood.py), not in a weight. The label selection's set-aside pairs keep
     0 and --equal-drug-shares rescales as before; on unit weights it keeps the summed count of the fitted drugs'
     positives and of their other pairs exactly.
+
+    Last, under --scale-intellectual-disability-loss (amendment item 54, decision 9.61), that construct's labelled
+    positives are multiplied by w = the median kept-positive count over the other scored constructs divided by its
+    own, computed on the rows being fitted. Whether it runs before or after the rescale makes no difference to the
+    weights, which is measured rather than assumed (_scaled_for_intellectual_disability).
     """
     positive = data.outcomes > 0
     if getattr(arguments, "label_likelihood", "weighted") == POSITIVE_UNLABELLED:
@@ -1387,7 +1442,7 @@ def loss_pair_weights(data, label_mask, arguments, fit_indices: np.ndarray, freq
         if getattr(arguments, "equal_drug_shares", False):
             counted = equal_drug_loss_shares(counted, positive, np.array([kind in DRUG_ROW_KINDS for kind in data.perturbation_types]), fit_indices,
                                              drug_loss_slots(data))
-        return counted
+        return _scaled_for_intellectual_disability(counted, data, label_mask, arguments, fit_indices)
     weights = np.where(positive, 1.0 if frequency_targets else np.maximum(data.weights, 1e-3), arguments.negative_weight)
     evidenced_negative = getattr(data, "evidenced_negative", None)
     if evidenced_negative is not None and getattr(arguments, "placebo_negative_weight", None) is not None:
@@ -1402,7 +1457,7 @@ def loss_pair_weights(data, label_mask, arguments, fit_indices: np.ndarray, freq
     if getattr(arguments, "equal_drug_shares", False):
         weights = equal_drug_loss_shares(weights, positive, np.array([kind in DRUG_ROW_KINDS for kind in data.perturbation_types]), fit_indices,
                                          drug_loss_slots(data))
-    return weights
+    return _scaled_for_intellectual_disability(weights, data, label_mask, arguments, fit_indices)
 
 
 def parse_false_report_rates(values) -> dict[str, float]:
@@ -2143,6 +2198,8 @@ def build_argument_parser() -> argparse.ArgumentParser:
                         help="linear-response encoder: the settled proton deviation of each compartment becomes a throughput ceiling on its "
                              "nodes (graph/compartment_ph.py). Left out, on for the linear-response encoder wherever the graph names a proton "
                              "node in a single compartment (registered)")
+    parser.add_argument("--scale-intellectual-disability-loss", action=argparse.BooleanOptionalAction, default=True,
+                        help="amendment item 54 (decision 9.61): multiply the loss weight of intellectual disability's labelled positives by w = the median kept-positive count over the other scored constructs divided by its own, computed on the table the run trains on and written into the run record. Registered, so on by default; --no-scale-intellectual-disability-loss reproduces a run made before 26 December 2026")
     parser.add_argument("--calcium-stores", action=argparse.BooleanOptionalAction, default=False,
                         help="linear-response encoder: the settled deviation of each organelle calcium store becomes a driving-force multiplier on the "
                              "reactions that draw on it (graph/calcium_stores.py, decision 9.75). Off until registered; needs a graph built with the store pools")
