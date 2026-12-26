@@ -67,12 +67,21 @@ def per_symptom_auroc(predictions: np.ndarray, outcomes: np.ndarray, symptom_ind
 
 
 def per_symptom_auprc(predictions: np.ndarray, outcomes: np.ndarray, symptom_index: int, mask: np.ndarray | None = None) -> float:
-    """AUPRC over the labelled rows; NaN when they hold no positive, where scikit-learn returns 0.0 (version 1.9) and
-    bootstrap_interval would count a resample without a positive as a score of 0 instead of leaving it out."""
+    """AUPRC over the labelled rows; NaN when they hold no positive OR no negative, in both of which the measure is
+    undefined and bootstrap_interval leaves the resample out rather than counting a number it did not measure.
+
+    Without a positive, scikit-learn returns 0.0 (version 1.9), which would enter the interval as a score of zero.
+    **Without a negative it returns 1.0**, because precision is 1 at every threshold, which would enter as a perfect
+    score: until 26 December 2026 this function guarded only the no-positive case, so the two were treated
+    asymmetrically and the interval was biased upward. A symptom is only scored at all when it has a negative
+    (scorable_symptom requires positives < rows), but a bootstrap resample draws rows with replacement, so a symptom
+    with few negatives can easily yield a resample holding none.
+    """
     rows = scored_rows(len(outcomes), symptom_index, mask)
-    if not outcomes[rows, symptom_index].any():
+    labels = outcomes[rows, symptom_index]
+    if not labels.any() or labels.all():
         return float("nan")
-    return float(average_precision_score(outcomes[rows, symptom_index], predictions[rows, symptom_index]))
+    return float(average_precision_score(labels, predictions[rows, symptom_index]))
 
 
 def scorable_symptom(outcomes: np.ndarray, symptom_index: int, minimum_positives: int, mask: np.ndarray | None = None) -> bool:

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import numpy as np
+import pytest
 
 from mechanistic_pathway_learning.evaluation.ranking_and_calibration_metrics import per_symptom_auroc, rank_normalise_within_groups, stratified_auroc
 
@@ -41,3 +42,18 @@ def test_degree_strata_keep_equal_degrees_together_and_remove_credit_for_orderin
     normalised = rank_normalise_within_groups(degree_scores, strata)
     raw_strata_with_mixed_labels = [s for s in np.unique(strata) if 0 < outcomes[strata == s, 0].sum() < (strata == s).sum()]
     assert not raw_strata_with_mixed_labels or per_symptom_auprc(normalised, outcomes, 0) < 1.0  # within strata the degree ordering earns less
+
+
+def test_the_auprc_is_undefined_both_without_a_positive_and_without_a_negative() -> None:
+    """Both are undefined and bootstrap_interval leaves a NaN resample out. scikit-learn returns 0.0 without a
+    positive and 1.0 without a negative, so guarding only the first - as this did until 26 December 2026 - let a
+    resample that drew no negative enter the interval as a perfect score and biased it upward."""
+    import numpy as np
+
+    from mechanistic_pathway_learning.evaluation.ranking_and_calibration_metrics import per_symptom_auprc
+
+    predictions = np.array([[0.1], [0.9], [0.4], [0.6]])
+    assert np.isnan(per_symptom_auprc(predictions, np.ones((4, 1)), 0)), "no negative: undefined, not 1.0"
+    assert np.isnan(per_symptom_auprc(predictions, np.zeros((4, 1)), 0)), "no positive: undefined, not 0.0"
+    both = np.array([[1.0], [1.0], [0.0], [0.0]])
+    assert per_symptom_auprc(predictions, both, 0) == pytest.approx(0.75), "a scorable symptom still scores"
