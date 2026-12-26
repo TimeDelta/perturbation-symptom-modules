@@ -381,7 +381,9 @@ a session starts works this way, and its brief says so:
   copy is always the one I mean", after diagrams drawn in the doc on 2 and 3 December were missing from
   `docs/study_sheet.md`). A change to the doc (a diagram added, redrawn or relabelled, a passage edited) is finished
   only when `docs/study_sheet.md` and `docs/study_sheet_figures/` on `main` carry it: the session exports the doc
-  again, renders the changed diagrams and pushes the copy in the same turn. A report to the owner that a diagram was
+  again, renders the changed diagrams and pushes the copy in the same turn. The date under the sheet's title is the
+  date of its last update (the owner, 26 December 2026: "Always follow"), so any change to the doc also sets that date
+  chip to the day of the change, in the doc and before the export. A report to the owner that a diagram was
   made or changed names its file in `docs/study_sheet_figures/`. The owner then asked for a guard ("add the guard test
   please"): `tests/test_study_sheet_copy_current.py` fails while a registered diagram has no PNG in the copy, a PNG was
   rendered from another source than the one stamped, or the copy was exported before a stamp's doc revision. The

@@ -203,7 +203,8 @@ state is on a machine's disk and is read there (`bash scripts/resume_jobs.sh --s
 - The repository's copy of the study sheet, `docs/study_sheet.md` with its figures in `docs/study_sheet_figures/`, is
   the one the owner reads (the owner, 3 December 2026: "The repository copy is always the one I mean"), so it is
   refreshed and pushed in the same turn as every change to the doc (`CLAUDE.md`, Documents). The steps:
-  1. Read each changed widget through the docs connector (`read` with `engine` "widget" and a node ref), read the
+  1. Set the date chip under the doc's title to the day of the change (the owner, 26 December 2026: "Always follow").
+     Then read each changed widget through the docs connector (`read` with `engine` "widget" and a node ref), read the
      view of the prose node (`payload` kind "view"), and export the tab as Markdown, all at the doc's new revision.
   2. `PYTHONPATH=. python experiments/extract_study_sheet_reads.py --sources <widget ids> --view-out <scratch>/view.xml
      --export-out <scratch>/export.md` saves each source byte-exact to `docs/study_sheet_figures/sources/<widget
