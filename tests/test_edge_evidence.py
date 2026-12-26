@@ -387,3 +387,39 @@ def test_an_edge_whose_every_record_is_non_human_takes_its_own_tier_and_is_never
     summary = summarise(evidence, gated, probability, strength)
     assert summary[NONHUMAN_ONLY_EVIDENCE_COLUMN]["edges"] == 2 and summary[NONHUMAN_ONLY_EVIDENCE_COLUMN]["edges_every_record_animal_only_by_icite"] == 2
     assert read_curated_edge_species()[("ALX3", "INS", "regulates_transcription_of")] == {"16825292", "21104068"}, "the committed table"
+
+
+def test_a_curated_source_naming_several_pubmed_ids_under_one_prefix_is_refused() -> None:
+    """CURATED_PMID reads one id per PMID prefix, which is how every curated source in configs/ writes them. A list
+    under one prefix would lose its second and later ids, and the number is a record count, so the loss would be a
+    silent undercount. The pattern is not widened to accept lists, because "PMID 12345678, 2005" cannot be told
+    from a list, so the list form raises instead."""
+    import pytest
+
+    from mechanistic_pathway_learning.graph.edge_evidence import curated_pubmed_ids
+
+    assert curated_pubmed_ids("PMID 12345678") == {"12345678"}
+    assert curated_pubmed_ids("PMID:10377254), and the rest") == {"10377254"}
+    assert curated_pubmed_ids("PMID 12345678; PMID 23456789") == {"12345678", "23456789"}
+    assert curated_pubmed_ids("no identifier here") == set()
+    for listed in ("PMID 12345678, 23456789", "PMIDs 12345678; 23456789", "PMID: 12345678 , 23456789"):
+        with pytest.raises(ValueError, match="lists several PubMed ids"):
+            curated_pubmed_ids(listed)
+
+
+def test_every_curated_source_in_the_configs_parses() -> None:
+    """The guard above must not fire on the configs as they stand; it is for a form a future curator might write."""
+    import csv
+    import glob
+
+    from mechanistic_pathway_learning.graph.edge_evidence import curated_pubmed_ids
+
+    checked = 0
+    for path in sorted(glob.glob("configs/*.csv")):
+        with open(path, newline="", encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                source = " ".join(str(value) for value in row.values() if value)
+                if "PMID" in source:
+                    curated_pubmed_ids(source)
+                    checked += 1
+    assert checked > 100, f"only {checked} curated sources naming a PMID were checked"

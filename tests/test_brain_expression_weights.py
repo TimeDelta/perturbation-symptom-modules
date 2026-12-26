@@ -848,3 +848,17 @@ def test_the_pinned_release_is_the_one_the_fetch_script_pins():
     assert siletti_cluster_classes.DEFAULT_ATLAS_SCALING == siletti_cluster_classes.SCALING_HPA_METHOD, "the route 9.155 (15) rules"
     with pytest.raises(ValueError, match="unknown atlas scaling"):
         siletti_cluster_classes.check_atlas_scaling("by eye")
+
+
+def test_a_complex_falls_back_to_one_in_a_class_its_members_say_nothing_about() -> None:
+    """The frame's default for "nothing to say about this node in this class" is 1.0, and the gene and reaction
+    branches both fall back to it. Until 26 December 2026 the complex branch alone assigned without fillna(1.0), so
+    such a class was left NaN while every other node type fell back, and the NaN then multiplied that class's
+    response."""
+    import inspect
+
+    from mechanistic_pathway_learning.graph import brain_expression_weights
+
+    source = inspect.getsource(brain_expression_weights.node_cell_class_weights)
+    complex_branch = source[source.index("if member_edges is not None:"):source.index("is_reaction =")]
+    assert "fillna(1.0)" in complex_branch, "the complex branch must fall back to 1.0 as the others do"

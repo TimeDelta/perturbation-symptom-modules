@@ -118,6 +118,24 @@ DEFAULT_COUNT_CAP = 2
 PMID = re.compile(r"^\d{1,9}$")
 BRENDA_REFERENCES = re.compile(r"\((\d+) references?")
 CURATED_PMID = re.compile(r"PMID[ :]?(\d{4,9})")
+# It reads one id per "PMID" prefix, which is how every curated source in configs/ writes them ("PMID 12345678" or
+# "PMID:12345678"), checked on 26 December 2026: no row loses an id to it. It would miss the second and later ids of
+# a list written under one prefix ("PMID 12345678, 23456789"), and the count below is a record count, so a miss
+# would undercount silently. The pattern is deliberately NOT widened to accept lists, because a list is ambiguous
+# with prose that follows an id with another number ("PMID 12345678, 2005" would read the year as an id). Instead
+# the list form raises, so a curator who writes one gets told rather than silently under-counted.
+CURATED_PMID_LIST = re.compile(r"PMIDs?\s*:?\s*\d{4,9}\s*[,;]\s*\d{4,9}")
+
+
+def curated_pubmed_ids(evidence_source: str) -> set[str]:
+    """The PubMed ids a curated edge's source names, refusing a list form CURATED_PMID would under-read."""
+    listed = CURATED_PMID_LIST.search(evidence_source)
+    if listed:
+        raise ValueError(
+            f"the curated evidence source {evidence_source!r} lists several PubMed ids under one PMID prefix "
+            f"({listed.group(0)!r}); write each as its own \"PMID <id>\", since one prefix with a list cannot be "
+            "told from an id followed by another number")
+    return set(CURATED_PMID.findall(evidence_source))
 class UndeclaredEvidenceSource(KeyError):
     """An evidence source whose kind no row of FAMILY_OF_EVIDENCE_SOURCE declares (decision 9.122, condition (2))."""
 
@@ -397,7 +415,7 @@ def edge_evidence_table(edges: pd.DataFrame, references: pd.DataFrame, negative_
             match = BRENDA_REFERENCES.search(str(edge.evidence_source))
             kind, count, stated_by = "in_vitro", int(match.group(1)) if match else 0, "BRENDA"
         elif family == "curated":
-            found = set(CURATED_PMID.findall(str(edge.evidence_source)))
+            found = curated_pubmed_ids(str(edge.evidence_source))
             kind, count, identifiers, stated_by = "curated", len(found), joined_pubmed_ids(found), str(edge.evidence_source)
         families.append(family)
         kinds.append(kind)

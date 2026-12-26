@@ -158,7 +158,11 @@ def node_cell_class_weights(nodes: pd.DataFrame, class_expression: pd.DataFrame,
         limiting = complex_limiting_member_expression(nodes, member_edges, class_expression, symbol_to_ensembl, alternative_groups)
         if len(limiting):
             complex_weights = relative_expression_weights(limiting, half_saturation)
-            weights.loc[complex_weights.index, classes] = complex_weights[classes].to_numpy()
+            # fillna(1.0) as the gene and reaction branches do: a class in which the complex's members carry no
+            # value has nothing to say about it, and the frame's own default for "nothing to say" is 1.0. Until
+            # 26 December 2026 this branch alone assigned the weights without it, so such a class was left NaN
+            # while every other node type fell back to 1.0, and the NaN then multiplied that class's response.
+            weights.loc[complex_weights.index, classes] = complex_weights[classes].fillna(1.0).to_numpy()
 
     is_reaction = (nodes.node_type == "reaction").to_numpy()
     rules = nodes.gene_reaction_rule[is_reaction].fillna("").to_numpy()
