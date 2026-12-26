@@ -78,7 +78,7 @@ Seven baselines · popularity: plain, by degree, · by type, by type and degree;
 6\. Then Holm over H2 and P1 at the same level · H2, graph content: H1 and both rewiring readings above zero · P1, the pathway test, claimed only behind its stability and faithfulness gates G1 and G2 · The two permuted-label readings are reported with their intervals, outside both hypotheses\
 Descriptive, outside H1, H2 and P1 (amendment item 38): the equifinality indices and sufficiency test of design 6.5, · the nosology readout (item 26), and the readings by first-report era and by the research available on a pair\
 Ruled in full 24 Dec (9.165, amendment item 52): cross-validation over the seven grouped folds; · the mean over folds minus the best baseline is the confirmatory test, at 0.05. None of it is built.\
-Ruled 25 Dec (9.169), not built: a rewired run recomputes a reaction's brain value and flag from its rewired catalysts.\
+Ruled 25 Dec (9.169), built 26 Dec: a rewired run recomputes a reaction's brain value and flag from its rewired catalysts.\
 Ruled 25 Dec (9.139), not built: an outside prior on the module-to-symptom links is added as a reading on the fold · being scored, outside the objective; no outside prior is sourced yet.
 
 As built the lockbox is scored once, after every seed and control has run, and it is not drawn (decision 1.1); under amendment item 52 there is no lockbox: every labelled row is scored fold by fold, and the run is scored once, after every fold has been fit.

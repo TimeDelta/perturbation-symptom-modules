@@ -18,17 +18,24 @@ limiting member of whichever genes the rewired graph says belong to it. Nothing 
 complex whose rewired members carry no expression falls back to weight 1, as item 30 already leaves the 158 complexes
 whose real members carry none.
 
-Two inputs that carry expression onto reactions are not recomputed here. Since 12 December 2026 (decision 9.169) the
-base build and the manganese and neuronal variants give each reaction of their finished tables the largest GTEx brain
-value over the genes that catalyse it and the brain_expressed flag when any of those genes carries it
-(build_physiology_graph.propagate_brain_expression_to_reactions), and the loader reads both as structural node features
-(ExperimentData.node_brain_expression and node_brain_expressed). Nothing here touches either column, so a rewired run on
-a graph built since then keeps the real graph's value and flag on each reaction, both following the real catalysts
-rather than the rewired ones. The owner ruled on 25 December 2026 that this control is to recompute both
-("Recompute both", decision 9.169); that is not built, so until it is a rewired run does what this paragraph says.
+The two structural inputs that carry expression onto reactions are recomputed here too, since 26 December 2026. Since
+12 December 2026 (decision 9.169) the base build and the manganese and neuronal variants give each reaction of their
+finished tables the largest GTEx brain value over the genes that catalyse it and the brain_expressed flag when any of
+those genes carries it (build_physiology_graph.propagate_brain_expression_to_reactions), and the loader reads both as
+structural node features (ExperimentData.node_brain_expression and node_brain_expressed). The owner ruled on 25
+December 2026 that this control is to recompute both ("Recompute both", decision 9.169), and
+rewired_reaction_brain_expression below does it by applying that same function to the rewired catalysis edges, so the
+rule lives in one place and the two arms cannot drift apart. **What every rewired run before 26 December 2026 did**:
+it kept the real graph's value and flag on each reaction, both following the real catalysts rather than the rewired
+ones, so part of what the wiring carries stayed in the rewired arm.
 On a graph built before 12 December 2026 no reaction carries the flag, and none carries the value except the reactions
 of item 37a's split, which only the 37a branch's scratch builds held before then; for those graphs the flag is False on
-every reaction in both arms and the value 0 on every other reaction.
+every reaction in both arms and the value 0 on every other reaction, and the recompute changes nothing.
+
+The catalysis relations for the expression rule are **both** of REACTION_CATALYSIS_RELATIONS - catalyzed_by and
+catalyzes_reverse_transport, the relation of the curated reverse-transport reactions - and not catalyzed_by alone,
+which is the set the gene rules above are rewritten over. The two differ: a reaction catalysed only through
+catalyzes_reverse_transport takes a value and a flag from that catalyst but has no gene rule token rewritten for it.
 
 Rewriting. A degree-preserving rewiring of catalyzed_by (gene or protein entity -> reaction) keeps every reaction's
 number of catalysts. Per reaction the catalysts it keeps map to themselves and the others are paired in node order,
@@ -47,6 +54,10 @@ import numpy as np
 import pandas as pd
 
 from mechanistic_pathway_learning.graph.brain_expression_descriptors import RULE_TOKEN, brain_expression_blocks
+from mechanistic_pathway_learning.graph.build_physiology_graph import (
+    REACTION_CATALYSIS_RELATIONS,
+    propagate_brain_expression_to_reactions,
+)
 from mechanistic_pathway_learning.graph.brain_expression_weights import (
     ALL_CELLS_CLASS,
     COMPLEX_NODE_TYPE,
@@ -118,6 +129,51 @@ def rewired_reaction_cell_class_weights(nodes: pd.DataFrame, rules: pd.Series, c
     rewired_nodes = nodes.assign(gene_reaction_rule=rules.reindex(nodes.node_id).to_numpy())
     weights = node_cell_class_weights(rewired_nodes, class_expression, symbol_to_ensembl=None, include_all_cells_class=include_all_cells_class)
     return weights[(nodes.node_type == "reaction").to_numpy()]
+
+
+def rewired_catalysis_edges(nodes: pd.DataFrame, edges_after: np.ndarray, catalysis: np.ndarray,
+                            relation_name_of_each_edge: np.ndarray) -> pd.DataFrame:
+    """The catalysis edges the rewiring produced, as a (source_id, target_id, relation_type) table, keeping each
+    edge's own relation name so that the expression rule sees the same relations it sees on the real graph."""
+    node_ids = nodes.node_id.to_numpy()
+    sources, targets = edges_after[:, catalysis]
+    return pd.DataFrame({"source_id": node_ids[sources], "target_id": node_ids[targets],
+                         "relation_type": np.asarray(relation_name_of_each_edge, dtype=object)[catalysis]})
+
+
+def rewired_reaction_brain_expression(nodes: pd.DataFrame, edges_after: np.ndarray, catalysis: np.ndarray,
+                                      relation_name_of_each_edge: np.ndarray) -> tuple[pd.DataFrame, dict]:
+    """Each reaction's brain-expression value and flag recomputed from its rewired catalysts: decision 9.169, the
+    owner on 25 December 2026, "Recompute both".
+
+    The rule is not written again here. build_physiology_graph.propagate_brain_expression_to_reactions holds it for
+    the real graph - the largest brain_median_tpm_max, and the largest HPA brain-region value where the nodes carry
+    it, over the genes joined to the reaction by a relation of REACTION_CATALYSIS_RELATIONS, the flag when any of
+    those genes is flagged, NaN and False for a reaction with no catalyst - and this applies that same function to
+    the rewired catalysis edges. So the two arms read one implementation, and a later change to the rule reaches
+    both. Gene rows keep their own values, as they must: a gene's expression is its own property and is not wiring.
+
+    Returns the nodes table with the reaction rows recomputed, and counts for the run's record. The counts compare
+    the recomputed reaction rows against the ones the nodes table came in with, which for the caller is the real
+    graph's own propagation, read from nodes.parquet: that difference is what the control exists to make.
+    """
+    recomputed = propagate_brain_expression_to_reactions(
+        nodes, rewired_catalysis_edges(nodes, edges_after, catalysis, relation_name_of_each_edge))
+    is_reaction = (nodes.node_type == "reaction").to_numpy()
+    flag_before = (nodes.brain_expressed == True).to_numpy()[is_reaction]  # noqa: E712 - NaN rows become False
+    flag_after = (recomputed.brain_expressed == True).to_numpy()[is_reaction]  # noqa: E712
+    value_before = pd.to_numeric(nodes.brain_median_tpm_max, errors="coerce").to_numpy()[is_reaction]
+    value_after = pd.to_numeric(recomputed.brain_median_tpm_max, errors="coerce").to_numpy()[is_reaction]
+    both_nan = np.isnan(value_before) & np.isnan(value_after)
+    counts = {
+        "catalysis_edges_read_for_expression": int(catalysis.sum()),
+        "reactions": int(is_reaction.sum()),
+        "reactions_whose_brain_expressed_flag_changed": int((flag_before != flag_after).sum()),
+        "reactions_flagged_before": int(flag_before.sum()),
+        "reactions_flagged_after": int(flag_after.sum()),
+        "reactions_whose_brain_expression_value_changed": int((~both_nan & (value_before != value_after)).sum()),
+    }
+    return recomputed, counts
 
 
 def rewired_member_edges(nodes: pd.DataFrame, edges_after: np.ndarray, membership: np.ndarray) -> pd.DataFrame:

@@ -920,8 +920,10 @@ def propagate_brain_expression_to_reactions(nodes: pd.DataFrame, edges: pd.DataF
     alone the two agree (a reaction is flagged exactly when its largest catalyst value reaches the threshold); where the
     gene flag also reads another source (amendment item 37b's HPA brain region), only the rule on the genes' flags stays
     equal to the genes. The flag and the value are structural features the encoders read
-    (ExperimentData.structural_node_features, through node_brain_expressed and node_brain_expression), and the rewiring
-    control's recompute of reaction expression (graph/rewired_expression_features.py) reaches neither.
+    (ExperimentData.structural_node_features, through node_brain_expressed and node_brain_expression). Since 26
+    December 2026 the rewiring control recomputes both from the rewired catalysts, by applying this function to the
+    rewired catalysis edges (graph/rewired_expression_features.rewired_reaction_brain_expression, decision 9.169);
+    every rewired run before that date kept the real catalysts' value and flag.
 
     When the nodes carry expression_below_detection (annotate_cell_class_expression), it is computed again on the
     reaction rows (expression_below_detection_flags, with detection_threshold_ncpm), which keeps it False there, so a

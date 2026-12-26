@@ -5712,6 +5712,50 @@ items 51, 53, 56 and 59.
 Decision 9.134's discipline for these counts is unchanged: they enter no training, no constraint, no loss, no prior
 and no label selection, and the negative-control reading of item 53 alone reads them.
 
+## Amendment, 26 December 2026 (the rewiring control recomputes the reactions' brain expression)
+
+**61. H2's rewired-expression arm recomputes each reaction's brain-expression value and flag from its rewired
+catalysts** (the owner, 25 December 2026: "Recompute both", decision 9.169). Since 12 December 2026 the base build
+and the manganese and neuronal variants give every reaction of their finished tables the largest GTEx brain value
+over the genes that catalyse it, and `brain_expressed` when any of those genes is flagged
+(`build_physiology_graph.propagate_brain_expression_to_reactions`), and the loader reads both as structural node
+features (`ExperimentData.node_brain_expression` and `node_brain_expressed`). The arm already permuted the
+Human-GEM gene rules, the reactions' cell-class weights and the complex gates (item 28), but not these two columns,
+so under `--recompute-reaction-expression-on-rewired-graph` **every rewired run before 26 December 2026 still gave
+each reaction the value and the flag of its REAL catalysts**, and the real-minus-rewired difference left out that
+part of what the wiring carries. Now a reaction takes both from whichever genes the rewired graph says catalyse it.
+
+**a. One implementation of the rule, not two.** The recompute applies
+`propagate_brain_expression_to_reactions` itself to the rewired catalysis edges
+(`graph/rewired_expression_features.rewired_reaction_brain_expression`), rather than restating the rule, so the two
+arms cannot drift apart and a later change to the rule reaches both. A reaction with no rewired catalyst takes NaN
+and `False`, as it does on the real graph; a gene keeps its own value and flag, since a gene's expression is its own
+property and is not wiring.
+
+**b. Both catalysis relations are read.** The expression rule reads `REACTION_CATALYSIS_RELATIONS` - `catalyzed_by`
+and `catalyzes_reverse_transport`, the relation of the curated reverse-transport reactions - while the gene rules of
+item 28 are rewritten over `catalyzed_by` alone. The recompute therefore reads the wider set, which is the set the
+rule reads on the real graph; the two differ for a reaction catalysed only through the second relation.
+
+**c. What is reported.** The run record gains `catalysis_edges_read_for_expression`, `reactions`,
+`reactions_whose_brain_expressed_flag_changed`, `reactions_flagged_before`, `reactions_flagged_after` and
+`reactions_whose_brain_expression_value_changed`, the counts taken against the real graph's own propagation as the
+loaded `nodes.parquet` carries it. The count of flagged reactions can be unchanged while every flag moves, so the
+changed counts are the ones that say the control did its work.
+
+**d. The flag keeps its name,** `--recompute-reaction-expression-on-rewired-graph`, although it now reaches these
+two columns as well, for the reason item 28 gives: `experiments/evaluate_on_rewired_graph.py` rebuilds a finished
+run from its recorded arguments and a rename would break that. Rebuilding a rewired run made before 26 December 2026
+therefore changes its reactions' expression features, which is the point of this item.
+
+**e. On a graph built before 12 December 2026 nothing changes.** No reaction carries the flag there, and none
+carries a value except the reactions of item 37a's split, so the recompute returns what it was given. Where the
+loader leaves both features unset, it is skipped.
+
+**f. No `Amends:` trailer.** `configs/registered_rules.json` holds fifteen rules and none of them names the
+rewiring control, the expression propagation or these features, so the commit that registers this item carries no
+trailer, on the footing of items 51, 53, 56, 59 and 60.
+
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
 go/no-go; B5 language model and prompt; power statement for the
 GWAS enrichment test; the open questions 8 to 10 of design section 11 (frequency as weight or target;

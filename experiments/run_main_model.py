@@ -420,22 +420,29 @@ def recompute_reaction_expression(data, edges_before: np.ndarray, edges_after: n
     recompute the reaction_brain descriptor block and the reactions' cell-class weights from the rewritten rules, and
     recompute each protein complex's cell-class gate from its rewired members (graph/rewired_expression_features.py),
     so those inputs of a rewired run follow its wiring (the user's decision of 8 October 2026, extended to the complex
-    gates by decision 4.2b on 13 October: "Rewire the complex gates for that control"). Gene and metabolite rows and
-    the intrinsic blocks stay as they are, and so do the reactions' structural brain-expression features
-    (ExperimentData.node_brain_expression and node_brain_expressed): since 12 December 2026 the base build and the
-    manganese and neuronal variants give each reaction of their finished tables the largest GTEx brain value over the
-    genes that catalyse it and brain_expressed when any of them carries it (decision 9.169), and a rewired run keeps
-    the real catalysts' value and flag. The owner ruled on 25 December 2026 that this control is to recompute both
-    ("Recompute both", decision 9.169); that is not built, so until it is a rewired run keeps them as they are.
+    gates by decision 4.2b on 13 October: "Rewire the complex gates for that control"). Since 26 December 2026 it also
+    recomputes the reactions' structural brain-expression features (ExperimentData.node_brain_expression and
+    node_brain_expressed) from the rewired catalysts, which is decision 9.169 as the owner ruled it on 25 December
+    2026 ("Recompute both"): since 12 December 2026 the base build and the manganese and neuronal variants give each
+    reaction of their finished tables the largest GTEx brain value over the genes that catalyse it and
+    brain_expressed when any of them carries it, and before 26 December a rewired run kept the real catalysts' value
+    and flag on every reaction. Gene and metabolite rows and the intrinsic blocks stay as they are.
+
+    The expression recompute reads both catalysis relations (REACTION_CATALYSIS_RELATIONS), not the catalyzed_by
+    alone that the gene rules are rewritten over, because that is the set the expression rule reads on the real
+    graph. On a graph whose nodes carry no expression columns the loader leaves both features None and the recompute
+    is skipped.
 
     The flag keeps its name although it now reaches the complexes too, because experiments/
     evaluate_on_rewired_graph.py rebuilds a finished run from its recorded arguments and a rename would break that.
     What a rebuild of a run made before 13 October does change is its complex gates, which is the point of 4.2b and
     is recorded in the returned counts."""
+    from mechanistic_pathway_learning.graph.build_physiology_graph import REACTION_CATALYSIS_RELATIONS
     from mechanistic_pathway_learning.graph.rewired_expression_features import (
         rewired_complex_cell_class_weights,
         rewired_gene_reaction_rules,
         rewired_reaction_brain_block,
+        rewired_reaction_brain_expression,
         rewired_reaction_cell_class_weights,
     )
     nodes = pd.read_parquet(arguments.graph_dir / "nodes.parquet")
@@ -444,6 +451,22 @@ def recompute_reaction_expression(data, edges_before: np.ndarray, edges_after: n
     catalysis = np.asarray(data.edge_relation) == data.relation_types.index("catalyzed_by")
     rules, counts = rewired_gene_reaction_rules(nodes, edges_before, edges_after, catalysis)
     record = {**counts, "gene_expression_table_sha256": file_sha256(arguments.gene_expression_table), "class_expression_table_sha256": None}
+    # decision 9.169, the owner on 25 December 2026 ("Recompute both"): the reactions' structural brain-expression
+    # features follow the rewired catalysts too. Both catalysis relations are read, not catalyzed_by alone, because
+    # that is the set the expression rule reads on the real graph.
+    if data.node_brain_expression is not None or data.node_brain_expressed is not None:
+        catalysis_relation_indices = [data.relation_types.index(relation) for relation in REACTION_CATALYSIS_RELATIONS
+                                      if relation in data.relation_types]
+        catalysis_for_expression = np.isin(np.asarray(data.edge_relation), catalysis_relation_indices)
+        relation_name_of_each_edge = np.asarray(data.relation_types, dtype=object)[np.asarray(data.edge_relation)]
+        recomputed_nodes, expression_counts = rewired_reaction_brain_expression(
+            nodes, edges_after, catalysis_for_expression, relation_name_of_each_edge)
+        if data.node_brain_expression is not None:  # the loader's own transform, so the two arms read one scale
+            data.node_brain_expression = np.log1p(
+                pd.to_numeric(recomputed_nodes.brain_median_tpm_max, errors="coerce").fillna(0.0).to_numpy(dtype=float))
+        if data.node_brain_expressed is not None:
+            data.node_brain_expressed = (recomputed_nodes.brain_expressed == True).to_numpy()  # noqa: E712
+        record.update(expression_counts)
     if getattr(arguments, "node_descriptors", None):
         descriptors = pd.read_parquet(arguments.node_descriptors).copy()
         block = rewired_reaction_brain_block(nodes, rules, pd.read_parquet(arguments.gene_expression_table))
