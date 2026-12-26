@@ -64,3 +64,28 @@ module-growth diagram, which the owner left in the secondary colour. The five la
 record names as set on 25 December were made before that commit and stand within it.
 
 The record is kept because it holds the measured account of the divergence, which nothing else does.
+
+## The seed note's colour was not the owner's choice (addition of 26 December 2026)
+
+The addition above, and the message of commit `3c3033e2`, say the owner "left" the module-growth diagram's
+seed note in the secondary colour, and so count it among the two places settled in the doc's favour. An
+audit of the day's work on 26 December 2026 found that the colour was not a choice of theirs. Reading
+`note-seeds` of `docs/study_sheet_figures/sources/28b5ac4a-e053.jsx` at the three commits gives
+`fill={quiet}` at `1eda02c2`, before any edit of 25 December; `fill={ink}` at `8e4fc1e4`, the hand edit;
+and `fill={quiet}` again at `3c3033e2`. The copy of the widget read out of the doc at 23:29Z on 25
+December, before the session's write to it, carries the owner's new text on that note with `fill={quiet}`
+unchanged. So the owner rewrote the note's words and left its colour attribute as it stood from before,
+and the colour on `main` is that attribute, not a selection. What was settled in the doc's favour on that
+note is its text, which is the owner's and which the session's write kept.
+
+The same holds the other way for two labels of `713638b8-497a`. `grow-d` and `stop-a` read `fill={quiet}`
+at `1eda02c2` and in the doc before the session's write, and `fill={ink}` at `HEAD`: the owner rewrote
+both lines from proposals ("Proposed: seeds at the nodes whose profile norm exceeds every neighbour's",
+"Not set: X, what counts as stable, and which epoch's model is kept") into statements of the rulings of 25
+December, and left the colour the proposals had carried. The session's write kept their words and changed
+the colour. The diagram does not code its two text fills strictly, so neither value contradicted it:
+`prune-name` is the primary colour and reads "Proposed", while `reduce-share`, `head-a` and the subtitle
+are the secondary colour and are not proposals, so the secondary colour marks aside text rather than an
+unruled state, and the key's "Grey dotted" names the dotted strokes of the boxes, not the text. Asked
+which the two labels should read, the owner answered "Primary" (26 December 2026), so `main`'s
+`fill={ink}` stands and neither label is redrawn. No text of theirs was lost on any of the three.
