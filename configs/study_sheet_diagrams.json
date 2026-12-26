@@ -61,12 +61,12 @@
         "file:mechanistic_pathway_learning/models/root_finder.py": "3ebedb8771b4eb081fff04a601acb98d2970f23153e3f4d45c8751e757bbd5ef",
         "file:mechanistic_pathway_learning/evaluation/experiment_data.py": "a92835b4331b9135623432b1552a05ee4cb9202f3053a685d25b5c726a0f6426"
       },
-      "checked": "2026-12-25",
-      "checked_at_commit": "b83e0a8c",
+      "checked": "2026-12-26",
+      "checked_at_commit": "ee3e2525",
       "partner": "64d7b2e6-81e2",
       "figure": "01_pipeline",
       "source_sha256": "790d66464d50be9e0d4ddbf69d493c4cc7061ada79fd5003e3b54d3d19ab6f7e",
-      "revision": 302
+      "revision": 308
     },
     "2d0e94ac-2bbc": {
       "title": "How the model is fit and tested",
@@ -174,12 +174,12 @@
         "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09",
         "file:mechanistic_pathway_learning/graph/reactome_import.py": "64530df1fb91321852d9adb6441af4e1b03c732f309e3127ea071247169c7ee8"
       },
-      "checked": "2026-12-25",
-      "checked_at_commit": "b83e0a8c",
+      "checked": "2026-12-26",
+      "checked_at_commit": "ee3e2525",
       "partner": "a7538790-dcbd",
       "figure": "04_graph_as_decided",
       "source_sha256": "69026780204371d71f34efbe2d75efa5bab0778e2e276e45920df05073fd4e1f",
-      "revision": 302
+      "revision": 308
     },
     "081c3c6e-6907": {
       "title": "The encoder settles one linear field, then scales it",
@@ -505,11 +505,11 @@
         "file:mechanistic_pathway_learning/models/positive_unlabelled_likelihood.py": "016d2fd7375adb81adb622df6d7845ca7858a9f282d214bf342c2aab52460ac4",
         "file:mechanistic_pathway_learning/models/minimum_description_length_selection.py": "20eaeb3ca2c3e5a903fcd019917fc0f5aba9d658ec2913ba9c046f41ef990ea5"
       },
-      "checked": "2026-12-25",
-      "checked_at_commit": "b83e0a8c",
+      "checked": "2026-12-26",
+      "checked_at_commit": "ee3e2525",
       "figure": "06_noisy_or_head",
       "source_sha256": "6db5cf2a5e223707d26fe673c7a47ebdf7e501aa5513f1645e9101d7dcd1d909",
-      "revision": 302
+      "revision": 308
     },
     "012dc8f5-8ee9": {
       "title": "A module is a learned set of nodes",
@@ -528,12 +528,12 @@
         "decision:9.158": "b001a98da61be2f4c71819bcd39e72a2754e42f9d899959ef73d43854efff458",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778"
       },
-      "checked": "2026-12-25",
-      "checked_at_commit": "b83e0a8c",
+      "checked": "2026-12-26",
+      "checked_at_commit": "ee3e2525",
       "partner": "713638b8-497a",
       "figure": "09_modules",
       "source_sha256": "248f10b036b41ca5c0fd1b94fff4c2d51d721387c2ac53b683cc1d3c7f844ea3",
-      "revision": 302
+      "revision": 308
     },
     "15448121-6479": {
       "title": "Almost every parameter is module membership",
@@ -855,11 +855,11 @@
         "file:experiments/build_neuronal_graph_variant.py": "e51cfe8a2c06a2a7fe30ab0cd8af45984a35df8a06b5d76251ed620736401154",
         "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09"
       },
-      "checked": "2026-12-25",
-      "checked_at_commit": "b83e0a8c",
+      "checked": "2026-12-26",
+      "checked_at_commit": "ee3e2525",
       "figure": "01b_pipeline_as_decided",
       "source_sha256": "2564b57dce111662096f7e9feeb5bfa04912213656e9d8615ba7d17b86d4fecd",
-      "revision": 302
+      "revision": 308
     },
     "a2c305c9-428b": {
       "title": "Robustness, exploratory and ablation arms, as decided (9.122, 9.181, 9.110)",
@@ -897,11 +897,11 @@
         "file:mechanistic_pathway_learning/models/edge_gates.py": "7a51d15609e849a4f98c000233001500cdc3e088623adf12b849c7c29db3ca40",
         "file:configs/registered_rules.json": "a55a5ed445ac1b7ef29317aee7945cbe8c161045fe78bd3ce9734ccb939ec34a"
       },
-      "checked": "2026-12-25",
-      "checked_at_commit": "b83e0a8c",
+      "checked": "2026-12-26",
+      "checked_at_commit": "ee3e2525",
       "figure": "07b_robustness_arms_as_decided",
       "source_sha256": "6bacec7ca2300ac457e1bdf9e74544ee9987aecc629128b31c5addf072309b5d",
-      "revision": 302
+      "revision": 308
     },
     "682dd4a6-8d52": {
       "title": "The labels see far fewer directions than there are parameters",
@@ -1073,11 +1073,11 @@
         "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09",
         "file:scripts/rebuild_data_layer.sh": "231bb381e12ebddb9aba09b7e1d50a09a4e530053ef0ee3d80e8391938fa9c5e"
       },
-      "checked": "2026-12-25",
-      "checked_at_commit": "b83e0a8c",
+      "checked": "2026-12-26",
+      "checked_at_commit": "ee3e2525",
       "figure": "04b_drug_exposure_as_decided",
       "source_sha256": "9d1c9e962add2d482bd595b9bfef217349bca3afcdebbc5fd1111a6cac26c5b9",
-      "revision": 302
+      "revision": 308
     }
   },
   "records": {
@@ -1219,9 +1219,9 @@
         "item:52": "1f65a7e56a33f5f79e0a9bbcb986e60cf3b2ac446714c8a31fd43fa63e771812",
         "file:experiments/score_confirmatory.py": "8ba9d1684c26d40ec8854228cdc0a2fecb64398a373921517571ecd9f47ab8a6"
       },
-      "checked": "2026-12-25",
-      "checked_at_commit": "b83e0a8c",
-      "revision": 302
+      "checked": "2026-12-26",
+      "checked_at_commit": "ee3e2525",
+      "revision": 308
     },
     "mtp7zsmsxgy.36818": {
       "title": "how genes and drugs seed",
@@ -1369,9 +1369,9 @@
         "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
         "file:configs/registered_rules.json": "a55a5ed445ac1b7ef29317aee7945cbe8c161045fe78bd3ce9734ccb939ec34a"
       },
-      "checked": "2026-12-25",
-      "checked_at_commit": "b83e0a8c",
-      "revision": 302
+      "checked": "2026-12-26",
+      "checked_at_commit": "ee3e2525",
+      "revision": 308
     },
     "mtp7zsmsxgy.31403": {
       "title": "how the propagation works",
@@ -1543,9 +1543,9 @@
         "item:26": "502dbdfb6c5322e5fbe0cc72b61a340d3f0c798f60cf080471727696da74bdaf",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778"
       },
-      "checked": "2026-12-25",
-      "checked_at_commit": "b83e0a8c",
-      "revision": 302
+      "checked": "2026-12-26",
+      "checked_at_commit": "ee3e2525",
+      "revision": 308
     },
     "mtp7zsmsxgy.28782": {
       "title": "equations table",
@@ -1807,9 +1807,9 @@
         "item:40": "75cafd31d2be46360b9071560430276105af4c32ae11dae09c81f804f9a97ecd",
         "file:docs/nonlinearity_inventory.md": "956e6fcc6dbf3e827b09c084e599a1deef433352774f991fd9a77a065ffd1352"
       },
-      "checked": "2026-12-25",
-      "checked_at_commit": "b83e0a8c",
-      "revision": 302
+      "checked": "2026-12-26",
+      "checked_at_commit": "ee3e2525",
+      "revision": 308
     },
     "mtp7zsmsxgy.13809": {
       "title": "concept 4, forward-cone normalisation",
