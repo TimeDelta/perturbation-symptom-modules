@@ -175,3 +175,20 @@ all, because each guideline leaves one drug of each pair uncoded in bipolar depr
 **Still open after this.** CANMAT states a within-first-line order for mania that the rows do not code; the dementia
 symptom sets above; where the rebuilt table finally lives; and the readout, without which the table cannot be scored
 at all, since a sourced run needs a trained model's readout and the confirmatory build waits on 9.165.
+
+## 10. Addition of 26 December 2026: the 9 December inventory's push claim
+
+This was written to sit at the end of section 9's "Why there was anything to rebuild" paragraph, and reads as its
+continuation. It stands here instead because section 9 was already committed when it arrived, and this record is
+append-only: the guard refuses an edit to committed text and names the remedy, a dated addition. Only this
+paragraph is the session's; the rest is as it was sent.
+
+**The 9 December inventory's push claim is the unsupported one.** origin/backup/2026-12-08/treatment-diff-tests-2-3-2026-12-05
+is still on origin, tip 8834e2c1, and the only commits on it touching a guideline file are 801059d6 and 6b020a51,
+both the scoring checked on synthetic inputs: it carries the scoring module, its test, the runner and the synthetic
+rows, and no sourced rows file. No commit on any ref records such a push. So the owner's "No branches have been
+deleted" and the surviving refs agree with each other, and the inventory's claim that the CSV and record sat on
+origin at ce21a0cd has nothing behind it. Two readings of that stay open, and origin's reflogs are not visible from
+here, so neither can be chosen: the push may never have happened, or the commit may have sat on a ref later
+force-updated rather than deleted, which would leave the branch alive and the commit unreachable exactly as it is
+found. Checked in a fresh clone against origin on 26 December 2026.
