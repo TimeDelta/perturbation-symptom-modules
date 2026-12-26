@@ -591,7 +591,7 @@
   },
   "9.121": {
    "class": "owner",
-   "reason": "lisuride, aspirin, diflunisal, C1 and the wrong targets; C2 waits on the own-indication pass",
+   "reason": "lisuride, which waits on a GtoPdb read; C2, which waits on the own-indication pass; and six wrong-target recommendations he has not answered (zopiclone, tramadol, dextroamphetamine, bupivacaine, budipine, pizotifen). Aspirin, diflunisal and the merge of C1's salt and ester forms were ruled on 26 December 2026 and are no longer open",
    "row_sha256": "d2e3729623be36ac3e88ddfec60bd05341d8a48ab454383268006f77b2a7df47",
    "checked": "2026-12-26"
   },
@@ -921,7 +921,7 @@
   },
   "9.190": {
    "class": "session",
-   "reason": "ruled 26 December 2026; the build is owed (a crosswalk, a loader and a licence notice naming Thyme et al. 2018), and before any mapping is called sourced a Fable pass owes the curation from the paper, with the screen's licence still to be verified on Opus",
+   "reason": "ruled 26 December 2026; the build is owed (a crosswalk, a loader and a licence notice naming Thyme et al. 2018), and before any mapping is called sourced a Fable pass owes the curation from the paper. The deposit's data licence is no longer owed: it was read at DataCite on 26 December 2026 and is CC BY 4.0",
    "row_sha256": "7b7fc12b15e202de27f9232a31dcba611e033a722cfb374373e23df4b374a00a",
    "checked": "2026-12-26"
   }
