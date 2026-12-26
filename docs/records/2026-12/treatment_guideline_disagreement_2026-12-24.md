@@ -192,3 +192,18 @@ origin at ce21a0cd has nothing behind it. Two readings of that stay open, and or
 here, so neither can be chosen: the push may never have happened, or the commit may have sat on a ref later
 force-updated rather than deleted, which would leave the branch alive and the commit unreachable exactly as it is
 found. Checked in a fresh clone against origin on 26 December 2026.
+
+## 11. Added 26 December 2026: the backup branch was never pushed
+
+This answers the question section 10 left open, and supersedes its closing sentence that neither reading could be
+chosen. Only this paragraph and the section's number are the session's; the rest is as it was sent.
+
+Section 9 says no branch was deleted, and row 9.162 said the NICE extracts' copy sat on
+`backup/2026-12-08/worktree-agent-a73345b3e4eebce00` (commit `ce21a0cd`), "pushed on 8 December 2026". Origin carries 18
+`worktree-agent` branches from that 8 December set and 84 backup refs in all, and that branch is not among them; no
+commit on any ref records such a push; and the one backup branch carrying the test 2 work,
+`backup/2026-12-08/treatment-diff-tests-2-3-2026-12-05` (tip `8834e2c1`), holds the scoring module, its test, the
+runner and the synthetic rows, and no sourced rows file. Asked which of the two readings it was, the owner answered:
+"It never went up". So the branch was never pushed, nothing was deleted, and both the 9 December inventory and row
+9.162 were wrong to place the record and the CSV on origin. Checked in a fresh clone against origin on 26 December
+2026.
