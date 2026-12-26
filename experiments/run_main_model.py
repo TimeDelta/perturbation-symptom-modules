@@ -48,6 +48,7 @@ import torch
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 from mechanistic_pathway_learning.evaluation.experiment_data import (
+    PERMUTED_WITH_THE_LABEL_ROW,
     DRUG_ENTRY_MODES,
     EVIDENCED_NEGATIVE_ARRAYS,
     load_experiment_data,
@@ -2697,24 +2698,21 @@ def main() -> None:
     if arguments.permute_labels:  # rows move whole, so a pair keeps its weight, frequency and label-mask entry
         source_row = degree_stratified_row_permutation(data.perturbation_degrees_for_strata, random_seed=arguments.seed, partition=in_lockbox)
         permutation_source_rows_sha256 = array_sha256(source_row)  # experiments/score_confirmatory.py checks it against its own draw
-        data.outcomes, data.weights = data.outcomes[source_row], data.weights[source_row]
-        if data.frequencies is not None:
-            data.frequencies = data.frequencies[source_row]
-        if data.label_mask is not None:
-            data.label_mask = data.label_mask[source_row]
-        if data.masked_for_soft_evidence is not None:
-            data.masked_for_soft_evidence = data.masked_for_soft_evidence[source_row]
-        if data.evidenced_negative is not None:
-            data.evidenced_negative = data.evidenced_negative[source_row]
-        if getattr(data, "evidenced_negative_power", None) is not None:
-            data.evidenced_negative_power = data.evidenced_negative_power[source_row]
-        if placebo_weights_of_the_rows is not None:  # the likelihood's copy moves with its rows; the weighted loss reads the matrix as it always has
+        # every array that belongs to the label moves, from the loader's own list, so a pair keeps every one of its
+        # label's properties and the perturbation keeps its own. It is read from PERMUTED_WITH_THE_LABEL_ROW rather
+        # than listed again here because listing them again is what went wrong: until 26 December 2026 this block
+        # named nine arrays by hand and left out three that belong to the label - frequency_is_measured, so a
+        # permuted run gated row i's PERMUTED frequency with row i's OWN measured flag, and evidence_dates with
+        # evidence_date_is_publication, which the time split below reads after this point, so a permuted label was
+        # split on another row's date. EVIDENCED_NEGATIVE_ARRAYS (decision 9.92) are in that list already.
+        for name in PERMUTED_WITH_THE_LABEL_ROW:
+            if getattr(data, name, None) is not None:
+                setattr(data, name, getattr(data, name)[source_row])
+        # the likelihood's own copies, taken before the move, follow their rows too
+        if placebo_weights_of_the_rows is not None:
             placebo_weights_of_the_rows = placebo_weights_of_the_rows[source_row]
         if false_report_rates_of_the_rows is not None:  # b belongs to the label row, so it moves with it
             false_report_rates_of_the_rows = false_report_rates_of_the_rows[source_row]
-        for name in EVIDENCED_NEGATIVE_ARRAYS:  # decision 9.92: each source's per-pair strength moves with its row
-            if getattr(data, name, None) is not None:
-                setattr(data, name, getattr(data, name)[source_row])
         if soft_prior_probability is not None:
             soft_prior_probability, soft_prior_strength = soft_prior_probability[source_row], soft_prior_strength[source_row]
         if calibration_cells is not None:

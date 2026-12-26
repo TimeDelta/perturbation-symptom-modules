@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from mechanistic_pathway_learning.evaluation.experiment_data import load_experiment_data
@@ -107,3 +108,61 @@ def test_every_grade_leaves_out_a_soft_prior_grade_combination(tmp_path: Path) -
     evidence = pd.DataFrame([evidence_row("A", "psychosis", 1.0, positive_report_count=1)])
     combined = evidence_with_combinations(evidence, tmp_path / "combinations.parquet", relation="induces", label_grades=None)
     assert combined.perturbation_id.tolist() == ["A", "a+b"]
+
+
+def test_a_combination_row_does_not_get_a_measured_frequency_of_zero(tmp_path: Path) -> None:
+    """The frequency bounds are a measurement, not a count. Until 26 December 2026 a column the combination table
+    did not carry was filled with 0 if it was numeric, so an absent band became (0.0, 0.0), which
+    states_one_measured_frequency reads as a measured frequency of zero - and amendment item 49 lets a measured
+    frequency set a positive's target."""
+    from mechanistic_pathway_learning.evaluation.experiment_data import (
+        evidence_with_combinations,
+        states_one_measured_frequency,
+    )
+    from mechanistic_pathway_learning.evidence.combined_perturbations import COMBINATION_PERTURBATION_TYPE, PARTS_COLUMN
+
+    combination = {"perturbation_type": COMBINATION_PERTURBATION_TYPE, "perturbation_label": "a and b", "group_id": "drug_one",
+                   "symptom": "psychosis", "relation": "induces", "weight": 1.0, "perturbation_nodes": "[]",
+                   PARTS_COLUMN: "[]", "in_metabolic_layer": False, "grade": "B"}
+    pd.DataFrame([{**combination, "perturbation_id": "a+b"}]).to_parquet(tmp_path / "combinations.parquet", index=False)
+    evidence = pd.DataFrame([{**evidence_row("A", "psychosis", 1.0, positive_report_count=1),
+                              "label_frequency_lower": 0.4, "label_frequency_upper": 0.4}])
+    combined = evidence_with_combinations(evidence, tmp_path / "combinations.parquet", relation="induces", label_grades=None)
+    row = combined[combined.perturbation_id == "a+b"].iloc[0]
+    assert np.isnan(row.label_frequency_lower) and np.isnan(row.label_frequency_upper)
+    assert not states_one_measured_frequency(row.label_frequency_lower, row.label_frequency_upper)
+    # the real row keeps its own measured band, and a count column is still filled with 0
+    real = combined[combined.perturbation_id == "A"].iloc[0]
+    assert states_one_measured_frequency(real.label_frequency_lower, real.label_frequency_upper)
+    assert int(row.positive_report_count) == 1
+
+
+def test_a_label_permutation_moves_the_label_arrays_and_not_the_perturbation_s_own() -> None:
+    """--permute-labels breaks the pairing between a perturbation and its labels, so everything that belongs to the
+    label moves and everything that belongs to the perturbation stays. The invariant is readable from the shapes: a
+    label array is indexed [num_perturbations, num_symptoms], one value per pair; in_metabolic_layer is indexed
+    [num_perturbations] alone, because it says whether that perturbation acts in the metabolic layer.
+
+    Until 26 December 2026 experiments/run_main_model.py listed the arrays to move by hand and left out three that
+    belong to the label: frequency_is_measured, evidence_dates and evidence_date_is_publication."""
+    from mechanistic_pathway_learning.evaluation.experiment_data import (
+        PER_PERTURBATION_ARRAYS,
+        PERMUTED_WITH_THE_LABEL_ROW,
+    )
+
+    assert set(PERMUTED_WITH_THE_LABEL_ROW) <= set(PER_PERTURBATION_ARRAYS), "a permuted array is indexed by row"
+    assert set(PER_PERTURBATION_ARRAYS) - set(PERMUTED_WITH_THE_LABEL_ROW) == {"in_metabolic_layer"}, (
+        "only in_metabolic_layer describes the perturbation rather than its label; a new per-perturbation array "
+        "has to be classified here before it can be permuted or held back")
+    for name in ("outcomes", "weights", "frequencies", "frequency_is_measured", "evidence_dates",
+                 "evidence_date_is_publication", "label_mask"):
+        assert name in PERMUTED_WITH_THE_LABEL_ROW, f"{name} is a label array and moves with its label"
+
+
+def test_run_main_model_permutes_from_the_list_rather_than_a_hand_written_one() -> None:
+    """The bug was a second copy of the list, not the list itself, so the guard is that there is no second copy."""
+    source = Path("experiments/run_main_model.py").read_text()
+    permutation_block = source[source.index("if arguments.permute_labels:"):source.index("label_mask = data.label_mask")]
+    assert "for name in PERMUTED_WITH_THE_LABEL_ROW:" in permutation_block
+    for name in ("data.frequencies = data.frequencies[source_row]", "data.label_mask = data.label_mask[source_row]"):
+        assert name not in permutation_block, f"{name} is named by hand again; read the list instead"

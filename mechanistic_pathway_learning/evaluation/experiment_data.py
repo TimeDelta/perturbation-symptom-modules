@@ -243,6 +243,9 @@ EVIDENCED_NEGATIVE_ARRAYS = ("evidenced_negative_source", "phenopacket_individua
 # keeps its full length while outcomes is cut to the development rows, and the first loss that multiplies the two
 # raises a broadcast error: evidenced_negative and placebo_negative_weight_matrix were both missing until
 # 13 October 2026, which broke every development run that used a placebo-negative label selection.
+FREQUENCY_BOUND_COLUMNS = ("label_frequency_lower", "label_frequency_upper")
+
+
 def states_one_measured_frequency(lower, upper) -> bool:
     """True when a label's two frequency bounds are present and equal, which is a measured frequency rather than a band.
 
@@ -262,6 +265,17 @@ PER_PERTURBATION_ARRAYS = ("outcomes", "weights", "in_metabolic_layer", "frequen
                            "placebo_negative_weight_matrix", "masked_for_soft_evidence", "evidenced_negative_power",
                            "label_false_report_rate_matrix",
                            *EVIDENCED_NEGATIVE_ARRAYS)
+
+# Of those, the ones that belong to the LABEL rather than to the perturbation, so they are the ones a label
+# permutation (--permute-labels) moves. PER_PERTURBATION_ARRAYS itself is the list of arrays indexed by
+# perturbation row, which is what a row SELECTION needs (restricted_to_perturbations takes value[positions] of
+# every one of them); a permutation is not a selection. in_metabolic_layer is one value per perturbation saying
+# whether that perturbation acts in the metabolic layer, so it describes the perturbation and must stay with it
+# when the labels move - permuting it would move the perturbation's own property and break the control it is
+# meant to provide. Every other entry is indexed [num_perturbations, num_symptoms], one value per label pair,
+# including evidence_dates, which the time split reads after the permutation, so a permuted label must carry its
+# own date.
+PERMUTED_WITH_THE_LABEL_ROW = tuple(name for name in PER_PERTURBATION_ARRAYS if name != "in_metabolic_layer")
 
 
 def restrict_to_perturbations(data: "ExperimentData", keep: np.ndarray) -> "ExperimentData":
@@ -562,6 +576,11 @@ def evidence_with_combinations(evidence: pd.DataFrame, combined_perturbations: P
     A column the combination table does not carry is filled the way a row with nothing to say in it is filled
     elsewhere in the loader: a count with 0, a flag with False, a text column with the empty string. positive_report_count
     is 1, because a combination row states a positive claim and the loader keeps only rows that do.
+
+    **The frequency bounds are the exception and are filled with NaN, not 0.** They are a measurement, not a count,
+    and states_one_measured_frequency reads two bounds that are present and equal as a measured frequency: filling
+    them with 0 gave every combination row a measured frequency of zero, which amendment item 49 would then let set
+    a positive's target. Absent is what they are, and NaN is how the loader says so.
     """
     table = pd.read_parquet(combined_perturbations)
     missing = [column for column in REQUIRED_COMBINATION_COLUMNS if column not in table.columns]
@@ -586,6 +605,8 @@ def evidence_with_combinations(evidence: pd.DataFrame, combined_perturbations: P
             filled[column] = 1
         elif evidence[column].dtype == bool:
             filled[column] = False
+        elif column in FREQUENCY_BOUND_COLUMNS:
+            filled[column] = float("nan")  # a measurement the row does not carry, not a count of zero
         elif pd.api.types.is_numeric_dtype(evidence[column]):
             filled[column] = 0
         else:
