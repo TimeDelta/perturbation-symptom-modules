@@ -6,7 +6,10 @@ longer a learned support over every node but a set grown each epoch from the nod
 at a seed and adds the most similar connected candidate one at a time until the floor of (10) stops it. Until this
 module, no growth code existed outside experiments/run_planted_growth_check.py, which carries its own implementation
 for the planted worlds of 9.161 and is left as it is; the confirmatory run needs growth on the real graph, so the
-rules live here and the planted check keeps its own copy as the independent implementation the tests compare against.
+rules live here and the planted check keeps its own copy for the runs it has already reported. The independent
+implementation these tests compare against is written out in tests/test_module_growth.py
+(grow_one_module_directly), on the profiles themselves rather than on the Gram matrix; the planted check is not
+imported there.
 
 What is ruled, and where each rule comes from:
 

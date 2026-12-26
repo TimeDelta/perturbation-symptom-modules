@@ -1367,9 +1367,12 @@ def intellectual_disability_loss_weight(data, label_mask, fit_indices: np.ndarra
     """Amendment item 54's w for the table this run trains on, or None when the construct is absent from the symptom
     list or carries too few kept positives to be scored.
 
-    The counts are the kept positives of the rows being fitted: a pair counts when it is positive and the label
-    selection kept it, which is the same `kept` that scoring admits a column on
-    (`score_confirmatory.MINIMUM_POSITIVES_TO_SCORE`), so the median is taken over the constructs that are scored.
+    The counts are the kept positives **of the rows being fitted**: a pair counts when it is positive and the label
+    selection kept it. The admission threshold is scoring's
+    (`score_confirmatory.MINIMUM_POSITIVES_TO_SCORE`), but the rows are not: scoring admits a column on its count
+    over the whole table, while item 54 computes w "on the table the run trains on", so a construct just above the
+    threshold table-wide can fall below it on one fold's fitted rows and drop out of the median there. That is the
+    item's own instruction, not an oversight, and it is why the two counts go into the run's provenance.
     """
     from score_confirmatory import MINIMUM_POSITIVES_TO_SCORE  # experiments/ is on the path, as elsewhere here
     from mechanistic_pathway_learning.models.construct_loss_weight import SCALED_CONSTRUCT, construct_loss_weight

@@ -293,3 +293,31 @@ def test_the_admitted_similarity_is_the_cosine_and_not_its_square():
     grown = grow_module(0, profiles @ profiles.T, np.linalg.norm(profiles, axis=1), neighbours, candidates, 0.5)
     assert grown.members == (0, 1)
     assert grown.admitted_similarity[0] == pytest.approx(0.8), "0.8 is the cosine; 0.64 would be its square"
+
+
+def test_the_flip_is_repeated_to_a_fixed_point_and_not_done_once():
+    """9.158 (8): "the centroid is formed again from the flipped profiles, until no sign changes". In this world a
+    later admission flips an earlier member, so one pass and the fixed point disagree: member 1 settles at +1 while
+    a single pass leaves it at -1. Found by searching random worlds, because every other fixture happens to reach
+    its fixed point on the first pass, leaving the re-flip untested."""
+    profiles = np.array([[-0.436, -1.17, 1.739], [-0.496, 0.329, -0.259],
+                         [1.583, 1.32, 0.633], [-2.204, 0.052, 0.684]])
+    adjacency = np.zeros((4, 4))
+    for left in range(3):
+        adjacency[left, left + 1] = adjacency[left + 1, left] = 1.0
+    neighbours = neighbour_lists(adjacency)
+    candidates = np.ones(4, dtype=bool)
+    grown = grow_module(0, profiles @ profiles.T, np.linalg.norm(profiles, axis=1), neighbours, candidates, 0.0)
+    assert grown.members == (0, 1, 2, 3)
+    assert grown.signs == (1, 1, -1, 1), "the signs are not the fixed point of (8)"
+    assert not grown.sign_flip_limit_reached
+
+    one_pass = [1]
+    for position in range(1, len(grown.members)):
+        partial = sum(sign * profiles[member] for sign, member in zip(one_pass, grown.members[:position]))
+        one_pass.append(1 if profiles[grown.members[position]] @ partial >= 0 else -1)
+    assert tuple(one_pass) != grown.signs, "the fixture no longer distinguishes one pass from the fixed point"
+
+    # the direct implementation, which flips to a fixed point too, must agree with the Gram-matrix one
+    expected_members, expected_signs = grow_one_module_directly(0, profiles, neighbours, candidates, 0.0)
+    assert list(grown.members) == expected_members and list(grown.signs) == expected_signs

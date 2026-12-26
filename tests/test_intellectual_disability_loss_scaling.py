@@ -134,3 +134,27 @@ def test_the_scaled_weights_fall_under_the_rescale_as_well():
     rescaled_then_scaled = loss_pair_weights(data, None, arguments(scale=True, equal_drug_shares=True), rows)
     assert np.allclose(rescaled_then_scaled[:, 1], rescaled_only[:, 1] * computed.weight)
     assert rescaled_then_scaled[:, 1].max() < rescaled_only[:, 1].min(), "every weight should have fallen"
+
+
+def test_the_label_selection_decides_which_positives_count():
+    """A pair counts only when it is positive AND the selection kept it, so masking the construct's positives
+    changes w. Every other test passes label_mask None, which leaves this path unexercised."""
+    data = table()
+    rows = np.arange(len(data.outcomes))
+    unmasked = intellectual_disability_loss_weight(data, None, rows)
+    mask = np.ones_like(data.outcomes)
+    mask[:20, -1] = 0.0  # set aside half of the construct's positives
+    masked = intellectual_disability_loss_weight(data, mask, rows)
+    assert unmasked.kept_positive_count_of_the_scaled_construct == 40
+    assert masked.kept_positive_count_of_the_scaled_construct == 20
+    assert masked.weight == pytest.approx(2 * unmasked.weight)
+
+
+def test_only_the_fitted_rows_are_counted():
+    """Item 54 computes w on the table the run trains on, so a fold that holds out half the construct's positives
+    gets a different w. Every other test passes the whole table."""
+    data = table()
+    half = np.arange(20)
+    assert intellectual_disability_loss_weight(data, None, half).kept_positive_count_of_the_scaled_construct == 20
+    assert intellectual_disability_loss_weight(data, None, np.arange(60)) \
+        .kept_positive_count_of_the_scaled_construct == 40
