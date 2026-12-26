@@ -185,7 +185,7 @@ class NoisyOrPathwayModuleHead(nn.Module):
         node_state_dim: int,
         num_pathway_modules: int,
         num_symptoms: int,
-        num_relation_types: int = 2,
+        num_relation_types: int = 1,  # decision 9.158 (15): the relieves links and leaks are not in the head
         initial_link_logit: float = -3.0,
         initial_leak_logit: float = -4.0,
         gate_temperature: float = 2.0 / 3.0,
@@ -201,7 +201,17 @@ class NoisyOrPathwayModuleHead(nn.Module):
         log-alpha otherwise, and identical modules stay identical); initial_readout_bias below zero makes a
         module silent unless the pooled perturbation signal drives it, the off-by-default reading of a pathway;
         excluded_node_mask names the nodes no module may include (HardConcreteNodeGate), the graph's entry nodes;
-        reach_excluded_node_mask the nodes too few perturbation sources can reach, when the reach rule runs."""
+        reach_excluded_node_mask the nodes too few perturbation sources can reach, when the reach rule runs.
+
+        **num_relation_types is 1, not 2** (decision 9.158 (15), the owner: "2 yes"). The head once carried a link
+        logit and a leak for `relieves` as well as `induces`, but `experiments/run_main_model.py` reads relation 0 at
+        every call, so those parameters sat in no loss and never moved from their starting value: they were a
+        constant block that description_length_penalty nevertheless charged for, one link per module per symptom at
+        probability 0.047. `docs/preregistration.md` records the removal as registered fact in its amendment of 17
+        December 2026, and the nosology clustering's registered distance was corrected then to read the induces
+        profile alone; **the head kept both relations until 26 December 2026**, so the code contradicted its own
+        registration until that date. A caller that needs a second relation passes num_relation_types explicitly;
+        every caller in the repository indexes relation 0."""
         super().__init__()
         if pooling not in ("sum", "mean"):
             raise ValueError("pooling must be 'sum' or 'mean'")

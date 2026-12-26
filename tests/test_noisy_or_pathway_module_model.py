@@ -1,4 +1,5 @@
 """Tests for the noisy-OR pathway module head."""
+import pytest
 import torch
 
 from mechanistic_pathway_learning.models.noisy_or_pathway_module_model import (
@@ -63,8 +64,28 @@ def test_head_forward_shapes_and_gradients() -> None:
     assert output.dominant_module_per_perturbation(symptom_index=0).shape == (batch_size,)
 
 
-def test_relation_index_selects_separate_link_matrix() -> None:
+def test_the_head_carries_one_relation_and_charges_no_model_cost_for_a_second() -> None:
+    """Decision 9.158 (15) removed the relieves links and leaks from the head: run_main_model.py reads relation 0 at
+    every call, so a second relation's parameters sat in no loss and never left their starting value, while
+    description_length_penalty charged for them. docs/preregistration.md has recorded the removal as registered fact
+    since 17 December 2026; the head carried both relations until 26 December 2026."""
     head = NoisyOrPathwayModuleHead(num_graph_nodes=6, node_state_dim=4, num_pathway_modules=2, num_symptoms=3)
+    assert head.num_relation_types == 1
+    assert head.module_symptom_link_logit.shape == (1, 2, 3)
+    assert head.symptom_leak_logit.shape == (1, 3)
+    two_relations = NoisyOrPathwayModuleHead(num_graph_nodes=6, node_state_dim=4, num_pathway_modules=2,
+                                             num_symptoms=3, num_relation_types=2)
+    with torch.no_grad():
+        one_cost = float(torch.sigmoid(head.module_symptom_link_logit).sum())
+        two_cost = float(torch.sigmoid(two_relations.module_symptom_link_logit).sum())
+    assert two_cost == pytest.approx(2.0 * one_cost), "the unread relation doubled the link half of the model cost"
+
+
+def test_relation_index_selects_separate_link_matrix() -> None:
+    """The relation axis still exists for a caller that asks for one, and still selects its own matrix; the head
+    simply no longer allocates a second relation by default."""
+    head = NoisyOrPathwayModuleHead(num_graph_nodes=6, node_state_dim=4, num_pathway_modules=2, num_symptoms=3,
+                                    num_relation_types=2)
     with torch.no_grad():
         head.module_symptom_link_logit[0].fill_(5.0)
         head.module_symptom_link_logit[1].fill_(-5.0)
@@ -152,7 +173,7 @@ def test_degree_offset_makes_the_leak_depend_on_the_covariate_and_starts_neutral
         leaks = head(field, perturbation_covariate=covariate).leak_probability
     assert leaks.shape == (2, 3)
     assert torch.all(leaks[1] > leaks[0])  # higher degree, higher leak for every symptom once the shared slope is positive
-    assert head.leak_covariate_slope.shape == (2,)  # one slope per relation, shared by the symptoms
+    assert head.leak_covariate_slope.shape == (1,)  # one slope per relation, shared by the symptoms; one relation since 9.158 (15)
     assert head.leak_covariate_slope is not None
     assert NoisyOrPathwayModuleHead(num_graph_nodes=6, node_state_dim=4, num_pathway_modules=2, num_symptoms=3).leak_covariate_slope is None
 
