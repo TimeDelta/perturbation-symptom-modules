@@ -756,16 +756,16 @@
         "decision:9.159": "2af4a5eae3ea15c9d1f1f40e951738cb5ff5663c4205ecda2b4116623a74b756",
         "decision:9.160": "22218102143c34395b63b3b367ea01c09dc29ee5722e9d3075b6e085791af22c",
         "decision:9.157": "69a2f728d8602ff496874fb44658c0d220519f2a3869578380eb253b9922bcd6",
-        "decision:9.161": "f613e90efd8e3aed00b125c27071a5c6c372460f4ba56a8f998073ab61a1ab3b",
+        "decision:9.161": "63f75a13ed93ae6ec46a948b69c09b7c6dff90457e71a4ae699134b760c14b54",
         "item:39": "309494554bf7f307a2b231bfb96ffc8f2c07a10f3c6f11b50b86667fbf80cdcf",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:mechanistic_pathway_learning/models/support_reach.py": "e2017488abed23e948fa963233246fab69417a05a6ed56f6c684a22f61c7a484"
       },
-      "checked": "2026-12-25",
-      "checked_at_commit": "b83e0a8c",
+      "checked": "2026-12-26",
+      "checked_at_commit": "2e09118c",
       "figure": "09b_modules_as_decided",
       "source_sha256": "012cd173f343c5f9719366d775d7b9aaa814d4c9d027fc9b8d5b510514b16c3f",
-      "revision": 302
+      "revision": 308
     },
     "64d7b2e6-81e2": {
       "title": "Seven stages, as decided (9.117, 9.121, 9.81)",
@@ -980,13 +980,13 @@
         "decision:9.119": "8330943817da48a5537dfe4687b1fe15535c21439a7b3729d68fce4d209826e9",
         "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
         "decision:9.158": "b001a98da61be2f4c71819bcd39e72a2754e42f9d899959ef73d43854efff458",
-        "decision:9.161": "f613e90efd8e3aed00b125c27071a5c6c372460f4ba56a8f998073ab61a1ab3b",
+        "decision:9.161": "63f75a13ed93ae6ec46a948b69c09b7c6dff90457e71a4ae699134b760c14b54",
         "item:39": "309494554bf7f307a2b231bfb96ffc8f2c07a10f3c6f11b50b86667fbf80cdcf",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "5d421cc4d9751dcb3bec04933bba1c75bec23061559829482347563af57f8778",
         "file:mechanistic_pathway_learning/models/support_reach.py": "e2017488abed23e948fa963233246fab69417a05a6ed56f6c684a22f61c7a484"
       },
-      "checked": "2026-12-25",
-      "checked_at_commit": "3d8377f8",
+      "checked": "2026-12-26",
+      "checked_at_commit": "2e09118c",
       "figure": "09c_module_growth_as_decided",
       "source_sha256": "86421bed5345830c11db51ae0675812e4b4f5cd4cd0a673a484133dde89afabb",
       "revision": 308
@@ -1018,7 +1018,7 @@
         "decision:9.158": "b001a98da61be2f4c71819bcd39e72a2754e42f9d899959ef73d43854efff458",
         "decision:9.159": "2af4a5eae3ea15c9d1f1f40e951738cb5ff5663c4205ecda2b4116623a74b756",
         "decision:9.160": "22218102143c34395b63b3b367ea01c09dc29ee5722e9d3075b6e085791af22c",
-        "decision:9.161": "f613e90efd8e3aed00b125c27071a5c6c372460f4ba56a8f998073ab61a1ab3b",
+        "decision:9.161": "63f75a13ed93ae6ec46a948b69c09b7c6dff90457e71a4ae699134b760c14b54",
         "item:40": "75cafd31d2be46360b9071560430276105af4c32ae11dae09c81f804f9a97ecd",
         "file:experiments/run_planted_module_readout_test.py": "d6d18367ea9078d22e6ced97b74ac77f7db689655b1fbb26ec4dffeccb45b17b",
         "file:experiments/run_planted_head_checks.py": "e69e0138fadefa1980eb9f5d16801a71bb63920ca0f292718ca86a2f904d4715",
@@ -1026,11 +1026,11 @@
         "file:experiments/run_exposure_ramp_pilot.py": "3865414dcaf7d2fa60ecdc9c7f6690581c23126cbd9d55a79e1df09ce00f8412",
         "file:experiments/run_planted_head_checks_rerun.py": "2ab28d66d036d1c843339447735f257b5a1d025a8a0d03586c0dc9f9cef3a8fb"
       },
-      "checked": "2026-12-25",
-      "checked_at_commit": "b83e0a8c",
+      "checked": "2026-12-26",
+      "checked_at_commit": "2e09118c",
       "figure": "09d_planted_checks",
       "source_sha256": "2fffc91938d27f53b7d1b2e771c303c2fc5a074d1aaec975b655cf6f2cdc9876",
-      "revision": 302
+      "revision": 308
     },
     "a644aab5-1739": {
       "title": "Drug exposure, occupancy and clearance as decided (items 37h, 37i, 37j, 37k, 37m and 40 (1); decisions 9.107 and 9.133), with the built drug seeding in one line",
