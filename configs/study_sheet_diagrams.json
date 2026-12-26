@@ -120,9 +120,9 @@
         "file:mechanistic_pathway_learning/graph/rewired_expression_features.py": "7d71ae2c86249c9baa196fd0430e5fc15e05275e0419b0a7349498e36867d279"
       },
       "checked": "2026-12-26",
-      "checked_at_commit": "ad0aa132",
+      "checked_at_commit": "1a8a8fb0",
       "figure": "02_fit_and_test",
-      "source_sha256": "cbac831f357161755a3d5b9e7cbb2b9a38f874f6cea97b00829e6cc7a69c5c60",
+      "source_sha256": "69f4f3615556826b56a851a29661a85418c4309c9dae3609e91d28180b76c54e",
       "revision": 308
     },
     "236f9823-56fb": {

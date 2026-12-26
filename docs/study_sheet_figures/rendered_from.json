@@ -13,8 +13,8 @@
   },
   "02_fit_and_test": {
     "widget": "2d0e94ac-2bbc",
-    "source_sha256": "cbac831f357161755a3d5b9e7cbb2b9a38f874f6cea97b00829e6cc7a69c5c60",
-    "png_sha256": "92fccb2c25da756931e7a52fd4c9dde58798bafbf15b9a27bc1e9e34b459a231",
+    "source_sha256": "69f4f3615556826b56a851a29661a85418c4309c9dae3609e91d28180b76c54e",
+    "png_sha256": "3c809c7158aa131246a1ab48ac55d975f28849f7e1921ec4832b103d4335d538",
     "rendered": "2026-12-26"
   },
   "03_graph_as_built": {
