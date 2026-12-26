@@ -136,3 +136,42 @@ rather than the one worktree being removed from it. The 73 sourced rows from 17 
 saved page bodies are on no reachable ref and on no disk this project can read. Nothing was reconstructed or
 re-read: whether the 5 December reading is re-done before the 21 January exam is the owner's own open question on
 row 9.162, which (a) above already states.
+
+## 9. The table rebuilt, and three rulings of the owner's, 26 December 2026
+
+**Why there was anything to rebuild.** The 5 December sourced table (73 rows, 17 guidelines) is on no surviving ref
+and on no disk this project can read. No branch was deleted: the backup branch sets of 8 and 9 December are still on
+origin, and none of them holds a non-synthetic guideline rows file; `ce21a0cd` and `0d9e8533` are absent from
+origin's objects. The owner's words at 19:44Z on 26 December: "No branches have been deleted", which corrected this
+record's earlier reading of his 14 December intention as something done.
+
+**Ruled on 26 December 2026: the table is rebuilt.** His words: "Start the rebuild". The rebuilt table is 100 rows
+over 5 guidelines (NICE CG185, NG87 and NG97; CANMAT/ISBD 2018 bipolar; CANMAT 2014 anxiety), 10 presentations and 44
+treatments, each row carrying the sentence it was coded from, that sentence's locator, the date it was read and a
+copy of the page body. It is in the project folder under the owner's ruling of 25 December, not in the repository.
+The repository's own loader takes all 100 rows and rejects none. Under the readings he has ruled (interaction unit,
+ordinal coding, `missing` from his 17 December "only what a guideline states") it carries 85 contrasts, 84 of which
+can move; the lost table carried 2, of which 1 was informative.
+
+**Ruled on 26 December 2026: a presentation keeps its own symptom set.** His words: "Keep their own symptom sets",
+said of NICE NG97's dementia subtypes. The reason this is a ruling and not bookkeeping: a presentation's relief is
+read for its `symptom_ids`, so two presentations mapped to the same set are one presentation to the model and every
+interaction contrast between them is a tie at exactly zero. Mapped to `cognitive_impairment` alone, all three
+dementia subtypes were unreadable by the test. **The sets themselves are a session's proposal and are not ruled:**
+Alzheimer's `cognitive_impairment`; Lewy body adding `hallucinations` and `parkinsonism`; frontotemporal adding
+`disinhibition_or_impulsivity`, `apathy` and `compulsive_behavior`, from the diagnostic criteria NG97 1.2.12 names.
+He ruled the principle three seconds before that list reached him, so a correction to any set is still his.
+
+**Ruled on 26 December 2026: both units are reported.** His words: "Report both units". So test 2 reports the
+within-presentation unit beside the interaction unit, which settles one of `guideline_distinctions.py`'s
+CHOICE_PROPOSALS. What it buys, and the reason it was put to him: NICE CG185 and CANMAT/ISBD 2018 order four pairs
+of mania treatments in opposite directions (haloperidol against lithium, haloperidol against valproate, lithium
+against olanzapine, olanzapine against valproate), because CG185 1.5.3 offers the antipsychotics first while CANMAT
+3.3.2 puts lithium and divalproex first and downgrades haloperidol and olanzapine on safety. Under the
+within-presentation unit those are 4 conflicting contrasts under `missing` and 6 under `below_every_listed`, so his
+24 December leave-out ruling acts on something for the first time. Under the interaction unit they do not appear at
+all, because each guideline leaves one drug of each pair uncoded in bipolar depression.
+
+**Still open after this.** CANMAT states a within-first-line order for mania that the rows do not code; the dementia
+symptom sets above; where the rebuilt table finally lives; and the readout, without which the table cannot be scored
+at all, since a sourced run needs a trained model's readout and the confirmatory build waits on 9.165.
