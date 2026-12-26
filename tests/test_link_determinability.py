@@ -188,3 +188,63 @@ def test_the_tighter_form_is_what_decides_a_link_s_state():
     assert is_determinable(between, RULED_DETERMINABILITY_CUT_OFF, use_the_tighter_form=False)
     assert not is_determinable(between, RULED_DETERMINABILITY_CUT_OFF, use_the_tighter_form=True)
     assert link_state(True, between).state == "not determinable", "the looser form decided, against 9.160 (17)"
+
+
+def test_the_symptom_probability_and_the_distance_match_the_planted_implementation() -> None:
+    """These are the inputs 9.160 (17)'s floor is computed from, and experiments/run_planted_head_checks_rerun.py
+    carries its own copies for the runs it has reported. The package's have to give the same numbers."""
+    import sys
+    from pathlib import Path
+
+    import numpy as np
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
+    from run_planted_head_checks_rerun import bhattacharyya_distance, symptom_probability_np
+
+    from mechanistic_pathway_learning.models.link_determinability import (
+        bhattacharyya_distance_between_label_distributions,
+        symptom_probability_under_a_noisy_or_head,
+    )
+
+    generator = np.random.default_rng(20261226)
+    for _ in range(8):
+        rows, modules = int(generator.integers(3, 40)), int(generator.integers(1, 9))
+        activation = generator.random((rows, modules))
+        links = generator.random(modules)
+        leak_cost = float(generator.uniform(1e-6, 2.0))
+        mine = symptom_probability_under_a_noisy_or_head(activation, links, leak_cost)
+        theirs = symptom_probability_np(activation, links, leak_cost)
+        assert np.allclose(mine, theirs, rtol=0, atol=1e-15)
+        without = symptom_probability_under_a_noisy_or_head(activation, np.concatenate([[0.0], links[1:]]), leak_cost)
+        assert bhattacharyya_distance_between_label_distributions(mine, without) == pytest.approx(
+            bhattacharyya_distance(mine, without), rel=1e-12)
+
+
+def test_the_distance_is_zero_for_one_distribution_against_itself_and_grows_as_they_part() -> None:
+    import numpy as np
+
+    from mechanistic_pathway_learning.models.link_determinability import (
+        bhattacharyya_distance_between_label_distributions as distance,
+    )
+
+    one = np.array([0.2, 0.5, 0.8])
+    assert distance(one, one) == pytest.approx(0.0, abs=1e-12)
+    assert distance(one, np.array([0.25, 0.5, 0.8])) < distance(one, np.array([0.6, 0.5, 0.8]))
+    with pytest.raises(ValueError, match="the same rows"):
+        distance(one, np.array([0.2, 0.5]))
+
+
+def test_the_symptom_probability_refuses_a_shape_or_a_leak_it_cannot_read() -> None:
+    import numpy as np
+
+    from mechanistic_pathway_learning.models.link_determinability import (
+        symptom_probability_under_a_noisy_or_head as probability,
+    )
+
+    activation = np.array([[0.5, 0.5]])
+    with pytest.raises(ValueError, match=r"\[P, K\]"):
+        probability(np.array([0.5, 0.5]), np.array([0.3, 0.3]), 0.1)
+    with pytest.raises(ValueError, match=r"\[K\] for K=2"):
+        probability(activation, np.array([0.3]), 0.1)
+    with pytest.raises(ValueError, match="not negative"):
+        probability(activation, np.array([0.3, 0.3]), -0.1)

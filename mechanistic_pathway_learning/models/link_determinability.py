@@ -39,8 +39,11 @@ docs/records/2026-12/link_form_what_is_owed_2026-12-26.md lists what that build 
 from __future__ import annotations
 
 import math
+
+import numpy as np
 from dataclasses import dataclass
 
+PROBABILITY_MARGIN = 1e-12  # probabilities are held this far inside (0, 1) before a log
 RULED_DETERMINABILITY_CUT_OFF = 0.05  # 9.160 (17) as ruled 25 December 2026
 REPORTED_BESIDE_CUT_OFF = 0.25  # reported beside it, not the rule
 
@@ -148,3 +151,49 @@ def label_information_about_a_log_odds(number_of_yes_labels: int, number_of_no_l
     if total == 0:
         return 0.0
     return number_of_yes_labels * number_of_no_labels / total
+
+# ----------------------------------------------------------------------------------------------------------------
+# The inputs the floor is computed from. The floor functions above take B; these are where a fitted head's B comes
+# from. experiments/run_planted_head_checks_rerun.py carries its own copies for the runs it has already reported
+# (symptom_probability_np, bhattacharyya_distance, two_point_floor), as the planted scripts do; these are the
+# package's, for the confirmatory readout. The two agree to twelve significant figures over B in [0, 10], checked on
+# 26 December 2026, and differ only in the far tail, where the planted two_point_floor's "sqrt" form subtracts two
+# near-equal numbers and loses the answer (1.11e-16 against the correct 1.1598e-16 at B = 18) while
+# smallest_achievable_total_error_tighter above does not. A reader lifting that form should take this one.
+
+
+def symptom_probability_under_a_noisy_or_head(module_activation: np.ndarray, link_strengths: np.ndarray,
+                                              leak_cost: float) -> np.ndarray:
+    """[P] P(symptom) per perturbation: 1 - exp(-leak_cost) * prod_k (1 - link_k * activation_k), the noisy-OR of
+    models/noisy_or_pathway_module_model.py written in numpy and in logs, with the leak as a cost c = -ln(1 - leak)
+    as the weak-links pass fits it.
+
+    `module_activation` is [P, K], `link_strengths` [K]. Computed as -expm1 of a log sum so that a small probability
+    keeps its precision, which is the range the determinability readout works in.
+    """
+    activation = np.asarray(module_activation, dtype=float)
+    strengths = np.asarray(link_strengths, dtype=float)
+    if activation.ndim != 2:
+        raise ValueError(f"module_activation is [P, K]; this has shape {activation.shape}")
+    if strengths.shape != (activation.shape[1],):
+        raise ValueError(f"link_strengths is [K] for K={activation.shape[1]}; this has shape {strengths.shape}")
+    if leak_cost < 0.0:
+        raise ValueError("the leak cost is -ln(1 - leak) and is not negative")
+    per_module = np.minimum(strengths[None, :] * activation, 1.0 - PROBABILITY_MARGIN)
+    return -np.expm1(np.minimum(-leak_cost + np.log1p(-per_module).sum(axis=1), -PROBABILITY_MARGIN))
+
+
+def bhattacharyya_distance_between_label_distributions(one: np.ndarray, other: np.ndarray) -> float:
+    """B = -sum_rows ln(sqrt(p q) + sqrt((1 - p)(1 - q))) for two per-row yes-or-no label distributions.
+
+    The rows are independent under both models, so the coefficients multiply and the distances add. This is the B
+    that `smallest_achievable_total_error_tighter` and `_looser` read, and it is what 9.160 (17) computes between a
+    reference model holding a link and the closest model without it, the symptom's other links and leak refitted
+    ("Refit the others", the owner, 2 December 2026 05:15Z).
+    """
+    first = np.clip(np.asarray(one, dtype=float), PROBABILITY_MARGIN, 1.0 - PROBABILITY_MARGIN)
+    second = np.clip(np.asarray(other, dtype=float), PROBABILITY_MARGIN, 1.0 - PROBABILITY_MARGIN)
+    if first.shape != second.shape:
+        raise ValueError(f"the two distributions cover the same rows; shapes {first.shape} and {second.shape}")
+    coefficient = np.sqrt(first * second) + np.sqrt((1.0 - first) * (1.0 - second))
+    return float(-np.log(coefficient).sum())
