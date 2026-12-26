@@ -1071,7 +1071,7 @@
       "class": "record",
       "recorded": "2026-12-02",
       "append_only": true,
-      "what": "a Fable check of Schwarz 1978 read in full from the article the owner supplied, against the price report's restatements of it, with its bibliography entry; the editors of the MIT Press volume holding Grünwald's MDL tutorial and what is stated of its review; and a repeated request for the full text of PMC1470914"
+      "what": "a Fable check of Schwarz 1978 read in full from the article the owner supplied, against the price report's restatements of it, with its bibliography entry; the editors of the MIT Press volume holding Gr\u00fcnwald's MDL tutorial and what is stated of its review; and a repeated request for the full text of PMC1470914"
     },
     "docs/records/2026-12/schwarz_grunwald_2026-12-02.progress.md": {
       "class": "record",
@@ -6581,6 +6581,11 @@
       "recorded": "2026-12-25",
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/even_statistic_sources_recheck_2026-12-25.md"
+    },
+    "docs/drafts/growth_wiring_questions_2026-12-26.md": {
+      "class": "draft",
+      "recorded": "2026-12-26",
+      "what": "the nine rulings the 9.158 growth wiring and the 9.160 (17) readout wait on, with what each blocks; compiled from the mapping of 26 December 2026"
     }
   }
 }
