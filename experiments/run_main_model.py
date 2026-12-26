@@ -421,7 +421,8 @@ def recompute_reaction_expression(data, edges_before: np.ndarray, edges_after: n
     recompute each protein complex's cell-class gate from its rewired members (graph/rewired_expression_features.py),
     so those inputs of a rewired run follow its wiring (the user's decision of 8 October 2026, extended to the complex
     gates by decision 4.2b on 13 October: "Rewire the complex gates for that control"). Since 26 December 2026 it also
-    recomputes the reactions' structural brain-expression features (ExperimentData.node_brain_expression and
+    recomputes, on a graph whose catalysis edges still run gene -> reaction and not on the split graph the
+    registered model loads (amendment item 61 (g)), the reactions' structural brain-expression features (ExperimentData.node_brain_expression and
     node_brain_expressed) from the rewired catalysts, which is decision 9.169 as the owner ruled it on 25 December
     2026 ("Recompute both"): since 12 December 2026 the base build and the manganese and neuronal variants give each
     reaction of their finished tables the largest GTEx brain value over the genes that catalyse it and

@@ -18,7 +18,11 @@ limiting member of whichever genes the rewired graph says belong to it. Nothing 
 complex whose rewired members carry no expression falls back to weight 1, as item 30 already leaves the 158 complexes
 whose real members carry none.
 
-The two structural inputs that carry expression onto reactions are recomputed here too, since 26 December 2026. Since
+The two structural inputs that carry expression onto reactions are recomputed here too, since 26 December 2026,
+**but not on a graph past the gene and protein split, which is the graph the registered model loads**: there the
+catalysis edges run protein -> reaction and protein nodes carry no expression, so the recompute would erase the
+feature instead of rewiring it and rewired_reaction_brain_expression refuses. Amendment item 61 (g) records what
+is owed to reach that graph. Since
 12 December 2026 (decision 9.169) the base build and the manganese and neuronal variants give each reaction of their
 finished tables the largest GTEx brain value over the genes that catalyse it and the brain_expressed flag when any of
 those genes carries it (build_physiology_graph.propagate_brain_expression_to_reactions), and the loader reads both as
@@ -157,8 +161,24 @@ def rewired_reaction_brain_expression(nodes: pd.DataFrame, edges_after: np.ndarr
     the recomputed reaction rows against the ones the nodes table came in with, which for the caller is the real
     graph's own propagation, read from nodes.parquet: that difference is what the control exists to make.
     """
-    recomputed = propagate_brain_expression_to_reactions(
-        nodes, rewired_catalysis_edges(nodes, edges_after, catalysis, relation_name_of_each_edge))
+    rewired_edges = rewired_catalysis_edges(nodes, edges_after, catalysis, relation_name_of_each_edge)
+    # propagate_brain_expression_to_reactions finds the catalyst end by node_type == "gene", which holds in the base
+    # build, where it runs BEFORE the gene and protein split. After the split the catalysis edges run
+    # protein -> reaction (23,558 of 23,922 on release v0.5's graph_full) and protein nodes carry no expression at
+    # all (0 of 12,718 have a value), so running it there would give every reaction NaN and False: it would ERASE
+    # the feature rather than rewire it, which is worse than the leak this recompute exists to close. Refuse instead.
+    node_type = nodes.drop_duplicates("node_id").set_index("node_id")["node_type"]
+    source_type, target_type = rewired_edges.source_id.map(node_type), rewired_edges.target_id.map(node_type)
+    joins_a_gene_to_a_reaction = (((source_type == "gene") & (target_type == "reaction"))
+                                  | ((source_type == "reaction") & (target_type == "gene")))
+    if len(rewired_edges) and not bool(joins_a_gene_to_a_reaction.any()):
+        raise ValueError(
+            "no catalysis edge joins a gene node to a reaction node, so this graph has been through the gene and "
+            "protein split and its catalysts are protein nodes, which carry no expression. Recomputing here would "
+            "set every reaction's brain value to NaN and its flag to False rather than rewiring them. Run the "
+            "recompute on a graph whose catalysis edges still run gene -> reaction, or map each protein back to its "
+            "gene first (decision 9.169; graph/gene_protein_split.py holds the assignment)")
+    recomputed = propagate_brain_expression_to_reactions(nodes, rewired_edges)
     is_reaction = (nodes.node_type == "reaction").to_numpy()
     flag_before = (nodes.brain_expressed == True).to_numpy()[is_reaction]  # noqa: E712 - NaN rows become False
     flag_after = (recomputed.brain_expressed == True).to_numpy()[is_reaction]  # noqa: E712

@@ -5752,6 +5752,19 @@ therefore changes its reactions' expression features, which is the point of this
 carries a value except the reactions of item 37a's split, so the recompute returns what it was given. Where the
 loader leaves both features unset, it is skipped.
 
+**g. Correction of 26 December 2026, the same day: this does not yet reach the registered graph.**
+`propagate_brain_expression_to_reactions` finds the catalyst end by `node_type == "gene"`, which holds in the base
+build because it runs there BEFORE the gene and protein split. The registered model loads
+`data/processed/graph_full_neuronal_split_binders`, which is past that split: 23,558 of its 23,922 catalysis edges
+run `protein -> reaction` and none of its 12,718 protein nodes carries an expression value. Applying the function
+there would give every reaction NaN and `False` - it would **erase** the feature rather than rewire it, which is
+worse than the leak this item closes. `rewired_reaction_brain_expression` therefore refuses a graph whose catalysis
+edges join no gene to a reaction, and the recompute does not run on the registered graph. **Owed**: mapping each
+protein back to its gene (`graph/gene_protein_split.py` holds the assignment) so the rewired catalysts can be read
+there, or running the recompute before the split. Until then paragraphs (a) to (f) describe a graph whose catalysis
+edges still run gene -> reaction, and a rewired run on the registered graph keeps the behaviour this item was
+written to end.
+
 **f. No `Amends:` trailer.** `configs/registered_rules.json` holds fifteen rules and none of them names the
 rewiring control, the expression propagation or these features, so the commit that registers this item carries no
 trailer, on the footing of items 51, 53, 56, 59 and 60.

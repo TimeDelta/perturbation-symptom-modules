@@ -48,6 +48,7 @@ import numpy as np
 MINIMUM_REACHING_PERTURBATIONS = 2  # 9.150: a node fewer than two training perturbations reach is never a member
 SIGN_FLIP_PASS_LIMIT = 50  # (8)'s flip is repeated to a fixed point; a module that reaches this limit says so
 GRAM_REFRESH_INTERVAL = 32  # the running inner products are recomputed from the Gram matrix this often
+TIE_TOLERANCE = 1e-12  # two neighbours whose scores are equal by symmetry must both be able to seed
 
 
 @dataclass(frozen=True)
@@ -70,8 +71,15 @@ def similarity_floor(number_of_candidates: int, number_of_profile_columns: float
 
 def neighbour_lists(adjacency: np.ndarray) -> list[np.ndarray]:
     """For each node, the nodes it shares an edge with, the direction and the gain ignored: growth walks the graph's
-    edges, and 9.158 says nothing that distinguishes an in-edge from an out-edge."""
-    return [np.flatnonzero(row) for row in (adjacency != 0)]
+    edges, and 9.158 says nothing that distinguishes an in-edge from an out-edge.
+
+    The adjacency is symmetrised, which is what "the direction ignored" requires and what the physiology graph
+    needs: it stores each relation one way round, so 86 per cent of its ordered pairs have no reverse pair
+    (release v0.5's graph_full, 38,488 of 272,012 measured 26 December 2026). Reading rows alone would give each
+    node its out-edges only, and a sink - a reaction fed by catalysts, a gene read by a factor - would come back
+    with no neighbour at all and could never join any module."""
+    is_edge = (adjacency != 0)
+    return [np.flatnonzero(row) for row in (is_edge | is_edge.T)]
 
 
 def candidate_mask(number_of_nodes: int, reaching_perturbation_count: np.ndarray | None = None,
@@ -112,10 +120,16 @@ def average_absolute_similarity_to_neighbours(profiles: np.ndarray, neighbours: 
 def seeds_at_similarity_maxima(profiles: np.ndarray, neighbours: list[np.ndarray],
                                candidates: np.ndarray) -> np.ndarray:
     """9.158 (22), ruled 25 December 2026: the seeds are the local maxima of a node's average absolute similarity to
-    its connected neighbours. A candidate is a seed when its score exceeds every candidate neighbour's strictly, so
-    that a plateau of equal scores yields no seed from its interior rather than one seed per node of it; a candidate
-    with no candidate neighbour is a seed on its own. Compare local_peak_seeds in
-    experiments/run_planted_growth_check.py, which is the profile-norm rule this ruling replaced."""
+    its connected neighbours. A candidate is a seed when no candidate neighbour scores higher, within TIE_TOLERANCE;
+    a candidate with no candidate neighbour is a seed on its own.
+
+    **The comparison is not strict, and that is not a detail.** Under this rule ties are structural, not accidental:
+    two candidates whose only candidate neighbour is each other have scores that are equal by identity, since both
+    are |cos(p_a, p_b)|. A strict comparison gave such a pair no seed at all, and its whole component no module -
+    worse treatment than the single isolated node (9) explicitly allows. The rule this one replaced compared profile
+    norms (local_peak_seeds in experiments/run_planted_growth_check.py), which do not tie by symmetry, so strictness
+    was harmless there and is not here. A plateau of equal scores therefore seeds every node of the plateau; growth
+    from each is the same module, and (9) allows modules to share nodes."""
     scores = average_absolute_similarity_to_neighbours(profiles, neighbours, candidates)
     seeds = []
     for node in np.flatnonzero(candidates):
@@ -128,7 +142,7 @@ def seeds_at_similarity_maxima(profiles: np.ndarray, neighbours: list[np.ndarray
         comparable = neighbour_scores[~np.isnan(neighbour_scores)]
         if np.isnan(scores[node]):
             continue
-        if comparable.size == 0 or scores[node] > comparable.max():
+        if comparable.size == 0 or scores[node] >= comparable.max() - TIE_TOLERANCE:
             seeds.append(int(node))
     return np.asarray(seeds, dtype=int)
 

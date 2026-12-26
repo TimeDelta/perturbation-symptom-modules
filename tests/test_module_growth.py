@@ -170,16 +170,44 @@ def test_a_candidate_with_no_candidate_neighbour_is_a_seed():
     assert np.isnan(average_absolute_similarity_to_neighbours(profiles, neighbours, candidates)[2])
 
 
-def test_a_plateau_yields_no_seed_from_its_interior():
-    """Three nodes of equal score in a row: the rule is a strict maximum, so the interior node is not a seed. Without
-    strictness every node of a uniform world would seed a module."""
+def test_a_plateau_seeds_every_node_of_itself():
+    """Four nodes of equal score in a row. The comparison is not strict, so every one is a seed: under a strict rule
+    a plateau yielded NO seed, which on two mutual neighbours left a whole component with no module at all, worse
+    than the single isolated node (9) allows. Growth from each seed of a plateau gives the same module, and (9)
+    allows modules to share nodes."""
     profiles = np.array([[1.0, 0.0]] * 4)
     adjacency = np.zeros((4, 4))
     for left, right in ((0, 1), (1, 2), (2, 3)):
         adjacency[left, right] = adjacency[right, left] = 1.0
     neighbours = neighbour_lists(adjacency)
     candidates = np.ones(4, dtype=bool)
-    assert seeds_at_similarity_maxima(profiles, neighbours, candidates).size == 0
+    assert seeds_at_similarity_maxima(profiles, neighbours, candidates).tolist() == [0, 1, 2, 3]
+
+
+def test_two_mutual_neighbours_both_seed_and_the_component_gets_a_module():
+    """Their scores are equal by identity, both being |cos(p_a, p_b)|, so a strict rule could never seed either and
+    the component yielded nothing. This is the case the strictness broke."""
+    profiles = np.array([[1.0, 0.0, 0.0], [0.3, 0.9, 0.2], [0.0, 0.0, 1.0]])
+    adjacency = np.zeros((3, 3))
+    adjacency[0, 1] = adjacency[1, 0] = 1.0
+    adjacency[1, 2] = adjacency[2, 1] = 1.0
+    neighbours = neighbour_lists(adjacency)
+    candidates = np.array([True, True, False])
+    assert seeds_at_similarity_maxima(profiles, neighbours, candidates).tolist() == [0, 1]
+    assert len(grow_modules(profiles, neighbours, candidates)) == 2
+
+
+def test_an_edge_is_walked_in_both_directions():
+    """9.158 says nothing that distinguishes an in-edge from an out-edge, and the physiology graph stores each
+    relation one way round, so a sink read from its row alone would have no neighbour and could never join a
+    module. Reading rows alone, node 2 below comes back isolated."""
+    directed = np.array([[0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [0.0, 0.0, 0.0]])
+    neighbours = neighbour_lists(directed)
+    assert neighbours[2].tolist() == [1], "a sink must still see the node that feeds it"
+    assert neighbours[0].tolist() == [1]
+    assert neighbours[1].tolist() == [0, 2]
+    symmetric = directed + directed.T
+    assert all(np.array_equal(left, right) for left, right in zip(neighbours, neighbour_lists(symmetric)))
 
 
 def test_compound_and_allele_nodes_are_never_seeds_or_members():

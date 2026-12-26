@@ -27,8 +27,10 @@ and the Open Targets class weight of items 12 and 12a rather than replacing them
 `minimum_positives_to_score` and the floor rule are untouched and no scored row is reweighted; the perturbation set,
 the leakage groups and decision 1.1's draw; and item 51's list of forty-two constructs.
 
-**Nothing calls this yet**: the training loop does not apply w, so no run's objective has changed. Wiring it into
-the per-record weights of experiments/run_main_model.py is the step this module leaves owed.
+Where it is applied: experiments/run_main_model.py, under --scale-intellectual-disability-loss, which is on by
+default since the item is registered. intellectual_disability_loss_weight computes w from the rows the run fits and
+_scaled_for_intellectual_disability multiplies the construct's labelled positives by it inside loss_pair_weights.
+Still owed by item 54 (b): w and its two counts are not yet written into the run's provenance.
 """
 
 from __future__ import annotations

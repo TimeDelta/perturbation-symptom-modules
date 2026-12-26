@@ -10,6 +10,7 @@ columns are compared against both.
 from __future__ import annotations
 
 import numpy as np
+import pytest
 import pandas as pd
 
 from mechanistic_pathway_learning.graph.build_physiology_graph import propagate_brain_expression_to_reactions
@@ -110,3 +111,28 @@ def test_a_reaction_with_no_rewired_catalyst_takes_nothing():
     assert np.isnan(orphan_row.brain_median_tpm_max), "a reaction with no catalyst must not keep a real value"
     assert bool(orphan_row.brain_expressed) is False
     assert bool(orphan_row.brain_expression_known) is False
+
+
+def test_a_split_graph_is_refused_rather_than_having_its_features_erased():
+    """On a graph past the gene and protein split the catalysis edges run protein -> reaction (23,558 of 23,922 on
+    release v0.5's graph_full) and protein nodes carry no expression at all (0 of 12,718 have a value), so the
+    propagation would give every reaction NaN and False. That erases the feature instead of rewiring it, which is
+    worse than the leak the recompute exists to close, so the function refuses."""
+    nodes = pd.DataFrame({
+        "node_id": ["PROTEIN:P", "REACTION:R"],
+        "node_type": ["protein", "reaction"],
+        "brain_median_tpm_max": [np.nan, 100.0],
+        "brain_expressed": [False, True],
+        "brain_expression_known": [False, True],
+    })
+    after = np.array([[0], [1]])
+    catalysis = np.array([True])
+    relation_names = np.array(["catalyzed_by"], dtype=object)
+    with pytest.raises(ValueError) as refusal:
+        rewired_reaction_brain_expression(nodes, after, catalysis, relation_names)
+    assert "gene and protein split" in str(refusal.value)
+    # and the propagation it refuses to run really would have erased the value, which is why it refuses
+    erased = propagate_brain_expression_to_reactions(
+        nodes, rewired_catalysis_edges(nodes, after, catalysis, relation_names)).set_index("node_id")
+    assert np.isnan(erased.loc["REACTION:R", "brain_median_tpm_max"])
+    assert bool(erased.loc["REACTION:R", "brain_expressed"]) is False
