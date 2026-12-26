@@ -196,11 +196,27 @@ def term_comparisons(study: dict, selection: ArmSelection) -> list[TermCompariso
     return comparisons
 
 
-def read_lowest_level_to_preferred_term(sider_directory: Path) -> dict[str, str]:
-    """SIDER's meddra_all_se.tsv names each term at the level it was found (LLT or PT) with the preferred-term concept
-    beside it, so a lowest-level term name maps to its preferred term's name."""
-    preferred_name_by_concept: dict[str, str] = {}
-    preferred_concept_by_lowest_name: dict[str, str] = {}
+def read_lowest_level_to_preferred_term(sider_directory: Path) -> dict[str, set[str]]:
+    """lowercase lowest-level term name -> the lowercase preferred-term names it falls under, from SIDER's
+    meddra_all_se.tsv.gz.
+
+    The pairing key is the UMLS **label** concept, column 3 (`row[2]`), which the LLT row and the PT row of one
+    (drug, label term) pair share. **Until 26 December 2026 this function keyed both sides on column 5 (`row[4]`)**,
+    which for an LLT row is that term's OWN concept and for a PT row the preferred term's, so the two sides met only
+    where an LLT was its own preferred term: the map was identity-only and no real lowest-level term ever reached
+    its preferred term (the review of 28 November 2026, finding 1). A trial term coded at LLT level - "Anxiety
+    attack", "Bad dreams", "Acute depression" - got None from symptom_of_term, and its arms report and comparison
+    were dropped with no count.
+
+    `evidence/load_onsides_label_events.sider_lower_level_to_preferred_terms` reads the same file on the same key
+    and is the implementation this one was corrected against; it is kept separate because it returns the names for
+    a different caller.
+
+    One lowest-level term can fall under several preferred terms across labels, so the value is a set and
+    symptom_of_term resolves it only where the preferred terms agree on a symptom.
+    """
+    lower_level_names_by_concept: dict[str, set[str]] = {}
+    preferred_names_by_concept: dict[str, set[str]] = {}
     path = Path(sider_directory) / "meddra_all_se.tsv.gz"
     if not path.exists():
         return {}
@@ -208,25 +224,36 @@ def read_lowest_level_to_preferred_term(sider_directory: Path) -> dict[str, str]
         for row in csv.reader(se_file, delimiter="\t"):
             if len(row) < 6:
                 continue
-            concept_type, preferred_concept, name = row[3], row[4], row[5].strip().lower()
+            label_concept, concept_type, name = row[2], row[3], row[5].strip().lower()
             if concept_type == "PT":
-                preferred_name_by_concept[preferred_concept] = name
+                preferred_names_by_concept.setdefault(label_concept, set()).add(name)
             elif concept_type == "LLT":
-                preferred_concept_by_lowest_name[name] = preferred_concept
-    return {lowest: preferred_name_by_concept[concept] for lowest, concept in preferred_concept_by_lowest_name.items()
-            if concept in preferred_name_by_concept}
+                lower_level_names_by_concept.setdefault(label_concept, set()).add(name)
+    pairing: dict[str, set[str]] = {}
+    for label_concept, lower_level_names in lower_level_names_by_concept.items():
+        for lower_level_name in lower_level_names:
+            pairing.setdefault(lower_level_name, set()).update(preferred_names_by_concept.get(label_concept, set()))
+    return {name: preferred for name, preferred in pairing.items() if preferred}
 
 
-def symptom_of_term(term: str, preferred_term_to_symptom: dict[str, str], lowest_to_preferred: dict[str, str]) -> str | None:
+def symptom_of_term(term: str, preferred_term_to_symptom: dict[str, str],
+                    lowest_to_preferred: dict[str, set[str]]) -> str | None:
+    """The target symptom a trial's term names, read as a preferred term first and then as a lowest-level term.
+
+    A lowest-level term can fall under several preferred terms, and they need not agree: the symptom is returned
+    only where every preferred term that has one names the same symptom, so an ambiguous term is left unmapped
+    rather than resolved by an arbitrary choice among them.
+    """
     lowered = term.strip().lower()
     if lowered in preferred_term_to_symptom:
         return preferred_term_to_symptom[lowered]
-    preferred = lowest_to_preferred.get(lowered)
-    return preferred_term_to_symptom.get(preferred) if preferred else None
+    preferred_terms = lowest_to_preferred.get(lowered) or set()
+    symptoms = {preferred_term_to_symptom[name] for name in preferred_terms if name in preferred_term_to_symptom}
+    return symptoms.pop() if len(symptoms) == 1 else None
 
 
 def systematically_assessed_symptoms(comparisons: Iterable[TermComparison], preferred_term_to_symptom: dict[str, str],
-                                     lowest_to_preferred: dict[str, str]) -> set[str]:
+                                     lowest_to_preferred: dict[str, set[str]]) -> set[str]:
     """The target symptoms with at least one systematically assessed term among a trial's comparisons."""
     return {symptom for comparison in comparisons if comparison.assessment_type == SYSTEMATIC_ASSESSMENT
             for symptom in [symptom_of_term(comparison.term, preferred_term_to_symptom, lowest_to_preferred)] if symptom}
@@ -248,7 +275,7 @@ def study_descriptors(study: dict) -> dict:
 
 
 def build_reports(studies: Iterable[dict], drug_name: str, perturbation: dict, preferred_term_to_symptom: dict[str, str],
-                  lowest_to_preferred: dict[str, str], minimum_exposure_for_absence: int = DEFAULT_MINIMUM_EXPOSURE_FOR_ABSENCE,
+                  lowest_to_preferred: dict[str, set[str]], minimum_exposure_for_absence: int = DEFAULT_MINIMUM_EXPOSURE_FOR_ABSENCE,
                   other_study_drugs: Iterable[str] = (), absence_requires_systematic_assessment: bool = False) -> tuple[list[dict], dict]:
     """Report rows (REPORT_COLUMNS) for one drug across its studies, and counts of what was kept and why not.
 
@@ -338,7 +365,7 @@ COMPARISON_COLUMNS = ("perturbation_id", "perturbation_type", "perturbation_labe
 
 
 def build_comparisons(studies: Iterable[dict], drug_name: str, perturbation: dict, preferred_term_to_symptom: dict[str, str],
-                      lowest_to_preferred: dict[str, str], minimum_exposure_for_absence: int = DEFAULT_MINIMUM_EXPOSURE_FOR_ABSENCE,
+                      lowest_to_preferred: dict[str, set[str]], minimum_exposure_for_absence: int = DEFAULT_MINIMUM_EXPOSURE_FOR_ABSENCE,
                       other_study_drugs: Iterable[str] = (), absence_requires_systematic_assessment: bool = False) -> list[dict]:
     """Every arm comparison of one drug on a target symptom (COMPARISON_COLUMNS), the ones build_reports leaves out for
     lack of exposure included: the counts, the verdict of the rule in use (1 an excess, 0 an absence at the exposure

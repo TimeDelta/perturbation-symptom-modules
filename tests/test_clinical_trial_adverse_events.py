@@ -98,18 +98,40 @@ def test_term_comparisons_pool_the_dose_arms_and_skip_terms_missing_an_arm():
 
 
 def test_terms_map_through_the_preferred_terms_and_through_the_lowest_level_terms(tmp_path):
+    """The fixture is SIDER 4.1's real layout: the LLT row and the PT row of one (drug, label term) pair share the
+    UMLS label concept in column 3, and each row's column 5 is its OWN concept. Until 26 December 2026 this fixture
+    put the PT's concept in the LLT row's column 5, which no SIDER row does, so it passed over a map that could
+    never pair a real lowest-level term with its preferred term (the review of 28 November 2026, finding 1)."""
     sider = tmp_path / "sider"
     sider.mkdir()
     with gzip.open(sider / "meddra_all_se.tsv.gz", "wt", encoding="utf-8") as se_file:
         se_file.write("CID1\tCID2\tC0001\tPT\tC0001\tInsomnia\n")
-        se_file.write("CID1\tCID2\tC0002\tLLT\tC0001\tSleeplessness\n")
-        se_file.write("CID1\tCID2\tC0003\tLLT\tC0999\tOrphan lowest term\n")
+        se_file.write("CID1\tCID2\tC0001\tLLT\tC0002\tSleeplessness\n")  # same label concept, own concept C0002
+        se_file.write("CID1\tCID2\tC0999\tLLT\tC0003\tOrphan lowest term\n")  # no PT row on that label concept
     lowest = read_lowest_level_to_preferred_term(sider)
-    assert lowest == {"sleeplessness": "insomnia"}
+    assert lowest == {"sleeplessness": {"insomnia"}}
     assert symptom_of_term("INSOMNIA", TERMS, lowest) == "insomnia"
     assert symptom_of_term("Sleeplessness", TERMS, lowest) == "insomnia"
     assert symptom_of_term("Headache", TERMS, lowest) is None
+    assert symptom_of_term("Orphan lowest term", TERMS, lowest) is None
     assert read_lowest_level_to_preferred_term(tmp_path / "absent") == {}
+
+
+def test_a_lowest_level_term_is_not_resolved_when_its_preferred_terms_disagree(tmp_path):
+    """One lowest-level term can fall under several preferred terms across labels. Where they name different
+    symptoms the term is left unmapped rather than resolved by an arbitrary choice; where they agree it maps."""
+    sider = tmp_path / "sider"
+    sider.mkdir()
+    with gzip.open(sider / "meddra_all_se.tsv.gz", "wt", encoding="utf-8") as se_file:
+        se_file.write("CID1\tCID2\tC0001\tPT\tC0001\tInsomnia\n")
+        se_file.write("CID1\tCID2\tC0001\tLLT\tC0009\tRestless night\n")
+        se_file.write("CID1\tCID2\tC0002\tPT\tC0002\tSomnolence\n")
+        se_file.write("CID1\tCID2\tC0002\tLLT\tC0009\tRestless night\n")
+    lowest = read_lowest_level_to_preferred_term(sider)
+    assert lowest == {"restless night": {"insomnia", "somnolence"}}
+    assert symptom_of_term("Restless night", TERMS, lowest) is None, "two symptoms: it must not pick one"
+    agreeing = {"restless night": {"insomnia", "a term with no symptom"}}
+    assert symptom_of_term("Restless night", TERMS, agreeing) == "insomnia"
 
 
 def test_reports_are_positive_above_placebo_and_negative_only_above_the_exposure_floor():

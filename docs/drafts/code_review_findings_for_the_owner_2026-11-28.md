@@ -12,6 +12,19 @@ nothing here has been ruled. Severity is the reviewer's.
 
 There are 27 findings: 4 high, 10 medium, 13 low.
 
+## Status as at 26 December 2026
+
+Every finding below was checked against the code as it stands on that date, by reading it and by reproducing the
+failure it describes. Four are **fixed**: 3 (the catalysis direction, commit `0e58c8f6`), 4 (the deciding bootstrap
+not resampling seeds, commits `d08c3285` and `180f3825`, with `--bootstrap-level` now defaulting to `seed_and_row`
+and a registered rule `bootstrap_level`), 10 and 21. Twelve are **live but moved**: the defect is unchanged and the
+line number in the heading is stale. The rest are live at the line given.
+
+Finding 1 is fixed as of this date, in this session; its paragraph below is kept as written and the fix is
+described at the end of it.
+
+The line numbers are not updated here, since each heading records where the finding was made.
+
 ## 1. High: mechanistic_pathway_learning/evidence/clinical_trial_adverse_events.py:211 (wave 6, the evidence loaders, F1)
 
 **What is wrong.** read_lowest_level_to_preferred_term reads column 5 of an LLT row as its preferred term's concept.
@@ -45,6 +58,16 @@ sider_lower_level_to_preferred_terms does, or reuse that function. symptom_of_te
 chooses, when one LLT reaches PTs of different symptoms (parasuicide). Rewrite the fixture so the LLT row carries its
 own concept in column 5 and shares column 3 with its PT, and correct the function's docstring ('with the
 preferred-term concept beside it').
+
+**Fixed on 26 December 2026.** The pairing key is now the UMLS label concept, column 3 (`row[2]`), which the LLT
+row and the PT row of one (drug, label term) pair share, as
+`evidence/load_onsides_label_events.sider_lower_level_to_preferred_terms` already read it. The map returns a set of
+preferred-term names per lowest-level term, since one can fall under several across labels, and `symptom_of_term`
+resolves it only where the preferred terms that have a symptom agree on one, so an ambiguous term is left unmapped
+rather than resolved arbitrarily. The test fixture was the reason this passed review: it wrote the PT's concept in
+the LLT row's own-concept column, a layout no SIDER row has, so a map that could never pair anything looked
+correct. It now uses the real layout and a second test covers the disagreement case.
+
 
 ## 2. High: mechanistic_pathway_learning/evidence/impc_knockout_phenotypes.py:258 (wave 6, the evidence loaders, F2)
 
