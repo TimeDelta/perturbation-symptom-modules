@@ -7851,6 +7851,12 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/plasma_binding_fixed_values_2026-12-27.md",
       "topic": "Models, pilots and results"
+    },
+    "docs/drafts/growth_wiring_sheet_2026-12-27.md": {
+      "class": "draft",
+      "recorded": "2026-12-27",
+      "what": "the five open questions of decision 9.158's growth wiring compiled for the owner to answer in one pass, each with what is already ruled, the one thing to decide and the options as the files present them; with two corrections to the sheet of 26 December and the four of its questions now closed",
+      "topic": "Models, pilots and results"
     }
   }
 }
