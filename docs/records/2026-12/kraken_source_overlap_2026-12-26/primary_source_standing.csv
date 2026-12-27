@@ -1,0 +1,122 @@
+primary_knowledge_source,edges,share_of_edges_percent,standing,basis
+infores:robokop-snpeff,35268451,29.22,variant_annotation,predicted effects of sequence variants on genes; no part of this project's graph
+infores:gtex,18540748,15.36,source_here_other_content,"docs/data_sources.md: ""GTEx v10 median gene TPM""; the row is an expression table; KRAKEN's 18,540,748 edges from GTEx equal its meta-triple SequenceVariant affects Gene to the edge, so they are variant-to-gene edges"
+infores:ubergraph,10031065,8.31,generated_by_a_graph_or_attributed_to_one,an integrated ontology graph with its entailed edges
+infores:pathwhiz,8964361,7.43,not_a_source_here,
+infores:robokop-kg,5424755,4.49,generated_by_a_graph_or_attributed_to_one,"mostly the allele-to-position edges KRAKEN's ROBOKOP harmonizer creates and attributes to ROBOKOP (src/kraken/harmonizers/robokop.py): member_of between two sequence variants is 5,129,470 edges by the metagraph"
+infores:bgee,5232785,4.34,not_a_source_here,
+infores:drugbank,2975291,2.46,assessed_here_before_and_not_adopted,"docs/alternative_sources.md: ""DrugBank-derived tables are not excluded on license grounds""; a 2016 third-party parse is held and unused in version 1; CLAUDE.md: DrugBank refused automated reading and is not used as a source"
+infores:bindingdb,2921481,2.42,assessed_here_before_and_not_adopted,"docs/label_source_review.md: ""BindingDB's download pages advise AI""; its pages were read on 12 October 2026 and it was not made a source; 2,921,481 edges in KRAKEN"
+infores:hmdb,2382640,1.97,not_a_source_here,
+infores:ensembl-gene,2347468,1.94,ontology_terminology_or_identifier_source,
+infores:semmeddb,1857400,1.54,listed_here_and_not_ingested,"docs/data_sources.md: ""| SemMedDB (NLM) | E3 predications with predicate types | UMLS license required | UMLS terms of use | optional |""; the row is marked optional; the E3 literature reports in the releases come from PubTator3 and CTD"
+infores:intact,1849004,1.53,source_here_other_content,"docs/data_sources.md: ""IntAct negative interactions""; the row is IntAct's negative-interaction file alone; KRAKEN drops negated statements, so its IntAct edges are positive ones"
+pgs-catalog,1507105,1.25,not_a_source_here,
+infores:goa,1383685,1.15,source_here,"docs/data_sources.md: ""Gene Ontology annotations, human""; goa_human.gaf.gz"
+infores:text-mining-provider-targeted,1370709,1.14,not_a_source_here,
+infores:diseases,1175441,0.97,not_a_source_here,
+infores:string,1103152,0.91,not_a_source_here,
+infores:ncit,994224,0.82,ontology_terminology_or_identifier_source,
+infores:hetionet,910229,0.75,assessed_here_before_and_not_adopted,"docs/alternative_sources.md: ""identifier bridge only (Entrez to symbol); superseded by HGNC""; its nodes were fetched on 3 October 2026 and its edges could not be; itself an integration of 29 resources"
+infores:geneticskp,891056,0.74,not_a_source_here,
+infores:multiomics-clinicaltrials,833006,0.69,not_a_source_here,
+infores:mesh,756665,0.63,ontology_terminology_or_identifier_source,
+infores:panther,744461,0.62,not_a_source_here,
+infores:ncbi-taxonomy,742788,0.62,ontology_terminology_or_identifier_source,
+infores:reactome,693105,0.57,source_here,"docs/data_sources.md: ""Reactome pathway exports""; 15 pathway SBML exports of release 97, not the whole of Reactome"
+infores:pr,627504,0.52,ontology_terminology_or_identifier_source,
+infores:umls-metathesaurus,600480,0.50,ontology_terminology_or_identifier_source,
+infores:lincs,544970,0.45,assessed_here_before_and_not_adopted,"docs/label_source_review.md: ""KnockTF 2.0 and LINCS L1000, and all three addresses tried refuse automated readers""; wanted for measured effect sizes and left for the owner to open; KRAKEN's 544,970 edges from it carry a direction and no effect size, cell line or dose"
+infores:multiomics-multiomics,480514,0.40,not_a_source_here,
+infores:gwas-catalog,445029,0.37,listed_here_and_not_ingested,"docs/data_sources.md: ""| GWAS summary statistics (GWAS Catalog) | E4 symptom-level genetics for validation | public | per study | to pin |""; the row is marked to pin"
+infores:disgenet,407518,0.34,not_a_source_here,
+infores:rtx-kg2,401458,0.33,generated_by_a_graph_or_attributed_to_one,what RTX-KG2 is primary for was not established
+infores:pharos,399980,0.33,not_a_source_here,
+infores:chebi,363603,0.30,source_here,"docs/data_sources.md: ""ChEBI chebi_core.obo.gz""; the ontology file"
+infores:chembl,348513,0.29,source_here,"docs/data_sources.md: ""ChEMBL (ebi.ac.uk/chembl)""; ChEMBL_37: mechanisms, targets and activity records"
+infores:hpo-annotations,311921,0.26,source_here,"docs/data_sources.md: ""Human Phenotype Ontology (hpo.jax.org)""; release 2026-09-01: phenotype.hpoa and genes_to_phenotype.txt"
+infores:ncbi-gene,296110,0.25,ontology_terminology_or_identifier_source,
+infores:omim,273375,0.23,listed_here_and_not_ingested,"docs/data_sources.md: ""| OMIM (omim.org) | clinical synopses for the grade A bar | registration | academic use | to pin |""; the row is marked to pin; OMIM provenance reaches the labels only inside HPO's phenotype.hpoa"
+infores:sider,271625,0.23,source_here,"docs/data_sources.md: ""SIDER 4.1""; SIDER 4.1, the E2 label events of the 2015 slice"
+infores:faers,268383,0.22,source_here,"docs/data_sources.md: ""FDA Adverse Event Reporting System through openFDA""; queried per compound and symptom, no pinned release"
+infores:sri-node-normalizer,258574,0.21,generated_by_a_graph_or_attributed_to_one,equivalence edges between identifiers that were not merged
+infores:fma-umls,232846,0.19,ontology_terminology_or_identifier_source,
+infores:mgi,226531,0.19,source_here,"docs/data_sources.md: ""MGI genotype-phenotype annotations""; the files of 24 October 2026"
+infores:go-plus,222058,0.18,source_here_other_content,"docs/data_sources.md: ""Gene Ontology annotations, human""; the rows hold go-basic.obo, not the ontology edition with cross-ontology axioms"
+infores:ctd,199952,0.17,source_here,"docs/data_sources.md: ""CTD (ctdbase.org""; CTD_chemicals_diseases.tsv.gz, of which only direct-evidence rows are used"
+infores:icd10pcs-umls,191463,0.16,ontology_terminology_or_identifier_source,
+translator-kg-open,178591,0.15,generated_by_a_graph_or_attributed_to_one,what Translator KG Open is primary for was not established
+infores:go,157759,0.13,source_here,"docs/data_sources.md: ""Gene Ontology annotations, human""; go-basic.obo"
+infores:tissues-expression-db,157013,0.13,not_a_source_here,
+infores:rxnorm,149757,0.12,source_here,"docs/data_sources.md: ""RxNav (rxnav.nlm.nih.gov)""; a queried service over RxNorm, no pinned release"
+infores:fma-obo,119466,0.10,ontology_terminology_or_identifier_source,
+infores:medrt-umls,114755,0.10,ontology_terminology_or_identifier_source,
+infores:efo,99473,0.08,ontology_terminology_or_identifier_source,
+infores:mondo,89241,0.07,ontology_terminology_or_identifier_source,
+infores:drugcentral,88812,0.07,source_here,"docs/data_sources.md: ""DrugCentral drug.target.interaction.tsv.gz""; release 2021_09_01, the target-interaction file"
+infores:multiomics-microbiome,88231,0.07,not_a_source_here,
+infores:signor,85072,0.07,source_here,"docs/data_sources.md: ""SIGNOR,""; the human interactions, read for their confidence score"
+infores:uniprot,78108,0.06,source_here,"docs/data_sources.md: ""UniProtKB reviewed human proteome""; release 2026_03 extracts"
+infores:uberon,64994,0.05,ontology_terminology_or_identifier_source,
+infores:hpo,63170,0.05,source_here,"docs/data_sources.md: ""Human Phenotype Ontology (hpo.jax.org)""; release 2026-09-01: hp.obo"
+infores:vandf-umls,59761,0.05,ontology_terminology_or_identifier_source,
+infores:dgidb,58471,0.05,not_a_source_here,
+infores:foodon,54429,0.05,ontology_terminology_or_identifier_source,
+infores:ordo,52896,0.04,source_here,"docs/data_sources.md: ""Orphadata product 6""; Orphadata products 6 and 1"
+infores:gtopdb,52565,0.04,source_here,"docs/data_sources.md: ""IUPHAR/BPS Guide to PHARMACOLOGY""; release 2026.3: affinities, actions and modes of binding"
+infores:zfin,45653,0.04,source_here,"docs/data_sources.md: ""ZFIN Fish with Abnormal and Normal Phenotypes""; the downloads of 23 October 2026"
+infores:cl,43543,0.04,ontology_terminology_or_identifier_source,
+infores:nddf-umls,34168,0.03,ontology_terminology_or_identifier_source,
+infores:hgnc,31797,0.03,source_here,"docs/data_sources.md: ""HGNC complete set""; the complete set and the gene-group tables"
+infores:psy-umls,31677,0.03,ontology_terminology_or_identifier_source,
+infores:icd9cm-umls,31106,0.03,ontology_terminology_or_identifier_source,
+infores:ncbi-taxon,31069,0.03,ontology_terminology_or_identifier_source,
+infores:pdq-umls,26256,0.02,ontology_terminology_or_identifier_source,
+nih-cde,22686,0.02,not_a_source_here,
+infores:chv-umls,22555,0.02,ontology_terminology_or_identifier_source,
+infores:flybase,22301,0.02,source_here,"docs/data_sources.md: ""FlyBase genotype to phenotype""; release FB2026_03"
+infores:disease-ontology,21923,0.02,ontology_terminology_or_identifier_source,
+infores:pato,19454,0.02,ontology_terminology_or_identifier_source,
+infores:drug-repurposing-hub,19388,0.02,not_a_source_here,
+infores:icees-kg,13945,0.01,not_a_source_here,
+infores:medlineplus,13522,0.01,not_a_source_here,
+infores:kegg,13323,0.01,not_a_source_here,
+infores:drugmechdb,13107,0.01,not_a_source_here,
+infores:ehdaa2,13080,0.01,ontology_terminology_or_identifier_source,
+infores:eram,12938,0.01,not_a_source_here,
+infores:rgd,12829,0.01,source_here,"docs/data_sources.md: ""RGD rat gene to MP annotations""; the annotation file generated 25 July 2026"
+infores:sgd,12120,0.01,not_a_source_here,
+infores:nbo,11244,0.01,ontology_terminology_or_identifier_source,
+infores:genepio,10386,0.01,ontology_terminology_or_identifier_source,
+infores:hl7-umls,9614,0.01,ontology_terminology_or_identifier_source,
+infores:monarchinitiative,8676,0.01,generated_by_a_graph_or_attributed_to_one,an integrating resource recorded as a primary source
+infores:hcp-codes-umls,8215,0.01,ontology_terminology_or_identifier_source,
+infores:atc-codes-umls,7058,0.01,ontology_terminology_or_identifier_source,
+infores:psite-plus,6965,0.01,not_a_source_here,
+infores:refmet,5898,0.00,not_a_source_here,
+infores:metabolomics_workbench,5503,0.00,not_a_source_here,
+infores:epsd,5370,0.00,not_a_source_here,
+infores:multiomics-drugapprovals,5174,0.00,not_a_source_here,
+infores:go-cam,4252,0.00,source_here_other_content,"docs/data_sources.md: ""Gene Ontology annotations, human""; the rows hold the annotation file and go-basic.obo, not GO's causal activity models"
+infores:medi,3911,0.00,not_a_source_here,
+infores:gene2phenotype,3046,0.00,source_here,"docs/data_sources.md: ""Gene2Phenotype, all panels""; all panels, fetched 16 October 2026"
+infores:loinc,2225,0.00,ontology_terminology_or_identifier_source,
+infores:ccidb,2222,0.00,not_a_source_here,
+infores:iptmnet,1893,0.00,not_a_source_here,
+infores:wombat-pk,1769,0.00,reaches_this_project_through_another_source,"docs/off_target_scoping.md: ""rows from ChEMBL, DrugMatrix, PDSP, IUPHAR, WOMBAT-PK and drug labels""; 1,769 edges with DrugCentral as their aggregator: activity rows, not pharmacokinetic parameters"
+infores:mi,1640,0.00,ontology_terminology_or_identifier_source,
+infores:unichem,1614,0.00,source_here,"docs/data_sources.md: ""UniChem (ebi.ac.uk/unichem)""; a queried service, no pinned release"
+lipidmaps,1461,0.00,not_a_source_here,
+infores:pdsp,734,0.00,reaches_this_project_through_another_source,"docs/label_source_review.md: ""PDSP's values already reach the study through DrugCentral (356 rows over 57 drugs)""; KRAKEN holds 734 such edges; the 22 sampled name DrugCentral as their aggregator in ROBOKOP's attribute block and a DrugCentral identifier as their original subject, so they are DrugCentral's rows and not the PDSP Ki database"
+infores:dda,352,0.00,not_a_source_here,
+infores:ino,343,0.00,ontology_terminology_or_identifier_source,
+infores:bspo,342,0.00,ontology_terminology_or_identifier_source,
+infores:ro,195,0.00,ontology_terminology_or_identifier_source,
+infores:amyco,181,0.00,not_a_source_here,
+isb-long-covid,180,0.00,not_a_source_here,
+infores:drugmatrix,99,0.00,reaches_this_project_through_another_source,"docs/off_target_scoping.md: ""rows from ChEMBL, DrugMatrix, PDSP, IUPHAR, WOMBAT-PK and drug labels""; 99 edges with DrugCentral as their aggregator"
+infores:cohd,84,0.00,not_a_source_here,
+infores:pdsp-ki,59,0.00,reaches_this_project_through_another_source,"docs/label_source_review.md: ""PDSP's values already reach the study through DrugCentral (356 rows over 57 drugs)""; a second identifier for the same source, 59 edges, with DrugCentral as their aggregator"
+infores:bfo,34,0.00,ontology_terminology_or_identifier_source,
+biological-age,22,0.00,not_a_source_here,
+biological-bmi,16,0.00,not_a_source_here,

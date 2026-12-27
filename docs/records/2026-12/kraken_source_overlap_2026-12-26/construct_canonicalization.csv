@@ -1,0 +1,68 @@
+fine_construct,identifier,canonical_node,canonical_name,canonical_categories,equivalent_identifiers,hpo_term_on_a_mondo_node
+psychosis,HP:0000709,MONDO:0005485,psychotic disorder,BehavioralFeature;Disease,22,true
+restlessness,HP:0000711,OMIM:MTHU000402,Restlessness,PhenotypicFeature,13,false
+emotional_lability,HP:0000712,OMIM:MTHU036678,Emotional lability,Disease;PhenotypicFeature,19,false
+agitation,HP:0000713,OMIM:MTHU003269,Agitation,PhenotypicFeature,15,false
+depressed_mood,HP:0000716,MONDO:0002050,depressive disorder,BehavioralFeature;Disease,31,true
+aggressive_behavior,HP:0000718,HP:0000718,Aggressive behavior,PhenotypicFeature,12,false
+compulsive_behavior,HP:0000722,MONDO:0008114,obsessive-compulsive disorder,BehavioralFeature;Disease,34,true
+disinhibition_or_impulsivity,HP:0000734,MONDO:0001162,impulse control disorder,Disease;PhenotypicFeature,25,true
+irritability,HP:0000737,OMIM:MTHU000780,Irritability,PhenotypicFeature,13,false
+hallucinations,HP:0000738,OMIM:MTHU036401,Hallucinations,Disease;PhenotypicFeature,16,false
+anxiety,HP:0000739,MONDO:0011918,anxiety,Disease,20,true
+apathy,HP:0000741,OMIM:MTHU000781,Apathy,BehavioralFeature;Disease,14,false
+delusion,HP:0000746,OMIM:MTHU004025,Delusion,BehavioralFeature;Disease,14,false
+hyperactivity,HP:0000752,OMIM:MTHU000554,Hyperactivity,BehavioralFeature;Disease,14,false
+intellectual_disability,HP:0001249,MONDO:0001071,intellectual disability,Disease,37,true
+somnolence_or_hypersomnia,HP:0001262,OMIM:MTHU001402,Excessive daytime somnolence,Disease;PhenotypicFeature,13,false
+parkinsonism,HP:0001300,MONDO:0021095,parkinsonian disorder,Disease,13,true
+bradykinesia,HP:0002067,OMIM:MTHU000765,Bradykinesia,BehavioralFeature,14,false
+orofacial_dyskinesia,HP:0002310,MONDO:0004901,lingual-facial-buccal dyskinesia,Disease,11,true
+resting_tremor,HP:0002322,OMIM:MTHU003683,Resting tremor,PhenotypicFeature,11,false
+cogwheel_rigidity,HP:0002396,OMIM:MTHU003327,Cogwheel rigidity,PhenotypicFeature,7,false
+polyphagia,HP:0002591,OMIM:MTHU003271,Polyphagia,BehavioralFeature,14,false
+extrapyramidal_muscular_rigidity,HP:0007076,OMIM:MTHU018790,Extrapyramidal muscular rigidity,PhenotypicFeature,3,false
+extrapyramidal_dyskinesia,HP:0007308,OMIM:MTHU008795,Extrapyramidal dyskinesias,Disease;PhenotypicFeature,4,false
+paranoia,HP:0011999,OMIM:MTHU037191,Paranoia,Disease;PhenotypicFeature,11,false
+anhedonia,HP:0012154,HP:0012154,Anhedonia,BehavioralFeature;Disease,13,false
+fatigue,HP:0012378,OMIM:MTHU010062,Fatigue,BehavioralFeature,21,false
+abulia,HP:0012671,HP:0012671,Abulia,Disease;PhenotypicFeature,5,false
+pill_rolling_tremor,HP:0025387,HP:0025387,Pill-rolling tremor,PhenotypicFeature,4,false
+suicidal_ideation,HP:0031589,HP:0031589,Suicidal ideation,PhenotypicFeature,9,false
+psychomotor_retardation,HP:0031843,HP:0031843,Abnormally slow thought process,Disease;PhenotypicFeature,12,false
+akathisia,HP:0031943,HP:0031943,Akathisia,PhenotypicFeature,9,false
+abnormal_dreams,HP:0032938,HP:0032938,Recurrent trauma-related distressing dreams,PhenotypicFeature,2,false
+tardive_dyskinesia,HP:0040141,MONDO:0010096,tardive dyskinesia,Disease,13,true
+decreased_libido,HP:0046504,OMIM:MTHU057215,Decreased libido,PhenotypicFeature,9,false
+cognitive_impairment,HP:0100543,OMIM:MTHU002903,Cognitive disturbances,Disease;PhenotypicFeature,20,false
+self_injury,HP:0100716,HP:0100716,Self-injurious behavior,PhenotypicFeature,3,false
+bulimia,HP:0100739,MONDO:0005582,binge eating disorder,Disease;PhenotypicFeature,18,true
+elevated_mood_or_mania,HP:0100754,HP:0100754,Mania,Disease;PhenotypicFeature,23,false
+insomnia,HP:0100785,MONDO:0013600,insomnia,BehavioralFeature;Disease,18,true
+abnormal_dreams,HP:5200287,HP:5200287,Recurrent distressing nightmares,Disease;PhenotypicFeature,10,false
+suicide_behaviors,HP:5200330,HP:5200330,Suicide behaviors,PhenotypicFeature,1,false
+tardive_dyskinesia,MESH:D000071057,MONDO:0010096,tardive dyskinesia,Disease,13,false
+somnolence_or_hypersomnia,MESH:D000077260,OMIM:MTHU001402,Excessive daytime somnolence,Disease;PhenotypicFeature,13,false
+elevated_mood_or_mania,MESH:D000087122,HP:0100754,Mania,Disease;PhenotypicFeature,23,false
+aggressive_behavior,MESH:D000374,MESH:D000374,Aggression,Behavior,3,false
+anxiety,MESH:D001007,MONDO:0011918,anxiety,Disease,20,false
+anxiety,MESH:D001008,MONDO:0005618,anxiety disorder,Disease,16,false
+elevated_mood_or_mania,MESH:D001714,MONDO:0004985,bipolar disorder,BehavioralFeature;Disease,31,false
+cognitive_impairment,MESH:D003221,OMIM:MTHU005420,Confusion,Disease;PhenotypicFeature,15,false
+psychosis,MESH:D003702,OMIM:MTHU004025,Delusion,BehavioralFeature;Disease,14,false
+cognitive_impairment,MESH:D003704,MONDO:0001627,dementia,BehavioralFeature;Disease,19,false
+depressed_mood,MESH:D003863,MONDO:0002050,depressive disorder,BehavioralFeature;Disease,31,false
+depressed_mood,MESH:D003865,MONDO:0002009,major depressive disorder,BehavioralFeature;Disease,31,false
+depressed_mood,MESH:D003866,MONDO:0002050,depressive disorder,BehavioralFeature;Disease,31,false
+fatigue,MESH:D005221,OMIM:MTHU010062,Fatigue,BehavioralFeature,21,false
+fatigue,MESH:D005222,HP:0033630,Brain fog,PhenotypicFeature,5,false
+psychosis,MESH:D006212,OMIM:MTHU036401,Hallucinations,Disease;PhenotypicFeature,16,false
+somnolence_or_hypersomnia,MESH:D006970,MONDO:0004617,recurrent hypersomnia,BehavioralFeature;Disease,13,false
+insomnia,MESH:D007319,MONDO:0013600,insomnia,BehavioralFeature;Disease,18,false
+irritability,MESH:D007508,OMIM:MTHU000780,Irritability,PhenotypicFeature,13,false
+cognitive_impairment,MESH:D008569,MESH:D008569,Memory Disorders,Disease,4,false
+intellectual_disability,MESH:D008607,MONDO:0001071,intellectual disability,Disease,37,false
+agitation,MESH:D011595,MESH:D011595,Psychomotor Agitation,Disease;PhenotypicFeature,2,false
+psychosis,MESH:D011618,MONDO:0005485,psychotic disorder,BehavioralFeature;Disease,22,false
+anhedonia,MESH:D059445,HP:0012154,Anhedonia,BehavioralFeature;Disease,13,false
+cognitive_impairment,MESH:D060825,OMIM:MTHU002903,Cognitive disturbances,Disease;PhenotypicFeature,20,false

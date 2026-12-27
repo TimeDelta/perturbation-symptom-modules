@@ -26183,3 +26183,57 @@
   pmcid        = {PMC12869688},
   note         = {NOT PEER REVIEWED, marked for follow-up under decision 9.101: a Research Square preprint posted 12 January 2026, within the owner's 18 months, so it may be cited only with this flag beside it. **Recheck by 12 July 2027**, when it is excluded unless a peer-reviewed version has appeared. Its PubMed record is not evidence of peer review: PubMed types it "Preprint" (journal "Research square"). Fields from PubMed, confirmed against Europe PMC, 25 December 2026; Europe PMC gives "rs.3.rs-8239383" as its page field where PubMed gives none, and that field is left out. An SSRN copy also exists (doi 10.2139/ssrn.7148950, the copy the thread's search returned). FULL TEXT held, read in part on Fable on 25 December 2026 (the abstract, the Introduction, the Methods on inter-individual variability and the Results headings), from Europe PMC's REST service (PMC12869688), for docs/records/2026-12/even\_statistic\_sources\_recheck\_2026-12-25.md (the sourcing recheck of decision 9.158's even statistic for cognitive\_impairment, ruled 25 December 2026). Cited there as one of four works named for the spread, measuring variance across patients, and not addressing dispersion across the members of a pathway. The server's own page refused the reader by its robots file (respected). Not peer reviewed}
 }
+
+@article{glen2026kraken,
+  author  = {Glen, Amy K. and Bazarkulov, Adilbek and Witherington, Drew and Leslie, Trent and Baumgartner, Andrew
+             and Fernando, Ashen and Vemuri, Bhargav and Nahman, Ornit and Glusman, Gwênlyn and Hood, Leroy
+             and Pflieger, Lance and Rappaport, Noa},
+  title   = {{KRAKEN}: a provenance-tracked knowledge graph for multiomic and wellness research},
+  journal = {Nucleic Acids Research},
+  year    = {2026},
+  pages   = {gkag1113},
+  pmid    = {43225927},
+  doi     = {10.1093/nar/gkag1113},
+  note    = {The paper describing the aggregator knowledge graph assessed in
+             docs/records/2026-12/kraken\_source\_overlap\_2026-12-26.md as a possible source for this project. Nothing
+             of KRAKEN's content is ingested, and that record's appraisal is that none should be. An advance article of
+             the NAR database issue: neither PubMed nor Europe PMC gives a volume or an issue, and gkag1113 is the
+             article number, which both give as the page field; the year is PubMed's and may change when the issue is
+             assigned. Fields read from the PubMed record and confirmed against Europe PMC on 26 December 2026
+             (hitCount 1, same PMID 43225927, DOI, title, author string and page field gkag1113, pubYear 2026,
+             firstPublicationDate 2026-12-22). FULL TEXT HELD since 26 December 2026: the owner's supplied PDF
+             (data/raw/supplied\_papers/pmid43225927\_glen2026\_kraken.pdf, 16 pages, 7,460,224 bytes, SHA-256
+             7d2d37b4ee6da3da2850f8422f9af570f3d8279da432d4771ed99e5e0c65dc75 beside it; data/raw is gitignored).
+             Read in full on Opus on 26 December 2026 under the owner's waiver of that day, and reread on Fable 5.2
+             the same day at the owner's request ("Can you please double check now?"); the record's section 8 lists
+             what the Fable reading changed, none of it in this note's quotations. Whether that reread settles the
+             waiver is the owner's to say (CLAUDE.md, "Models"). Quoted, each found word for word on its page by a
+             page-by-page search of the PDF: edges are merged where they share "the same subject, predicate, object,
+             primary knowledge source, and qualifiers" (page 3); where sources express one relation differently, "both
+             are retained unreconciled" (page 13); the second ranking axis is "an evidence proxy, based on the number
+             of parallel edges between nodes" (page 7); of its merges, "a user cannot tell from the graph which source
+             a given merge relied on" (page 13); Figure 6 links two sources when their edges "meet at shared nodes"
+             (page 10); and "no bulk data download is offered" (page 15). Counts as published, page 8: 26.5 million
+             nodes, 120.7 million edges, 62 Biolink node types, 113 edge types at v2.3.0, with about 54 million edges
+             from computational prediction and 31 million from manual curation or validation. The service's metagraph,
+             read the same day, shows what the 54 million are: variant-to-gene annotation, 44.58 percent of the graph,
+             and not text mining, which is 4.06 percent. **Two disagreements between the paper and its own code and
+             service, recorded and not settled.** Table 1 gives Translator KG Open as 2026\_07\_05, where the v2.3.0
+             build configuration and the service's source\_versions both give 2026\_07\_19. The Methods say entities
+             are resolved "using the equivalence information provided by the sources themselves" (page 5) and the
+             Discussion that entity resolution "is being rebuilt around clustering over identifiers, names, and
+             structural descriptors" (page 14), where the build code's changelog lists a clustering entity resolution
+             under 2.2.0 (18 September 2026) and a change to its name-similarity weight under 2.3.0 (28 September
+             2026), the served version. Licence: **CC BY 4.0, verified** by the Crossref record's licence entry for
+             the version of record, https://creativecommons.org/licenses/by/4.0/, content-version vor, start
+             2026-12-22, a date now passed (api.crossref.org/works/10.1093/nar/gkag1113, read 26 December 2026 with
+             experiments/read\_public\_page.py after two transient 429 answers, sha256 first 16 67c87e9ec685bbfe),
+             which CLAUDE.md accepts as verifying a published work's licence alone. **A disagreement, recorded and
+             not settled:** Europe PMC's record gives isOpenAccess N and no licence field, while the article's own
+             first page states it is distributed under the Creative Commons Attribution License and its funding
+             section states ARPA-H paid the open access charges. The build code is MIT (the LICENSE file of
+             github.com/Phenome-Health/kraken at commit 3088613, "MIT License", sha256 first 16 df6d6496e81e0d60).
+             Peer reviewed (received 14 August 2026, revised 7 October 2026, accepted 14 October 2026). The authors
+             state they used generative AI for code completion, comment generation, debugging and manuscript
+             formatting and editing (page 15). No text addressed to an AI assistant was found in the paper}
+}
