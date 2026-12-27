@@ -144,3 +144,38 @@ away, not evidence lost: the rows removed are duplicates of rows that remain, un
 to repeat. The size of the change is **not measured**. No builder was run end to end for this work, the container
 holding no `data/processed` and no `data/raw`, so the counts above are the review's, taken on the pinned files when
 finding 19 was written, and are not a measurement of today's graph.
+
+## 7. Added 27 December 2026, later: the effect measured, which section 6 said was not known
+
+Section 6 said the effect on the built tables was not measured, the container holding no raw inputs. The owner
+pointed out that this is the container where those directories are filled. `data/raw` was in fact present with HGNC
+and the saved pages; `mp.obo` and the two IMPC release files were not, and `data/processed` did not exist. The three
+were fetched from the addresses `scripts/fetch_raw_sources.sh` pins (`mp.obo` verified against its pinned SHA-256,
+`93bacc7a...`; the IMPC files from the EBI FTP host under the owner's exception of 22 October 2026), and the build
+was run against the v0.5 release graph instead of `data/processed/graph_full`. Section 6's "not measured" is
+therefore withdrawn, and what follows replaces it. **The measurement is on the v0.5 release graph and IMPC release
+24.0, taken 27 December 2026**, and is not a measurement of a full v5 rebuild.
+
+**The descendant rule on IMPC, fine crosswalk.** Positives 1,275 to 1,393, so **118 more**; negatives 21,461 to
+21,400, so 61 fewer, those being candidate negatives now set aside because the gene does carry a hit for the symptom
+through a descendant (blocked negatives 1,108 to 1,169); report rows 22,736 to 22,793, a net 57; human genes with
+reports 5,457 to 5,458. Every new row falls on hyperactivity/induces.
+
+**All of it comes from one term.** Of the 10 terms the walk newly reaches that the crosswalk does not list, IMPC
+release 24.0 asserts only MP:0002574, increased vertical activity. The other nine, among them the five aggression
+subtypes, polyphagia and impaired spatial working memory, are asserted for no gene in this release, so the rule's
+reach is wider than its present effect. **Row 9.93's figure of 204 is exactly right**: MP:0002574 carries 204
+assertion rows over 178 mouse genes in release 24.0, and the 118 report rows are what survives mapping to a
+one-to-one human orthologue that is a gene node of the v0.5 graph. The row's 204 and these 118 are different
+quantities, not a disagreement. The eight exclusions are unreachable, as intended.
+
+**What the double-count fix prevented here, which was not hypothetical.** IMPC asserts both thigmotaxis terms
+heavily: MP:0002797 in 124 assertion rows and MP:0020870 in 617. Running the walk with the logic exactly as it stood
+before the fix gives 1,608 positives against the fixed 1,393, so **the fix prevents 215 duplicate rows on IMPC
+alone**, every one of them from those two terms, which the anxiety rows list beside their parents. Had the walk
+landed without the fix, those 215 would have gone into the table under report_ids that repeat. Both builds as they
+now stand hold unique report_ids: 22,736 of 22,736 and 22,793 of 22,793.
+
+**Still not measured.** MGI-literature and RGD-rat, the two sources whose counts the fix also changes. Their raw
+inputs were not fetched, so the 2,075-over-1,999 and 121-over-118 figures of finding 19 remain the review's, taken
+on the pinned files, and this session has not reproduced them.
