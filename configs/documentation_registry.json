@@ -7828,7 +7828,7 @@
       "class": "record",
       "recorded": "2026-12-27",
       "append_only": true,
-      "what": "the Fable pass for decision 9.191 on decision 9.135's pH optimum and width learned per protein, on the encoder's per-compartment pH sensitivity and width and on the per-store calcium sensitivity, with how far curation of enzyme optima reaches and whether calibration counts as learning",
+      "what": "the Fable pass for decision 9.191 on decision 9.135's pH optimum and width learned per protein, on the encoder's per-compartment pH sensitivity and width and on the per-store calcium sensitivity, with how far curation of enzyme optima reaches and whether calibration counts as learning; its section 6 is the case on 9.135 made to the owner on 27 December 2026, in which the pass withdrew half its own recommendation",
       "topic": "Models, pilots and results"
     },
     "docs/records/2026-12/ph_and_store_fixed_values_2026-12-27.progress.md": {

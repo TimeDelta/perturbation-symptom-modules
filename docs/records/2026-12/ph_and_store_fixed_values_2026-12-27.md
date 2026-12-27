@@ -391,3 +391,228 @@ and the building of the entries, are owed on Opus. Each note would say: abstract
 
 No entry is owed for UniProt, BRENDA or Human-GEM, which are data sources and belong in `docs/data_sources.md` if a
 later step takes values from the files read here; this pass took counts only.
+
+## 6. The case on decision 9.135, made to the owner (appended 27 December 2026)
+
+**What this section is.** The owner read section 1.5 and was not convinced, and asked for the case to be made to them
+directly, with five objections met head on and no advocacy beyond the evidence. Written on Fable 5.2
+(`claude-fable-5-2`, checked before the first step, no fallback). Nothing above this line was edited. The repository
+is read at `a1f16477` as the coordinator states (no `.git` here to check it). No new page was read; two new runs are
+named in the progress log (steps 18 and 19). Arithmetic on the code's own formula is marked "arithmetic".
+
+### 6.0 Where I stand after going back over it
+
+**Half of my recommendation stands and half I withdraw.**
+
+- **Stands: the learned pair is not built.** The case is in 6.5.
+- **Withdrawn: "a protein with no sourced optimum takes no pH weight".** Objections 1 and 2 are right about it. A
+  protein with no sourced optimum should stay at the value 9.170 gives it, the mean resting pH of its compartments,
+  flagged as unsourced. The reasons are in 6.1 and 6.2. They rest on arithmetic I had not done when I wrote 1.5.
+- **So the revised recommendation departs from no rule and needs no ruling of its own.** It is 9.191 and 9.170
+  applied as written, plus one request: that the 57 or so unreached proteins annotated to the lysosome and another
+  compartment are curated first, because they are where a frozen mean is most wrong (6.2).
+
+### 6.1 Objection 1: it departs from 9.170
+
+It did, and it was inconsistent. Row 9.170: a parameter outside the learned set "stays at the value it starts from,
+its sourced value where one is sourced". Row 9.135: "The learned optimum starts at the mean resting pH of the
+compartments the protein appears in". Put together they give a frozen mean, and I recommended something else on the
+ground that "No source says such a protein works at half rate everywhere" (section 1.4). That ground was weaker than I
+made it, for a reason in 6.2. I withdraw the departure.
+
+What the consistent version costs, measured here on Human-GEM's own compartment annotation (the `compartments`
+column of `genes.tsv`; **not** the sourced localisation the row rules, which is not built): of the 2,442 proteins
+with no human or vertebrate UniProt comment, **1,839 sit at one resting pH value**, 442 at two or more and 161 have
+no mapped compartment. For the 1,839 the frozen mean is the compartment's resting pH, which is what the encoder does
+today. For the 442 it sits off every compartment and puts a constant factor on the protein's nodes: a median of 0.93
+at width 1.5 in the compartment farthest from the mean, **below 0.5 for 53 proteins**, of the 57 that include the
+lysosome. At width 0.7 it is far harsher: median 0.72, below 0.5 for 88.
+
+### 6.2 Objection 2: physiology comes first, and no response is further from it than an approximate centre
+
+The objection is right, and the code's own formula shows it. The weight is `exp(-(delta pH / width) ** 2)`
+(`linear_response_encoder.py:427`). Arithmetic: take an enzyme whose compartment rests a distance d from its true
+optimum, and shift the compartment's pH by s. Then:
+
+| | Change in log activity |
+|---|---|
+| The enzyme itself, on this form | -(2ds + s^2) / width^2 |
+| Curve centred at the compartment's rest (the frozen value for a one-compartment protein) | -s^2 / width^2 |
+| No pH weight (what I recommended) | 0 |
+
+The s^2 term is the same wherever the optimum is. So a curve centred at rest gets that term right and misses the 2ds
+term; no weight misses both. If shifts are as likely up as down, the rest-centred curve is never the worse of the
+two, and is better by the s^2 term. **A declared absence is the greater error, not the lesser one.** I had it the
+wrong way round.
+
+How big each error is, with d = 1.06 (the mean distance of the 250 parsed human optima from 7.2, section 1.2), width
+1.5 and a shift of 0.3: the enzyme's activity goes to 0.72 or 1.28 depending on the direction; the rest-centred curve
+says 0.96 both ways; no weight says 1.00. So the two fallbacks differ by four hundredths, and both miss a change of
+about a quarter, sign included. That missing first-order term is the defect of 9.135, and **only a sourced optimum
+supplies it**. Neither fallback repairs it; the frozen centre is simply the less wrong of two placeholders.
+
+Limits of this argument, stated: it holds for the Gaussian form and at the right width. The curation pass found a
+measured curve that "is not the Gaussian the model's `w` assumes" (DAO, its section 7), and the width's 71 rows
+cannot be traced (section 1.2). A wrong width scales the s^2 term; it does not change its sign.
+
+For a protein in compartments of different resting pH, the same formula undoes my other ground. Under the owner's
+premise of one optimum per protein, a finite width means such a protein cannot be at full activity in both
+compartments. For the cytosol and the lysosome, 2.5 apart, at width 1.5 the most even assignment possible is 0.50 in
+each, and that is the mean. No weight asserts 1.00 in both, which no single optimum can give at any width inside the
+registered bounds (at 2.8 the most even is 0.82). So the frozen mean is the least discount consistent with the
+premise, and "no weight" contradicts the premise. What stays true of my earlier worry: 0.50 in both is a guess, and
+if the true optimum is at one end the truth is nearer 1.00 and 0.06 (arithmetic). That is why the 57 are worth
+curating before anything is frozen for them. Whether lysosomal enzymes are better covered by measurement than others
+is not something I can state: on Human-GEM's annotation 57 of the 166 lysosome-annotated proteins are among the 397
+reached, and that is a count, not a rate of what curation would find.
+
+### 6.3 Objection 3: the coverage figures are estimates on sand
+
+The revised recommendation does not depend on the coverage number at all. Whether curation reaches 14% or 54%, a
+reached protein takes its sourced optimum and an unreached one stays at its start value; and whether the pair is
+learned turns on whether labels can find it (6.5), not on how many proteins lack an optimum. My withdrawn version did
+not depend on it either. What coverage decides is how much of the repair is real and how much curation is worth
+buying.
+
+Two of the figures are exact counts on the files and not estimates: **262 proteins (9%) have a human UniProt
+comment, and 762 (27%) have neither a comment nor a complete EC number**, so no database route reaches them. Only
+the middle rests on the sample of 40.
+
+A measurement would settle the middle, and it is cheap: read BRENDA's pH Optimum table for each of the 988 distinct
+EC numbers of the 1,680 proteins, with the parser already checked on 35 tables (progress log, step 12). At the pace
+used here that is under an hour of unattended fetching and no effort of the owner's; or minutes if the owner
+supplies the BRENDA 2026.1 archive again, which the curation pass asked for (its question 2). It turns the three
+ranges into counts. It does not assign isozymes, which is the hand work.
+
+### 6.4 Objection 4: the defect's own count is unverified, so why act now
+
+"15 of 31" is unverified and I do not rest on it. What I rest on is listed and can be recounted: 250 parsed human
+optima of the model's own proteins, 30% within 0.5 of 7.2 (section 1.2), and the curation pass's 95 to 149 of 252
+(38% to 59%) that lie 0.5 or more from a compartment the protein sits in. One bias in those figures, stated: they are
+proteins somebody chose to measure, which need not resemble the rest.
+
+More to the point, the revised recommendation is very nearly the option of not acting. Nothing is built. For 1,839
+of the 2,442 unreached proteins the model does exactly what it does today. The one thing decided now is that a block
+of up to 4,884 learned parameters (two for each of the 2,442) is not added, against a whole model the study sheet
+puts at "about 7,560" as decided (`docs/records/2026-12/learnable_graph_parameters_2026-12-27.md`, section 2). And
+row 9.191 does force that much now: "the amendment registering which parameters are learned, before the folds are
+drawn".
+
+There is a measure-first step I would put ahead of any further work on this block, because it decides whether the
+defect changes a single prediction. As built, "in a run the sensitivity keeps its starting value and the ceiling is
+inert" (`linear_response_encoder.py:1505-1506`), so today the centring error moves nothing. The measurement is the
+root mean square of the settled proton deviation in each compartment on v5 under the fixed gains now ruled: one
+forward pass over the training perturbations, no training. If pH barely moves, the first-order term of 6.2 is small
+for every enzyme and the whole block matters little; if it moves by tenths of a unit, sourced optima matter by tens
+of per cent and curation is worth its cost.
+
+### 6.5 Objection 5: what is given up, and whether the controls can carry the argument
+
+What is given up: the chance that the labels recover an optimum no source holds. Three things bear on how much that
+chance is worth, in order of strength.
+
+1. **One part is algebra and holds on any graph.** The reading says so itself: "The algebraic one (one-value proteins
+   under an inert deviation) holds on any graph, being a property of the form"
+   (`ph_optimum_controls_reading_2026-12-08.md`, section 5.4). For a protein at one resting value with the deviation
+   inert, the centre and width act only as one constant factor, which is a gain. On Human-GEM's annotation that is
+   1,839 of the 2,442, three in four. For them the learned pair is a free per-protein gain under a physiological
+   name, and could not be anything else until the deviation is made live.
+2. **The planted failures are evidence, and they are the transferable part.** The worlds were built in the pair's
+   favour: head, gains and sensitivity handed to the fit, the fitted model the generating one, offsets "large and
+   never small", every gene a perturbation target (section 5.1, headed "a failure here is informative; a pass would
+   not transfer"). Even so, on one label per perturbation and symptom "the fit does no better than not moving, in
+   every group", and "the fitted centres do not help held-out prediction, and in two normalised live arms they hurt
+   it" (sections 0 and 3.4).
+3. **There is evidence of harm, not only of no benefit, again on planted worlds.** Where no optimum was planted the
+   learned centres still moved, "a median 0.15 to 1.02 pH units from r_p in the raw arms", because "the centre is
+   taking up the planted gain differences" (section 0, answer 4). Arithmetic: at width 1.5 that drift is a factor of
+   0.99 to 0.63 on a protein's nodes. A reader shown a learned optimum of 6.2 for an enzyme would take it for
+   biochemistry when it is a fitted gain.
+
+**What the controls do not cover, plainly.** They are 53 proteins; "Nothing here is measured on v5"; the real graph
+is listed under "Not tested at all" (section 5.3); the worlds had "about 41 labels per learned centre", and with
+unlimited labels "the multi-value proteins recover" (section 5.2). Whether the gates absorb a centre in the package's
+own encoder "rests on a docstring and a parameter shape, not on a traced forward pass" (section 5.4). So the controls
+do not show the pair would fail on v5. They show it failed where it was given every advantage but data, and the
+algebra shows it cannot work for three proteins in four as the model is built. I think that carries "do not build it
+now". It does not carry "it can never work".
+
+### 6.6 What visibly changes, either way
+
+It depends on two questions row 9.135 still leaves open, "whether the weight is rescaled to 1 at rest, whether the
+deviation term is made live", more than on the fallback. Arithmetic throughout, width 1.5.
+
+| State of the weight | Sourced optimum | Unreached, frozen (recommended) | Unreached, learned (the other ruling) |
+|---|---|---|---|
+| As built: not rescaled, deviation inert | A constant factor on that protein's nodes: 0.03 for an optimum 2.8 from rest (the curation pass's ITPA case, "nearly off at rest"), 0.32 at 1.6, 0.93 at 0.4 | No change from today for 1,839 proteins; a constant factor for 442, median 0.93, below 0.5 for 53 | A free constant factor per protein, fitted to the labels |
+| Rescaled to 1 at rest, deviation inert | No change in any prediction | No change | No change: "Nothing depends on the pair" (reading, section 7) |
+| Deviation live (calibrated), shift of 0.3 | 0.72 or 1.28 for an enzyme 1.06 off its optimum, by direction, if rescaled | 0.96 both ways for a one-value protein | As the planted arms: side of rest no better than not moving on real-sized label counts |
+
+**If the owner rules my way**, what they would see: under the as-built weight, a few dozen curated proteins whose
+nodes are scaled down hard (the alkaline optima), 53 unreached lysosome-paired proteins at about half, and nothing
+else; under a rescaled weight, nothing until the pH calibration is wired; then a response of a few per cent for
+unreached enzymes and tens of per cent for curated ones.
+
+**If the owner rules the other way and the pair is learned**, what goes wrong is quiet: the loss does not complain.
+Up to 4,884 parameters join a model of about 7,560; three in four of them are gains by algebra; the fit may be
+slightly better or worse on held-out data (the planted change was within about +/-0.004 of a loss near 0.62, and
+-0.019 to -0.032 in two arms); and the run reports an optimum per protein. **How they would find out** is one test
+on the real graph: withhold the 262 sourced human optima, learn them as if unsourced, and compare. The bar is the
+do-nothing guess: a mean error of 1.06 pH units from 7.2 on those same proteins (measured here). A learned centre
+that beats it is finding biochemistry; one that does not is fitting gains. That test needs the block built and a
+training run, so it is the expensive measurement, and it is the one that could overturn me.
+
+### 6.7 The revised recommendation
+
+1. The learned optimum and width per protein are not built (unchanged).
+2. A protein with a sourced optimum, human or else the same protein in another vertebrate, takes it as a point value
+   (unchanged).
+3. **A protein with none stays at 9.170's start value, the mean resting pH of its compartments, flagged as
+   unsourced** (changed: this replaces "no pH weight", which I withdraw).
+4. The 57 or so unreached proteins annotated to the lysosome and another compartment are curated next, since the
+   frozen mean costs them most and its guess is least safe there (new; the count is on Human-GEM's annotation and
+   will move under sourced localisation).
+5. Before more is spent on the block: the per-compartment proton deviation on v5 (6.4), and the full BRENDA count
+   (6.3).
+
+The cost that remains, in the owner's terms: for the unreached proteins the defect of 9.135 is **not repaired, by
+anything on offer**. For three in four of them the model keeps doing what the ruling of 6 December called a defect,
+now flagged and bounded (a first-order error of about a quarter of activity per 0.3 pH of shift, for the typical
+enzyme) instead of hidden. That is a retreat from "the centring is a defect and is repaired", and the ruling of
+7 December against the compartment's resting pH ("that implies multiple optimal pH if the enzyme is in multiple
+compartments") is honoured only in the sense that each protein has one centre.
+
+### 6.8 The weakest point in my own case, and what would overturn it
+
+**The weakest point: everything I say against the learned pair beyond the algebra comes from three planted worlds of
+53 proteins, and the algebra itself covers only the as-built state with the deviation inert.** Once the pH
+calibration is wired and the weight rescaled, the algebra no longer applies, and the real data have more
+perturbations per centre than the worlds had. In that state the worlds' only success appeared: side of rest carried
+for one-value proteins, on unlimited labels. I am extrapolating from a small, favourable, underpowered test to a
+large graph, and from one state of the weight to another.
+
+A second weakness, of a different kind: I reversed half of my own recommendation within a day, on arithmetic I
+should have done first. The owner should weigh what remains accordingly.
+
+**What would overturn the recommendation:**
+
+- The withheld-optima test of 6.6: learned centres closer to the 262 sourced human optima than 1.06 pH units on
+  average, on the real graph, with the registered gates. That would show the labels carry it, and the pair should
+  then be kept for the unreached proteins.
+- The v5 proton measurement showing shifts of several tenths of a pH unit under ordinary perturbations, together
+  with a planted control on a v5-sized graph that recovers side of rest on real label counts. That would remove the
+  "too little signal" half of the argument.
+- A traced forward pass showing the package's gates cannot absorb a centre, which would remove the absorption
+  argument the reading admits is untraced.
+- Against point 3 of 6.7 rather than point 1: evidence that real pH curves are not log-concave near rest for most
+  enzymes, which would undo the claim that a rest-centred curve is never worse than no weight.
+
+### 6.9 What this section rests on
+
+Repository readings as cited in line. Runs: the count of 6.1 and all arithmetic, `run_bc8n3fm23q3qm6hvympv2tre7z`, on
+the saved Human-GEM v2.0.1 `genes.tsv` (SHA-256 `7b37ce037f4f1e2a01d92547145ffadccd792ec4d84a82632c84ed39fa2fb3de`)
+and the two saved UniProt answers of section 5, with the resting values of
+`mechanistic_pathway_learning/graph/compartment_resting_ph.py`, whose own licence note reads "Licence: unverified".
+No literature was newly read and no bibliography entry is owed by this section. Nothing physiological is asserted
+beyond what those files and the earlier records state; the comparison of the two fallbacks is arithmetic on the
+encoder's formula and inherits that formula's limits.

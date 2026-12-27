@@ -137,3 +137,41 @@ checkout holds no `.git`, so the hash is the brief's, not checked here).
     JB, Putnam RW; Szatkowski MS, Thomas RC; Trapp S, Lückermann M, Brooks PA, Ballanyi K). Neither file uses the
     word the wording rule excludes. Finished. Nothing committed, nothing pushed, no other repository file edited;
     saved pages are under `data/raw/public_pages/` (gitignored).
+
+## Second task, 27 December 2026: the case on 9.135 made to the owner
+
+16. Model check before any step: this pass runs on Fable 5.2 (`claude-fable-5-2`), as its session states; no
+    fallback. The coordinator's message: the owner "is not convinced" by block (a)'s recommendation and asks for the
+    case to be made directly, five objections to be met head on, a one-sided case being worth nothing. The report and
+    this log are now committed and append-only; a new dated section is appended, nothing above it is edited. Next:
+    re-read the controls reading's sections on what the worlds do and do not cover, and row 9.191 as it now stands.
+17. Read row 9.191 as it stands at `a1f16477` (`docs/open_decisions.md:301`): it records this pass's block (a) as
+    "a protein with none takes no pH weight and is flagged rather than frozen at its compartment's resting pH, which
+    **departs from 9.170's "stays at the value it starts from" and needs its own ruling**". Re-read
+    `ph_optimum_controls_reading_2026-12-08.md` sections 3.4 and 5. Showed: 5.1 "a failure here is informative; a pass
+    would not transfer"; 5.4 "The algebraic one (one-value proteins under an inert deviation) holds on any graph,
+    being a property of the form"; 5.3 "Not tested at all ... The real graph"; 3.4 "the fitted centres do not help
+    held-out prediction, and in two normalised live arms they hurt it". Next: work the two fallbacks (frozen centre
+    against no weight) through the code's own form, and count how many proteins the two differ on.
+18. Worked the form `w = exp(-((pH - c)/width)^2)` by hand: for an enzyme a distance d from its optimum whose
+    compartment shifts by s, the true change in log activity is -(2ds + s^2)/width^2; a curve centred at rest gives
+    -s^2/width^2; no weight gives 0. The s^2 term does not depend on the centre. So the rest-centred curve misses
+    the first-order term and no weight misses both. This goes against the second half of my own recommendation.
+19. Measured (run `run_bc8n3fm23q3qm6hvympv2tre7z`; Human-GEM v2.0.1 `genes.tsv`, saved copy SHA-256 `7b37ce03...`,
+    column `compartments`, which is the model file's own annotation (SwissProt, CellAtlas, DeepLoc2) and not the
+    sourced localisation row 9.135 rules; resting values from `graph/compartment_resting_ph.py`, "Inner mitochondria"
+    read as the letter `i`, "Cell membrane" given no value): of the 2,442 proteins with no human or vertebrate
+    UniProt comment, 1,839 sit at one resting value, 442 at two or more, 161 have no mapped compartment. For the 442,
+    the frozen mean's weight in the compartment farthest from it has a median of 0.93 at width 1.5; it is below 0.9
+    for 197, below 0.7 for 53 and below 0.5 for 53; 57 of the 442 include the lysosome. At width 0.7: median 0.72,
+    198 below 0.7, 88 below 0.5. Learned pairs if built for all 2,442: 4,884 parameters. Arithmetic in the same run:
+    d = 1.06 and s = +0.3 or -0.3 give a true ratio of 0.724 or 1.275 against 0.961 rest-centred; static factors at
+    width 1.5 for d = 2.8, 1.6, 0.4, 1.25 are 0.031, 0.321, 0.931, 0.499; a centre 0.15 to 1.02 from rest is a factor
+    of 0.990 to 0.630. Next: append the case to the report.
+20. Appended section 6 to the report ("The case on decision 9.135, made to the owner"), sections 6.0 to 6.9. Outcome:
+    the first half of the recommendation stands (the learned pair is not built); the second half is withdrawn ("no pH
+    weight" for an unsourced protein) in favour of 9.170's start value, flagged, because on the encoder's own formula
+    a rest-centred curve is never worse than no weight and a frozen mean is the least discount consistent with one
+    optimum per protein. Weakest point named: the case against the learned pair beyond the algebra rests on three
+    planted worlds of 53 proteins. Nothing above section 6 was edited; no other repository file touched; nothing
+    committed or pushed; no new page fetched. Finished.
