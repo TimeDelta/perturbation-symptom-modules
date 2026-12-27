@@ -7753,6 +7753,13 @@
       "append_only": true,
       "what": "the growth candidate set measured on the v0.5 release graph: the reach counts of 9.150 (the threshold of two removes 2.95 percent of the nodes any perturbation reaches, the cones being one giant component), closure against eight hops differing by 0.45 percent, and 9.158 (10)'s floor at the measured candidate count of 38,900, which quantifies question 4 of the wiring sheet",
       "topic": "Models, pilots and results"
+    },
+    "docs/records/2026-12/learnable_graph_parameters_2026-12-27.md": {
+      "class": "record",
+      "recorded": "2026-12-27",
+      "append_only": true,
+      "what": "the parameter inventory, the candidate list and the consequences behind decision 9.191, the owner's ruling of 27 December 2026 that most of the physiology graph's learnable parameters are removed with the edge gates excepted; it carries the seven blocks the session places under the ruling, the three it could not place and left to the owner, what the ruling does to 9.170, 9.167, 9.135 and 9.181, and the risk that the signal moves to the edge gates",
+      "topic": "Models, pilots and results"
     }
   }
 }

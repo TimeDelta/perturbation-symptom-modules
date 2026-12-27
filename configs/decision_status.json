@@ -924,6 +924,12 @@
    "reason": "ruled 26 December 2026; the build is owed (a crosswalk, a loader and a licence notice naming Thyme et al. 2018), and before any mapping is called sourced a Fable pass owes the curation from the paper. The deposit's data licence is no longer owed: it was read at DataCite on 26 December 2026 and is CC BY 4.0",
    "row_sha256": "7b7fc12b15e202de27f9232a31dcba611e033a722cfb374373e23df4b374a00a",
    "checked": "2026-12-26"
+  },
+  "9.191": {
+   "class": "owner",
+   "reason": "the exception list beyond the edge gates: which of the three blocks the session could not place stay learnable",
+   "row_sha256": "ecad101a62dffc33c97c97eafa80cbf0ba5411a21a5510d09fb1bcbd5a62cf39",
+   "checked": "2026-12-27"
   }
  }
 }
