@@ -68,8 +68,8 @@ A script that wrote the same page for several runs has its versions on one line.
 | [Drugs: targets, exposure and entry](#drugs-targets-exposure-and-entry) | 0 | 96 | 0 | 0 | 3 | 17 | 116 |
 | [Labels, evidence and symptoms](#labels-evidence-and-symptoms) | 4 | 22 | 4 | 0 | 8 | 7 | 45 |
 | [Splits and leakage](#splits-and-leakage) | 0 | 3 | 1 | 0 | 0 | 6 | 10 |
-| [Models, pilots and results](#models-pilots-and-results) | 2 | 238 | 9 | 0 | 7 | 45 | 301 |
-| all | 21 | 944 | 52 | 1 | 31 | 87 | 1136 |
+| [Models, pilots and results](#models-pilots-and-results) | 2 | 239 | 9 | 0 | 7 | 45 | 302 |
+| all | 21 | 945 | 52 | 1 | 31 | 87 | 1137 |
 
 ## Design, registration and decisions
 
@@ -924,6 +924,7 @@ A script that wrote the same page for several runs has its versions on one line.
 
 - [Module health: the rule for the module fix](module_health.md) (living).
 - [Where linearity binds](nonlinearity_inventory.md) (living).
+- [The growth candidate set measured on the v0.5 graph, 27 December 2026](records/2026-12/growth_candidates_on_v05_2026-12-27.md) (record, recorded 2026-12-27): the growth candidate set measured on the v0.5 release graph: the reach counts of 9.150 (the threshold of two removes 2.95 percent of the nodes any perturbation reaches, the cones being one giant component), closure against eight hops differing by 0.45 percent, and 9.158 (10)'s floor at the measured candidate count of 38,900, which quantifies question 4 of the wiring sheet.
 - [The mouse and zebrafish source rulings of 25 and 26 December 2026](records/2026-12/mouse_and_zebrafish_source_rulings_2026-12-26.md) (record, recorded 2026-12-26): the grounds behind the mouse and zebrafish source rulings of 25 and 26 December 2026, recorded in rows 9.93, 9.94, 9.121 and 9.190.
 - [Progress log: sourcing recheck for the even statistic of decision 9.158](records/2026-12/even_statistic_sources_recheck_2026-12-25.progress.md) (record, recorded 2026-12-25): the working log of the Fable pass that wrote docs/records/2026-12/even_statistic_sources_recheck_2026-12-25.md.
 - [Sourcing recheck for the even statistic of decision 9.158](records/2026-12/even_statistic_sources_recheck_2026-12-25.md) (record, recorded 2026-12-25): the sources read for decision 9.158's even statistic and its monotone direction, checked after the rulings of 25 December 2026: what each work supports, what it does not, and the nine entries added to docs/references.bib.
