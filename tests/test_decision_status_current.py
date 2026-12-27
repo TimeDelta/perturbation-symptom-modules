@@ -8,6 +8,7 @@ until the class in configs/decision_status.json is set, confirmed or removed:
 from __future__ import annotations
 
 import datetime
+import re
 
 import pytest
 
@@ -72,6 +73,20 @@ def test_the_status_page_counts_the_classes_it_is_given():
 
 def test_the_badge_states_its_counts_in_text_for_a_screen_reader():
     from experiments.generate_status import render_decision_badge
-    badge = render_decision_badge({"awaiting_owner": ["9.300"], "owed_by_a_session": [], "open": ["9.300", "9.302"], "closed": ["9.301"]})
-    assert 'aria-label="Decisions: 1 waiting on the owner, 0 owed by a session, 2 open and 1 closed"' in badge
-    assert "<title>Decisions: 1 waiting on the owner, 0 owed by a session, 2 open and 1 closed</title>" in badge
+    badge = render_decision_badge({"awaiting_owner": ["9.300"], "owed_by_a_session": [], "external": [], "owing_nothing": ["9.302"], "unsorted": [],
+                                   "open": ["9.300", "9.302"], "closed": ["9.301"]})
+    summary = "Decisions: 1 waiting on the owner, 0 owed by a session, 0 external, 1 nothing owed; 2 open and 1 closed"
+    assert f'aria-label="{summary}"' in badge
+    assert f"<title>{summary}</title>" in badge
+
+
+@pytest.mark.parametrize("unsorted", [[], ["9.306"]])
+def test_the_class_counts_drawn_on_the_badge_add_up_to_the_open_count(unsorted):
+    """Until 27 December 2026 the badge left out the record and external classes, so its parts fell short of its total."""
+    from experiments.generate_status import render_decision_badge
+    classes = {"awaiting_owner": ["9.300"], "owed_by_a_session": ["9.301", "9.302"], "external": ["9.303"], "owing_nothing": ["9.304", "9.305"],
+               "unsorted": unsorted}
+    open_ids = sorted(sum(classes.values(), []))
+    drawn = re.findall(r"<text [^>]*>([^<]*)</text>", render_decision_badge({**classes, "open": open_ids, "closed": ["9.307"]}))
+    assert drawn[0] == "decisions" and drawn[-1] == f"{len(open_ids)} open, 1 closed"
+    assert sum(int(text.split()[0]) for text in drawn[1:-1]) == len(open_ids)

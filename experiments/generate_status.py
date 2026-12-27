@@ -312,7 +312,8 @@ BADGE_CHARACTER_WIDTHS = {**{digit: 7.0 for digit in "0123456789"}, " ": 3.9, ",
                           "p": 6.9, "r": 4.7, "s": 5.8, "t": 4.3, "u": 7.0, "v": 6.5, "w": 9.0, "y": 6.5}
 BADGE_PADDING = 6
 # Each fill keeps white text at a contrast ratio of at least 5:1 (WCAG AA asks 4.5:1 for small text).
-BADGE_FILLS = {"label": "#555555", "owner": "#a84d00", "session": "#0a5ea8", "total": "#4b5563"}
+BADGE_FILLS = {"label": "#555555", "owner": "#a84d00", "session": "#0a5ea8", "external": "#7a3e9d", "record": "#2e6b3e",
+               "unsorted": "#b3261e", "total": "#4b5563"}
 
 
 def badge_text_width(text: str) -> float:
@@ -320,14 +321,19 @@ def badge_text_width(text: str) -> float:
 
 
 def render_decision_badge(decided: dict) -> str:
-    """docs/generated/decisions_badge.svg: what README.md shows of the decision log. Three counts and the total: the
-    open rows waiting on the owner, those owed by a session first, and open and closed, all from decisions()."""
-    segments = [("decisions", BADGE_FILLS["label"]),
-                (f"{len(decided['awaiting_owner'])} waiting on the owner", BADGE_FILLS["owner"]),
-                (f"{len(decided['owed_by_a_session'])} owed by a session", BADGE_FILLS["session"]),
-                (f"{len(decided['open'])} open, {len(decided['closed'])} closed", BADGE_FILLS["total"])]
-    summary = (f"Decisions: {len(decided['awaiting_owner'])} waiting on the owner, {len(decided['owed_by_a_session'])} owed by a session, "
-               f"{len(decided['open'])} open and {len(decided['closed'])} closed")
+    """docs/generated/decisions_badge.svg: what README.md shows of the decision log. Every class of the open rows, then
+    open and closed, all from decisions(), so the class counts add up to the open count: until 27 December 2026 the
+    badge drew only the owner's and the sessions' rows beside a total that also held the other two classes. Rows not
+    sorted yet are drawn only when there are any, as on docs/status.md."""
+    class_counts = [(f"{len(decided['awaiting_owner'])} waiting on the owner", BADGE_FILLS["owner"]),
+                    (f"{len(decided['owed_by_a_session'])} owed by a session", BADGE_FILLS["session"]),
+                    (f"{len(decided['external'])} external", BADGE_FILLS["external"]),
+                    (f"{len(decided['owing_nothing'])} nothing owed", BADGE_FILLS["record"])]
+    if decided["unsorted"]:
+        class_counts.append((f"{len(decided['unsorted'])} not yet sorted", BADGE_FILLS["unsorted"]))
+    open_count, closed_count = len(decided["open"]), len(decided["closed"])
+    segments = [("decisions", BADGE_FILLS["label"]), *class_counts, (f"{open_count} open, {closed_count} closed", BADGE_FILLS["total"])]
+    summary = "Decisions: " + ", ".join(text for text, _ in class_counts) + f"; {open_count} open and {closed_count} closed"
     widths = [badge_text_width(text) + 2 * BADGE_PADDING for text, _ in segments]
     total_width = round(sum(widths), 1)
     rectangles, texts, left = [], [], 0.0
