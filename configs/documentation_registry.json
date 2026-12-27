@@ -7772,7 +7772,7 @@
       "class": "record",
       "recorded": "2026-12-27",
       "append_only": true,
-      "what": "the Fable pass for decision 9.191 on amendment item 37g's affinities, D2's headroom and item 37h's per-pair offset, which STOPPED at a model fallback to Opus and wrote no recommendation for any of the three blocks; what it holds was gathered on Fable, among it a leave-one-out measurement of how far a class centre misses a pair's own measured affinity",
+      "what": "the Fable pass for decision 9.191 on amendment item 37g's affinities, D2's headroom and item 37h's per-pair offset. Its first attempt STOPPED at a model fallback to Opus and wrote no recommendation; a restart on Fable the same day finished and appended its RESTART section, which holds a recommendation for each of the three blocks, the leave-one-out measurement of how far a class centre misses a pair's own measured affinity, and that measurement appraised against Kramer et al. 2012's reproducibility floor",
       "topic": "Models, pilots and results"
     },
     "docs/records/2026-12/affinity_and_occupancy_fixed_values_2026-12-27.progress.md": {
