@@ -90,6 +90,16 @@ no rule id for a trailer to name.
 `--refit-on-validation`, and the refit rebuilds encoder and head and trains for `best_epoch + 1` epochs, so under
 per-epoch growth its modules would be its own last epoch's. Nothing states which reading wins.
 
+## Corrected 27 December 2026
+
+The section below said every number about growth on this graph is unmeasurable in this container. That was too
+strong. The reach counts and the candidate set need the graph and the perturbation seeds alone, and were measured on
+the v0.5 release graph that day: `docs/records/2026-12/growth_candidates_on_v05_2026-12-27.md`. It settles the
+closure-against-hops reading by measurement (the two candidate sets differ by 0.45 percent), shows 9.150's threshold
+removing only 2.95 percent of the nodes any perturbation reaches, and puts numbers on question 4 above: at the
+measured N of 38,900 the floor moves the similarity bar from 0.63 to 0.34 between one column per symptom and the
+encoder's four channels. What still needs a fitted run is only what needs response profiles.
+
 ## What no ruling can supply
 
 Every number about growth on this project's own graph - the candidate count after the reach rule, the number of

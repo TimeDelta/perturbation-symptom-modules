@@ -7746,6 +7746,13 @@
       "append_only": true,
       "what": "the working log of the Fable recheck that rewrote docs/records/2026-12/kraken_source_overlap_2026-12-26.md",
       "topic": "The physiology graph"
+    },
+    "docs/records/2026-12/growth_candidates_on_v05_2026-12-27.md": {
+      "class": "record",
+      "recorded": "2026-12-27",
+      "append_only": true,
+      "what": "the growth candidate set measured on the v0.5 release graph: the reach counts of 9.150 (the threshold of two removes 2.95 percent of the nodes any perturbation reaches, the cones being one giant component), closure against eight hops differing by 0.45 percent, and 9.158 (10)'s floor at the measured candidate count of 38,900, which quantifies question 4 of the wiring sheet",
+      "topic": "Models, pilots and results"
     }
   }
 }
