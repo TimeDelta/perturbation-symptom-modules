@@ -220,9 +220,8 @@ def render(stamp: str, summaries: list[dict], rules: dict, decided: dict, docs: 
                   f"`tests/test_registration_matches_the_code.py`; {rules['amendments']} amendment{'s' if rules['amendments'] != 1 else ''} since the baseline in "
                   "`docs/amendment_history.md`.", "",
                   "## Decisions", "",
-                  f"{len(decided['open'])} not closed and {len(decided['closed'])} closed in `docs/open_decisions.md` (timeline in `docs/decision_history.md`). "
-                  "Not closed says only that the row's id is not struck through: many of these are ruled on already and stay for a build or as a record. "
-                  "Who each of them waits on is read from the row and kept in `configs/decision_status.json`, with the reason for each "
+                  f"{len(decided['open'])} open and {len(decided['closed'])} closed in `docs/open_decisions.md` (timeline in `docs/decision_history.md`). "
+                  "Who each open row waits on is read from the row and kept in `configs/decision_status.json`, with the reason for each "
                   "(`experiments/check_decision_status.py`).", "",
                   f"- Waiting on the owner ({len(decided['awaiting_owner'])}): {', '.join(decided['awaiting_owner']) or 'none'}.",
                   f"- Owed by a session first, a build, a measurement, an amendment or a Fable pass ({len(decided['owed_by_a_session'])}): "
@@ -323,10 +322,9 @@ def badge_text_width(text: str) -> float:
 
 def render_decision_badge(decided: dict) -> str:
     """docs/generated/decisions_badge.svg: what README.md shows of the decision log. Every class of the open rows, then
-    their total and the closed rows, all from decisions(), so the class counts add up to that total: until 27 December
-    2026 the badge drew only the owner's and the sessions' rows beside a total that also held the other two classes. The
-    total is labelled "not closed" and not "open" because it holds rows ruled on already (the owner, 27 December 2026).
-    Rows not sorted yet are drawn only when there are any, as on docs/status.md."""
+    open and closed, all from decisions(), so the class counts add up to the open count: until 27 December 2026 the
+    badge drew only the owner's and the sessions' rows beside a total that also held the other two classes. Rows not
+    sorted yet are drawn only when there are any, as on docs/status.md."""
     class_counts = [(f"{len(decided['awaiting_owner'])} waiting on the owner", BADGE_FILLS["owner"]),
                     (f"{len(decided['owed_by_a_session'])} owed by a session", BADGE_FILLS["session"]),
                     (f"{len(decided['external'])} external", BADGE_FILLS["external"]),
@@ -334,8 +332,8 @@ def render_decision_badge(decided: dict) -> str:
     if decided["unsorted"]:
         class_counts.append((f"{len(decided['unsorted'])} not yet sorted", BADGE_FILLS["unsorted"]))
     open_count, closed_count = len(decided["open"]), len(decided["closed"])
-    segments = [("decisions", BADGE_FILLS["label"]), *class_counts, (f"{open_count} not closed, {closed_count} closed", BADGE_FILLS["total"])]
-    summary = "Decisions: " + ", ".join(text for text, _ in class_counts) + f"; {open_count} not closed and {closed_count} closed"
+    segments = [("decisions", BADGE_FILLS["label"]), *class_counts, (f"{open_count} open, {closed_count} closed", BADGE_FILLS["total"])]
+    summary = "Decisions: " + ", ".join(text for text, _ in class_counts) + f"; {open_count} open and {closed_count} closed"
     widths = [badge_text_width(text) + 2 * BADGE_PADDING for text, _ in segments]
     total_width = round(sum(widths), 1)
     rectangles, texts, left = [], [], 0.0
