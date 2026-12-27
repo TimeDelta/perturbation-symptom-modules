@@ -75,7 +75,7 @@ def test_the_badge_states_its_counts_in_text_for_a_screen_reader():
     from experiments.generate_status import render_decision_badge
     badge = render_decision_badge({"awaiting_owner": ["9.300"], "owed_by_a_session": [], "external": [], "owing_nothing": ["9.302"], "unsorted": [],
                                    "open": ["9.300", "9.302"], "closed": ["9.301"]})
-    summary = "Decisions: 1 waiting on the owner, 0 owed by a session, 0 external, 1 nothing owed; 2 open and 1 closed"
+    summary = "Decisions: 1 waiting on the owner, 0 owed by a session, 0 external, 1 nothing owed; 2 not closed and 1 closed"
     assert f'aria-label="{summary}"' in badge
     assert f"<title>{summary}</title>" in badge
 
@@ -88,5 +88,5 @@ def test_the_class_counts_drawn_on_the_badge_add_up_to_the_open_count(unsorted):
                "unsorted": unsorted}
     open_ids = sorted(sum(classes.values(), []))
     drawn = re.findall(r"<text [^>]*>([^<]*)</text>", render_decision_badge({**classes, "open": open_ids, "closed": ["9.307"]}))
-    assert drawn[0] == "decisions" and drawn[-1] == f"{len(open_ids)} open, 1 closed"
+    assert drawn[0] == "decisions" and drawn[-1] == f"{len(open_ids)} not closed, 1 closed"
     assert sum(int(text.split()[0]) for text in drawn[1:-1]) == len(open_ids)
