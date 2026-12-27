@@ -17,8 +17,7 @@ What --apply does, in order:
 
 What it leaves as written, and lists: records (the decision log among them), the frozen baseline, the tables and
 quotations under configs/ other than YAML (a provenance column records where a row came from, as a record does), the
-immutable releases under data/, the TOPICS rules of the docs index (TOPIC_RULE_SOURCES: they name a document without
-its class directory on purpose), and the moved files themselves. A moved file is never edited in the commit that moves
+immutable releases under data/, and the moved files themselves. A moved file is never edited in the commit that moves
 it, so that commit stays a set of pure renames; a moved draft that names another moved file is listed, for an edit in
 a commit of its own after the move. The pages the generators write (docs/README.md, docs/file_index.md,
 docs/status.md) are regenerated after it, by the generators CLAUDE.md lists under Documents.
@@ -50,7 +49,6 @@ from pathlib import Path
 from mechanistic_pathway_learning.documentation import (
     MARKDOWN_LINK,
     REPOSITORY_ROOT,
-    TOPIC_RULE_SOURCES,
     git_output,
     load_moved_paths,
     moved_paths_text,
@@ -68,8 +66,8 @@ MOVED_PATHS = "configs/moved_paths.json"
 CODE_ROOTS = ("experiments/", "mechanistic_pathway_learning/", "scripts/", "tests/", "slurm/", ".claude/")
 BINARY_SUFFIXES = (".png", ".jpg", ".jpeg", ".pdf", ".parquet", ".gz", ".zip", ".xlsx", ".h5", ".h5ad", ".pt", ".npz", ".pkl")
 # The kinds of source (source_kind) whose references are rewritten; a generated page gets an allowance instead, and
-# every other kind (record, frozen, a table or quotation under configs/, a release, a data file under docs/, the topic
-# rules) is left as written.
+# every other kind (record, frozen, a table or quotation under configs/, a release, a data file under docs/) is left as
+# written.
 EDITED = ("code", "yaml config", "living", "draft", "bibliography")
 HTML_LINK = re.compile(r"(?:src|href)=\"(?P<target>[^\"#]+)\"")
 
@@ -82,8 +80,6 @@ def source_kind(path: str, registry: dict) -> str:
         return "register"
     if path == MOVED_PATHS:
         return "moved paths"
-    if path in TOPIC_RULE_SOURCES:
-        return "topic rules"
     if path.startswith(CODE_ROOTS):
         return "code"
     if path.startswith("configs/"):

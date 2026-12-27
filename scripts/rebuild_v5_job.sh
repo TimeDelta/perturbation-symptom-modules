@@ -70,6 +70,15 @@
 # result, so the job's markers do not depend on it. A stage that fails ends the job before the step, which then takes no
 # count.
 #
+# The build tables that still sit in docs/. The owner ruled on 20 November 2026 that the tables a build reads move from
+# docs/ to configs/ "at the next data-layer rebuild" (phase 3 of configs/moved_paths.json), because a moved file has a
+# new modification time and the preflight would call every build on the disk stale. The rebuild behind release v0.5
+# (15 December 2026) ran without the move, since nothing named it here. So the job refuses to start a new rebuild, one
+# with no stage 1 marker, while phase 3 has files to move: move them first with
+#   PYTHONPATH=. python experiments/move_documents.py --phase 3 --apply
+# then regenerate the pages, run the suite, commit and push (CLAUDE.md, Documents and Pushing), and start the job.
+# REBUILD_BEFORE_THE_MOVE=1 starts it anyway. A relaunch of a rebuild already under way is not refused.
+#
 # DRY_RUN=1 bash scripts/rebuild_v5_job.sh prints the stages in order, each with its command, its marker and whether it
 # would run or be skipped, then the count step with its command, its marker and whether it would run, and runs nothing,
 # creates nothing and deletes nothing.
@@ -161,6 +170,25 @@ if [ "$#" -gt 0 ]; then
     printf 'refused at %s: the job takes no argument (given: %s); nothing was run\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" > "$failed_marker"
   fi
   exit 64
+fi
+
+# The number of build tables phase 3 of configs/moved_paths.json has still to move (header, "The build tables")
+build_tables_to_move=0
+if [ -e configs/moved_paths.json ]; then
+  build_tables_to_move="$(python -c 'import json; print(sum(entry["phase"] == 3 for entry in json.load(open("configs/moved_paths.json"))["planned"]))')" \
+    || { echo "FAILED   configs/moved_paths.json cannot be read" >&2; exit 65; }
+fi
+if [ "$build_tables_to_move" -gt 0 ] && [ ! -e "$stage_directory/1_graphs.done" ] && [ "${REBUILD_BEFORE_THE_MOVE:-0}" != "1" ]; then
+  move_first="$build_tables_to_move build tables still sit in docs/; move them to configs/ before a new rebuild: PYTHONPATH=. python experiments/move_documents.py --phase 3 --apply (or set REBUILD_BEFORE_THE_MOVE=1)"
+  if [ "$dry_run" = "1" ]; then
+    echo "DRY_RUN: the job would REFUSE to start: $move_first"
+  else
+    echo "FAILED   $move_first" >&2
+    mkdir -p runs/jobs
+    rm -f "$done_marker"
+    printf 'refused at %s: %s; nothing was run\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$move_first" > "$failed_marker"
+    exit 65
+  fi
 fi
 
 # The graphs the brenda stage lists for deletion when its table changes; delete_the_graphs_on_the_old_table also

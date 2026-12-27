@@ -1,7 +1,9 @@
 data/raw/
 data/processed/
 data/cache/
-runs/
+**/runs/*
+# the registered study-volume counts are committed under runs/, so a new count file there must show as untracked
+!/runs/study_volume_38g/
 checkpoints/
 __pycache__/
 *.pyc

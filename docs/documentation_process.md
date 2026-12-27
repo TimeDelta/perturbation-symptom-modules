@@ -97,7 +97,9 @@ last point below).
   November 2026, at the owner's "Yes start on the ready list": 46 files, the renames committed on their own (12b05b0)
   and the references rewritten by the tool (7412ae6) and by hand (28e5fca) in the two commits after them. One phase-2
   move is left planned, `docs/off_target_scoping.md`, which would change a line of the owner's rulings draft and waits
-  for the owner. Phase 3's 11 build inputs wait for the next data-layer rebuild.
+  for the owner. Phase 3's 11 build inputs wait for the next data-layer rebuild. The rebuild behind release v0.5 (15
+  December 2026) ran without the move, because nothing in the rebuild named it; since 27 December 2026
+  `scripts/rebuild_v5_job.sh` refuses to start a new rebuild while phase 3 has files to move, and names the command.
 - `PYTHONPATH=. python experiments/move_documents.py --phase N` applies a phase, as a dry run until it is given
   `--apply`. It renames each file with `git mv`, rewrites the old path in code, scripts, tests, YAML configs, living
   documents, drafts and the bibliography, renames the register keys where they stand, and gives each generated page
@@ -148,6 +150,13 @@ before any v5 table existed - `evidence_full_v5` is first named in this reposito
 name `data/processed/evidence_full_v3_max3_targets` and `data/processed/evidence_full_v2`, the two newest Phase 2
 tables the v2 label selection, and the two rewiring pages `data/processed/graph` and `data/processed/evidence`.
 
+**What the stamp of a process page says (27 December 2026).** The six process pages (`docs/status.md`, `docs/README.md`,
+`docs/file_index.md`, `docs/decision_history.md`, `docs/amendment_history.md`, `docs/registered_core.md`) are written
+only when something besides their stamp would change (`write_generated_page` in
+`mechanistic_pathway_learning/documentation.py`), so the stamp names the run that last changed the page and not the last
+run that checked it. Before, every run rewrote all six, and two sessions landing at once met a conflict in pages that said
+the same thing. That a page is current is what its generator's `--check` says, not the age of its stamp.
+
 What is deliberately absent from every living document: the state of a container, a session or a running job. That
 state is on a machine's disk and is read there (`bash scripts/resume_jobs.sh --status`). A dated record may say
 "the container of 15 October did not hold the rebuild" because the date scopes it; a living document may not.
@@ -185,8 +194,11 @@ state is on a machine's disk and is read there (`bash scripts/resume_jobs.sh --s
   the generated documents predate the stamp; `docs/status.md` counts them) is given it at its next change by calling
   `provenance_stamp` from `mechanistic_pathway_learning/documentation.py`.
 - A new document is registered before it is committed, and is placed where its class puts it ("Where documents live"
-  above). A document that is superseded gets `superseded_by` in the register and stays; nothing is deleted from the
-  record.
+  above). Its entry's `topic` names the heading `docs/README.md` lists it under, one of `DOCUMENT_TOPICS` in
+  `mechanistic_pathway_learning/documentation.py`: `python experiments/register_documents.py --add-missing --topic "<topic>"`
+  sets it, and without `--topic` a progress log or a file in a record's folder takes its document's topic. (Until 27
+  December 2026 the topic was a file-name rule in `experiments/generate_docs_index.py`.) A document that is superseded
+  gets `superseded_by` in the register and stays; nothing is deleted from the record.
 - A living document that `docs/status.md` lists as due is read against the repository, corrected by overwriting, and
   its `reviewed` date and `as_of_commit` are updated in the register.
 - The study sheet's diagrams are checked with the decisions and code they depict (the owner, 5 November 2026;

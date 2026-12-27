@@ -20,10 +20,9 @@ documents when the page is written, so a document added, retitled or reclassed s
 generator runs (experiments/generate_status.py writes this page and checks it, so the documentation process keeps it
 current without a step of its own). Review dates are left to docs/status.md.
 
-The topics are file-name rules in TOPICS, first match wins, matched against the path without its class directory
-(`strip_class_directory`: docs/generated/x.md is matched as docs/x.md), so moving a document between docs/ and a class
-directory needs no change to a rule. A document no rule names is listed under "Other documents", which is a reason to
-add a rule rather than an error.
+A document's topic is the `topic` field of its register entry, one of DOCUMENT_TOPICS in
+mechanistic_pathway_learning/documentation.py (until 27 December 2026 it was a file-name rule in this script). A
+document whose entry names none is listed under "Other documents", and tests/test_docs_index.py fails until it does.
 
 Usage:
   python experiments/generate_docs_index.py           # writes docs/README.md
@@ -32,7 +31,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import fnmatch
 import json
 import re
 import sys
@@ -40,6 +38,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from mechanistic_pathway_learning.documentation import (
+    DOCUMENT_TOPICS,
     REPOSITORY_ROOT,
     STAMP_POLICY_DATE,
     load_moved_paths,
@@ -47,6 +46,8 @@ from mechanistic_pathway_learning.documentation import (
     parse_stamp,
     provenance_stamp,
     strip_class_directory,
+    without_stamp,
+    write_generated_page,
 )
 
 INDEX_PATH = REPOSITORY_ROOT / "docs" / "README.md"
@@ -114,73 +115,12 @@ NEW_DOCUMENT_RULE = (
     "**A new document** goes where its class puts it from the start: a living document at the top of `docs/`, a record in "
     "`docs/records/<YYYY-MM>/` for the month it is recorded, a page or data file a script writes in `docs/generated/`, a draft in "
     "`docs/drafts/`, and a table the graph or evidence build reads in `configs/`. `python experiments/register_documents.py "
-    "--add-missing` prints the place for a new Markdown document, and `tests/test_documentation_process.py` fails for a registered "
+    "--add-missing` prints the place for a new Markdown document and files it under a topic of this page, and `tests/test_documentation_process.py` fails for a registered "
     "document anywhere else, and for a file left at the top of `docs/`. The owner chose "
     "folders by class on 20 November 2026 (\"1 class\") and, asked whether `CLAUDE.md` should say where a new document goes, "
     "answered \"either there or the readme\" and then, asked on 21 November 2026 which of the two, \"Whichever makes more "
     "sense to you\": it is this page, where a person goes to find or add a document, so the rule is stated here and in the "
     "[documentation process](documentation_process.md#where-documents-live-20-november-2026)."
-)
-# (topic, file-name patterns relative to the repository); first match wins
-TOPICS = (
-    ("Design, registration and decisions", ("docs/experiment_design.md", "docs/preregistration*.md", "docs/amendment_history.md", "docs/decision_history.md",
-                                             "docs/open_decisions.md", "docs/owner_question_sheet_*.md", "docs/answers_*_sheet_*.md", "docs/registered_core.md", "docs/status.md", "docs/file_index.md", "docs/design_review_v04.md", "docs/design_review_2026-*.md", "docs/confirmatory_*.md",
-                                             "docs/pathway_test_options.md", "docs/target_split_options.md", "docs/nosology_discovery_options.md",
-                                             "docs/item37_rulings_draft_*.md", "docs/item37_pass_checks_for_the_owner_*.md", "docs/item37?_pass_check_*.md", "docs/item37a_pore_reactions_*.md", "docs/r_rules_*.md", "docs/r8_choice_*.md",
-                                             "docs/item37n_projection_pass_*.md", "docs/item37n_quotation_verification_*.md", "docs/item37n_registration_addition_*.md", "docs/amendment_fine_symptom_list_draft*.md", "docs/amendment_id_loss_weight_draft*.md", "docs/study_volume_zero_counts.md", "docs/annotation_field_overlap_*.md", "docs/hgnc_synonym_terms_*.md", "docs/study_sheet_copy_ahead_of_doc_*.md", "docs/link_form_what_is_owed_*.md", "docs/code_review_findings_*.md", "docs/carrier_demand_check_*.md", "docs/bootstrap_level_*.md", "docs/code_review_wave*.md", "docs/pineal_9_156_bib_entries_*.md", "docs/owed_rechecks_for_the_owner_*.md",
-                                             "docs/exploration_queue.md", "docs/hypothesis_mining_amendment_*.md", "docs/research_gaps_*.md", "docs/code_review_reproductions_*.md",
-                                             "docs/item37a_gate_recount_*.md", "docs/item37h_p10_p11_sourcing_*.md", "docs/item37i_family_spread_p12_*.md", "docs/item37m_p17_sourcing_*.md",
-                                             "docs/comparative_checks.md", "docs/open_decision_triage_*.md", "docs/four_decisions_ruled_*.md", "docs/decision_9133_gate_kept_*.md", "docs/owner_rulings_model_and_exam_rows_*.md", "docs/owner_rulings_checked_against_transcript_*.md", "docs/owner_questions_*.md", "docs/status_cell_sweep_*.md", "docs/land_wave7_sweep_*.md", "docs/development_sessions.md",
-                                             "docs/reconstruction_errata.md", "docs/research_summary.md", "docs/exam_real_world_problems_*.md", "docs/bio_decision_recommendations_*.md", "docs/bio_decision_recommendations_batch*.md", "README.md", "CLAUDE.md")),
-    ("Documentation and jobs", ("docs/documentation_process.md", "docs/job_harness.md", "docs/held_branches_ready_*.md", "docs/figures.md", "docs/data_layer_rebuild.md", "docs/build_exclusion*.md", "docs/v5_rebuild_research_*.md",
-                                "docs/v5_small_items_*.md", "docs/v5_small_fixes_*.md", "docs/v5_rebuild_wiring_*.md", "docs/v5_blockers_for_the_owner_*.md", "docs/technology_audit.md", "docs/living_document_reviews_*.md",
-                                "docs/v5_rebuild_blockers_*.md", "docs/session_only_inventory_*.md", "docs/fable_queue_run_*.md", "docs/c9_reference_entries_*.md", "docs/reader_redirect_audit_*.md", "docs/licence_recheck_crossref_*.md")),
-    ("The physiology graph", ("docs/graph_summary.md", "docs/graph_reliance.md", "docs/gene_protein_split.md", "docs/cell_state_representation.md",
-                              "docs/complex_*.md", "docs/brenda_*.md", "docs/membrane_potential_*.md", "docs/v5_pore_flux_*.md", "docs/decision_9_112_text_moved_*.md", "docs/decision_9_97_text_moved_*.md", "docs/v5_proton_merge_*.md", "docs/ion_currency_constants_*.md", "docs/extracellular_pool_sensitivities_*.md", "docs/bicarbonate_gaba_*.md", "docs/anion_permeability_pdfs_*.md", "docs/per_class_chloride_*.md", "docs/dessauer2017_cyclase_edges_*.md", "docs/cyclase_edges_9_97_questions_*.md", "docs/cyclase_edges_9_97_build_*.md", "docs/cyclase_edges_9_97_questions_*/*/*.md", "docs/cyclase_gnb5_and_ac3478_*.md", "docs/mar11311_calcium_channels_*.md", "docs/item21_9151_*.md", "docs/decision_9151_remaining_*.md", "docs/item21_gpx_rows_*.md", "docs/nax_scn7a_*.md", "docs/golgi_calcium_pair_*.md", "docs/ph_optimum_*.md", "docs/decision_9166_*.md", "docs/plasma_*.md", "docs/transporter_connectivity_audit.md",
-                              "docs/superfluous_physiology_review.md", "docs/missing_physiology_review.md", "docs/physiological_adherence_review.md",
-                              "docs/physiology_audit.md", "docs/family_in_graph.md", "docs/edge_priors.md", "docs/edge_gate_simulation.md",
-                              "docs/binds_resource_precision.md", "docs/coproduct_of_de_novo_split_*.md", "docs/study_sheet.md", "docs/study_sheet_audit_*.md",
-                              "docs/item21_human_gem_sweep_*.md", "docs/item37?_structural_build_*.md", "docs/human_gem_update_*.md", "docs/human_gem_v211_*.md", "docs/human_gem_v2_1_1_adjudication_*.md", "docs/human_gem_v2_1_1_adjudication_*/*.md", "docs/hpa_cluster_type_mapping_*.md", "docs/hpa_cluster_type_classes_*.md", "docs/hpa_cell_class_build_*.md", "docs/noradrenergic_medullary_check_*.md",
-                              "docs/knowledge_graph_practices_review.md", "docs/channel_conduction_audit.md", "docs/regulation_sign_recuration.md",
-                              "docs/node_descriptor_columns.md", "docs/protein_descriptor_report.md", "docs/brain_expression_descriptors.md", "docs/brain_expression_pipeline_map.md", "docs/item37b_region_rule_build*.md", "docs/hpa_siletti_monotone_*.md", "docs/hpa_per_cluster_file_licence_*.md", "docs/hpa_purkinje_combination_and_atlas_scaling_*.md", "docs/hpa_latest_release_*.md",
-                              "docs/item37o_vesicle_lumen_ph_*.md", "docs/primary_coupling_definition_*.md",
-                              "docs/linear_response_sign_check.md", "docs/tissue_saturation.md", "docs/data_sources.md", "docs/alternative_sources.md", "docs/omnipath_licences_*.md", "docs/kraken_source_overlap_*.md",
-                              "docs/curation_candidates_*.md", "docs/krebs_oxidant_*.md", "docs/endosomal_nhe_*.md", "docs/exploration_item*_design_*.md", "docs/phosphosite_*.md", "docs/shunting_inhibition_*.md", "docs/nalcn_extracellular_calcium_*.md", "docs/signor_disputed_signs_*.md", "docs/collectri_sign_recuration_*.md",
-                              "docs/zero_coupling_receptors_*.md", "docs/nax_edge_*.md", "docs/item37a_same_pore_*.md", "docs/decision_9_99_g_alpha_citations_*.md", "docs/decision_9_99_followup_and_rulings_*.md",
-                              "docs/adcy3_type_iii_gbg_*.md", "docs/adcy7_jiang2013_*.md", "docs/depletes_substrate_*.md", "docs/saturation_km_class_*.md",
-                              "docs/saturation_resting_*.md", "docs/v5_slice_physiology_audit_*.md", "docs/g_protein_plc_beta_*.md",
-                              "docs/presynaptic_row_corrections_*.md")),
-    ("Drugs: targets, exposure and entry", ("docs/drug_*.md", "docs/central_action_rule.md", "docs/statin_kpuu_search_*.md", "docs/item931_second_agency_*.md", "docs/decision_9_28_epar_reading_*.md", "docs/dextromethorphan_part_a_*.md", "docs/prazosin_atc_*.md", "docs/ot_fine_construct_map_*.md", "docs/label_central_action*.md", "docs/effect_site_data_coverage.md",
-                                            "docs/fraction_unbound_coverage.md", "docs/occupancy_*.md", "docs/target_occupancy_measured.md", "docs/off_target*.md",
-                                            "docs/pet_occupancy_feasibility.md", "docs/pk_coverage_check_*.md", "docs/placeholder_concentration_calibration.md", "docs/orosomucoid_label_stake.md",
-                                            "docs/special_population_carrier_signal.md", "docs/rodent_readout_human_evidence.md", "docs/owner_upload_paper_*.md",
-                                            "docs/psychiatric_drug_additions.md", "docs/four_held_drugs_search.md", "docs/gtopdb_target_rederivation.md",
-                                            "docs/brain_exposure_data_feasibility.md", "docs/exposure_sources/*.md", "docs/label_plasma_binders*.md",
-                                            "docs/item14_drug_target_curation_*.md", "docs/clearing_enzyme_coverage_*.md", "docs/clearance_narrowing_dispersion_*.md", "docs/metaboliser_status_9107c_*.md", "docs/pitavastatin_bbb_evidence_*.md",
-                                            "docs/p14_carrier_check_v5_*.md", "docs/kp_uu_regional_coverage_*.md", "docs/decision_9_102_kpuu_interspecies_*.md",
-                                            "docs/second_agency_carriers_*.md",
-                                            "docs/valbenazine_identifier_and_targets_*.md")),
-    ("Labels, evidence and symptoms", ("docs/evidence_reports_spec.md", "docs/label_source_review.md", "docs/allele_perturbations.md", "docs/soft_priors.md",
-                                       "docs/monogenic_negative_report_pairs_*.md",
-                                       "docs/fine_symptom_constructs.md", "docs/parkinsonism_symptom.md", "docs/tardive_dyskinesia_*.md", "docs/chronic_exposure_design_*.md", "docs/receptor_plasticity_design_*.md", "docs/anticholinergic_indications_*.md", "docs/hpo_term_audit.md", "docs/onsides_label_slice*.md",
-                                       "docs/literature_*.md", "docs/clinical_trial_*.md", "docs/faers_*.md", "docs/impc_*.md", "docs/laboratory_label_coverage.md",
-                                       "docs/relieves_candidates_*.md",
-                                       "docs/open_targets_class_composition.md", "docs/combined_perturbations.md", "docs/set_aside_pair_sensitivity.md",
-                                       "docs/ctd_notice_draft.md", "docs/label_negative_sources_measured.md", "docs/ternary_labels_design_*.md", "docs/mouse_sources_measured_*.md",
-                                       "docs/item15_literature_bias_verification_*.md", "docs/label_view_audit_*.md", "docs/robots_protocol_questions_*.md",
-                                       "docs/dual_label_*.md", "docs/item_48_recount_reconciliation_*.md")),
-    ("Splits and leakage", ("docs/leakage_*.md", "docs/rebuild_leakage_cost.md", "docs/gtopdb_leakage_cost.md", "docs/fold_mechanism_sharing.md",
-                        "docs/held_out_draw_*.md", "docs/repeated_draw_inference_*.md")),
-    ("Models, pilots and results", ("docs/phase*_*.md", "docs/b6_*.md", "docs/module_*.md", "docs/planted_module_*.md", "docs/planted_head_checks*.md", "docs/layer1_refit_*.md", "docs/r9160_reading_*.md", "docs/planted_growth_check*.md", "docs/planted_treatment_differentiation*.md", "docs/pairing_invariance_*.md", "docs/item_level_trial_effects_*.md", "docs/treatment_guideline_distinctions*.md", "docs/treatment_guideline_disagreement_*.md", "docs/treatment_trial_item_effects*.md", "docs/treatment_diff_tests_*.md", "docs/treatment_data_*.md", "docs/patient_test_*.md", "docs/growth_fixes_*.md", "docs/growth_reading_*.md", "docs/growth_9161g_*.md", "docs/growth_wiring_questions_*.md", "docs/mouse_and_zebrafish_source_rulings_*.md", "docs/link_price_*.md", "docs/schwarz_grunwald_*.md", "docs/weak_links_*.md", "docs/two_point_bound_*.md", "docs/slot_attention_sources_*.md", "docs/graph_grown_module_supports_*.md", "docs/twin_comparisons.md", "docs/descriptor_*.md",
-                                    "docs/directed_random_walk.md", "docs/rewiring_null_distribution*.md", "docs/trained_diffusion_readout.md", "docs/score_by_*.md",
-                                    "docs/graph_content_null_results.md", "docs/sign_and_typing_ablations.md", "docs/best_epoch_zero.md",
-                                    "docs/message_passing_depth_probe.md", "docs/neuronal_variant_comparison.md", "docs/perturbation_type_offset.md",
-                                    "docs/gene_protein_split_results.md", "docs/nonlinearity_inventory.md", "docs/mechanism_cards/*/*.md",
-                                    "docs/steady_state_readout_alternatives.md", "docs/relation_timescale_ordering_*.md",
-                                    "docs/fixed_point_against_pharmacological_steady_state.md", "docs/deflation_multistart_*.md",
-                                    "docs/exposure_ramp_pilot_*.md", "docs/root_finder_*.md",
-                                    "docs/settle_point_as_*.md", "docs/settle_integrators_*.md", "docs/settle_loops_*.md", "docs/settle_products_*.md", "docs/settle_fixed_*.md", "docs/non_sum_aggregators_*.md", "docs/grouped_learned_parameters_*.md", "docs/set_and_graph_readouts_literature_*.md",
-                                    "docs/even_statistic_sources_recheck_*.md", "docs/measurement_error_*.md", "docs/method_comparison_half_widths_*.md", "docs/seqout_gse100472_*.md")),
 )
 OTHER_TOPIC = "Other documents"
 CARD_FAMILY = re.compile(r"^docs/mechanism_cards/([^/]+)/[^/]+\.md$")
@@ -196,16 +136,6 @@ def document_title(path: Path) -> str:
     except OSError:
         pass
     return path.name
-
-
-def topic_of(path: str) -> str:
-    """The first topic whose TOPICS rule matches the path without its class directory (docs/generated/x.md is
-    matched as docs/x.md), so a rule keeps working when its documents move."""
-    plain = strip_class_directory(path)
-    for topic, patterns in TOPICS:
-        if any(fnmatch.fnmatch(plain, pattern) for pattern in patterns):
-            return topic
-    return OTHER_TOPIC
 
 
 def link(path: str) -> str:
@@ -326,8 +256,8 @@ def render_index(stamp: str, root: Path = REPOSITORY_ROOT) -> str:
 
     grouped: dict[str, list[str]] = defaultdict(list)
     for path in sorted(entries):
-        grouped[topic_of(path)].append(path)
-    topics = [name for name in [name for name, _ in TOPICS] + [OTHER_TOPIC] if grouped.get(name)]
+        grouped[entries[path].fields.get("topic", OTHER_TOPIC)].append(path)
+    topics = [name for name in [*DOCUMENT_TOPICS, OTHER_TOPIC] if grouped.get(name)]
     lines += ["", "## Contents", "",
               "One row per topic below, counting its documents by class. Within a topic the living documents come first, then the records "
               "(newest first, with the date each was recorded), drafts, frozen copies, the generated pages that carry the provenance stamp, "
@@ -386,10 +316,6 @@ def render_index(stamp: str, root: Path = REPOSITORY_ROOT) -> str:
     return "\n".join(lines)
 
 
-def without_stamp(text: str) -> str:
-    return "\n".join(line for line in text.splitlines() if not line.startswith("Generated by `"))
-
-
 def index_is_current(committed: str, rendered: str) -> bool:
     """Equal apart from the stamp, whose date and commit change with every run."""
     return without_stamp(committed) == without_stamp(rendered)
@@ -410,8 +336,8 @@ def main() -> int:
             return 1
         print("docs/README.md is current")
         return 0
-    INDEX_PATH.write_text(rendered, encoding="utf-8")
-    print(f"wrote {INDEX_PATH.relative_to(REPOSITORY_ROOT)}")
+    written = write_generated_page(INDEX_PATH, rendered)
+    print(f"{'wrote' if written else 'unchanged:'} {INDEX_PATH.relative_to(REPOSITORY_ROOT)}")
     return 0
 
 

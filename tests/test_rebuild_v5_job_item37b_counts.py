@@ -214,6 +214,31 @@ def test_the_job_refuses_an_argument_and_says_so_in_its_failed_marker(sandbox, t
     assert dry.returncode == 64 and not (sandbox / "runs").exists(), "a dry run with an argument creates nothing"
 
 
+def test_a_new_rebuild_waits_for_the_build_tables_to_move_and_one_under_way_does_not(sandbox):
+    """The owner ruled the build tables into configs/ at the next rebuild (20 November 2026), and the one behind v0.5
+    ran without the move because nothing in the job named it."""
+    failed_marker = sandbox / "runs" / "jobs" / "rebuild_v5.failed"
+    (sandbox / "configs").mkdir(exist_ok=True)
+    moved_paths = sandbox / "configs" / "moved_paths.json"
+    moved_paths.write_text('{"moves": [], "planned": [{"from": "docs/a.csv", "to": "configs/a.csv", "phase": 3}, {"from": "docs/b.md", "to": "docs/drafts/b.md", "phase": 2}]}')
+    assert "would REFUSE to start: 1 build tables" in run_job(sandbox, dry_run=True).stdout and not failed_marker.exists()
+
+    refused = run_job(sandbox)
+    assert refused.returncode == 65 and "--phase 3 --apply" in refused.stderr
+    assert "nothing was run" in failed_marker.read_text() and not (sandbox / "calls.log").exists()
+
+    stage_directory = sandbox / "runs" / "rebuild" / "v5"
+    stage_directory.mkdir(parents=True, exist_ok=True)
+    (stage_directory / "1_graphs.done").write_text("an earlier start\n")
+    assert run_job(sandbox).returncode == 0 and not failed_marker.exists(), "a rebuild under way is resumed"
+
+    (stage_directory / "1_graphs.done").unlink()
+    assert run_job(sandbox, REBUILD_BEFORE_THE_MOVE="1").returncode == 0
+    (stage_directory / "1_graphs.done").unlink()
+    moved_paths.write_text('{"moves": [], "planned": [{"from": "docs/b.md", "to": "docs/drafts/b.md", "phase": 2}]}')
+    assert run_job(sandbox).returncode == 0, "once phase 3 is moved the job starts"
+
+
 def test_the_count_script_counts_the_graphs_it_finds_and_marks_a_missing_one(sandbox, tmp_path):
     build = tmp_path / "build"
     present = [graph for graph in default_graphs() if graph != "graph_full_neuronal_split"]

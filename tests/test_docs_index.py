@@ -11,13 +11,11 @@ from experiments.generate_docs_index import (
     INDEX_PATH,
     READ_FIRST,
     START_HERE,
-    TOPICS,
     index_is_current,
     link,
     render_index,
-    topic_of,
 )
-from mechanistic_pathway_learning.documentation import REPOSITORY_ROOT, load_registry, parse_stamp, strip_class_directory
+from mechanistic_pathway_learning.documentation import DOCUMENT_TOPICS, REPOSITORY_ROOT, load_registry, parse_stamp
 
 
 def test_the_landing_page_links_every_registered_document_but_itself():
@@ -34,9 +32,10 @@ def test_the_landing_page_links_every_registered_document_but_itself():
 def test_the_start_list_names_registered_documents_and_every_registered_document_has_a_topic():
     registry = load_registry()
     assert all(path in registry for path, _, _ in START_HERE)
-    untopiced = [path for path in registry if path != str(INDEX_PATH.relative_to(REPOSITORY_ROOT)) and topic_of(path) == "Other documents"]
-    assert not untopiced, f"add a rule to TOPICS for {untopiced}"
-    assert len({topic for topic, _ in TOPICS}) == len(TOPICS)
+    untopiced = [path for path, entry in registry.items() if path != str(INDEX_PATH.relative_to(REPOSITORY_ROOT))
+                 and entry.fields.get("topic") not in DOCUMENT_TOPICS]
+    assert not untopiced, f"give each its `topic` in configs/documentation_registry.json, one of {DOCUMENT_TOPICS}: {untopiced}"
+    assert len(set(DOCUMENT_TOPICS)) == len(DOCUMENT_TOPICS)
 
 
 def test_links_are_relative_to_the_docs_directory():
@@ -75,20 +74,16 @@ def line_linking(path: str, lines: list[str]) -> str:
     return found[0]
 
 
-def test_topic_of_ignores_the_class_directory():
-    """A TOPICS rule names a document by its name under docs/; the class directory a move puts it in is not part of it.
-    The names here are made up, each matching a rule."""
-    for plain in ("docs/phase9_fixture.md", "docs/design_review_2026-12-01.md", "docs/b6_fixture_modules.md",
-                  "docs/mechanism_cards/fixture_run/anxiety.md", "docs/exposure_sources/fixture2020.md"):
-        name = plain[len("docs/"):]
-        for moved in (f"docs/generated/{name}", f"docs/records/2026-10/{name}", f"docs/drafts/{name}"):
-            assert topic_of(moved) == topic_of(plain) != "Other documents", moved
+def test_a_new_document_takes_the_topic_of_the_document_it_belongs_to():
+    """register_documents.py --add-missing files a progress log and a file of a record's folder with their document, and
+    guesses nothing for a document that stands alone. The names here are made up."""
+    from experiments.register_documents import topic_of_the_parent_document
 
-
-def test_topic_rules_name_documents_without_their_class_directory():
-    """topic_of strips the class directory before matching, so a rule written with one would never match."""
-    patterns = [pattern for _, rules in TOPICS for pattern in rules]
-    assert not [pattern for pattern in patterns if strip_class_directory(pattern) != pattern]
+    documents = {"docs/records/2026-12/fixture.md": {"class": "record", "topic": DOCUMENT_TOPICS[0]}, "docs/untopiced.md": {"class": "living"}}
+    for path in ("docs/records/2026-12/fixture.progress.md", "docs/records/2026-12/fixture/notes.md", "docs/records/2026-12/fixture/work/deep/notes.md"):
+        assert topic_of_the_parent_document(path, documents) == DOCUMENT_TOPICS[0], path
+    for path in ("docs/records/2026-12/another.md", "docs/untopiced.progress.md", "README.md"):
+        assert topic_of_the_parent_document(path, documents) is None, path
 
 
 def test_records_carry_their_date_and_pages_before_the_stamp_are_marked():

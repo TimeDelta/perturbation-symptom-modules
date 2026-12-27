@@ -8,6 +8,9 @@ suite, so this script is the way a new document gets in:
                                                               class the header suggests and "confirmed": false; the
                                                               suite fails until a session sets the class and removes
                                                               the flag, so a guess never passes for a classification
+  python experiments/register_documents.py --add-missing --topic "The physiology graph"
+                                                              the same, each new entry filed under that topic of
+                                                              docs/README.md (DOCUMENT_TOPICS)
   python experiments/register_documents.py --prune-missing    drop entries whose file git no longer tracks
   python experiments/register_documents.py --report           print the register as a table
   python experiments/register_documents.py --rename OLD NEW   rename an entry's key where it stands, keeping its fields,
@@ -20,6 +23,10 @@ about it the log supports. --add-missing also prints where the placement rule pu
 confirmed (docs/documentation_process.md, "Where documents live"), since a generated page, a record or a draft that
 sits at the top of docs/ fails tests/test_documentation_process.py.
 
+How the topic is guessed when --topic does not name it: a file in a record's folder, or a progress log, takes the topic
+of the document it belongs to. Any other document gets none, and tests/test_docs_index.py fails until a session gives it
+one; the script then prints the topics there are.
+
 The register is written as two-space JSON in its own order (`registry_text`): a new entry goes at the end and a
 renamed key stays where it was, so each change touches only its own lines.
 """
@@ -31,6 +38,7 @@ import re
 import sys
 
 from mechanistic_pathway_learning.documentation import (
+    DOCUMENT_TOPICS,
     REGISTRY_PATH,
     REPOSITORY_ROOT,
     expected_location,
@@ -70,6 +78,17 @@ def guessed_entry(path: str) -> dict:
     return {"class": "living", "reviewed": reviewed, "as_of_commit": commit, "confirmed": False}
 
 
+def topic_of_the_parent_document(path: str, documents: dict) -> str | None:
+    """The topic of the registered document a file belongs to: docs/x.progress.md belongs to docs/x.md, and
+    docs/records/2026-12/x/notes.md to docs/records/2026-12/x.md. None when no such document is registered."""
+    parents = [path.replace(".progress.md", ".md")] if path.endswith(".progress.md") else []
+    folder = path.rpartition("/")[0]
+    while "/" in folder:
+        parents.append(f"{folder}.md")
+        folder = folder.rpartition("/")[0]
+    return next((documents[parent]["topic"] for parent in parents if "topic" in documents.get(parent, {})), None)
+
+
 def load() -> dict:
     return json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
 
@@ -103,20 +122,26 @@ def report(registry: dict) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--add-missing", action="store_true")
+    parser.add_argument("--topic", choices=DOCUMENT_TOPICS, help="with --add-missing: the topic of docs/README.md the new documents are filed under")
     parser.add_argument("--prune-missing", action="store_true")
     parser.add_argument("--report", action="store_true")
     parser.add_argument("--rename", nargs=2, metavar=("OLD", "NEW"), help="rename an entry's key where it stands, after a move")
     parser.add_argument("--refresh-frozen-hashes", action="store_true", help="recompute the sha256 of every frozen document; only for a deliberate re-freeze")
     arguments = parser.parse_args()
+    if arguments.topic and not arguments.add_missing:
+        parser.error("--topic goes with --add-missing")
     registry = load()
     from mechanistic_pathway_learning.documentation import load_registry
     unregistered, missing = unregistered_and_missing(load_registry())
     changed = False
     if arguments.add_missing:
         for path in unregistered:
-            registry["documents"][path] = guessed_entry(path)
-            entry = registry["documents"][path]
-            print(f"added {path} as {entry['class']} (unconfirmed); as a {entry['class']} it belongs at {expected_location(path, entry)}")
+            entry = registry["documents"][path] = guessed_entry(path)
+            topic = arguments.topic or topic_of_the_parent_document(path, registry["documents"])
+            if topic:
+                entry["topic"] = topic
+            print(f"added {path} as {entry['class']} (unconfirmed); as a {entry['class']} it belongs at {expected_location(path, entry)}; "
+                  + (f"topic: {topic}" if topic else f"give it a topic, one of: {'; '.join(DOCUMENT_TOPICS)}"))
             changed = True
     if arguments.rename:
         rename_entry(registry, *arguments.rename)

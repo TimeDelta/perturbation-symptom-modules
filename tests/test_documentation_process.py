@@ -23,8 +23,8 @@ from mechanistic_pathway_learning.documentation import (
     REPOSITORY_ROOT,
     STAMP_POLICY_DATE,
     TOP_LEVEL_EXCEPTIONS,
-    TOPIC_RULE_SOURCES,
     append_only_violation,
+    append_only_violations,
     closed_decision_ids,
     dangling_links,
     dangling_paths,
@@ -35,6 +35,7 @@ from mechanistic_pathway_learning.documentation import (
     expected_location,
     item_ids_in_registration,
     last_change_date,
+    last_change_dates,
     literal_newline_escapes,
     load_moved_paths,
     load_registry,
@@ -49,6 +50,7 @@ from mechanistic_pathway_learning.documentation import (
     unresolved_decision_references,
     unresolved_item_references,
     whole_path_pattern,
+    write_generated_page,
 )
 
 DECISION_LOG = REPOSITORY_ROOT / "docs" / "open_decisions.md"
@@ -143,10 +145,7 @@ def test_generated_documents_regenerated_after_the_policy_date_carry_a_stamp(reg
     """A table nobody can date is the stale statement that bit hardest. From the policy date on, every generated
     document that changes carries the script, the date, the commit and the inputs."""
     unstamped = []
-    for path, entry in registry.items():
-        if entry.document_class != "generated":
-            continue
-        changed = last_change_date(path)
+    for path, changed in last_change_dates(path for path, entry in registry.items() if entry.document_class == "generated").items():
         if changed is not None and changed > STAMP_POLICY_DATE and parse_stamp(document_text(path)) is None:
             unstamped.append(f"{path} (changed {changed})")
     assert not unstamped, f"regenerated without a provenance stamp (mechanistic_pathway_learning.documentation.provenance_stamp): {unstamped}"
@@ -165,9 +164,8 @@ def test_living_documents_describe_the_repository_not_a_machine(registry):
 
 
 def test_append_only_records_are_not_rewritten(registry):
-    violations = {path: append_only_violation(path) for path, entry in registry.items()
-                  if entry.document_class == "record" and entry.fields.get("append_only")}
-    violations = {path: why for path, why in violations.items() if why}
+    violations = append_only_violations(path for path, entry in registry.items()
+                                        if entry.document_class == "record" and entry.fields.get("append_only"))
     assert not violations, violations
 
 
@@ -636,7 +634,6 @@ def test_no_code_or_yaml_config_names_a_moved_path(moved_paths):
     docs/file_index.md maps it to the new one."""
     sources = tracked_paths("experiments", "mechanistic_pathway_learning", "scripts", "tests", "slurm", ".claude")
     sources += [path for path in tracked_paths("configs") if path.endswith((".yaml", ".yml"))]
-    sources = [path for path in sources if path not in TOPIC_RULE_SOURCES]  # the TOPICS rules name documents without the class directory
     patterns = {entry["from"]: whole_path_pattern(entry["from"]) for entry in moved_paths["moves"]}
     offenders = {}
     for source in sources:
@@ -740,3 +737,86 @@ def test_the_review_check_ignores_a_pure_rename(tmp_path):
     git_in(tmp_path, "mv", "docs/b.md", "docs/generated/b.md")
     git_in(tmp_path, "commit", "-q", "-m", "move b", day="2026-11-22")
     assert commits_touching_since({"docs/generated/a.md", "docs/generated/b.md"}, reviewed, root=tmp_path) == ["docs/generated/b.md"]
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# one read of the git log for every path, and pages left alone when only their stamp would change (27 December 2026)
+
+
+def test_one_read_of_the_log_answers_what_a_read_per_path_does(tmp_path):
+    """`newest_content_changes` against `content_change_commits`, the reading per path it stands in for: renames, a
+    rename then an edit, a name used again after its file moved, a merge and a directory, from the start and from a commit."""
+    fixture_repository(tmp_path, {"docs/a.md": "# A\n", "docs/b.md": "# B\n", "docs/c.md": "# C\n1\n2\n3\n4\n5\n6\n7\n8\n9\n", "x/d.md": "# D\n"}, "2026-10-01")
+    since = git_in(tmp_path, "rev-parse", "HEAD").strip()
+    main_branch = git_in(tmp_path, "rev-parse", "--abbrev-ref", "HEAD").strip()
+
+    def write(name: str, text: str, day: str) -> None:
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text(text)
+        git_in(tmp_path, "add", ".")
+        git_in(tmp_path, "commit", "-q", "-m", f"write {name}", day=day)
+
+    (tmp_path / "docs" / "generated").mkdir()
+    git_in(tmp_path, "mv", "docs/a.md", "docs/generated/a.md")
+    git_in(tmp_path, "commit", "-q", "-m", "move a", day="2026-10-02")
+    write("docs/a.md", "# Another A\n", "2026-10-03")
+    write("docs/b.md", "# B, changed\n", "2026-10-04")
+    git_in(tmp_path, "mv", "docs/b.md", "docs/generated/b.md")
+    git_in(tmp_path, "commit", "-q", "-m", "move b", day="2026-10-05")
+    git_in(tmp_path, "checkout", "-q", "-b", "side")
+    write("docs/c.md", "# C\n1 side\n2\n3\n4\n5\n6\n7\n8\n9\n", "2026-10-06")
+    git_in(tmp_path, "checkout", "-q", main_branch)
+    write("docs/c.md", "# C\n1\n2\n3\n4\n5\n6\n7\n8\n9 main\n", "2026-10-07")
+    git_in(tmp_path, "merge", "-q", "--no-edit", "side", day="2026-10-08")
+
+    paths = ["docs/a.md", "docs/generated/a.md", "docs/generated/b.md", "docs/c.md", "x/d.md", "docs", "x"]
+    for start in (None, since):
+        one_by_one = {path: changes[0] for path in paths
+                      if (changes := documentation.content_change_commits(path, root=tmp_path, since=start, limit=1))}
+        assert documentation.newest_content_changes(paths, root=tmp_path, since=start) == one_by_one, start
+    assert one_by_one["docs/c.md"][1] == "2026-10-08", "a merge that differs from both parents is a change"
+    assert "docs/generated/a.md" not in one_by_one and "x" not in one_by_one
+
+
+def test_many_dates_read_at_once_agree_with_the_dates_read_singly(tmp_path):
+    fixture_repository(tmp_path, {"docs/a.md": "# A\n", "docs/b.md": "# B\n", "docs/c.md": "# C\n", "docs/d e.md": "# D\n"}, "2026-10-01")
+    (tmp_path / "docs" / "a.md").write_text("# A, edited\n")
+    git_in(tmp_path, "mv", "docs/b.md", "docs/moved.md")
+    (tmp_path / "docs" / "new.md").write_text("# New\n")
+    paths = ["docs/a.md", "docs/moved.md", "docs/c.md", "docs/d e.md", "docs/new.md", "docs/absent.md"]
+    together = last_change_dates(paths, root=tmp_path)
+    assert together == {path: last_change_date(path, root=tmp_path) for path in paths}
+    assert together["docs/a.md"] == date.today() and together["docs/c.md"] == together["docs/moved.md"] == date(2026, 10, 1)
+    assert together["docs/absent.md"] is None
+
+
+def test_records_checked_together_report_what_each_check_alone_does(tmp_path):
+    fixture_repository(tmp_path, {"docs/kept.md": "one\ntwo\n", "docs/edited.md": "one\ntwo\n", "docs/added.md": "one\n", "docs/staged.md": "one\n"}, "2026-10-01")
+    (tmp_path / "docs" / "edited.md").write_text("one\nTWO\n")
+    (tmp_path / "docs" / "added.md").write_text("one\ntwo\n")
+    (tmp_path / "docs" / "staged.md").write_text("ONE\n")
+    git_in(tmp_path, "add", "docs/staged.md")
+    violations = append_only_violations(["docs/kept.md", "docs/edited.md", "docs/added.md", "docs/staged.md"], root=tmp_path)
+    assert set(violations) == {"docs/edited.md", "docs/staged.md"} and "line 2" in violations["docs/edited.md"]
+
+
+def test_versions_read_from_one_process_are_the_texts_git_show_gives(tmp_path):
+    fixture_repository(tmp_path, {"docs/log.md": "first \u2014 row\n"}, "2026-10-01")
+    (tmp_path / "docs" / "log.md").write_text("")
+    git_in(tmp_path, "commit", "-q", "-am", "empty it", day="2026-10-02")
+    (tmp_path / "docs" / "log.md").write_text("no newline at the end")
+    git_in(tmp_path, "commit", "-q", "-am", "write it again", day="2026-10-03")
+    commits = git_in(tmp_path, "log", "--reverse", "--format=%h").split()
+    assert documentation.committed_versions("docs/log.md", commits, root=tmp_path) == ["first \u2014 row\n", "", "no newline at the end"]
+    with pytest.raises(ValueError, match="does not hold"):
+        documentation.committed_versions("docs/none.md", commits[:1], root=tmp_path)
+
+
+def test_a_page_whose_stamp_alone_would_change_is_left_as_it_is(tmp_path):
+    page = tmp_path / "page.md"
+    stamped = "# T\n\n{}\n\nbody\n".format
+    first = stamped(provenance_stamp("experiments/x.py", today=date(2026, 12, 1)))
+    later = stamped(provenance_stamp("experiments/x.py", today=date(2026, 12, 27)))
+    assert write_generated_page(page, first) and page.read_text() == first, "a page that does not exist is written"
+    assert not write_generated_page(page, later) and page.read_text() == first
+    assert write_generated_page(page, later.replace("body", "a new body")) and "2026-12-27" in page.read_text()

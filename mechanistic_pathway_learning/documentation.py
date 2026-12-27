@@ -35,9 +35,10 @@ Where each class lives (20 November 2026, after the owner called docs/ "insanely
 "Where documents live"): living and frozen documents at the top of docs/, generated pages and the data files their
 scripts write in docs/generated/, records in docs/records/<YYYY-MM>/ by the month the register says they were recorded,
 drafts in docs/drafts/, with the exceptions TOP_LEVEL_EXCEPTIONS names. `expected_location` is that rule; the moves
-made and planned are in configs/moved_paths.json. A move keeps the file's name, so `strip_class_directory` gives the
-path the TOPICS rules of experiments/generate_docs_index.py match, and the dates read from git follow a pure rename
+made and planned are in configs/moved_paths.json. The dates read from git follow a pure rename
 (`content_change_commits`), so moving a file is not mistaken for changing it.
+
+The topic a document is listed under on docs/README.md is the register's `topic` field, one of DOCUMENT_TOPICS.
 """
 from __future__ import annotations
 
@@ -45,6 +46,7 @@ import hashlib
 import json
 import re
 import subprocess
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -75,10 +77,18 @@ CLASS_DIRECTORY = re.compile(r"^docs/(?:generated|drafts|records/\d{4}-\d{2})/")
 # Folders the rule leaves where they are: the pages that show the figures link into them relatively.
 FIGURE_DIRECTORIES = ("docs/figures/", "docs/study_sheet_figures/")
 MOVED_PATHS_PATH = REPOSITORY_ROOT / "configs" / "moved_paths.json"
-# Sources that name documents by their path without the class directory on purpose: the TOPICS rules of the docs
-# index are matched against `strip_class_directory(path)`, so a rule keeps naming docs/x.md after x.md moves, and a
-# branch that adds a rule meets no conflict. A move leaves them as written.
-TOPIC_RULE_SOURCES = ("experiments/generate_docs_index.py",)
+# The headings docs/README.md lists documents under, in the page's order. Each register entry names its own in `topic`.
+# Until 27 December 2026 the topic was a file-name rule in experiments/generate_docs_index.py, so filing a record meant
+# editing that script: 90 commits of that month did, 72 of them changing no other code.
+DOCUMENT_TOPICS = (
+    "Design, registration and decisions",
+    "Documentation and jobs",
+    "The physiology graph",
+    "Drugs: targets, exposure and entry",
+    "Labels, evidence and symptoms",
+    "Splits and leakage",
+    "Models, pilots and results",
+)
 # Files that stay at the top of docs/ although their class would put them elsewhere, each with the reason. Every
 # living document and the frozen baseline are at the top by the rule itself and are not listed.
 TOP_LEVEL_EXCEPTIONS = {
@@ -136,7 +146,7 @@ def refuse_on_shallow_history(generator: str, allow_shallow: bool = False, root:
 def strip_class_directory(path: str) -> str:
     """The path without its class directory: docs/generated/x.md, docs/drafts/x.md and docs/records/2026-10/x.md all
     give docs/x.md, and docs/generated/mechanism_cards/run/a.md gives docs/mechanism_cards/run/a.md. A move keeps the
-    file's name, so this is the path the document had before the move, and the one the TOPICS rules match."""
+    file's name, so this is the path the document had before the move."""
     match = CLASS_DIRECTORY.match(path)
     return "docs/" + path[match.end():] if match else path
 
@@ -290,6 +300,60 @@ def last_change_date(path: str, root: Path = REPOSITORY_ROOT) -> date | None:
     return date.fromisoformat(commits[0][1]) if commits else None
 
 
+def newest_content_changes(paths: Iterable[str], root: Path = REPOSITORY_ROOT, since: str | None = None) -> dict[str, tuple[str, str]]:
+    """{path: (short sha, date)} of the newest commit that changed each path's text, from one read of the git log.
+
+    What `content_change_commits(path, root, since, limit=1)` answers for one path, answered for many: that function
+    starts git at least once per path, and by 27 December 2026 the status page and its tests asked it about more than a
+    thousand paths, which took minutes. The rules are the same. A pure rename (git's R100) is not a change, and the
+    file is followed back to its earlier name; a merge counts for a path only when it differs there from every parent
+    (`-c`); a directory changes with anything under it. A path absent from the result has no such commit in the range.
+    An unknown `since` raises CalledProcessError.
+    """
+    log = git_output("-c", "core.quotePath=false", "log", "-c", "--topo-order", "--format=%x00%h %ad", "--date=short", "--raw", "-M100%",
+                     f"{since}..HEAD" if since else "HEAD", cwd=root)
+    followed = {path: [path] for path in paths}  # the name a file has at the commit being read -> the paths asked about
+    directories = {path for path in followed if (root / path).is_dir()}
+    newest: dict[str, tuple[str, str]] = {}
+    for block in log.split("\x00")[1:]:
+        header, _, changes = block.partition("\n")
+        short, day = header.split()
+        touched, renamed_from = set(), {}
+        for line in changes.splitlines():
+            fields = line.split("\t")
+            if len(fields) < 2:
+                continue
+            touched.update(fields[1:])
+            if len(fields) == 3 and fields[0].split()[-1] == "R100":
+                renamed_from[fields[2]] = fields[1]
+        for name in touched & followed.keys():
+            asked = followed.pop(name)
+            if name in renamed_from:
+                followed.setdefault(renamed_from[name], []).extend(asked)
+            else:
+                newest.update(dict.fromkeys(asked, (short, day)))
+        for path in [path for path in directories if any(name.startswith(f"{path}/") for name in touched)]:
+            directories.discard(path)
+            newest[path] = (short, day)
+    return newest
+
+
+def last_change_dates(paths: Iterable[str], root: Path = REPOSITORY_ROOT) -> dict[str, date | None]:
+    """`last_change_date` for many paths, from one `git status` and one read of the log. Only a path the working tree
+    or the index changes, which is rare, is asked about on its own."""
+    paths = list(paths)
+    entries = iter(git_output("status", "--porcelain", "-z", "--untracked-files=all", cwd=root).split("\x00"))
+    differing = set()
+    for entry in entries:
+        if entry:
+            differing.add(entry[3:])
+            if entry[0] in "RC":
+                differing.add(next(entries))  # -z puts a rename's source in a field of its own
+    newest = newest_content_changes([path for path in paths if path not in differing], root)
+    return {path: last_change_date(path, root) if path in differing else date.fromisoformat(newest[path][1]) if path in newest else None
+            for path in paths}
+
+
 def sha256_of(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -342,6 +406,22 @@ def provenance_stamp(generator: str, inputs: list[str] | None = None, root: Path
         commit = f"{commit}-dirty"
     read = f" from {', '.join(inputs)}" if inputs else ""
     return f"Generated by `{generator}` on {(today or date.today()).isoformat()} at commit {commit}{read}; do not edit by hand."
+
+
+def without_stamp(text: str) -> str:
+    """The page without its stamp line, whose date and commit change with every run."""
+    return "\n".join(line for line in text.splitlines() if not line.startswith("Generated by `"))
+
+
+def write_generated_page(path: Path, rendered: str) -> bool:
+    """Write a page unless its stamp is all that would change, and say whether it was written. The stamp therefore
+    names the run that last changed the page. Until 27 December 2026 every run rewrote every page: 736 of the 1,232
+    page changes committed that month changed the stamp line alone, and two sessions landing at once met a conflict in pages
+    that said the same thing."""
+    if path.exists() and without_stamp(path.read_text(encoding="utf-8")) == without_stamp(rendered):
+        return False
+    path.write_text(rendered, encoding="utf-8")
+    return True
 
 
 def parse_stamp(text: str) -> dict | None:
@@ -523,6 +603,24 @@ def session_state_phrases(text: str) -> list[str]:
 # records that only grow
 
 
+def committed_versions(path: str, commits: Iterable[str], root: Path = REPOSITORY_ROOT) -> list[str]:
+    """The text each commit holds at `path`, in the order given, from one git process (`git cat-file --batch`)."""
+    commits = list(commits)
+    batch = subprocess.run(["git", "cat-file", "--batch"], input="".join(f"{commit}:{path}\n" for commit in commits).encode(), cwd=root,
+                           capture_output=True, check=True).stdout
+    versions, position = [], 0
+    for commit in commits:
+        header_end = batch.index(b"\n", position)
+        header = batch[position:header_end].split()
+        if header[-1] == b"missing":
+            raise ValueError(f"{commit} does not hold {path}")
+        size = int(header[-1])
+        text = batch[header_end + 1:header_end + 1 + size].decode("utf-8")
+        versions.append(text.replace("\r\n", "\n").replace("\r", "\n"))  # as text mode reads it, so it compares with the working tree
+        position = header_end + 1 + size + 1
+    return versions
+
+
 def committed_text(path: str, root: Path = REPOSITORY_ROOT, revision: str = "HEAD") -> str | None:
     """The text `revision` holds at `path`. When HEAD does not hold the path because the index stages it as the
     destination of a rename, the text HEAD holds at the rename's source: a record moved and edited in one commit is
@@ -555,6 +653,14 @@ def append_only_violation(path: str, root: Path = REPOSITORY_ROOT) -> str | None
     if len(after_lines) < len(before_lines):
         return f"committed text is cut at line {len(after_lines) + 1}; a record is corrected by a dated addition, not an edit"
     return None
+
+
+def append_only_violations(paths: Iterable[str], root: Path = REPOSITORY_ROOT) -> dict[str, str]:
+    """{path: what was changed} for the records whose committed text the working tree does not keep. A file git reports
+    as identical to HEAD keeps it, so only the files that differ are read."""
+    differing = set(git_output("diff", "HEAD", "--name-only", "--no-renames", "-z", cwd=root).split("\x00"))
+    violations = {path: append_only_violation(path, root) for path in paths if path in differing}
+    return {path: why for path, why in violations.items() if why}
 
 
 def decision_ids_dropped_or_renumbered(path: str = "docs/open_decisions.md", root: Path = REPOSITORY_ROOT) -> list[str]:
