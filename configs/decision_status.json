@@ -61,12 +61,6 @@
    "row_sha256": "076fa0dc2ddb39904662895015f34c12ca4999add34a3a7067221b41adba1d49",
    "checked": "2026-12-24"
   },
-  "8.5": {
-   "class": "record",
-   "reason": "ruled and wired, and in release v0.5 of 15 December 2026, whose evidence table carries the Open Targets class; nothing owed",
-   "row_sha256": "3c10b5acd333242a8274bae3ebd3b096c7d6643b3c10db0aac892a8dafc57ec7",
-   "checked": "2026-12-24"
-  },
   "8.8": {
    "class": "session",
    "reason": "the power simulation",
@@ -127,34 +121,10 @@
    "row_sha256": "8f841e627c63b62d86a8e60008ddc56652faa7edff4ae7567561b3d7f7adb1d4",
    "checked": "2026-12-25"
   },
-  "9.21": {
-   "class": "record",
-   "reason": "superseded by 9.23, which you approved",
-   "row_sha256": "2e8c553cb520160d7fc57d15993a4e36ca8814a0780c23ea7fd5f41bfd395610",
-   "checked": "2026-12-02"
-  },
   "9.22": {
    "class": "session",
    "reason": "the zero-coupling count retaken on the v5 rebuild and after 9.99's pass (taken on the filter's inputs on 27 Nov)",
    "row_sha256": "277eb32a4ef13557afa2e689c8ba11da2f2c322fe5e2a77d809fd83efa43538f",
-   "checked": "2026-12-05"
-  },
-  "9.23": {
-   "class": "record",
-   "reason": "approved and built 14 October",
-   "row_sha256": "9d0ac5e532cb9fbb69b877ffc909a0a019e6c1b9f2380325c40ef01c5ae88ccf",
-   "checked": "2026-12-02"
-  },
-  "9.25": {
-   "class": "record",
-   "reason": "marked nothing owed",
-   "row_sha256": "ed95efd5bd7b047874c1d8f754c50d6ba3831e3af2bf875a46ad5e0c6b93839a",
-   "checked": "2026-12-02"
-  },
-  "9.26": {
-   "class": "record",
-   "reason": "nothing owed: ruled and built; the ChEBI route and the EC-number route the row calls still to do were built 14 October 2026 (commit 39af298) and the rebuild regenerates the table (sorted as owed by a session until 5 December 2026)",
-   "row_sha256": "37d444f5291cc66bbdd6e68e21320fd06bcdf69f521f9948522f9e428072fdad",
    "checked": "2026-12-05"
   },
   "9.28": {
@@ -163,41 +133,17 @@
    "row_sha256": "618bb1a838ea4186785930bcd0112174790391626245475693643cef574b3d89",
    "checked": "2026-12-05"
   },
-  "9.31": {
-   "class": "record",
-   "reason": "built, and prazosin is in release v0.5 of 15 December 2026; nothing owed",
-   "row_sha256": "21b1b5764e410dad4e861fcf2cb8384ddcb0d933f8f1a5d68b177ac9a2261c48",
-   "checked": "2026-12-24"
-  },
-  "9.34": {
-   "class": "record",
-   "reason": "a correction of the session's own reading; the second-agency reading is done under 9.31",
-   "row_sha256": "95e834555046bb57b34378680d039c050eae09b3503133994e81e2777a158ffb",
-   "checked": "2026-12-02"
-  },
   "9.35": {
    "class": "session",
    "reason": "ruled 24 Nov; the amendment item, then the adversary computed on the graph of the draw",
    "row_sha256": "0bd43f1f338e74f2e55aa29db95918984388078c70be562b1f8c7452a4c85ac0",
    "checked": "2026-12-24"
   },
-  "9.35b": {
-   "class": "record",
-   "reason": "marked nothing owed",
-   "row_sha256": "1aa87be2f8796bc87a3c89797fef86589fe283425c42412a5cc05f69bde54488",
-   "checked": "2026-12-02"
-  },
   "9.36": {
    "class": "session",
    "reason": "ruled 24 Nov; built 27 Nov, off by default; measured with 9.35's adversary on the graph of the draw",
    "row_sha256": "35d1efe93f009f4ae780baa3a31a4cf91ed9a4a1966b56243ee45171a15793ff",
    "checked": "2026-12-05"
-  },
-  "9.37": {
-   "class": "record",
-   "reason": "marked nothing owed",
-   "row_sha256": "3519dcfd29b338635399bb2a2e66be69bb91388b3bce249e8c1ce6297f0ed02c",
-   "checked": "2026-12-02"
   },
   "9.39": {
    "class": "owner",
@@ -253,12 +199,6 @@
    "row_sha256": "c736480e318e105e99052ba5a3da87482d46aee1ddce24be784b1e8afde8b068",
    "checked": "2026-12-02"
   },
-  "9.49": {
-   "class": "record",
-   "reason": "marked nothing owed",
-   "row_sha256": "fda2adb0f56b8a698dcf4ac9a837fb63fd16a43c6ae5d3e124fbd6f96aa3d70e",
-   "checked": "2026-12-02"
-  },
   "9.50": {
    "class": "session",
    "reason": "the tier strengths tuned on the development folds; a possible amendment",
@@ -276,12 +216,6 @@
    "reason": "your prioritisation of the technology audit's findings (c) to (e); (a) and (b) were fixed on 16 October 2026 (commit aa5fe6dc)",
    "row_sha256": "6cb60c2a1bee94f6b082e873aebd8c6d15fd91bd0598ef39beb30120d7aa5439",
    "checked": "2026-12-24"
-  },
-  "9.53": {
-   "class": "record",
-   "reason": "the cut is ruled and made: release v0.5 of 15 December 2026, cut from the built v5 compound graph, with the descriptor table pinned as amendment item 43; nothing owed on the row",
-   "row_sha256": "2eaaee54672feb3f76b62849cc8e93f0380a3d7be3faa1d1a4736b7bd18dbd4c",
-   "checked": "2026-12-22"
   },
   "9.54": {
    "class": "session",
@@ -347,24 +281,6 @@
    "class": "owner",
    "reason": "options (A) to (E) and the three questions",
    "row_sha256": "0b1f1fd1c7be93ae2e5bddabcac736a96fcb600c411a501a04bc6ac4425b8d3c",
-   "checked": "2026-12-02"
-  },
-  "9.65": {
-   "class": "record",
-   "reason": "ruled 14 December 2026: option (a), demand 1 on every product_of edge, as an erratum to item 32b; built 24 December 2026 with the erratum in item 32b, the count retaken on release v0.5 and the rule stoichiometric_demand_yield_relations registered on the owner's instruction of 24 December 2026, so the commit carries the Amends: trailer; nothing owed",
-   "row_sha256": "c07b14d07b9db806cd907cc2b5e66759c932ec5f670353bec46c495c5cdc1a6c",
-   "checked": "2026-12-24"
-  },
-  "9.66": {
-   "class": "record",
-   "reason": "marked nothing owed",
-   "row_sha256": "b5866292c12c3b97f10f223456266d54ccecb80651f695f28021425c27f20cad",
-   "checked": "2026-12-02"
-  },
-  "9.67": {
-   "class": "record",
-   "reason": "marked nothing owed",
-   "row_sha256": "8dc293b7630d21b7845dd4b91350484232da5ae18189f21df06a09429e8d34d3",
    "checked": "2026-12-02"
   },
   "9.68": {
@@ -511,12 +427,6 @@
    "row_sha256": "4e6f127aa94a5e1c647d04a42843426385b71baa43fad7b49f19a000f4786be3",
    "checked": "2026-12-02"
   },
-  "9.105": {
-   "class": "record",
-   "reason": "marked nothing owed",
-   "row_sha256": "07142eec443df0ff8905d451070778b55be256469987736f9902cc20748ebb8a",
-   "checked": "2026-12-02"
-  },
   "9.106": {
    "class": "owner",
    "reason": "(a) whether measurements on the 20 October build are history",
@@ -547,29 +457,11 @@
    "row_sha256": "1a71f00ee3016c6aa0db25a6eec5f1537cc1b4e1435335607223f24bbfa8387b",
    "checked": "2026-12-06"
   },
-  "9.112": {
-   "class": "record",
-   "reason": "ruled, registered and rebuilt: the pores_and_clamped_pools build is in release v0.5 of 15 December 2026, 61 driving_force edges into VM_c and no changes_membrane_potential edge; nothing owed on the row",
-   "row_sha256": "7fafe5b75b16584ce37d7d604abe24a644dcce3302d9e4fa0276025cb1dce2ec",
-   "checked": "2026-12-22"
-  },
-  "9.113": {
-   "class": "record",
-   "reason": "ruled, coded, and in the registered build since 13 December 2026 (9.112); release v0.5 of 15 December 2026 carries its seven calcium conductance edges into VM_c; nothing owed on the row",
-   "row_sha256": "f24943aa777c5cc228745aa5d4b9e226cdd808606adbb8730c62fee6bb1b451d",
-   "checked": "2026-12-22"
-  },
   "9.114": {
    "class": "session",
    "reason": "the literature reading of constants and buffering is recorded (Fable, 5 December 2026); the graph counts wait for the signalling layer, then your ruling, with the record's two findings for you: five named targets off the cytosolic pool, and Na+ and K+ not saturating at the membrane targets read",
    "row_sha256": "c7455954987cf3dd7d8d9603e11e630ff5812f61d16ab1f6823378bdacf23adb",
    "checked": "2026-12-06"
-  },
-  "9.117": {
-   "class": "record",
-   "reason": "every item ruled: part (a) on 24 December 2026, valbenazine and the two merges the same day",
-   "row_sha256": "3526d36ec8b99c3137b6bfeae97ebe0613afbfed045fee0ee211c1771a7b3ca5",
-   "checked": "2026-12-24"
   },
   "9.118": {
    "class": "session",
@@ -703,12 +595,6 @@
    "row_sha256": "bb8001ff34a0ceaf8b5ca23ea4f0ea435054b4fc4af8ab204067b5f5a623f02b",
    "checked": "2026-12-24"
   },
-  "9.152": {
-   "class": "record",
-   "reason": "ruled and built (1) to (6) on 24 November 2026; the fine rebuild has run in release v0.5 of 15 December 2026, which covers 42 symptoms and carries every construct the row rules on; nothing owed on the row",
-   "row_sha256": "b3e87f71dcfb456543c48545bc98efe0599adbf3561eddafa4d12abf04efee40",
-   "checked": "2026-12-22"
-  },
   "9.153": {
    "class": "session",
    "reason": "the timing half of item 40 (7)'s pilot, then the build with 37f",
@@ -769,12 +655,6 @@
    "row_sha256": "61b26b4249b1d8ca24ed828b51472f8415d01e11dd9f7fc833aa0d69bccdcb4b",
    "checked": "2026-12-26"
   },
-  "9.164": {
-   "class": "record",
-   "reason": "nothing owed: the per-resource licence check was made and the owner ruled on 23 December 2026 to keep every edge with a notice (docs/records/2026-12/omnipath_licences_2026-12-23.md)",
-   "row_sha256": "1e12d12da3dae36d361dec4b107e38de5af73fa8e44a879a50c91d29f859b34d",
-   "checked": "2026-12-23"
-  },
   "9.165": {
    "class": "session",
    "reason": "ruled in full 24 December 2026 and registered as amendment item 52, the ceiling's calibration included; the build is what is left",
@@ -816,12 +696,6 @@
    "reason": "ruled 9 December 2026 by the owner, recorded without the owner's check of the wording; (2) built (9.80 (a) on main, on by default since 11 December 2026, 9.172); (3) built 12 December 2026 (the 37b count step counts the v5 graphs alone); (4) built: the 37a, HPA-scaling, brain-flag and 37b branches on main since 12 December 2026; owed by a session: (1) the clamp and the divisor removed in the v5 build with 37f's saturation; whether 9.80 (a) is needed once 9.167 is built is the owner's, after 9.167 is built",
    "row_sha256": "22f2cd607ff1727ad42851911d3d2172bfb28d5447e5d8aa85527a49b1bc5854",
    "checked": "2026-12-12"
-  },
-  "9.172": {
-   "class": "record",
-   "reason": "ruled and built 11 December 2026: 9.80 (a) on by default; nothing owed",
-   "row_sha256": "6d3aac57e1d2fe00cbc6d2d49dcdf3cffe0e65fe61c181f02f26e10de59fe739",
-   "checked": "2026-12-11"
   },
   "9.173": {
    "class": "session",

@@ -2345,17 +2345,16 @@ under a computed potential, is wrong as written, and row 9.112 names this passag
 it without testing it. Decision 9.112 found on 4 November 2026 that the pool route into `VM_c` carries the opposite of
 the electrical sign for nearly every charge-moving reaction: on its recount on the graph of that day, 376 of the 382
 reactions that reach a driving-force pool with both signs nonzero. The build that deletes the reaction edges,
-`computed_from_the_pools` (decision 9.87, amendment item 35), is unchanged and is still the registered
-`membrane_potential_build`. What is coded in answer is the `pores_and_clamped_pools` build of
+`computed_from_the_pools` (decision 9.87, amendment item 35), was the registered `membrane_potential_build` until
+13 December 2026. What answers it, and is registered since that day, is the `pores_and_clamped_pools` build of
 `mechanistic_pathway_learning/graph/reactome_import.py` (amendment item 37): each conductive pore reaches `VM_c` through
 its own `driving_force` conductance edge, the cytosolic pool edges carry the pump-clamped sensitivities
 (`clamped_pool_edge_weights` in `mechanistic_pathway_learning/graph/membrane_potential.py`, decision 9.129 (1)), and, on
 `main` since 6 December 2026, each pore's ions are turned to the direction they flow at rest, sign(z_i (V_rest - E_i))
 (`pore_ion_flux_sign`; construction (c) of 9.112, as corrected by 9.129 (iii)); before that date the code of this build,
-like every other, loaded a pore's pools in the direction its source writes. None of it is built: no graph carries it
-until the registered `membrane_potential_build` is switched to `pores_and_clamped_pools`, which row 9.112 holds open,
-and the graph is rebuilt. (Added 13 December 2026: the registered `membrane_potential_build` is `pores_and_clamped_pools`
-since 13 December 2026, decisions 9.112 and 9.113; no graph carries it until the graph is rebuilt.)
+like every other, loaded a pore's pools in the direction its source writes. It is built: release v0.5 of 15 December
+2026 carries 61 `driving_force` edges into `VM_c`, 3 cytosolic pools and 58 pores, and no `changes_membrane_potential`
+edge (decisions 9.112 and 9.113, closed 27 December 2026).
 
 The other 8 reactions that change an ion pool and not the potential are chloride co-transporters and neurotransmitter
 symporters, which carry no net charge, so their having no voltage edge is correct and is a small check that the

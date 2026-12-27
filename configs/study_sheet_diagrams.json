@@ -39,7 +39,7 @@
       "fingerprints": {
         "decision:1.1": "57aadc2afe7a73cb0b68f522fb93bf42e6d6bc7e09296622d094ea2645635992",
         "decision:9.106": "3d62b8fd1e088c61c418a0504a9d8032b683a96fe6b0f23fabe1698a13340789",
-        "decision:9.117": "3526d36ec8b99c3137b6bfeae97ebe0613afbfed045fee0ee211c1771a7b3ca5",
+        "decision:9.117": "5f9b2b73e6d94e549c1e8eb093d5398bc5e368bf83c044bdc59014fdd07c48f1",
         "decision:9.121": "b4adf1c31ecc12f809c0110383f323fcef445ca0c8bf9796150683171b656796",
         "decision:9.16": "5ea908dc33e97c3369abb50eaf2d334c729aa4778ecd7d53f82640220e36ce4e",
         "decision:9.78": "7791147af80ca5f00d53f87da3efdda4086c376d3e6aca620d58ac106bf731d2",
@@ -62,7 +62,7 @@
         "file:mechanistic_pathway_learning/evaluation/experiment_data.py": "0910a64dd924624e04dcb82933fd34758dcc0d8337343b9b6539cf2028852a31"
       },
       "checked": "2026-12-27",
-      "checked_at_commit": "63b1bca1",
+      "checked_at_commit": "d22aff7a",
       "partner": "64d7b2e6-81e2",
       "figure": "01_pipeline",
       "source_sha256": "790d66464d50be9e0d4ddbf69d493c4cc7061ada79fd5003e3b54d3d19ab6f7e",
@@ -156,7 +156,7 @@
       },
       "fingerprints": {
         "decision:9.106": "3d62b8fd1e088c61c418a0504a9d8032b683a96fe6b0f23fabe1698a13340789",
-        "decision:9.112": "7fafe5b75b16584ce37d7d604abe24a644dcce3302d9e4fa0276025cb1dce2ec",
+        "decision:9.112": "672b1481d92d0989e7725226a0cb9329f3ea2017abb8257a043a8b279a120b58",
         "decision:9.107": "4856033d98b2c5621e4ca6cb9bd066f81493d7391081439bea87452a6e42d96e",
         "decision:9.133": "879b9f0bbc4db3b6b213371c5baa2a9dd7f31af8145c62b352a7f46ab8379411",
         "decision:9.151": "bb8001ff34a0ceaf8b5ca23ea4f0ea435054b4fc4af8ab204067b5f5a623f02b",
@@ -174,12 +174,12 @@
         "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09",
         "file:mechanistic_pathway_learning/graph/reactome_import.py": "64530df1fb91321852d9adb6441af4e1b03c732f309e3127ea071247169c7ee8"
       },
-      "checked": "2026-12-26",
-      "checked_at_commit": "ee3e2525",
+      "checked": "2026-12-27",
+      "checked_at_commit": "d22aff7a",
       "partner": "a7538790-dcbd",
       "figure": "04_graph_as_decided",
       "source_sha256": "69026780204371d71f34efbe2d75efa5bab0778e2e276e45920df05073fd4e1f",
-      "revision": 308
+      "revision": 311
     },
     "081c3c6e-6907": {
       "title": "The encoder settles one linear field, then scales it",
@@ -414,15 +414,15 @@
       },
       "fingerprints": {
         "decision:9.87": "2f673c985cb0f855e65257c81fcf9011c75aed4632eca129550cd58b3408f4fb",
-        "decision:9.112": "7fafe5b75b16584ce37d7d604abe24a644dcce3302d9e4fa0276025cb1dce2ec",
+        "decision:9.112": "672b1481d92d0989e7725226a0cb9329f3ea2017abb8257a043a8b279a120b58",
         "file:mechanistic_pathway_learning/graph/membrane_potential.py": "a24217b9febb7317233f761262d69369d41fbb0e294c1f9e988826f52dc688f6",
         "file:mechanistic_pathway_learning/graph/reactome_import.py": "64530df1fb91321852d9adb6441af4e1b03c732f309e3127ea071247169c7ee8"
       },
-      "checked": "2026-12-23",
-      "checked_at_commit": "49336593",
+      "checked": "2026-12-27",
+      "checked_at_commit": "d22aff7a",
       "figure": "14_membrane_potential_as_built",
       "source_sha256": "92ae45ec32ccb9ce6d7c97f064cfb1e38e6621b96402dfa5fb5e425e7a601ea7",
-      "revision": 297
+      "revision": 311
     },
     "88631e83-33d4": {
       "title": "Membrane potential, as decided (9.112, 9.113)",
@@ -448,8 +448,8 @@
         ]
       },
       "fingerprints": {
-        "decision:9.112": "7fafe5b75b16584ce37d7d604abe24a644dcce3302d9e4fa0276025cb1dce2ec",
-        "decision:9.113": "f24943aa777c5cc228745aa5d4b9e226cdd808606adbb8730c62fee6bb1b451d",
+        "decision:9.112": "672b1481d92d0989e7725226a0cb9329f3ea2017abb8257a043a8b279a120b58",
+        "decision:9.113": "b969bde530fdcdebe0b8cb1cc5ac4dd96c950fef4c91bc400e5c6d7c03f69d2d",
         "decision:9.129": "4eef0bc91f4c6b84914a899576f6076e3b93e289d9dab6ae993d8fce9941b47d",
         "decision:9.132": "8e87bf4fe3fe650eedea2eac32e93a11f53a1b70f213198c9235ec3ae44d6234",
         "decision:9.118": "3df7090a457c6e7d3d8eb0f63826e801a524cad4c60fc3823bab21603e24b36e",
@@ -460,11 +460,11 @@
         "file:mechanistic_pathway_learning/graph/reactome_import.py": "64530df1fb91321852d9adb6441af4e1b03c732f309e3127ea071247169c7ee8",
         "file:docs/item37_rulings_draft_2026-11-13.md": "befaf026c7e86aae5d2d61ebd9d4eb3b7129ca06236d386d400f70882ff1b0c9"
       },
-      "checked": "2026-12-25",
-      "checked_at_commit": "b83e0a8c",
+      "checked": "2026-12-27",
+      "checked_at_commit": "d22aff7a",
       "figure": "15_membrane_potential_as_decided",
       "source_sha256": "d6b124e1230ee69240809c0b422eb08fd1c38c368ad549bc44318f1e577eb31e",
-      "revision": 302
+      "revision": 311
     },
     "15dbd45a-f218": {
       "title": "The head reads the field through sparse modules",
@@ -823,7 +823,7 @@
         "decision:9.90": "af3439b8795051183d6e39e0da5468fbef15cac5ced7df10d8088a71b66973ee",
         "decision:9.106": "3d62b8fd1e088c61c418a0504a9d8032b683a96fe6b0f23fabe1698a13340789",
         "decision:9.107": "4856033d98b2c5621e4ca6cb9bd066f81493d7391081439bea87452a6e42d96e",
-        "decision:9.117": "3526d36ec8b99c3137b6bfeae97ebe0613afbfed045fee0ee211c1771a7b3ca5",
+        "decision:9.117": "5f9b2b73e6d94e549c1e8eb093d5398bc5e368bf83c044bdc59014fdd07c48f1",
         "decision:9.121": "b4adf1c31ecc12f809c0110383f323fcef445ca0c8bf9796150683171b656796",
         "decision:9.138": "46f8df368e63b35f6d0d00ae85bb5fbf5bc9a3a48b8fe1f6d9271f629fdc4c44",
         "decision:9.153": "afb5a900c3bacef15e97a6bdb1e7c46bc9fa52727959d88012564f171ae7a2d9",
@@ -856,7 +856,7 @@
         "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09"
       },
       "checked": "2026-12-27",
-      "checked_at_commit": "63b1bca1",
+      "checked_at_commit": "d22aff7a",
       "figure": "01b_pipeline_as_decided",
       "source_sha256": "2564b57dce111662096f7e9feeb5bfa04912213656e9d8615ba7d17b86d4fecd",
       "revision": 311
@@ -1662,14 +1662,14 @@
         ]
       },
       "fingerprints": {
-        "decision:9.112": "7fafe5b75b16584ce37d7d604abe24a644dcce3302d9e4fa0276025cb1dce2ec",
+        "decision:9.112": "672b1481d92d0989e7725226a0cb9329f3ea2017abb8257a043a8b279a120b58",
         "decision:9.129": "4eef0bc91f4c6b84914a899576f6076e3b93e289d9dab6ae993d8fce9941b47d",
         "item:37d": "4273d7aaefbc1b31b48ebacf0898d7b3d3933602173ad8a020c5ee9562b3461c",
         "file:mechanistic_pathway_learning/graph/membrane_potential.py": "a24217b9febb7317233f761262d69369d41fbb0e294c1f9e988826f52dc688f6"
       },
-      "checked": "2026-12-23",
-      "checked_at_commit": "49336593",
-      "revision": 297
+      "checked": "2026-12-27",
+      "checked_at_commit": "d22aff7a",
+      "revision": 311
     },
     "mtp7zsmsxgy.2802": {
       "title": "why the linear encoder",
