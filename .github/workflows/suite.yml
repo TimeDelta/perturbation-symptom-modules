@@ -1,0 +1,46 @@
+# The full test suite on every push to main, so that whether main passes is on the commit itself and a session need not
+# rerun the suite to learn whether a failure was there before its change (the owner, 27 December 2026, accepting the
+# first weekly review of how the repository is organized).
+#
+# It reports after a push and stops nothing: a session still runs the full suite before it pushes (CLAUDE.md, Pushing).
+# The tests that read data/raw, data/processed or another file git does not hold skip here, as they do on any fresh
+# clone, so a pass here says less than a pass on a disk that holds a build.
+name: Test suite
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A run in progress finishes; of the pushes that arrive meanwhile, only the newest is tested after it.
+concurrency:
+  group: suite-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # the page generators read the whole git log and refuse a shallow clone
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      # The graph extra is not installed whole: decoupler pulls in docrep, which failed to install in the containers of
+      # December 2026. The tests need cobra and pyarrow of it. pandas and pyarrow are the versions that wrote the data
+      # releases (.claude/hooks/session-start.sh).
+      - name: Install
+        run: |
+          python -m pip install "torch>=2.1" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[dev,experiments]" "cobra>=0.29" "pandas==2.3.3" "pyarrow==25.0.1"
+      - name: Full suite
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -q -p no:cacheprovider --durations=25
