@@ -591,9 +591,9 @@
   },
   "9.121": {
    "class": "owner",
-   "reason": "lisuride, which waits on a GtoPdb read; C2, which waits on the own-indication pass; and six wrong-target recommendations he has not answered (zopiclone, tramadol, dextroamphetamine, bupivacaine, budipine, pizotifen). Aspirin, diflunisal and the merge of C1's salt and ester forms were ruled on 26 December 2026 and are no longer open",
-   "row_sha256": "d2e3729623be36ac3e88ddfec60bd05341d8a48ab454383268006f77b2a7df47",
-   "checked": "2026-12-26"
+   "reason": "lisuride, which waits on a GtoPdb read, and C2, which waits on the own-indication pass. The six wrong-target recommendations were ruled on 27 December 2026: five are recorded in docs/records/2026-12/drug_target_rulings_2026-12-27.md and zopiclone is held back for him, needing a source naming subunits or a ruling that it and eszopiclone are one perturbation",
+   "row_sha256": "b4adf1c31ecc12f809c0110383f323fcef445ca0c8bf9796150683171b656796",
+   "checked": "2026-12-27"
   },
   "9.122": {
    "class": "session",
