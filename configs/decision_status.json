@@ -254,10 +254,10 @@
    "checked": "2026-12-02"
   },
   "9.60": {
-   "class": "record",
-   "reason": "built; the cell names nothing open",
-   "row_sha256": "098293b5ff354cb7400bf61269230f3c6abfed596a5952a2435dafea8008beda",
-   "checked": "2026-12-21"
+   "class": "session",
+   "reason": "built and registered as item 50; owed by a session: the three outcome tables in the next release, which release v0.5 does not carry",
+   "row_sha256": "a5b79cfa6acd71649e6cdd701f4e2515386009c514924ec52c54fcd117dfec65",
+   "checked": "2026-12-27"
   },
   "9.61": {
    "class": "session",
@@ -782,10 +782,10 @@
    "checked": "2026-12-24"
   },
   "9.188": {
-   "class": "record",
-   "reason": "built in the exporter; the published files change at the next export, which needs raw OmniPath tables absent from this container",
-   "row_sha256": "8412355e4640038242fef136c8d15d86668ae529baa4c6afe052ac338e1b1c48",
-   "checked": "2026-12-24"
+   "class": "session",
+   "reason": "built in the exporter; owed by a session: the next export, which needs the raw OmniPath tables and has not been run with the new columns",
+   "row_sha256": "29d627a5e6b6edb0ee68dd26515f3a3bf9027bb82a5419b85fe8b4dd91708148",
+   "checked": "2026-12-27"
   },
   "9.189": {
    "class": "session",
