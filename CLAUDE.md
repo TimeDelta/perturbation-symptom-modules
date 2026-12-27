@@ -156,32 +156,16 @@ against them before it is acted on.
   after a wait, never through a cache, a mirror or another host. A page that carries a check that the visitor is
   human stays a refusal at any status. A request that times out is treated the same way in
   `experiments/read_public_page.py`, on the item 37 rulings draft (section 13).
-- **Three hosts are exceptions to the robots rule, each on its own ruling.** The third is `pubchem.ncbi.nlm.nih.gov`,
-  **for its measured pKa records only** (the owner, 19 November 2026, answering "yes" to extending the exception to
-  them). PubChem's programmatic service refused `experiments/read_public_page.py` on 18 and 19 November 2026 during
-  the ion-state passes of item 37, where it holds most of the measured acid dissociation constants the carrier-share
-  class needs and no other source answers for 35 of 95 drugs. As with the two below, the exception is that exact host
-  name, over https, the robots file is still read and its answer recorded beside the page, and the reader's other
-  limits hold. It covers the pKa records and not the rest of the site, and because PubChem serves each depositor's own
-  terms, **a record's licence is verified before its value is relied on** ("A licence is verified", above). The
-  refusal was met under `pubchem.ncbi.nlm.nih.gov/rest/pug`, its programmatic service, but the measured records are
-  served by PUG-View under `/rest/pug_view`, and **the scope is the "Dissociation Constants" heading of
-  `/rest/pug_view`** (the owner, 20 November 2026, accepting ruling I1 of item 37); `experiments/read_public_page.py`
-  holds it in code (`is_in_pubchem_pka_scope`) and requests no other PubChem address but the robots file. An HSDB line
-  in those records counts as a source by the work it cites, not as a source in itself, and DrugBank's deposits stay
-  unread, since DrugBank refused automated reading and is not used as a source. The second is `dblp.org`,
-  the computer science bibliography: its search interface refused `experiments/read_public_page.py` on 27 October 2026 during the
-  bibliography sweep of decision 9.101, where it was the one route that would have settled whether two entries
-  claiming ICLR are peer-reviewed conference papers, ICLR registering no DOIs. The pass reported the refusal rather
-  than assuming an exception; asked whether to extend it, the owner answered "Yes" (27 October 2026). As with EBI, the
-  exception is that exact host name, over https, the robots file is still read and its answer recorded beside the
-  page, and the reader's other limits hold. The first:
-- **EBI's FTP host is an exception to the robots rule.** "don't refuse FTP from EBI" (the owner, 22 October
-  2026). The robots file of `ftp.ebi.ac.uk` reads "User-agent: *" and "Disallow: /" (read 22 October 2026), which
-  would close the releases the project fetches from that host (IntAct's negative interactions, IMPC).
-  `experiments/read_public_page.py` reads that host alone past its robots file, over https, and records the robots
-  answer beside the page; `scripts/fetch_raw_sources.sh` keeps its fetches from it. Every other EBI host, such as
-  `www.ebi.ac.uk`, keeps its own robots rules, and the reader's other limits hold on the FTP host as everywhere else.
+- **Three hosts are exceptions to the robots rule, each on its own ruling.** `experiments/read_public_page.py` holds
+  them in code, with the reason for each. The exception is the exact host name, over https; the robots file is still
+  read and its answer recorded beside the page, and the reader's other limits hold.
+  - `ftp.ebi.ac.uk` ("don't refuse FTP from EBI", the owner, 22 October 2026). Every other EBI host, such as
+    `www.ebi.ac.uk`, keeps its own robots rules.
+  - `dblp.org` (the owner, 27 October 2026: "Yes").
+  - `pubchem.ncbi.nlm.nih.gov`, **for its measured pKa records only**: the "Dissociation Constants" heading of
+    `/rest/pug_view` (the owner, 19 and 20 November 2026, ruling I1 of item 37). PubChem serves each depositor's own
+    terms, so **a record's licence is verified before its value is relied on**. An HSDB line in those records counts
+    as a source by the work it cites, not as a source in itself, and DrugBank's deposits stay unread.
 - **A data file its provider published for download is fetched past a robots rule** (the owner, 26 October 2026,
   asking "But it's just a convention that it means no robots?" and, on the reply that a robots file is a convention
   aimed at crawlers and not a form of access control, "Ok. Change the rule then"). The exception covers a script's
@@ -212,18 +196,8 @@ against them before it is acted on.
   evidence could contradict each other", so both routes are taken and compared. **The exception covers the REST API on
   `www.guidetopharmacology.org` only**, over https, with the key supplied by the environment, preferably as a network
   secret the proxy injects as the `GTP-API-Key` header so that no script, saved page, log or commit holds it. It does
-  not cover the website's form login, which stays a refusal, and the reader's other limits hold. The basic-auth
-  credentials the owner added as a network secret on 28 October 2026 are not used: GtoPdb takes neither route by basic
-  auth, the API answering "API key is missing" with the proxy reporting `upstream auth failed`, and the pages
-  redirecting to the login form. The data downloads under `/DATA/` need no key and are fetched by
-  `scripts/fetch_raw_sources.sh` as before.
-- **zfin.org's certificate root is trusted for its two downloads** (the owner, 4 November 2026: "add those ZFIN back
-  to the trusted certificates please"). zfin.org chains to emSign Root CA - G1, which Ubuntu's current ca-certificates
-  no longer ships, so curl could not verify it. The root is in `configs/tls/emsign_root_ca_g1.pem`, taken from Ubuntu's
-  ca-certificates 20240203 and not from zfin.org's own chain, with its provenance in the file, and
-  `scripts/fetch_raw_sources.sh` trusts it for the two zfin.org fetches alone after checking its pinned fingerprint.
-  The container's trust store is not changed and no other host is read with it; the two other emSign roots Ubuntu
-  dropped are not added.
+  not cover the website's form login, which stays a refusal, and the reader's other limits hold. The data downloads
+  under `/DATA/` need no key and are fetched by `scripts/fetch_raw_sources.sh` as before.
 - **A paper with no peer review is excluded; a recent one is kept and marked for follow-up** (the owner, 27 October
   2026: "No peer review means toss the paper unless it's recent then just mark it for follow up"). **Excluded means
   what decision 9.100 did to the Fagerholm preprint, not deleted**: the citation stays where it is, marked excluded
@@ -282,9 +256,7 @@ The table of licences is `docs/data_sources.md`. The quotes and where each was r
 - **What counts as research.** Finding and reading sources, appraising literature, and turning what a source says
   into a claim, a decision entry or a curated edge (verifying a licence was on this list until 8 December 2026).
   Engineering may run on any model: environment setup, builds, tests, pins, graph and data-layer code, and running a
-  measurement script. Interpreting a measurement for a decision is research. (This line was proposed by the session
-  of 25 October 2026 with the question "Tell me if the line belongs elsewhere"; the owner's reply was the request
-  above.)
+  measurement script. Interpreting a measurement for a decision is research.
 - **Verifying a licence runs on Opus** (the owner, 8 December 2026: "change license verification in general to
   opus", for the reason "i want to reduce my unnecessary fable usage"). Reading a provider's licence page or terms,
   a Crossref licence entry or a PubMed Central licence statement, quoting it, and writing the licence cell, row or
@@ -310,30 +282,9 @@ The table of licences is `docs/data_sources.md`. The quotes and where each was r
 - **A session on another model** hands each research step to a subagent started on Fable (the Agent tool's `model`
   set to `fable`), or leaves that step undone and says so. A research step whose model falls back from Fable is
   stopped and reported, not finished on the fallback model.
-- **Research done on another model before this rule was recorded** is flagged where it is recorded and rechecked by
-  a Fable pass before it is relied on. The known cases: the Fenckova et al. 2019 licence row of
-  `docs/data_sources.md`, read on 25 October 2026. Rechecked on Fable on 25 October 2026: the non-Fable reading
-  ("All rights reserved", from PubMed's copyright record) was wrong; the version of record is CC BY-NC-ND 4.0, read on
-  the publisher's PDF in the Radboud Repository and matched by Crossref, Europe PMC and OpenAlex (the row and
-  `docs/label_source_review.md` section 36 hold the quote); and `lee2015cytoplasmic` in `docs/references.bib`, read on
-  Opus 5.5 on 24 October 2026 (found in the review of 4 November 2026), rechecked on Fable on 7 November 2026, which
-  found it does not bear on VAMP1 at all, only on cytoplasmic Rbfox1 targets in general; its note and item 8 of
-  `docs/exploration_queue.md` are corrected, and item 8 is parked.
-- **One case ran under a waiver, which is not the same thing** (recorded 27 October 2026). The bullet above covers
-  research done before the rule existed. A second kind has since arisen: research done on another model after the
-  rule, with the owner's explicit permission for that piece of work (26 October 2026: "Don't worry about fable this
-  time"). The SERPINA6 free-cortisol record in `docs/open_decisions.md` 9.68 was written that way, is flagged in its
-  own row, and was rechecked on Fable on 1 November 2026, which left it standing: every citation exists and every
-  quotation is in the source named, nothing is withdrawn, and the two gaps that remain (a subscription-only table in
-  Torpy et al. 2001 and a paraphrase of Mendel 1989) are named in the row and relied on by nothing. So nothing written under the
-  waiver awaits a recheck, and no reading on Opus now does. The two that did were rechecked on Fable on 7 November
-  2026: `lee2015cytoplasmic` (the bullet above), which bears on cytoplasmic Rbfox1 targets in general and not on
-  VAMP1 (the VAMP1 link is `vuong2018rbfox1`), its note and item 8 of `docs/exploration_queue.md` corrected; and the
-  literature of item 5 of `docs/exploration_queue.md`, read on Opus on 26 October 2026, where every number held, one
-  word was corrected and one design detail added. Both items are parked. **How a waiver works is the owner's to set
-  and is not stated here**: whether a waived pass still needs a later Fable recheck before it is relied on, and
-  whether a waiver covers one turn or a session, are both open. Until they are settled, a waived pass is flagged where
-  it is recorded, as 9.68 is.
+- **Research the owner lets run on another model** is flagged where it is recorded, and a Fable pass rechecks it "Only
+  before it is built or claimed from". Such a waiver covers "One turn's work, named" (both the owner, 24 December
+  2026).
 
 ## Research passes keep their work on disk (18 November 2026)
 
@@ -412,51 +363,31 @@ a session starts works this way, and its brief says so:
   left open; `docs/study_sheet.md` is exported again in the same turn, as for any change to the doc. A correction
   that would need the session to interpret the owner, rather than repeat a recorded ruling, waits for the owner as
   before.
-- **A new decision id is the next one free on every branch, not only on the current one** (21 October 2026, after
-  9.77 and 9.78 were given to different decisions on two open branches). Before taking an id, fetch and read the
-  highest id any branch holds:
+- **A new decision id is the next one free on every branch, not only on the current one** (21 October 2026). Take it
+  just before committing, and read it again after a `git pull --rebase`:
   `git fetch -q origin && for ref in $(git for-each-ref --format='%(refname)' refs/remotes/origin refs/heads); do git show "$ref:docs/open_decisions.md" 2>/dev/null; done | grep -oE '^\| ~?~?[0-9]+\.[0-9]+[a-z]?' | tr -d '|~ ' | sort -t. -k1,1n -k2,2n -u | tail -1`
-- **When two branches already hold the same id, the branch merging second renumbers its own** (22 October 2026).
-  The check above is read at one moment and two sessions can read it at the same one, so it narrows the window
-  without closing it. Once both branches hold an id, the ids already on `main` stay as they are and the branch
-  merging second moves its own, to the next free ids by the command above, in a commit whose message says which ids
-  moved and to what. This is the only case where "never drop or renumber one" gives way: the collision is already
-  recorded on both sides by then, so the rule as written would otherwise forbid the one available repair. It
-  happened the day after the rule was written. The forward-cone branch had held 9.77 and 9.78 since 21 October; a
-  session recording the message-passing deferral read `docs/status.md`, which names only what `main` holds, took
-  9.77 and 9.78 as well and merged first; the cone branch renumbered its two to 9.86 and 9.87 (commit `feeb444`).
-  The gaps this leaves in the sequence are expected and are not closed up.
+  When another session has already put the same id on `main`, the session landing second renumbers its own, in a commit
+  whose message says which ids moved and to what. This is the only case where "never drop or renumber one" gives way,
+  and the gaps it leaves in the sequence are not closed up.
 - **The decision log and the pages generated from it go in two commits.** `docs/decision_history.md` records the hash
   of the commit that first holds each row, so it cannot be generated inside that commit, and amending the commit
   changes the hash. Commit the change to `docs/open_decisions.md` first, then run the generators and commit the
   regenerated pages (`docs/decision_history.md`, `docs/status.md`, `docs/README.md`, `docs/registered_core.md`,
   `docs/file_index.md`) on their own.
-- **A long row is edited by uniquely-anchored replacement, never by rewriting the row** (27 October 2026). Row
-  9.100 of `docs/open_decisions.md` lost eight characters - six inside words and two bold markers - while it was
-  being authored and rewrapped as a single 11,744-character line; the losses were already in the committed text, so
-  git holds no record of the edits that caused them. A markdown table row cannot be wrapped, being one physical
-  line, so the practice is the guard: replace a uniquely-anchored fragment and verify the result, rather than
-  reproducing a row of thousands of characters. `tests/test_decision_log_integrity.py` checks every row's emphasis
-  markers pair and holds a ceiling on line length; a lost `**` is a two-character loss of exactly this kind.
+- **A long row is edited by uniquely-anchored replacement, never by rewriting the row** (27 October 2026, after row
+  9.100 lost eight characters while it was rewrapped). Replace a uniquely-anchored fragment and verify the result.
+  `tests/test_decision_log_integrity.py` checks every row's emphasis markers pair and holds a ceiling on line length.
 - **The decision log's line-length ceiling is not raised; the reasoning moves to a record instead** (the owner, 21
   December 2026, asked whether to raise the ceiling, split the long rows or keep moving reasoning into records: "just
   keep moving reasoning to records"). The ceiling in `tests/test_decision_log_integrity.py` is 19,000 characters and
   the comment on it calls raising it a decision to take knowingly; the owner has now taken the other way, so it stays
   where it is and a row is not split to make room either. A ruling that would carry its row past the ceiling is
   recorded in the row as the ruling, its date and the owner's words, with the grounds, the measurements and the
-  working in a record or draft under `docs/records/` or `docs/drafts/` that the row names. On 21 December 2026 ten
-  rows sat within 500 characters of the ceiling and eight within 150, 9.156 exactly at it, so this is the usual case
-  for a long row and not the exception.
-- **Deepen a shallow clone before running the generators** (27 October 2026). All three read `git log`, so a
-  truncated history writes a plausible page that is wrong while nothing fails: in a depth-1 clone
-  `generate_amendment_history.py` reported "0 amendments" where there are 6 and `generate_decision_history.py`
-  "159 decisions over 2 versions" where there are 217, a 215-line diff that was nearly committed. They now refuse a
-  shallow clone and name the fix, `git fetch --depth=1000 origin main`; `--allow-shallow` overrides it on purpose.
+  working in a record or draft under `docs/records/` or `docs/drafts/` that the row names.
 - **After changing data, rules, decisions or documents:** `python experiments/generate_status.py`,
   `python experiments/generate_decision_history.py`, `python experiments/generate_amendment_history.py`,
   `python experiments/generate_registered_core.py`, `python experiments/generate_file_index.py`,
-  `pytest tests/test_documentation_process.py -q` (the last two generators were added on 27 October and 2 November
-  2026; the test fails on a page any of them would write differently).
+  `pytest tests/test_documentation_process.py -q` (the test fails on a page any of them would write differently).
 - **Run repository scripts from the checkout's root with `PYTHONPATH=.`** (for example
   `PYTHONPATH=. python experiments/generate_status.py`). When the package is installed in editable mode from another
   checkout or worktree, a script run without it imports that checkout's code, and the generators then write into that
@@ -479,27 +410,15 @@ a session starts works this way, and its brief says so:
 ## Pushing (24 October 2026)
 
 - **Work is pushed straight to `main`; no new pull requests are opened.** "I think it's better to just start pushing
-  directly to main" (the owner, 24 October 2026). The reason, as history: on 24 October GitHub would not rebase pull
-  request #19 because the branch held a merge of `main`, and a rebase or squash merge on GitHub gives every commit a
-  new hash, which leaves `docs/decision_history.md` naming commits that are not on `main` and fails
-  `tests/test_documentation_process.py::test_the_decision_history_is_current`. A merge commit was the only GitHub
-  method left (#19 landed that way, commit `5efc117`, the last pull request merged), and the owner preferred direct
-  pushes to that.
+  directly to main" (the owner, 24 October 2026). A rebase or squash merge on GitHub also gives every commit a new hash,
+  which leaves `docs/decision_history.md` naming commits that are not on `main`.
 - **A push no longer waits for the owner's confirmation** (the owner, 27 December 2026: "Leave it. You can just push
-  things without asking me from now on"). **This replaces the gate of 13 November 2026**, which read "The session's
-  reading of the owner waits for the owner before it is pushed" and required a commit recording what the session
-  understood the owner to say, mean or rule to be written locally and shown to him first ("next time don't
-  automatically push to origin unless you're sure you actually understood me. i'm tired of incorrect commits", and,
-  asked whether to make it standing, "yes please"). He lifted it in the turn in which a session reported that a push
-  of other work had carried such a held commit to `main` unasked, and told it to leave that commit where it had
-  landed. So a session now pushes its own recording of a ruling without waiting, and does not hold work for an answer.
-  **What the lifting does not change.** The reason he gave in November was incorrect commits, and nothing here makes
-  one acceptable: a commit still says which of its claims were checked and which were not, still names what it did not
-  verify, and still quotes the owner's words where it reports a ruling of his. The rules around a push stand as they
-  are: the full suite passes first, `main` is never force-pushed, the decision log and the pages generated from it go
-  in two commits, and a text a landing makes untrue is corrected in the commit that lands it. Asking him first is now
-  a session's own judgement rather than a requirement, and is worth keeping for a reading that would be expensive to
-  undo, such as one that rewrites a registered value or contradicts a ruling already in the row it edits.
+  things without asking me from now on"), a session's recording of the owner's ruling included. A commit still says
+  which of its claims were checked and which were not, and quotes the owner's words where it reports a ruling. The
+  rules around a push stand as they are: the full suite passes first, `main` is never force-pushed, the decision log
+  and the pages generated from it go in two commits, and a text a landing makes untrue is corrected in the commit that
+  lands it. Asking the owner first is a session's own judgement, and is worth keeping for a reading that would be
+  expensive to undo, such as one that rewrites a registered value or contradicts a ruling already in the row it edits.
 - **A correction fixes the original wording in place**, unless the owner asks for a dated addition (the owner, 13
   November 2026, on decision 9.131: "don't make it a dated addition for this correction. just fix the original
   wording").
@@ -509,18 +428,10 @@ a session starts works this way, and its brief says so:
   main`. The rebase gives the local commits new hashes, so when they include a change to `docs/open_decisions.md`,
   regenerate the pages (the generators under "Documents" above) in a commit of their own after the rebase, run the
   full suite again, then push. The two-commit rule for the decision log holds as before.
-- **Decision ids.** Take the next free id by the command under "Documents" just before committing, and read it again
-  after a `git pull --rebase`. When another session has pushed the same id first, the session pushing second
-  renumbers its own, as the rule for branches merging second says.
 - **The old remote branches are left alone** (the owner, 25 October 2026: "just leave the branches alone. Just put a
-  note to ignore them in the future"). Every remote branch other than `main` on 25 October 2026 predated direct
-  pushing; on 25 October
-  2026 all but `entmax-mixture-weighting` were checked to change nothing on `main` if merged, and that one held an
-  entmax weighting of the cross-relation mixture that was not merged until its two commits were replayed onto `main`
-  on 27 October 2026 (the branch itself is left as it is). Do not read them for current state, merge
-  them, rebase onto them or delete them; `main` is the state of the project. The `backup/2026-12-08/` branches are
-  copies of a session's local branches, pushed at the owner's request on 8 December 2026 so that work held for the
-  owner's answers is not lost with the container; they are not current state either.
+  note to ignore them in the future"). Do not read them for current state, merge them, rebase onto them or delete them;
+  `main` is the state of the project. That holds for the `backup/` branches too, which are copies of a session's local
+  work.
 - **Parallel work** (an agent, a second session) is done in its own worktree on a local branch and lands by rebasing
   onto `origin/main` and pushing to `main`, under the same rules; it does not open a pull request.
 
@@ -541,9 +452,9 @@ a session starts works this way, and its brief says so:
 
 ## The owner (16 October 2026)
 
-- **The owner's pronouns are they/them** ("Please use they/them pronouns for me"). Every living, record and draft
-  document and every code comment was corrected on 16 October; `docs/preregistration_baseline_2026-10-15.md` is frozen
-  by its hash and keeps the wording it had, which is read as they/them.
+- **The owner's pronouns are they/them** ("Please use they/them pronouns for me").
+  `docs/preregistration_baseline_2026-10-15.md` is frozen by its hash and keeps the wording it had, which is read as
+  they/them.
 
 ## Wording in replies and briefs (5 December 2026)
 
