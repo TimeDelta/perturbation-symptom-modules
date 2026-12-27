@@ -485,14 +485,22 @@ a session starts works this way, and its brief says so:
   `tests/test_documentation_process.py::test_the_decision_history_is_current`. A merge commit was the only GitHub
   method left (#19 landed that way, commit `5efc117`, the last pull request merged), and the owner preferred direct
   pushes to that.
-- **The session's reading of the owner waits for the owner before it is pushed** (the owner, 13 November 2026: "next
-  time don't automatically push to origin unless you're sure you actually understood me. i'm tired of incorrect
-  commits", and asked whether to make it a standing rule: "yes please"). A commit that records or acts on what the
-  session understood the owner to say, mean or rule (a decision row or an addition to one, a framing, a correction, a
-  rule like this one) is written locally and shown to the owner first, and committed and pushed only after the owner
-  confirms the reading. Work whose content does not rest on interpreting the owner (code for a request already
-  confirmed, a build, the regenerated pages that follow a confirmed commit) is pushed as before. When the owner asks
-  for a correction, the original wording is fixed in place unless the owner asks for a dated addition (the owner, 13
+- **A push no longer waits for the owner's confirmation** (the owner, 27 December 2026: "Leave it. You can just push
+  things without asking me from now on"). **This replaces the gate of 13 November 2026**, which read "The session's
+  reading of the owner waits for the owner before it is pushed" and required a commit recording what the session
+  understood the owner to say, mean or rule to be written locally and shown to him first ("next time don't
+  automatically push to origin unless you're sure you actually understood me. i'm tired of incorrect commits", and,
+  asked whether to make it standing, "yes please"). He lifted it in the turn in which a session reported that a push
+  of other work had carried such a held commit to `main` unasked, and told it to leave that commit where it had
+  landed. So a session now pushes its own recording of a ruling without waiting, and does not hold work for an answer.
+  **What the lifting does not change.** The reason he gave in November was incorrect commits, and nothing here makes
+  one acceptable: a commit still says which of its claims were checked and which were not, still names what it did not
+  verify, and still quotes the owner's words where it reports a ruling of his. The rules around a push stand as they
+  are: the full suite passes first, `main` is never force-pushed, the decision log and the pages generated from it go
+  in two commits, and a text a landing makes untrue is corrected in the commit that lands it. Asking him first is now
+  a session's own judgement rather than a requirement, and is worth keeping for a reading that would be expensive to
+  undo, such as one that rewrites a registered value or contradicts a ruling already in the row it edits.
+- **A correction fixes the original wording in place**, unless the owner asks for a dated addition (the owner, 13
   November 2026, on decision 9.131: "don't make it a dated addition for this correction. just fix the original
   wording").
 - **The full suite passes before every push**: `set -o pipefail; PYTHONPATH=. python -m pytest -q -p no:cacheprovider`.
