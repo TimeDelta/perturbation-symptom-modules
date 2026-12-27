@@ -258,6 +258,9 @@ if [ "$stage" = "graphs" ]; then
     python experiments/fetch_faers_disproportionality.py --evidence-dir "$processed/evidence_full_v4"
   # IMPC knockouts, mapped to human genes through HGNC and to the graph's gene nodes; positives from the assertions,
   # negatives from the statistical results (tested, no significant call); evidence class animal, grade D
+  # No --mp-obo here, on purpose: this is the v4-era coarse table, and decision 9.93's descendant rule is built on the
+  # v5 stage below, which is the current one. Giving it to this stage too would change a table the slice-era tests read,
+  # and a measurement carries the graph it was taken on. Pass --mp-obo here if the v4 table is ever to be read afresh.
   step "$processed/impc/impc_reports.parquet" "IMPC knockout phenotypes (release 24.0)" \
     python experiments/build_impc_reports.py --graph-dir "$processed/graph_full"
 fi
@@ -482,8 +485,13 @@ if [ "$stage" = "fine" ]; then
   step "$processed/faers_v5/faers_reports.parquet" "FAERS disproportionality at the fine level" \
     python experiments/fetch_faers_disproportionality.py --crosswalk docs/symptom_crosswalk_fine.csv --evidence-dir "$processed/evidence_full_v5" \
       --output-dir "$processed/faers_v5" --markdown-output "$log_directory/faers_disproportionality_evidence_v5.md"
+  # --mp-obo gives IMPC the MP descendant rule MGI and RGD-rat already read it through (decision 9.93, "Apply it", the
+  # owner, 25 December 2026; built 27 December 2026). The ontology is the same pinned file the step below reads, so this
+  # stage gains no input it did not already need, and MGI's exclusions file applies to IMPC term for term
+  # (tests/test_impc_knockout_phenotypes.py asserts every ancestor_in_crosswalk it names is in the fine crosswalk).
   step "$processed/impc_v5/impc_reports.parquet" "IMPC knockout phenotypes at the fine level" \
     python experiments/build_impc_reports.py --graph-dir "$processed/graph_full" --crosswalk configs/impc_symptom_crosswalk_fine.csv \
+      --mp-obo data/raw/mgi/mp.obo \
       --output-dir "$processed/impc_v5" --markdown-output "$log_directory/impc_knockout_evidence_v5.md"
   # the mouse sources beyond IMPC (decision 9.93), next to impc_v5 and on the same crosswalk and graph genes; each
   # joins training only through --soft-prior-reports

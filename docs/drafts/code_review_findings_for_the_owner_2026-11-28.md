@@ -687,6 +687,13 @@ a weak tremor proxy belongs to is a physiology question, so it is for the owner.
 
 ## 19. Low: mechanistic_pathway_learning/evidence/mgi_mouse_phenotypes.py:178 (wave 6, the evidence loaders, F3)
 
+**Fixed on 27 December 2026.** The walk moved to `evidence/mp_ontology.py` when decision 9.93's "Apply it" gave the
+descendant rule to IMPC, and the fix went in there: a row now contributes each term it reaches once, recording a term
+reached both as itself and through an ancestor as itself. `tests/test_impc_knockout_phenotypes.py` holds the
+regression. The counts below were measured before the fix and are history; the over-count they describe is gone for
+MGI-literature, RGD-rat and IMPC alike, and the next rebuild will write fewer rows than the tables built before that
+date. The file and line in this heading are where the code was when the finding was written.
+
 **What is wrong.** crosswalk_term_map appends one (row, crosswalk_term) entry per crosswalk term that reaches a term.
 The anxiety rows list MP:0001363 together with its descendant MP:0002797 (increased thigmotaxis), and MP:0001364
 together with MP:0020870 (decreased thigmotaxis). So each thigmotaxis annotation is written twice under one report_id

@@ -32,8 +32,10 @@ HGNC's MGI ids, one to one, as for IMPC.
 Mapping. An MP term maps through configs/impc_symptom_crosswalk_fine.csv (the crosswalk IMPC reads, with its validity
 classes) and so does each of its is_a descendants, except those configs/mgi_mp_descendant_exclusions.csv lists. Why
 descendants: MGI's curators annotate to the most specific term, so "impaired spatial working memory" (MP:0014370) is
-an annotation the crosswalk's "abnormal spatial working memory" covers by definition, while IMPC's pipeline asserts a
-fixed set of terms and is read on the exact ones. The exclusions are the descendants that state the opposite
+an annotation the crosswalk's "abnormal spatial working memory" covers by definition. IMPC's pipeline asserts a fixed
+set of terms, and until 27 December 2026 it was read on the exact ones; decision 9.93's "Apply it" (the owner, 25
+December 2026) gave it the same walk, which it now reads through evidence/mp_ontology.py, as RGD-rat does. The walk
+and these exclusions are shared by all three. The exclusions are the descendants that state the opposite
 direction (enhanced spatial working memory under abnormal spatial working memory) or a response to a challenge
 rather than the baseline readout (hyperactivity elicited by ethanol or by feed restriction, handling-induced
 hyperactivity and nervousness, compensatory feeding after a fast).
@@ -73,13 +75,16 @@ from typing import Iterable, Iterator
 
 from mechanistic_pathway_learning.evidence.evidence_reports import REPORT_COLUMNS
 from mechanistic_pathway_learning.evidence.impc_knockout_phenotypes import VALIDITY_READ_BY_DEFAULT, VALIDITY_RUBRIC, CrosswalkRow
+from mechanistic_pathway_learning.evidence.mp_ontology import (DEFAULT_DESCENDANT_EXCLUSIONS_PATH, crosswalk_term_map, descendants,
+                                                            read_descendant_exclusions, read_mp_ontology)
 
 LITERATURE_SOURCE = "MGI-literature"
 SCREEN_SOURCE = "MGI-screen"
 EVIDENCE_CLASS = "animal"
 NO_ABNORMAL_PHENOTYPE = "MP:0002169"
 DEFAULT_SCREEN_LOADS_PATH = Path("configs/mgi_screen_loads.csv")
-DEFAULT_DESCENDANT_EXCLUSIONS_PATH = Path("configs/mgi_mp_descendant_exclusions.csv")
+# the MP walk and its exclusions file moved to evidence/mp_ontology.py on 27 December 2026, when decision 9.93's "Apply it"
+# gave the descendant rule to IMPC too and a reverse import would have been a cycle; re-exported above under the old names.
 CONSORTIUM_PATTERN = re.compile(r"\((?:IMPC|KOMP|EUCOMM|EUCOMMtools|NCOM)\)")
 GENOTYPE_COLUMNS = ("allelic_composition", "allele_symbols", "genetic_background", "mp_term_id", "pubmed_id", "marker_ids", "genotype_id")
 LOSS_ATTRIBUTES = frozenset({"Null/knockout", "Hypomorph", "Knockdown", "Dominant negative"})
@@ -106,77 +111,6 @@ class ScreenLoad:
     load: str
     superscript_pattern: re.Pattern
     name_contains: str
-
-
-def read_mp_ontology(path: Path) -> tuple[dict[str, str], dict[str, set[str]]]:
-    """MP term id -> name, and term id -> its direct is_a children, from an OBO file; obsolete terms are left out."""
-    names: dict[str, str] = {}
-    parents: dict[str, set[str]] = defaultdict(set)
-    obsolete: set[str] = set()
-    current = None
-    with open(path, encoding="utf-8") as handle:
-        for line in handle:
-            line = line.rstrip("\n")
-            if line.startswith("["):
-                current = None
-            elif line.startswith("id: MP:"):
-                current = line[4:].strip()
-            elif current and line.startswith("name: "):
-                names[current] = line[6:].strip()
-            elif current and line.startswith("is_a: "):
-                parents[current].add(line[6:].split("!")[0].strip())
-            elif current and line.strip() == "is_obsolete: true":
-                obsolete.add(current)
-    children: dict[str, set[str]] = defaultdict(set)
-    for child, parent_set in parents.items():
-        if child in obsolete:
-            continue
-        for parent in parent_set:
-            children[parent].add(child)
-    return {term: name for term, name in names.items() if term not in obsolete}, children
-
-
-def descendants(term: str, children: dict[str, set[str]]) -> set[str]:
-    """The term and every term below it by is_a."""
-    found, stack = {term}, [term]
-    while stack:
-        for child in children.get(stack.pop(), ()):
-            if child not in found:
-                found.add(child)
-                stack.append(child)
-    return found
-
-
-def read_descendant_exclusions(path: Path = DEFAULT_DESCENDANT_EXCLUSIONS_PATH) -> dict[str, str]:
-    """MP term id -> why it is not read through its ancestor's crosswalk row."""
-    with open(path, newline="", encoding="utf-8") as handle:
-        return {row["mp_term_id"].strip(): row["reason"] for row in csv.DictReader(handle)}
-
-
-def crosswalk_term_map(crosswalk: list[CrosswalkRow], validities: tuple[str, ...], children: dict[str, set[str]], exclusions: dict[str, str]
-                       ) -> tuple[dict[str, list[tuple[CrosswalkRow, str]]], dict[str, set[str]]]:
-    """(term -> [(crosswalk row, the crosswalk term it was reached from)] for the rows read, symptom -> every term of the
-    symptom over all rows, which blocks an absence). A listed exclusion is not reached through a descendant walk, and
-    nothing below it is either."""
-    def walk(term: str) -> set[str]:
-        found, stack = {term}, [term]
-        while stack:
-            for child in children.get(stack.pop(), ()):
-                if child not in found and child not in exclusions:
-                    found.add(child)
-                    stack.append(child)
-        return found
-
-    term_map: dict[str, list[tuple[CrosswalkRow, str]]] = defaultdict(list)
-    terms_of_symptom: dict[str, set[str]] = defaultdict(set)
-    for row in crosswalk:
-        for crosswalk_term in row.mp_term_ids:
-            reached = walk(crosswalk_term)
-            terms_of_symptom[row.symptom].update(reached)
-            if row.validity in validities:
-                for term in reached:
-                    term_map[term].append((row, crosswalk_term))
-    return term_map, terms_of_symptom
 
 
 def read_alleles(path: Path) -> dict[str, MgiAllele | None]:

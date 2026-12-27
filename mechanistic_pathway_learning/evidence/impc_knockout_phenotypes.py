@@ -10,7 +10,10 @@ measured absence at that test's power, not silence.
 What a report is. A mouse gene is mapped to its human gene through HGNC's MGI identifiers, one to one, and to the
 graph's gene node; the human gene is the loss-of-function perturbation, as in the monogenic class. A significant MP
 term that configs/impc_symptom_crosswalk.csv maps to a symptom is a positive (report_value 1) for that symptom and
-relation; a procedure the crosswalk lists as a negative procedure for a symptom, on which the gene was tested with
+relation, and so is a term below one the crosswalk lists, which inherits its ancestor's symptom, relation and validity
+unchanged and says on the row which term it was reached from (decision 9.93, "Apply it", the owner, 25 December 2026;
+built 27 December 2026, and read through evidence/mp_ontology.py as MGI and RGD-rat read it. Runs before that date,
+and the v4-era coarse stage of scripts/rebuild_data_layer.sh, read the exact terms only); a procedure the crosswalk lists as a negative procedure for a symptom, on which the gene was tested with
 no significant call among the symptom's terms, is one negative (report_value 0) per (gene, symptom, procedure code,
 zygosity), carrying the parameters tested, the smallest genotype p-value and the mutant counts. The crosswalk's
 validity column says how far the mouse readout stands for the human symptom; "weak" proxies are left out unless
@@ -33,6 +36,7 @@ from pathlib import Path
 from typing import Iterable, Iterator
 
 from mechanistic_pathway_learning.evidence.evidence_reports import REPORT_COLUMNS
+from mechanistic_pathway_learning.evidence.mp_ontology import crosswalk_term_map
 
 SOURCE_NAME = "IMPC-knockout"
 EVIDENCE_CLASS = "animal"
@@ -185,26 +189,28 @@ def base_row(human_symbol: str, node_id: str, symptom: str, relation: str, valid
 
 
 def build_reports(assertions: dict[str, dict[str, dict]], tests: dict[tuple[str, str, str], GeneProcedureTests], mouse_to_human: dict[str, str],
-                  node_of_symbol: dict[str, str], crosswalk: list[CrosswalkRow], validities: tuple[str, ...] = VALIDITY_READ_BY_DEFAULT) -> tuple[list[dict], dict]:
+                  node_of_symbol: dict[str, str], crosswalk: list[CrosswalkRow], validities: tuple[str, ...] = VALIDITY_READ_BY_DEFAULT,
+                  children: dict[str, set[str]] | None = None, exclusions: dict[str, str] | None = None) -> tuple[list[dict], dict]:
     """Report rows (REPORT_COLUMNS plus two rubric columns) and counts.
 
-    Positives: for every mapped MP term a knockout carries. Negatives: for every (gene, symptom, procedure code,
-    zygosity) tested on a procedure the crosswalk lists for the symptom with no significant call among the symptom's
-    terms (either relation), one row. A gene whose mouse symbol has no one-to-one human gene, or whose human gene
-    has no graph node, produces nothing and is counted.
+    Positives: for every MP term a knockout carries that the crosswalk reaches. Negatives: for every (gene, symptom,
+    procedure code, zygosity) tested on a procedure the crosswalk lists for the symptom with no significant call among
+    the symptom's terms (either relation), one row. A gene whose mouse symbol has no one-to-one human gene, or whose
+    human gene has no graph node, produces nothing and is counted.
+
+    `children` and `exclusions` are the MP descendant rule, given to IMPC by decision 9.93's "Apply it" (the owner,
+    25 December 2026) and built on 27 December 2026. With both left out, a crosswalk term reaches itself and nothing
+    below it, which is what every run before that date did.
     """
     read_rows = [row for row in crosswalk if row.validity in validities]
-    term_to_rows: dict[str, list[CrosswalkRow]] = defaultdict(list)
-    for row in read_rows:
-        for term in row.mp_term_ids:
-            term_to_rows[term].append(row)
+    # The shared walk of evidence/mp_ontology.py builds both structures, as it does for MGI and RGD-rat: term ->
+    # [(crosswalk row, the crosswalk term it was reached from)] over the rows read, and symptom -> every term of the
+    # symptom over every row and validity, since a weak-validity hit still blocks a negative for its symptom.
+    term_to_rows, terms_of_symptom = crosswalk_term_map(crosswalk, validities, children or {}, exclusions or {})
     negative_rows_by_code: dict[str, list[CrosswalkRow]] = defaultdict(list)
     for row in read_rows:
         for code in row.negative_procedure_codes:
             negative_rows_by_code[code].append(row)
-    terms_of_symptom: dict[str, set[str]] = defaultdict(set)
-    for row in crosswalk:  # every relation and validity: a weak-validity hit still blocks a negative for its symptom
-        terms_of_symptom[row.symptom].update(row.mp_term_ids)
 
     rows: list[dict] = []
     counts = {"mouse_genes_with_assertions": len(assertions), "mouse_genes_tested_on_read_procedures": len({key[0] for key in tests}),
@@ -232,7 +238,9 @@ def build_reports(assertions: dict[str, dict[str, dict]], tests: dict[tuple[str,
             continue
         human, node = resolved
         for term, assertion in sorted(terms.items()):
-            for crosswalk_row in term_to_rows.get(term, []):
+            for crosswalk_row, crosswalk_term in term_to_rows.get(term, []):
+                # a descendant reached by the walk says so, so a reader can tell it from a term the crosswalk lists
+                reached_by = "" if crosswalk_term == term else f"; reached as a descendant of {crosswalk_term}, which the crosswalk lists"
                 row = base_row(human, node, crosswalk_row.symptom, crosswalk_row.relation, crosswalk_row.validity)
                 row.update({
                     "report_id": f"{SOURCE_NAME}|{human}|{term}|{crosswalk_row.symptom}|{crosswalk_row.relation}|{assertion['zygosity']}",
@@ -241,8 +249,8 @@ def build_reports(assertions: dict[str, dict[str, dict]], tests: dict[tuple[str,
                     "model_description": (f"mouse knockout ({assertion['zygosity']}, {assertion['center']}); {assertion['procedure_name']}, {assertion['parameter_name']}; "
                                           f"p {assertion['p_value']}, effect size {assertion['effect_size']}, change {assertion['percentage_change']}; human orthologue {human} by HGNC"),
                     "rubric_log_sample_size": 0.0,
-                    "limitations": (f"cross-species: a mouse {assertion['mp_term_name']} read as {crosswalk_row.symptom} with {crosswalk_row.validity} validity ({crosswalk_row.note}); "
-                                    f"a constitutive knockout on one background strain; the effect is the strongest colony's"),
+                    "limitations": (f"cross-species: a mouse {assertion['mp_term_name']} read as {crosswalk_row.symptom} with {crosswalk_row.validity} validity ({crosswalk_row.note})"
+                                    f"{reached_by}; a constitutive knockout on one background strain; the effect is the strongest colony's"),
                 })
                 rows.append(row)
                 counts["positives"] += 1
