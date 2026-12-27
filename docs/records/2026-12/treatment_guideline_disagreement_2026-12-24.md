@@ -207,3 +207,38 @@ runner and the synthetic rows, and no sourced rows file. Asked which of the two 
 "It never went up". So the branch was never pushed, nothing was deleted, and both the 9 December inventory and row
 9.162 were wrong to place the record and the CSV on origin. Checked in a fresh clone against origin on 26 December
 2026.
+
+## 12. Added 27 December 2026: the three readings section 9 left open
+
+Section 9 left three readings to the owner. He settled all three on 27 December 2026, in his own words.
+
+**"Code the order".** CANMAT's within-line order for acute mania is coded. Its eight first-line agents carry tiers 1
+to 8 in the order its text lists them, lithium, quetiapine, divalproex, asenapine, aripiprazole, paliperidone,
+risperidone and cariprazine, on its sentence in 3.3.2, "we recommend that the agents listed first in the text and
+placed higher in Table 12 be tried first, in the order listed", with lithium named first; its four second-line agents
+sit below all eight. Twelve rows changed, each carrying that reason, and the loader still takes all 100. Measured
+before and after: the disagreements with NICE under the within-presentation unit with `missing` go from 4 pairs to 7,
+the three that join being lithium against quetiapine, lithium against risperidone and risperidone against valproate,
+because CANMAT's order puts lithium above both while CG185 1.5.3 offers quetiapine and risperidone first and lithium
+only at 1.5.5; interaction contrasts fall from 85 to 81, since an ordered pair in mania no longer matches a flat pair
+in bipolar depression. Two limits the ruling does not remove: CANMAT's sentence calls the eight of "comparable
+efficacy" and lets the order yield to patient-specific reasons, so the rank is softer than a line label, and the
+sentence sits in the mania section and points at its Table 12, so bipolar depression's first line stays flat.
+
+**"They stand".** The three dementia symptom sets stand as proposed: Alzheimer's `cognitive_impairment`; Lewy body
+adding `hallucinations` and `parkinsonism`; frontotemporal adding `disinhibition_or_impulsivity`, `apathy` and
+`compulsive_behavior`. He ruled this after being told that NG97 names the diagnoses and nothing about their features,
+so the sets come from each subtype's diagnostic criteria rather than from the guideline's own words, and that all 10
+of NG97's contrasts rest on them.
+
+**"Leave it in the project folder".** The rebuilt table stays off `main`, as his 25 December ruling had it. What was
+checked before he ruled: the scorer rejects every row whose `quote` is empty, all 100 of them, so no quote-free copy
+of the table can be scored and a copy in the repository would publish 100 sentences from NICE and from Wiley's CANMAT
+paper; `saved_copy` is optional, so the saved page bodies need go nowhere either way. The loss of the 5 December table
+is no argument the other way, since section 11 records that its branch was never pushed.
+
+With these, the rebuilt table's readings are settled. What test 2 still waits on is the model readout, without which
+nothing can be scored: a sourced run needs a trained model's readout and the confirmatory build waits on 9.165.
+
+Nothing else here needs the repository to change: the table itself stays in the project folder, which is what the last
+of the three settles.
