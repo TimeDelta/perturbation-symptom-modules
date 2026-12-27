@@ -54,9 +54,15 @@ candidates join.
 
 ## 5. What counts as a "no" label for 9.160 (4)?
 
-The evidenced negatives alone (`data.evidenced_negative`, a handful of rows), or every counted non-positive under
-the label mask (thousands). Release v0.5 holds 9,834 observations over 2,805 x 42 pairs, so silence is the normal
-state and the two readings differ by orders, and P with them.
+The evidenced negatives alone (`data.evidenced_negative`), or every counted non-positive under the label mask.
+
+**Measured on the v0.5 release on 27 December 2026**, so the "differ by orders" below is now a number. The grid is
+2,805 perturbations x 42 symptoms, 117,810 cells. Of those, **9,741 pairs carry any evidence row at all** (9,678
+with an induces row, 156 with a relieves row, 9,834 rows in all), and **108,069 cells carry none** - 91.73 percent
+of the grid is silent. Negative evidence is far rarer still: **176 pairs** carry a negative report count above zero,
+191 negative reports between them. So the two readings stand at about 176 against up to 108,069, a ratio near 614,
+and the second is an upper bound because the label mask may set aside some silent cells rather than counting them.
+Whichever way it is ruled, P moves with it by nearly three orders.
 
 ## 6. The gate reconciliation row 9.160 says is owed
 
