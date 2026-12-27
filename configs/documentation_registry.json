@@ -7857,6 +7857,20 @@
       "recorded": "2026-12-27",
       "what": "the five open questions of decision 9.158's growth wiring compiled for the owner to answer in one pass, each with what is already ruled, the one thing to decide and the options as the files present them; with two corrections to the sheet of 26 December and the four of its questions now closed",
       "topic": "Models, pilots and results"
+    },
+    "docs/records/2026-12/enzyme_ph_local_training_data_2026-12-27.md": {
+      "class": "record",
+      "recorded": "2026-12-27",
+      "append_only": true,
+      "what": "the Fable pass asked, before decision 9.135 is ruled, whether a new type of data local to the protein node bears on an enzyme's pH optimum and width and could be used for training in place of the symptom labels; it separates a per-protein value the node takes from a per-protein measurement set the optimum could be fitted against, finds the first form absent at useful coverage and the second present, counts 700 of 2,839 proteins addressable from files on disk, scores the ruled start value against measured optima for the first time, and finds no target of either kind for the width; its section 12 is this session's independent recomputation, which reproduces every figure and qualifies the pass's own summary of where the fit gains",
+      "topic": "Models, pilots and results"
+    },
+    "docs/records/2026-12/enzyme_ph_local_training_data_2026-12-27.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-27",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/enzyme_ph_local_training_data_2026-12-27.md",
+      "topic": "Models, pilots and results"
     }
   }
 }
