@@ -83,10 +83,30 @@ the reference a design step owed before the folds are drawn.
 
 ## 8. Does the support space take a registered rule id, and so does the growth commit carry an `Amends:` trailer?
 
-9.119 asked for "an `Amends:` trailer, a new registered rule naming the support space, a dated amendment of
-preregistration 5.3" when the support parameterisation changed. 9.158, which replaced it, names no rule, and none of
-the rules in `configs/registered_rules.json` names the module count or the growth rules, so as things stand there is
-no rule id for a trailer to name.
+**Resolved by checking the files, 27 December 2026. It is not a question for the owner, and nothing is owed.**
+
+What 9.119 asked for, when the support was a learned gate set of fixed shape: "an `Amends:` trailer, a new registered
+rule naming the support space, a dated amendment of preregistration 5.3".
+
+What the files hold. `configs/registered_rules.json` has 15 rules. Of those, exactly one bears on the support space,
+`module_support_minimum_reach`, value 2, whose text names "Amendment item 39; decision 9.150". None of the fifteen
+mentions "support space", "module count" or "number of modules" anywhere. 9.158's row carries no `Amends:` trailer.
+
+Why that is right rather than a gap. 9.119 wanted a rule naming the support space because the support was then a
+learned gate per node, with a shape to register. 9.158 replaced it with growth each epoch, and 9.158 (9) rules that
+the modules' "number is not fixed", so **there is no fixed quantity for such a rule to hold**. What does have a fixed
+value is who may be a seed or a member, and that is registered: the reach bound of 9.150, as item 39, which
+preregistration 5.3 item (f) already carries with a dated note recording that 9.158 superseded 9.119's object while
+the rule itself holds for grown seeds and members. So two of 9.119's three asks are met in the only form they can
+now take, and the third asks for a rule over a quantity that no longer exists.
+
+What follows for a growth commit. `tests/test_registration_matches_the_code.py` ties an `Amends:` trailer to a
+change in a registered VALUE. Building growth changes no registered value - it implements rules that are already
+registered - so a growth commit carries no trailer. This was tested on 27 December 2026: extending
+`module_support_minimum_reach`'s `code_location` to name its second home needed no trailer and the suite agreed.
+
+The one thing left is not bookkeeping: if the owner wants the module count bounded after all, that is a new ruling
+and would then take a rule id and a trailer of its own. Nothing in 9.158 asks for one.
 
 ## 9. Does 9.158 (21)'s kept model override the registered refit?
 
