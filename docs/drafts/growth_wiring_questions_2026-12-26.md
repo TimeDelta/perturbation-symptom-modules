@@ -40,9 +40,7 @@ How far above the null of the random-connected-group control, taken twice, the a
 module sets must stand before training may stop. The row records the null's 95th percentile as the thread's reply
 and not as your card.
 
-**Also blocked on code, not only on the ruling:** there is no adjusted Rand index anywhere in the repository, and the
-textbook one is defined for partitions while 9.158 (9) allows overlapping modules, so the measure itself needs
-settling with the margin.
+**The code half is built, 27 December 2026**, so only the ruling is left: `evaluation/module_set_agreement.py` holds a pair-counting index that reduces to the adjusted Rand index on partitions and takes overlapping modules, and a best-match alternative, and the null of the control taken twice is measured on the v0.5 graph in `docs/records/2026-12/settling_null_on_v05_2026-12-27.md`. Its 95th percentile runs from 0.0007 to 0.0411 across module shapes, so the margin the row proposes would stop training as soon as consecutive epochs agreed above about 0.04, which is a low bar; the margin and the choice between the two measures are both still yours.
 
 ## 4. What is a profile column when the response has channels?
 
