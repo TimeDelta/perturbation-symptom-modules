@@ -4,8 +4,9 @@ Why this is its own module, from 27 December 2026. The walk was written for MGI
 (`mgi_mouse_phenotypes.py`) and `cross_species_reports.py` already reused it unchanged for RGD-rat. Decision
 9.93's "Apply it" of 25 December 2026 gave it to IMPC as well, and IMPC could not import it from MGI: MGI imports
 `CrosswalkRow`, `VALIDITY_RUBRIC` and `VALIDITY_READ_BY_DEFAULT` from `impc_knockout_phenotypes`, so a reverse
-import is a cycle. The helpers therefore live here, where all three import them; MGI re-exports them under their
-old names, so callers written against `mgi_mouse_phenotypes` keep working.
+import is a cycle. The helpers therefore live here. MGI and IMPC import them from this module; MGI also re-exports
+them under their old names, which is how `cross_species_reports.py` still reaches the walk for RGD-rat without
+being changed. All three therefore run this one implementation, and a fix here reaches all three.
 
 The walk takes no row type of its own. `crosswalk_term_map` reads three attributes and nothing else, so
 `CrosswalkRowWithTerms` states them as a Protocol rather than importing a dataclass, which is what keeps this

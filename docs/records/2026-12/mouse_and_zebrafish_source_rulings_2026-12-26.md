@@ -106,3 +106,41 @@ matters and was nearly lost once already, with RGD, whose data are CC BY 4.0 whi
 
 **What is still owed is unchanged.** The four assay-to-symptom mappings remain the proposing session's own
 judgement, recorded as not sourced, and a Fable pass owes that curation before any of them is called sourced.
+
+## 6. Added 27 December 2026: the descendant rule as built, and the double-count it uncovered
+
+Section 1's ruling ("Apply it") was built on 27 December 2026. The grounds are kept here rather than in row 9.93,
+the row being within 600 characters of the log's ceiling.
+
+**What was built.** The four MP helpers moved from `evidence/mgi_mouse_phenotypes.py` to a new
+`evidence/mp_ontology.py`. IMPC could not import them where they were: MGI imports `CrosswalkRow`,
+`VALIDITY_RUBRIC` and `VALIDITY_READ_BY_DEFAULT` from `impc_knockout_phenotypes`, so a reverse import is a cycle.
+MGI and IMPC now import from the new module and MGI re-exports the old names, which is how
+`cross_species_reports.py` still reaches the walk for RGD-rat without being changed. All three run one
+implementation. `build_reports` gained `children` and `exclusions`; with both left out a crosswalk term reaches
+itself and nothing below it, so the default is what every run before this date did, and the 22 existing tests of the
+two mouse files passed untouched. `scripts/rebuild_data_layer.sh` passes `--mp-obo` on the v5 stage only; the
+v4-era coarse stage stays on exact terms, since giving it the rule would change a table the slice-era tests read.
+MGI's exclusions file needs no IMPC counterpart: every `ancestor_in_crosswalk` it names is in the fine crosswalk
+IMPC reads, which a test asserts. The excluded terms themselves are descendants and so are in no crosswalk row.
+
+**The defect an adversarial review of the change found.** Where one crosswalk row lists both a term and an ancestor
+of that term, the walk reaches the term twice and appended the row twice, so the same report was written twice under
+one `report_id` - which decision 7 of `docs/evidence_reports_spec.md` pins as unique - and the positive was counted
+twice. The fine crosswalk's anxiety rows are that shape: MP:0001363 with its child MP:0002797, and MP:0001364 with
+MP:0020870, so every thigmotaxis annotation was affected. It is finding 19 of the 28 November 2026 review, measured
+there at 2,075 MGI-literature rows over 1,999 ids and 121 RGD-rat rows over 118. The defect predates this work and
+belonged to the walk, not to IMPC.
+
+**The ruling on where to fix it.** Landing IMPC's walk on top of it would have carried a known, filed defect to a
+fourth source, so the fix went in at the root. Asked whether to keep it there or confine it to IMPC, the owner
+answered "Keep the root fix" (27 December 2026). A row now contributes each term it reaches once, and a term reached
+both as itself and through an ancestor is recorded as itself, the crosswalk listing it directly being the truer
+provenance.
+
+**What this changes in the built tables, and what is not known.** The next rebuild will write fewer MGI-literature
+and RGD-rat rows than the tables built before 27 December 2026, including release v0.5. That is the over-count going
+away, not evidence lost: the rows removed are duplicates of rows that remain, under report_ids that were never meant
+to repeat. The size of the change is **not measured**. No builder was run end to end for this work, the container
+holding no `data/processed` and no `data/raw`, so the counts above are the review's, taken on the pinned files when
+finding 19 was written, and are not a measurement of today's graph.
