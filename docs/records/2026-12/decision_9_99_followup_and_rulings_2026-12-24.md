@@ -610,7 +610,7 @@ carry it, by measurement rather than by fiat.
 ### The machinery this lands in, read at main rather than remembered
 
 `configs/edge_prior_tiers.csv` gives each (family, kind) a prior probability that the edge is
-present and a unit strength, eleven rows, every value marked provisional and owed to the
+present and a unit strength, ten rows, every value marked provisional and owed to the
 development folds under 9.50. Each gated edge carries `g_e = sigmoid(theta_e)` initialised at
 its tier's `p_e`, and the loss adds `n_e * KL(Bernoulli(p_e) || Bernoulli(g_e)) / W`.
 
