@@ -119,8 +119,26 @@ bundle_with_trust_anchor() {
 # Human Phenotype Ontology: the ontology, the gene annotations, and the two files the evidence assembler reads when
 # present (phenotype.hpoa for frequency and provenance, genes_to_disease.txt for the disease clusters). The assembler
 # treats the last two as optional, so a missing one changes grades without an error.
+# Pinned by SHA-256 since 28 December 2026 (the owner, asked whether to pin these as the Human-GEM files are:
+# "yes"), because the release tag alone did not hold the files still. Re-running
+# experiments/audit_hpo_term_expansion.py on 28 December from this same tag gave 81 Human-GEM genes under
+# HP:0007018 with 44, 39 and 65 reachable through no other term, where docs/generated/hpo_term_audit.md,
+# generated on 27 November 2026 at commit 1577bd4, records 76 with 41, 36 and 61. Both runs read
+# "hp/releases/2026-09-01" from inside hp.obo, so the assets served under the tag had changed with no change of
+# release, and nothing here would have caught it. These four hashes are the files as served on 28 December 2026;
+# the file that produced the 27 November page is not on any machine of this project, so its hash is unknown and
+# that page is NOT reproducible from these pins. A mismatch reports DRIFT in the fetch report and keeps the held
+# file, which is fetch()'s own behaviour and is the whole point here: it makes a silent change visible. The
+# Human-GEM files below go further and move a mismatched file aside, because the corrections table is written
+# against their pinned release; no table of this project is written against an HPO release that way.
+declare -A hpo_sha256=(
+  [hp.obo]=93dace952fcb3ec4728818857f6ba76bc2d5312f4d83266519b8694b8e798f22
+  [genes_to_phenotype.txt]=507a17bff9c49e6329fbd88b1f91734fa7e9fdea5c06304044c0892eb6ab248c
+  [phenotype.hpoa]=e89aa39c8f97bf5a52c5d160f9250a603681d630ade8ec2679d84ac5aece1f72
+  [genes_to_disease.txt]=7937a1b92779dc8614e39ace623b443c7c71dd15e4de11d5e52b14e331ab5978
+)
 for hpo_file in hp.obo genes_to_phenotype.txt phenotype.hpoa genes_to_disease.txt; do
-  fetch "$raw_directory/hpo/$hpo_file" "$hpo_release_url/$hpo_file"
+  fetch "$raw_directory/hpo/$hpo_file" "$hpo_release_url/$hpo_file" "${hpo_sha256[$hpo_file]}"
 done
 
 # Human-GEM 2.1.1 by its tag (commit 6812be2a5c15 of 7 October 2026), the latest upstream release on 4 December 2026,
