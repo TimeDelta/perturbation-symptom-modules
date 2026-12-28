@@ -780,6 +780,12 @@
    "reason": "ruled 28 December 2026; owed by a session with 9.118's build, which waits until after 21 January 2027: the carrier chosen, the label-free sign check of R4 and R5, and a Fable recheck of the row's reading of the two design records",
    "row_sha256": "ce7e633ce999939df92006eefa1cafc6d74dbd14c996e7fc36e616033b2c1935",
    "checked": "2026-12-28"
+  },
+  "9.200": {
+   "class": "owner",
+   "reason": "whether an enzyme carries two ionisation constants in place of the per-compartment Gaussian, and whether S3a's registered seed and bounds move to the twenty-times-larger measurement",
+   "row_sha256": "5e5c89dc741daed8b27806a032ccc5b0b69175622cbc8163e8a2438ef5ef84b4",
+   "checked": "2026-12-28"
   }
  }
 }
