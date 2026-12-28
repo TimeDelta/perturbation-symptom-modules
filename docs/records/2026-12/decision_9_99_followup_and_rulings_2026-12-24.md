@@ -773,9 +773,14 @@ into pertussis-toxin-treated dorsal root ganglion neurons, which is `transducer_
 question of the cell at all; neither changes a row, because both of their units hold a tissue paper
 as well.
 
-**What it changes.** A row takes the strongest system among the citations that support it, so a unit
-moves only when every supporting paper is a line. **Of the 45 units, 31 stay `native` and 14 move to
-`endogenous_line`**, and those 14 carry **272 of the table's rows**:
+**What it changes, as candidates and not yet as a finding.** A row takes the strongest system among
+the citations that support it, so a unit moves only when every supporting paper is a line. On that
+rule **31 of the 45 units stand and 14 are candidates to move to `endogenous_line`**, carrying **272
+of the table's rows**. Read them as candidates until the full texts are in, for the reason section 7
+gives on this same row: the 27 rows it recorded as gene-tested-and-failed came from abstracts, and
+the full texts cut them to about six. An abstract-level reading of this material has already been
+wrong on this row by a factor of four, in the direction of claiming too much, so a figure of 272 rows
+should not be quoted as settled before the papers are opened. The candidates:
 
 | receptor | family | role |
 | --- | --- | --- |
@@ -801,7 +806,10 @@ written. And two papers could not be settled from the abstract at all: PMID 1657
 rat liver and 1321N1 and so differs by receptor, and PMID 17609252's keratinocytes carry both
 `Cell Line, Tumor` and `Cells, Cultured` in MeSH. Neither changes an outcome here, because BDKRB2
 Gq/11 and P2RY2 Gq/11 each hold a tissue paper besides, but both want reading if those rows are ever
-revisited. The per-paper verdicts with the preparation each abstract states are in
+revisited. When the 14 go to full text, the owner's standing rule of 24 December applies, in his own
+words: "if there are important papers, I can check for my access so have it compile a list please".
+So a paper that cannot be reached is listed for him rather than dropped from the count, and any of
+the 14 resting on a paper nobody has opened is named as such. The per-paper verdicts with the preparation each abstract states are in
 `/mnt/project-files/decision-9-99-native-reread-2026-12-28/verdicts.tsv`.
 
 **Nothing is written to the table by this.** The `evidence_system` column does not exist yet; its
