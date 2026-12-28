@@ -187,7 +187,16 @@ done
 # 282-byte error body served as a normal response, so the field is left out; https://omnipathdb.org/queries/interactions
 # lists the fields it still accepts. No reader of these files uses the column, and the two downloads without it hold
 # the recorded 126,124 and 64,515 rows.
-fetch "$raw_directory/omnipath/omnipath_interactions.tsv" "https://omnipathdb.org/interactions?datasets=omnipath,pathwayextra,ligrecextra&genesymbols=1&fields=sources,references,type,curation_effort&organisms=9606&format=tsv"
+# Pinned by SHA-256 since 28 December 2026 (the owner: "Pin them please"), after the sweep of that day found this
+# file under docs/generated/binds_resource_precision.md with no hash of any kind. Unlike a dated release, this is a
+# live query and the path IntAct serves below is "current", so BOTH are expected to change when the provider
+# updates: a DRIFT line here says the upstream data moved, which is normal, not that a promise was broken as it was
+# for the HPO release of 28 December. The hash is still worth holding, because it is what ties a generated page's
+# numbers to the bytes they were computed from, which is exactly what the HPO episode showed was missing. A session
+# that sees DRIFT regenerates the page that reads the file and records the new hash with it; it does not treat the
+# file as corrupt. Measured on 28 December 2026, when the download held 126,124 data rows and a header, matching
+# the count recorded in the comment above.
+fetch "$raw_directory/omnipath/omnipath_interactions.tsv" "https://omnipathdb.org/interactions?datasets=omnipath,pathwayextra,ligrecextra&genesymbols=1&fields=sources,references,type,curation_effort&organisms=9606&format=tsv" 5bceb171092df08309003fce71e05c15e6eb43d0dcdc6457573a3f45fe441958
 fetch "$raw_directory/omnipath/collectri_interactions.tsv" "https://omnipathdb.org/interactions?datasets=collectri&genesymbols=1&fields=sources,references&organisms=9606&format=tsv"
 fetch "$raw_directory/omnipath/small_molecule_protein.tsv" "https://omnipathdb.org/interactions?types=small_molecule_protein&genesymbols=1&fields=sources,references,type&organisms=9606&format=tsv"
 # The same signalling and regulon datasets with the evidences field (decision 9.70): per interaction, the support for
@@ -353,7 +362,11 @@ fetch "$raw_directory/uniprot/uniprot_human_manganese_cofactor.tsv.gz" "https://
 # path for every reader; this fetch and the IMPC ones below are kept on the owner's ruling of 22 October 2026, "don't
 # refuse FTP from EBI" (CLAUDE.md). Most of the file's records are isoform-specific, and
 # mechanistic_pathway_learning/graph/edge_negatives.py keeps the isoform of each (decision 9.88).
-fetch "$raw_directory/intact/intact_negative.txt" "https://ftp.ebi.ac.uk/pub/databases/intact/current/psimitab/intact_negative.txt"
+# Pinned by SHA-256 since 28 December 2026 (the owner: "Pin them please"), after the sweep of that day found this
+# file under docs/generated/physiology_audit.md with no hash. The path is IntAct's "current", so a DRIFT line means
+# the release moved, which is expected; see the note on the OmniPath fetch above for what to do with one. Measured
+# on 28 December 2026 at 986 lines.
+fetch "$raw_directory/intact/intact_negative.txt" "https://ftp.ebi.ac.uk/pub/databases/intact/current/psimitab/intact_negative.txt" 3c3880139d256aad93a0d7518090fb8f4d554791edfb2df6836ab36d246fccee
 
 # IUPHAR/BPS Guide to PHARMACOLOGY: the two public CSV exports the drug-target re-derivation reads
 # (mechanistic_pathway_learning/perturbation/gtopdb_drug_targets.py). ODbL for the database, CC BY-SA 4.0 for the
