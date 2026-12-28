@@ -144,3 +144,44 @@ only when an edge gate changes, plus the movement of a drug's winning level unde
 the cause of the churn that 9.158 (1) smooths and that (12) and (21) stop training on, and it bears on
 questions 1 to 3 and 9 of `docs/drafts/growth_wiring_questions_2026-12-26.md`. Whether the narrowing is
 wanted is the owner's: 9.158 (1) records that profiles changing between epochs is "the point".
+
+## 6. The per-pore conductances are learned within their sourced bounds (added 28 December 2026)
+
+**The ruling.** On 27 December 2026 the per-pore conductances at `VM_c` were the one block of 9.191 held back, the
+owner answering "Delay. Tell me more". On 28 December 2026 they ruled it: **"Learn them within the bounds"**. So
+that block joins the exception list and is learned, within its sourced bounds, rather than fixed by the build. Row
+9.191's delay clause is replaced by the ruling; the 19,000-character ceiling of
+`tests/test_decision_log_integrity.py` left the row 113 characters of room, which is why the delay's own wording
+now survives only here and in `docs/decision_history.md`.
+
+**It completes the owner's own earlier exception, rather than cutting across it.** Row 9.191 already quoted them, 9
+December 2026, on this very block: "a few dozen conductance edges should be fine as long as they're constrained by
+sourced values". "Within the bounds" is that condition again, so the two readings agree and nothing recorded on 9
+December is overtaken.
+
+**What it does to 9.170.** Section 4 above recorded that 9.170's threshold X, its scaled-support measurement on the
+v5 graph and its subset search "may all fall away" once the exception list was settled, because with few candidates
+left there would be nothing to rank. This ruling is the first entry on that list, so for this block they do not fall
+away: they are owed. That changes the standing of the measurement this session reported as blocked on 28 December
+(`docs/records/2026-12/two_measurements_blocked_2026-12-28.md`), which rests on the exception list being open. It
+does not unblock it: HTR1A is still unplaced and the rest of the list is unruled, so the candidate set is still not
+fixed.
+
+**A condition the ruling does not itself meet.** 9.170's test (1) admits a parameter as a candidate "only when a
+source bounds it". A conductance edge with no sourced bound therefore cannot be learned under that criterion, and
+the ruling cannot supply the bound. How many of the conductance edges at `VM_c` carry one is **not established
+here**, and no count is written into the repository for it: a figure of 58 edges was relayed to this session and is
+not verified, and verifying it needs a built graph, which this container does not hold.
+
+**Literature relayed with the ruling and deliberately not recorded.** Measured conductance values for sodium in
+substantia nigra somata, a per-class contrast between dopaminergic and GABAergic neurons, and a modelling value for
+astrocyte Kir4.1 were relayed to this session with their citations. None is written into this record or anywhere
+else in the repository, for two reasons. Turning a source into a claim is research, which runs on Fable, and this
+session is on Opus (`CLAUDE.md`, "Models"). And the relay itself said the quotations came from abstracts and
+open-access text "as a search returned them, not re-read at the publisher". A Fable pass owes the reading before
+any figure of this kind is committed or a bound is written on an edge.
+
+**9.191 is not closed by this.** HTR1A remains unplaced, the rest of the exception list is unruled, and the study
+sheet's charts `12a_parameter_count_as_decided` and `12b_effective_parameters` still cannot be redrawn, for the
+reason section 4 gives: the as-decided count is not determined until the whole list is. The amendment registering
+which parameters are learned stays owed and takes its number when it is written.
