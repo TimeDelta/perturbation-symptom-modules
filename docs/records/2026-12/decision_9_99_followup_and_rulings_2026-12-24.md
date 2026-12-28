@@ -698,3 +698,47 @@ most admitted rows there is no edge in v0.5 for the prior to sit on. The tier wi
 the graph does not carry, and what the gate reads will be the subset that becomes an edge.
 
 Nothing in the table or the graph was changed by this measurement.
+
+## 18. The scope reaffirmed against what a gate can read, 28 December 2026
+
+The owner was told the measurement in section 17 and reaffirmed the scope knowing it. **His words,
+28 December 2026: "Mark every row anyway."** So every row of
+`configs/admitted_receptor_g_alpha_coupling.csv` takes an `evidence_system` value, as his ruling of
+24 December already had it ("Every row in the table"), and the measurement does not narrow it.
+
+**What that means, in plain words, and it is the thing to read before writing the amendment.** The
+mark covers every row by his ruling. A prior sits on an edge. Most marked rows have no edge, so most
+marks are a record of what the citation showed and not something the gate reads. The figures behind
+that, all measured on the v0.5 release:
+
+| | count |
+| --- | --- |
+| rows in the admitted coupling table | 1,972 |
+| receptors in that table | 253 |
+| coupling edges in `data/releases/v0.5/graph_full/edges.parquet` | 666 |
+| receptors those edges reach | 184 |
+
+The asymmetry has two separate causes and the amendment should not conflate them. The table is keyed
+on (receptor, G-alpha gene, family, transducer role) while an edge is keyed on (receptor, G-alpha,
+relation type), so several admitted rows collapse onto one edge; and 69 of the 253 receptors raise no
+coupling edge at all. A value therefore has to be joined onto an edge by receptor, G-alpha and
+relation type rather than carried on a row, and where two admitted rows of different tiers meet one
+edge the amendment has to say which tier the edge takes. That question is not ruled and is not his to
+answer blind: it is a consequence of the join, and whoever writes the amendment should put the rule
+it needs beside the figures above.
+
+**What the amendment still waits on**: which signalling row of `configs/edge_prior_tiers.csv` those
+666 edges take, of `curated` at 0.9, `text_mined_only` at 0.6 and `unreferenced` at 0.7. All 666
+carry `evidence_source = "OmniPath"`, which fixes the family column as signalling, and the kind lives
+in `edge_evidence.parquet`, which v0.5 does not ship. It is not measurable from the release.
+
+**Still open on this row, each with where it stands**: the 6 rows whose own gene was tested and
+failed (section 7); the 8 convention-dependent rows, being HTR5A and ADORA2A against Gq/11; the 30
+rows with no source at any resolution, which is the set his removal question covers and where nothing
+has been removed; the 22 rows resting on support nobody has read, being DRD4 8, MRGPRX1 4, GCGR 2,
+MC1R 2, PTGDR 2, FZD3 Gs 2 and FZD4 G12/13 2, plus GPR34's 8 undecided (sections 10 and 13); MLNR and
+P2RY6, in scope with no citation at all; the ligand-naming convention, where the 27 November pass
+rejected a paper for naming its receptor by its ligand and a 24 December pass accepted one, with no
+convention written down; the 97 corrected check lines never applied to the November batch reports;
+and the re-read of the November pass's `native` lines against the `endogenous_line` value the owner
+added on 24 December, which that pass predates.
