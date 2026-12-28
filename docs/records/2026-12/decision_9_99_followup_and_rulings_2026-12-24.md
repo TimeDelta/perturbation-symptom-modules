@@ -742,3 +742,68 @@ rejected a paper for naming its receptor by its ligand and a 24 December pass ac
 convention written down; the 97 corrected check lines never applied to the November batch reports;
 and the re-read of the November pass's `native` lines against the `endogenous_line` value the owner
 added on 24 December, which that pass predates.
+
+## 19. The November pass's `native` lines re-read against the cell-line tier, 28 December 2026
+
+This closes the last item section 18 listed as open. The 27 November pass predates the
+`endogenous_line` value the owner added on 24 December ("Give the lines their own tier"), so every
+line it marked `native` had to be checked against a tier that did not exist when it was written.
+
+**How the set was narrowed.** The pass marked 916 citation lines `native`. Sixteen distinct values
+name a preparation in a parenthesis and were judged from what is written: two lines of GPR56 in NIH
+3T3 are an immortalised line, two values name a line beside rat striatum and so keep the tissue, and
+the rest are tissue, acutely dissociated neurons or primary cells. That leaves 794 lines whose value
+reads only `native`. Of those, 362 carry the verdict "does not support" and 44 "not about this
+receptor", and a citation that supports nothing sets no tier for its row, so they fall away. What
+remains is **388 lines on 60 papers over 45 receptor units**, and the 60 papers are the whole job.
+
+**What the 60 papers used**, read from PubMed abstracts and MeSH terms:
+
+| the preparation the paper reports | papers |
+| --- | --- |
+| tissue, freshly isolated cells or cultured primary cells (`native` stands) | 36 |
+| an immortalised line carrying the receptor (`endogenous_line`) | 20 |
+| purified G-alpha reconstituted into the cells (`transducer_supplied`) | 2 |
+| mixed across receptors, or not settled by the abstract | 2 |
+
+So **about a third of the papers the pass called `native` are not**. The lines include HEL, HT29,
+HRT 18, NG108-15, N18TG2, N1E-115, SMS-KAN, HMC-1, HL-60, THP-1, RAW264.7, alpha T3-1, R1.1, 1321N1
+and MCF-7. Two papers, PMIDs 2560387 and 2159473, put purified or recombinant G-alpha subunits back
+into pertussis-toxin-treated dorsal root ganglion neurons, which is `transducer_supplied` and not a
+question of the cell at all; neither changes a row, because both of their units hold a tissue paper
+as well.
+
+**What it changes.** A row takes the strongest system among the citations that support it, so a unit
+moves only when every supporting paper is a line. **Of the 45 units, 31 stay `native` and 14 move to
+`endogenous_line`**, and those 14 carry **272 of the table's rows**:
+
+| receptor | family | role |
+| --- | --- | --- |
+| ADORA2B | Gq/11 | secondary |
+| ADORA2B | Gs | primary |
+| ADRA2A | Gi/o | primary |
+| ADRA2B | Gi/o | primary |
+| FPR2 | Gi/o | primary |
+| GNRHR | Gq/11 | primary |
+| GPR18 | Gi/o | primary |
+| NTSR1 | Gi/o | secondary |
+| NTSR1 | Gq/11 | primary |
+| PTGER3 | Gi/o | primary |
+| PTGIR | Gi/o | secondary |
+| PTGIR | Gs | primary |
+| S1PR2 | G12/13 | primary |
+| VIPR1 | Gs | primary |
+
+**Two limits on this, and they are the reader's to weigh.** The verdicts come from abstracts and
+MeSH terms, not from full texts, so a paper whose abstract names only a line may still carry a
+primary-cell arm further in; each of the 14 should be confirmed at full text before the column is
+written. And two papers could not be settled from the abstract at all: PMID 1657928 uses NG108-15,
+rat liver and 1321N1 and so differs by receptor, and PMID 17609252's keratinocytes carry both
+`Cell Line, Tumor` and `Cells, Cultured` in MeSH. Neither changes an outcome here, because BDKRB2
+Gq/11 and P2RY2 Gq/11 each hold a tissue paper besides, but both want reading if those rows are ever
+revisited. The per-paper verdicts with the preparation each abstract states are in
+`/mnt/project-files/decision-9-99-native-reread-2026-12-28/verdicts.tsv`.
+
+**Nothing is written to the table by this.** The `evidence_system` column does not exist yet; its
+amendment still waits on which signalling row of `configs/edge_prior_tiers.csv` the coupling edges
+take, as section 18 records. This section is the reading the column will be filled from.
