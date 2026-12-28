@@ -678,7 +678,7 @@
         ]
       },
       "fingerprints": {
-        "decision:9.57": "e503678d8cd66706cb17a12b5735c34cb7207ffdf93a7abd2b68d18ecaf1fc29",
+        "decision:9.57": "57fa98c995b0c7bb817ccc15eaf328b70d4373d55dcc69fc5df528566ca591c2",
         "decision:9.62": "0df230af3831ea935acb135be0916610c4d7c8e92deab199150e6e2c61372764",
         "decision:9.77": "09e709df02ea5ec8a2469296ea6c39b7c904275ff3c9f9971a9d577ea3dbc96c",
         "decision:9.122": "ae6f7fe6f89e19aba42718312603123f90450bfb4ddb50a8fcf5b8348f79316c",
@@ -689,7 +689,7 @@
         "file:experiments/run_main_model_batch.py": "9204d32a45da847db7bb8217d7a41b7357dffb9336b0c73f42d23ff470dbdf79"
       },
       "checked": "2026-12-28",
-      "checked_at_commit": "4bd52671",
+      "checked_at_commit": "e09ecbde",
       "partner": "a2c305c9-428b",
       "figure": "07_robustness_arms",
       "source_sha256": "9110af778739ce5a2c617ba89c39696caae604edf38c55769e81e8b3295862da",
@@ -885,7 +885,7 @@
         ]
       },
       "fingerprints": {
-        "decision:9.57": "e503678d8cd66706cb17a12b5735c34cb7207ffdf93a7abd2b68d18ecaf1fc29",
+        "decision:9.57": "57fa98c995b0c7bb817ccc15eaf328b70d4373d55dcc69fc5df528566ca591c2",
         "decision:9.62": "0df230af3831ea935acb135be0916610c4d7c8e92deab199150e6e2c61372764",
         "decision:9.77": "09e709df02ea5ec8a2469296ea6c39b7c904275ff3c9f9971a9d577ea3dbc96c",
         "decision:9.122": "ae6f7fe6f89e19aba42718312603123f90450bfb4ddb50a8fcf5b8348f79316c",
@@ -898,7 +898,7 @@
         "file:configs/registered_rules.json": "3044dbc82536305a98d68e0eb2fc7742c85affdb3f21fcddab49e62d65f2ce07"
       },
       "checked": "2026-12-28",
-      "checked_at_commit": "4bd52671",
+      "checked_at_commit": "e09ecbde",
       "figure": "07b_robustness_arms_as_decided",
       "source_sha256": "6bacec7ca2300ac457e1bdf9e74544ee9987aecc629128b31c5addf072309b5d",
       "revision": 311
@@ -1360,7 +1360,7 @@
         ]
       },
       "fingerprints": {
-        "decision:9.57": "e503678d8cd66706cb17a12b5735c34cb7207ffdf93a7abd2b68d18ecaf1fc29",
+        "decision:9.57": "57fa98c995b0c7bb817ccc15eaf328b70d4373d55dcc69fc5df528566ca591c2",
         "decision:9.62": "0df230af3831ea935acb135be0916610c4d7c8e92deab199150e6e2c61372764",
         "decision:9.77": "09e709df02ea5ec8a2469296ea6c39b7c904275ff3c9f9971a9d577ea3dbc96c",
         "decision:9.122": "ae6f7fe6f89e19aba42718312603123f90450bfb4ddb50a8fcf5b8348f79316c",
@@ -1370,7 +1370,7 @@
         "file:configs/registered_rules.json": "3044dbc82536305a98d68e0eb2fc7742c85affdb3f21fcddab49e62d65f2ce07"
       },
       "checked": "2026-12-28",
-      "checked_at_commit": "4bd52671",
+      "checked_at_commit": "e09ecbde",
       "revision": 311
     },
     "mtp7zsmsxgy.31403": {
@@ -1469,7 +1469,7 @@
         "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
         "decision:9.158": "b001a98da61be2f4c71819bcd39e72a2754e42f9d899959ef73d43854efff458",
         "decision:9.135": "f5adbd23734f72750d9b027926949e40d2578b3b7b73ee41ca2166ab53147675",
-        "decision:9.57": "e503678d8cd66706cb17a12b5735c34cb7207ffdf93a7abd2b68d18ecaf1fc29",
+        "decision:9.57": "57fa98c995b0c7bb817ccc15eaf328b70d4373d55dcc69fc5df528566ca591c2",
         "decision:9.170": "ebe4d101bdcd24f36cf92259324ab4b485227650ceee3a11e783e537074234d3",
         "decision:9.80": "8a7d688995ab01f482272995db3c3c424196efef84ece55185c332daa2b65b14",
         "item:37f": "75656731eff70ae671f08e96ff44e0f822f543e4098cbb129ed32460e24aeff4",
@@ -1479,9 +1479,9 @@
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "7682dd0f6cd6d76adbd01958188283636747319b17f6d578a82d75496d593b57",
         "file:experiments/run_main_model.py": "f2b85d15d238e17e1fb5f8eedae6265a9275f1b9d391704472988dbcc2b17c06"
       },
-      "checked": "2026-12-26",
-      "checked_at_commit": "cbcbb54d",
-      "revision": 310
+      "checked": "2026-12-28",
+      "checked_at_commit": "e09ecbde",
+      "revision": 311
     },
     "mtp7zsmsxgy.21164": {
       "title": "what each quantity means (lead and table .21371)",
