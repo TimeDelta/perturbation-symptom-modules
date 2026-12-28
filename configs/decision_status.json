@@ -31,12 +31,6 @@
    "row_sha256": "1f8ac321af895a488265e2507116d7feeb81415eb7a6865b5ea8974e2b43ce4c",
    "checked": "2026-12-02"
   },
-  "4.12b": {
-   "class": "session",
-   "reason": "option (a) decided; a build of 7 December 2026 is on the backed-up branch sign-bottleneck-412b, not on main; its landing, with the amendment to item 20 it needs, is owed",
-   "row_sha256": "77256ea2991237c9775e3629f04b47303bbb28caf5d1e8f5e8acacd5fe785e25",
-   "checked": "2026-12-24"
-  },
   "5.2": {
    "class": "session",
    "reason": "the power simulation of 8.8 comes first",
@@ -57,9 +51,9 @@
   },
   "8.3": {
    "class": "session",
-   "reason": "decided; counted with 4.12b, whose build is on an unlanded branch",
+   "reason": "decided; was counted with 4.12b, which closed as superseded on 28 December 2026 when its build was found to predate 9.157's root-finder, so what this row now waits on is not settled",
    "row_sha256": "076fa0dc2ddb39904662895015f34c12ca4999add34a3a7067221b41adba1d49",
-   "checked": "2026-12-24"
+   "checked": "2026-12-28"
   },
   "8.8": {
    "class": "session",
