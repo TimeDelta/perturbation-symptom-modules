@@ -7906,6 +7906,13 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/curated_enzyme_ph_optima_2026-12-28.md",
       "topic": "Models, pilots and results"
+    },
+    "docs/records/2026-12/pooled_gate_priors_2026-12-28.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "the working behind decision 9.197, the owner's ruling of 28 December 2026 that no pooled or hierarchical prior is added over the edge gates of 9.57 and 9.62 in either shape: the tier table's priors and closing costs recomputed, the derivations showing that a within-group difference penalty only stiffens the anchor the gates already share and that a learned group level is set by the gates the labels reach and exported to the rest, what a learned level does in each encoder and how it can close a whole tier in the hard kind, the four premises of the question corrected against the records, the corroborating literature flagged as run on a model not named to the session, and the planted-world measurement that would settle it",
+      "topic": "Models, pilots and results"
     }
   }
 }
