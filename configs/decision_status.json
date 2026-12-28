@@ -79,12 +79,6 @@
    "row_sha256": "7753defbba0a805e05007dc2f955a8075771e68e8d4467bacf67b80a067ffafe",
    "checked": "2026-12-02"
   },
-  "9.12": {
-   "class": "record",
-   "reason": "built; what remains is 9.80, counted there",
-   "row_sha256": "5f4c5d8a6221295d1ab5b1e177ce0ae4c385734ee44b7699af8f32f794fb62f1",
-   "checked": "2026-12-02"
-  },
   "9.13": {
    "class": "record",
    "reason": "marked nothing owed",
@@ -95,18 +89,6 @@
    "class": "record",
    "reason": "held on the owner's ruling of 24 December 2026 (\"Keep holding it\"); the recount it owed was taken on release v0.5 that day (2,988 encodes-only proteins, 8,385 catalyzed_by edges, 3,849 reactions, 1,523 of them keeping no other catalyst) and BRENDA is not behind the fall from 3,447; nothing owed",
    "row_sha256": "034e6d77a8b78cb2092eab350335301e499d9de2157a523ee439e2f0d958a05d",
-   "checked": "2026-12-25"
-  },
-  "9.15": {
-   "class": "record",
-   "reason": "built; the relative weight is 9.80, counted there",
-   "row_sha256": "0e9e09309c702107ee3ca58d6dbed89e9bbdf5c6ae14900e41599a9742288d5d",
-   "checked": "2026-12-02"
-  },
-  "9.20": {
-   "class": "record",
-   "reason": "closed on the owner's side 25 December 2026; nothing owed on this row: the limit rides on 9.99's transducer_supplied tier, whose writing, registration and consumer are counted under 9.99",
-   "row_sha256": "8f841e627c63b62d86a8e60008ddc56652faa7edff4ae7567561b3d7f7adb1d4",
    "checked": "2026-12-25"
   },
   "9.22": {
@@ -169,12 +151,6 @@
    "row_sha256": "625551794a38bf84be517e036d5d747c861be3519c5ed48a7e248085dd6d4167",
    "checked": "2026-12-02"
   },
-  "9.46": {
-   "class": "record",
-   "reason": "its open question is 9.42 step 1, counted there, though release v0.5 of 15 December 2026 already carries five of the six drugs under curated-label, so that gate no longer reaches them; the name-resolution test is built; the question raised on 22 December 2026, whether the curated rows cover each label as fully as a fetch would, was answered on 23 December 2026 and the owner ruled the three missing indication rows in, so nothing is owed on the row",
-   "row_sha256": "77f6aaecb2a804d78a9eba4bd62642bfca1e8f4f338de8bb321a761d754bf69d",
-   "checked": "2026-12-23"
-  },
   "9.47": {
    "class": "session",
    "reason": "the pinned name defects rechecked against the rebuilt table",
@@ -221,12 +197,6 @@
    "class": "record",
    "reason": "marked nothing owed",
    "row_sha256": "37b42d86ac48ebfd8e9ee8ec0c438c8507152bd1610de99176a62340539970c1",
-   "checked": "2026-12-02"
-  },
-  "9.57": {
-   "class": "record",
-   "reason": "built; its open parts are held by 9.62, 9.119 and 9.50",
-   "row_sha256": "e503678d8cd66706cb17a12b5735c34cb7207ffdf93a7abd2b68d18ecaf1fc29",
    "checked": "2026-12-02"
   },
   "9.58": {
@@ -341,12 +311,6 @@
    "class": "owner",
    "reason": "the construct split, the split-row fix, and POLG, CHCHD2 and MAPT",
    "row_sha256": "709d6eb605bef89bbf655f0cc6ff86d5345038ec557216ef3661577f35dd2e22",
-   "checked": "2026-12-02"
-  },
-  "9.86": {
-   "class": "record",
-   "reason": "marked nothing owed",
-   "row_sha256": "d90efb25b77cc136e774bfdda3c1232fe491da105fea9b0c05420c67eff16bf5",
    "checked": "2026-12-02"
   },
   "9.88": {
@@ -497,12 +461,6 @@
    "class": "owner",
    "reason": "the dementia mapping, the two rejections, risperidone, a finer memory construct",
    "row_sha256": "53f150b6a489bbac03a5b3ff4edc687597fdb6d20ead4b3a7deff91a8a0541ef",
-   "checked": "2026-12-02"
-  },
-  "9.126": {
-   "class": "record",
-   "reason": "the pineal question is 9.156, counted there",
-   "row_sha256": "c126b02ca0a6d93b454ae030d9ad98bd2c9b4e52a14da59bab1e8a6bccdfff51",
    "checked": "2026-12-02"
   },
   "9.127": {
@@ -791,12 +749,6 @@
    "class": "owner",
    "reason": "the exception list beyond the edge gates: which of the three blocks the session could not place stay learnable",
    "row_sha256": "a0fcee82a3f1920128813afe877c8f6a7f154f227926322d1b12bce52f60e35c",
-   "checked": "2026-12-28"
-  },
-  "9.192": {
-   "class": "record",
-   "reason": "ruled, built and corrected on 28 December 2026; the condition is met and the follow-up is counted under 9.196",
-   "row_sha256": "40d97b6bdae05a3f41928b75eabf728fcf63b2aed2a6e077283a887742addcf6",
    "checked": "2026-12-28"
   },
   "9.193": {
