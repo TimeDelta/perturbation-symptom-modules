@@ -7987,6 +7987,104 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/ph_plateau_question_2026-12-28.md",
       "topic": "Models, pilots and results"
+    },
+    "docs/records/2026-12/clearing_enzyme_answers_q1_to_q4_2026-12-28.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "Fable's answers to questions Q1 and Q2 of the clearing-enzyme questions (betahistine and MAOB; hydroxybutyrate and ADHFE1), each with the sentence it turns on, the case against and the owner's options; the pass stopped on a model fallback before Q3 and Q4, which other records answer. It recommends; the owner rules",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/clearing_enzyme_answers_q1_to_q4_2026-12-28.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "the working log of docs/records/2026-12/clearing_enzyme_answers_q1_to_q4_2026-12-28.md",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/clearing_enzyme_answers_q3_q4_2026-12-28.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "Fable's answer to question Q3 of the clearing-enzyme questions (scopolamine, where one review names the CYP3A subfamily and the US label says the enzymes are unknown); the pass stopped on a model fallback before Q4. It recommends; the owner rules",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/clearing_enzyme_answers_q3_q4_2026-12-28.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "the working log of docs/records/2026-12/clearing_enzyme_answers_q3_q4_2026-12-28.md",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/clearing_enzyme_answers_q4_and_rechecks_2026-12-28.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "Fable's answer to question Q4 of the clearing-enzyme questions (rivastigmine and UGT2B7) and its general answer on whether a genotype-concentration association is evidence that the enzyme performs the reaction; the three rechecks the record scopes are owed, the pass having stopped on a model fallback. It recommends; the owner rules",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/clearing_enzyme_answers_q4_and_rechecks_2026-12-28.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "the working log of docs/records/2026-12/clearing_enzyme_answers_q4_and_rechecks_2026-12-28.md",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/clearing_enzyme_answers_q5_q6_q10_2026-12-28.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "Fable's answers to questions Q5, Q6 and Q10 of the clearing-enzyme questions (isocarboxazid's antibody-identified isozyme, ethotoin and methsuximide as competing substrates, prochlorperazine and CYP2D6), with a cross-cutting recommendation that a competing-substrate finding alone is not a clearing edge; one reading in it was made after a fallback to Opus and is flagged for a Fable recheck. It recommends; the owner rules",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/clearing_enzyme_answers_q5_q6_q10_2026-12-28.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "the working log of docs/records/2026-12/clearing_enzyme_answers_q5_q6_q10_2026-12-28.md",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/clearing_enzyme_answers_q7_q8_2026-12-28.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "Fable's answers to questions Q7 and Q8 of the clearing-enzyme questions (butorphanol and SULT2A1 after a second agency was read; hydroxyzine ADH4 and ADH5 and pentazocine SULT1A3), which turn on one unsettled rule about recombinant-only evidence and should be ruled together; the recommendation prose may have been written at a fallback and is flagged for a Fable recheck. It recommends; the owner rules",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/clearing_enzyme_answers_q7_q8_2026-12-28.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "the working log of docs/records/2026-12/clearing_enzyme_answers_q7_q8_2026-12-28.md",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/clearing_enzyme_answers_q7_to_q9_q11_2026-12-28.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "the source material gathered on Fable for questions Q7 to Q9 and Q11 of the clearing-enzyme questions, with one code reading (a clears edge runs from the enzyme node to the parent medication's node with sign -1, and the graph holds no metabolite node); the pass stopped on a model fallback before writing any recommendation, and other records carry those",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/clearing_enzyme_answers_q7_to_q9_q11_2026-12-28.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "the working log of docs/records/2026-12/clearing_enzyme_answers_q7_to_q9_q11_2026-12-28.md",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/clearing_enzyme_answers_q9_q11_2026-12-28.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "Fable's answers to questions Q9 and Q11 of the clearing-enzyme questions (disulfiram, answered by a direction test: the enzymes named form its active species rather than remove it, so no clearing edge, while clobazam and tetrabenazine are the opposite shape; and a common-origin test for whether one holder's two brand names count as one source); flagged for a Fable recheck of the prose. It recommends; the owner rules",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/clearing_enzyme_answers_q9_q11_2026-12-28.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "the working log of docs/records/2026-12/clearing_enzyme_answers_q9_q11_2026-12-28.md",
+      "topic": "Drugs: targets, exposure and entry"
     }
   }
 }
