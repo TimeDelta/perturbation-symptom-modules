@@ -633,7 +633,12 @@ it: the build is what would answer it, and this repository's standing instructio
 read the build as current. The amendment needs it settled first, because it decides whether
 the tier splits one row of that file or several.
 
-### A separate idea of his, not yet a decision
+### A separate idea of his, since ruled against (decision 9.197)
+
+**Closed 28 December 2026.** The owner ruled against adding a pooled or hierarchical prior over the edge
+gates in either shape, and another session registered it as row 9.197 with its own record at
+`docs/records/2026-12/pooled_gate_priors_2026-12-28.md`. What follows is what this record held while the
+idea was open, kept because it is what the question was put on; the ruling is 9.197's, not this row's.
 
 The mechanism he had in mind when he misread the option is not in the decision sheets at all.
 A search of `docs/open_decisions.md` and the edge priors record for pooling, hierarchy,
