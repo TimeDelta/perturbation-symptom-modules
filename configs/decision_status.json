@@ -10,8 +10,8 @@
   "1.1": {
    "class": "session",
    "reason": "the ceiling is ruled under 9.35; its amendment item, the rebuild and the draw are owed, and the draw waits on the owner's go-ahead",
-   "row_sha256": "57aadc2afe7a73cb0b68f522fb93bf42e6d6bc7e09296622d094ea2645635992",
-   "checked": "2026-12-02"
+   "row_sha256": "bf67c31388736281a876c83ddcd9b9d866c13faf57d6464f6431d20a17858792",
+   "checked": "2026-12-28"
   },
   "1.2": {
    "class": "session",
@@ -652,8 +652,8 @@
   "9.165": {
    "class": "session",
    "reason": "ruled in full 24 December 2026 and registered as amendment item 52, the ceiling's calibration included; the build is what is left",
-   "row_sha256": "b543a2ff4de516b28d35ebde403b99b311ab42b2f3ab0a343e54fb94c8a3b9e2",
-   "checked": "2026-12-24"
+   "row_sha256": "3b3e40c3c6132af7dbc6c3afdbf2a3e49afcc0112e5095c4d4dcca83f7f5a514",
+   "checked": "2026-12-28"
   },
   "9.166": {
    "class": "owner",

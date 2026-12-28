@@ -7885,6 +7885,13 @@
       "append_only": true,
       "what": "what the two duplicate-counting gaps of decision 9.192 change, measured on release v0.5 by experiments/measure_report_record_duplication.py: the record-key fallback lifts 2,217 of 9,746 pairs above one record and would change 2,000 pairs' tempered count, all of it dormant while --soft-prior-strength defaults to 0; the case-series count reaches 348 monogenic pairs and the duplicate the KRAKEN recheck named reaches none, because a pair holding an OMIM entry takes grade A from the synopsis whatever the count, and 41 Orphanet-only pairs fall below two entries without their group-level entry. Corrected the same day in section 6, which also carries the owner's three rulings: the count decides no grade under the registered grade-A policy, curated_synopsis_provenance, so dropping the group-level entries moves nothing on release v0.5 and 32 pairs of 3,476 under the alternative policy",
       "topic": "Labels, evidence and symptoms"
+    },
+    "docs/records/2026-12/before_the_draw_chain_2026-12-28.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "what has to land before the seven grouped folds of amendment item 52 are drawn, read at main cdc733a9 from the decision rows, the preregistration and the records and not from the code: the six serial layers (inputs and the v5 rebuild, 37f's registered build gate, the measurements the rebuild feeds, the amendments not yet registered, 9.161's reference design step, the owner's go-ahead under 1.1), what the registration leaves droppable, and corrections found owed elsewhere; a session's reading, nothing ruled, no deadline set, and it says nothing about what the qualifying exam will present; successor to held_out_draw_deadlines_2026-12-07.md, which listed what the removed single draw timed",
+      "topic": "Splits and leakage"
     }
   }
 }
