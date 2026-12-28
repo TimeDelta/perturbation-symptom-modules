@@ -1771,6 +1771,13 @@ KnockTF 2.0 and LINCS L1000, and all three addresses tried refuse automated read
 the owner to open. If one of them is retrieved, the per-relation gain it would justify is an aggregate over edges,
 and an aggregate is what the model wants, so this is the route worth the owner's time.
 
+*Added 28 December 2026 (decision 9.193): the ruling of 26 October 2026 on a data file its provider published for
+download came two weeks after this reading, and the owner has now ruled that it reopens LINCS's own files as a direct
+route. A script may fetch a named LINCS file whose download address the provider published, pinned by SHA-256 and with
+the exception named beside the fetch, so GEO's published supplementary files for GSE92742 are fetchable. Reading or
+crawling either site's pages, and anything behind a clue.io account, stay refusals as recorded above. KnockTF 2.0 was
+not ruled on and is not assumed: `bio.liclab.net/KnockTFv2` serving no robots file at all is a different case.*
+
 **3. Theory, which gives a constraint rather than a value.** For the metabolic relations the quantity that
 corresponds to a gain is a flux control coefficient, and metabolic control analysis gives the summation theorem:
 over an enzyme set the control coefficients sum to one. That is a constraint on the gains rather than a number to

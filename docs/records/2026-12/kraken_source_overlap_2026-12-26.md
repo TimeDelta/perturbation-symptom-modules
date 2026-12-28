@@ -397,3 +397,22 @@ produce parallel edges, which the first text argued and the recheck saw.
 4. **The waiver.** The first reading was done on Opus under the waiver and rechecked on Fable in the same session on
    the same day. CLAUDE.md leaves open whether a waived pass needs a later recheck before it is relied on. Is this
    recheck that recheck?
+
+## 10. The owner's answers, added 28 December 2026
+
+Three of section 9's four questions were answered in one message on 28 December 2026, and the rulings are rows 9.192,
+9.193 and 9.194 of `docs/open_decisions.md`. Section 9 is left as it was asked.
+
+1. **Question 1, KRAKEN: declined in nothing.** "i don't reject any of it. just make sure it doesn't double count
+   sources". So section 1's "Not worth integrating, in whole or in part" stands as this session's appraisal and is not
+   a ruling, and nothing of KRAKEN is shut out. The ruling adopts nothing either, and the condition names the work:
+   the two gaps of section 4.5, a duplicate carrying no PubMed id and a count of distinct entries defeated by renamed
+   identifiers, are to be closed before any report, edge or count is taken from it. Both sit inside the registered
+   model, so that is an amendment (9.192).
+2. **Question 2, LINCS: yes.** The ruling of 26 October 2026 reopens LINCS's own published data files as a direct
+   route. It reaches a script's fetch of a named file whose download address the provider published, pinned by
+   SHA-256 with the exception named beside the fetch; it does not reach reading or crawling the pages, or anything
+   behind a login or a check that the visitor is human (9.193).
+3. **Question 3, the PDSP Ki database: not put to the owner, and unchanged.**
+4. **Question 4, the waiver: yes.** This recheck is the recheck CLAUDE.md asks for before a waived reading is built or
+   claimed from, so nothing further is owed on the waiver of 26 December 2026 (9.194).

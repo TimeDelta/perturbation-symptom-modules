@@ -798,6 +798,18 @@
    "reason": "the exception list beyond the edge gates: which of the three blocks the session could not place stay learnable",
    "row_sha256": "b903af11aedaa74f2bface57c26bb41c129a2dab965f7c276bc9e7337d4b4dcc",
    "checked": "2026-12-27"
+  },
+  "9.192": {
+   "class": "session",
+   "reason": "the two gaps in this project's own counting measured on the current tables, then the amendment that closes them",
+   "row_sha256": "64f21c1b129e8b847773cc9ba564134e92c29b01aa4d7b809e9d65a32dbfe6ea",
+   "checked": "2026-12-28"
+  },
+  "9.193": {
+   "class": "session",
+   "reason": "the fetch script under the 26 October exception, then a Fable pass on what the LINCS files hold",
+   "row_sha256": "65cb35cc05741a128c1c934ec2407215b9b63748a7c3b28d34f5bf724112538f",
+   "checked": "2026-12-28"
   }
  }
 }
