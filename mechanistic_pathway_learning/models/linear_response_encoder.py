@@ -458,7 +458,13 @@ STORE_SENSITIVITY_TARGET_ARGUMENT = 0.5
 # of its reactions). Ruled on 6 December 2026 (centring every enzyme on its compartment's resting pH is a defect to
 # repair) and 7 December 2026 (the fallback, curation per protein, the optimum's start and its compartments; the
 # learned width's start and bounds wait for the curation pass); it waits on the optima being curated per protein. The per-compartment width above is what
-# the encoder does until then.
+# the encoder does until then. The curation pass has now run (28 December 2026, docs/records/2026-12/
+# curated_enzyme_ph_optima_2026-12-28.md and ph_plateau_question_2026-12-28.md): a centre is sourced for 308 proteins
+# of 2,863 and a width readable for 108, and the same BRENDA field that gave the three numbers above now gives a median
+# w of 1.60 over 1,386 rows and 475 EC numbers, with tenth and ninetieth percentiles 0.97 and 2.70, against the 1.47
+# and 0.7 to 2.8 of the 71 rows behind S3a. Whether those registered numbers move, and whether a protein carries two
+# ionisation constants in place of a centre and a width (the recommendation of the second record), is the owner's to
+# rule; nothing here is built from either.
 DEFAULT_PH_ACTIVITY_WIDTH = 1.5  # pH units, the seed; see the comment above
 PH_ACTIVITY_WIDTH_BOUNDS = (0.7, 2.8)  # pH units, the tenth and ninetieth percentiles of the sourced widths
 SMALLEST_PROTON_FRACTION = -0.999999

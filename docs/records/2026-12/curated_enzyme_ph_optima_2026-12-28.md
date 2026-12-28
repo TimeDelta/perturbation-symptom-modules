@@ -681,3 +681,12 @@ run as a whole kept three times the delay; those six are recorded rather than sm
 quoted sentence supports its outcome is a Fable step; the ledger's 60 rows reproduce as counts (stratum A 0 of 20,
 B 2 of 20, C 12 of 20 with 4 at the edge of a tested range), but no primary text was re-read. The pass's own weakest
 point, section 10, is unaffected by anything above.
+
+## 13. Dated addition, 28 December 2026: 13 rows this record's counts do not hold
+
+The pass on the plateau question (`docs/records/2026-12/ph_plateau_question_2026-12-28.md`, section 5.7) found that
+`parse_brenda.py` in this pass's work directory truncates BRENDA's preliminary "B" EC numbers, so the `pH_Optimum`
+pages of 2.3.1.B43 (10 rows) and 2.3.1.B46 (3 rows) were never parsed. **So the 23,793 rows this record counts are 13
+short**, and whether any of the 13 names a universe accession is unexamined. The parser is scratch under `data/raw/`
+and not repository code. Nothing else in this record is affected: the screen's verdicts rest on rows that were read,
+and 13 rows over two EC numbers cannot move a count of 356 in 439.

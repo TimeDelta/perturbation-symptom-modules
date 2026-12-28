@@ -1270,7 +1270,7 @@
       "class": "record",
       "recorded": "2026-12-02",
       "append_only": true,
-      "what": "a Fable check of Schwarz 1978 read in full from the article the owner supplied, against the price report's restatements of it, with its bibliography entry; the editors of the MIT Press volume holding Gr\u00fcnwald's MDL tutorial and what is stated of its review; and a repeated request for the full text of PMC1470914",
+      "what": "a Fable check of Schwarz 1978 read in full from the article the owner supplied, against the price report's restatements of it, with its bibliography entry; the editors of the MIT Press volume holding Grünwald's MDL tutorial and what is stated of its review; and a repeated request for the full text of PMC1470914",
       "topic": "Models, pilots and results"
     },
     "docs/records/2026-12/schwarz_grunwald_2026-12-02.progress.md": {
@@ -7973,6 +7973,20 @@
       "recorded": "2026-12-28",
       "what": "the grounds behind decision 9.199, the owner's two-stage reading of a precipitated-withdrawal label: settle the graph under the first compound's seed, then swap that seed for the competitive antagonist's in one step and settle again. What the registered encoder carries across the swap (nothing, by row 9.83's contraction), the two carriers the project holds (9.118's clamped slow node, which is design C's lowered family, and a fold under item 37f), item 40 (5)'s registered limitation on a state only another history reaches, and why the sign is open for the benzodiazepine pair. Written on Opus after a fallback from Fable; the quotations are from the repository's own records and were checked word for word, and the reading of what they mean is owed to a Fable pass",
       "topic": "Labels, evidence and symptoms"
+    },
+    "docs/records/2026-12/ph_plateau_question_2026-12-28.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "the Fable pass of decision 9.200, which asked what the encoder should take for a protein whose sourced pH optimum is a plateau: it quotes what is built (a Gaussian on the compartment's resting pH with a width learned per compartment, so no protein carries a centre or a width), recommends two ionisation constants set from the stated range and neither learned, closes the width's source gap by reading BRENDA 2026.1's pH_Range pages for all 1,216 EC numbers of the universe (81 accessions get a stated human range, median width 2.50, Gaussian-equivalent 1.60 over 1,386 rows against S3a's registered 1.47), and measures that scoring to the stated interval drops each baseline's error by 0.16 to 0.17 while moving the difference between them by 0.016; its section 10 is this session's check on Opus of the code quotations, the fetch and pacing, every count and every quotation of the draft table",
+      "topic": "Models, pilots and results"
+    },
+    "docs/records/2026-12/ph_plateau_question_2026-12-28.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/ph_plateau_question_2026-12-28.md",
+      "topic": "Models, pilots and results"
     }
   }
 }
