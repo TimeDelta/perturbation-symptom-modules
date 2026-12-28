@@ -822,6 +822,12 @@
    "reason": "after the next rebuild: the crosswalk's source chosen and its licence verified, then the overlap between the 157 and 1,197 bounds measured",
    "row_sha256": "59e9138e6e44fbadf1913e982b4562a3951959beec01b24183bbe64e16e39fed",
    "checked": "2026-12-28"
+  },
+  "9.198": {
+   "class": "session",
+   "reason": "re-read and save the five texts whose quotations cannot be checked; the 82 closed rows stay unread, so the set carries a floor and not a rate",
+   "row_sha256": "34a906b07588fd429d34303e777ac679586a029a5f115ee818ed72ed6b796475",
+   "checked": "2026-12-28"
   }
  }
 }

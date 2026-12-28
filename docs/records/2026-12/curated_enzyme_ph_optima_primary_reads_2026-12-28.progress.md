@@ -1,0 +1,228 @@
+# Progress log: primary reads behind the human UniProt enzyme pH comments (the 207-protein set)
+
+Companion of `curated_enzyme_ph_optima_primary_reads_2026-12-28.md`. Appended after every paper. A restarted pass
+reads this file, the report and the ledger `configs/curated_enzyme_ph_optima_primary_checks_draft.csv` first and
+continues from the accession named on the last "NEXT" line.
+
+Work directory (not in git): `data/raw/curated_enzyme_ph_optima_primary_reads_2026-12-28_work/`.
+Saved pages (not in git): `data/raw/public_pages/curated_enzyme_ph_optima_primary_reads_2026-12-28_pages/`.
+
+- Step 0 (28 December 2026, UTC times by `date -u`). Model: Fable 5.2 (claude-fable-5-2), no fallback. Checkout on
+  `main` at `cf12b054`, clean. Read CLAUDE.md, the 28 December record (all sections), its progress log, the draft
+  table's header and the sample ledger.
+- Step 1. Set derived by `derive_set.py` (work directory): rows of `configs/curated_enzyme_ph_optima_draft.csv` with
+  `source_route == uniprot_comment`, `organism_is_human == True`, a non-empty `ec_number`, a non-empty `value_ph`,
+  verdict `curated` or `single_source`: **209 rows, 207 proteins** (written to `set_207.csv`). The count is exactly
+  207. **Only 13 of the 20 stratum-C proteins are in the set, not 20**: six of stratum C are transporters with no EC
+  number, and DCXR (Q7Z4W1), the one enzyme the sample found wrong, carries verdict `contradicted` and so is outside
+  the filter. So 13 rows are carried and **194 proteins are to be read**, in accession order.
+- 17:37 O95544 NADK | UniProt 7.5 | PMID 11594753 | AB | **unresolved_closed** | measured  | saved Europe PMC abstract
+- 17:37 P07711 CTSL | UniProt 5.5 | PMID 10716919;15099520;18562523;9468501 | BR | **optimum_human** | measured 5.5 | saved BRENDA 2026.1 rows of EC 3.4.22.15 from two papers UniProt does not cite, with their literature pages (753545 = PMID 26306868; 682723 = PMID 18221013)
+- 17:37 P11908 PRPS2 | UniProt 7.5 | PMID 8387514 | CP | **optimum_human** | measured 7.5 | saved Consensus passages of the JBC text (Crossref vor CC BY 4.0 from 2020-10-20)
+- 17:37 P15586 GNS | UniProt 4.8 | PMID 1463457 | BR | **optimum_human** | measured 4.8 | saved BRENDA 2026.1 rows of EC 3.1.6.14 with literature pages (135580 = PMID 3689315 Freeman and Hopwood 1987; 774374 = PMID 33320673)
+- 17:37 P19801 AOC1 | UniProt 7.2 | PMID 12072962 | AB | **optimum_human** | measured 7.2 | saved Europe PMC abstract
+- 17:37 Q7Z5Q5 POLN | UniProt 8.8 | PMID 16787914 | CP | **optimum_human** | measured 8.8 | saved Consensus passages of the JBC text (Europe PMC licence cc by; Crossref entry owed)
+- 17:37 Q96AB6 NTAN1 | UniProt 6.0-7.5 | PMID 21375249 | PM | **optimum_human** | measured 6.0-7.5 | saved PubMed connector full-text tool PMC3085321 (not saved byte for byte)
+- 17:37 Q9BPX1 HSD17B14 | UniProt 8.5-9.0 | PMID 38944119 | FT | **optimum_human** | measured 8.5-9.0 | saved Europe PMC full text PMC11293516 (epmc/5166569b1cd4c393.txt)
+- 17:37 Q9BZM2 PLA2G2F | UniProt 7.0-8.0 | PMID 11112443 | AB | **optimum_human** | measured 7-8 | saved Europe PMC abstract
+- 17:37 Q9NP73 ALG13 | UniProt 7.0 | PMID 36200043 | FT | **optimum_human** | measured 7.0 | saved Europe PMC full text PMC9527342 (epmc/38158f299226437b.txt)
+- 17:37 Q9NPH2 ISYNA1 | UniProt 8.0 | PMID 15024000 | AB | **optimum_human** | measured 8.0 | saved Europe PMC abstract
+- 17:37 Q9NUN7 ACER3 | UniProt 9.5 | PMID 11356846 | AB | **optimum_human** | measured 9.5 | saved Europe PMC abstract
+- 17:37 Q9NZK7 PLA2G2E | UniProt 7.0-9.0 | PMID 10681567 | CP | **optimum_human** | measured 7-9 | saved Consensus passages of the JBC text (Crossref vor CC BY 4.0 from 2020-10-08)
+- 17:41 A6NK06 ACOD1 | UniProt 7.0 | PMID 31548418 | FT | **optimum_human** | measured around 7.0 | saved epmc/e2cabae02ad50add.txt (PMC6789909 fullTextXML); record epmc/c8b3446e78d90642.txt | NEXT O00462
+- 17:42 O00462 MANBA | UniProt 4.5-5.0 | PMID 30552791 | AB | **unresolved_closed** | measured  | saved record epmc/160f95bda3e6423d.txt (abstract only; no pH sentence)
+- 17:42 O00519 FAAH | UniProt 9.0 | PMID 17015445 | CP | **optimum_human** | measured near-maximal at 9.0 | saved consensus_passages.md (work directory); record epmc/af4ba235aa51504e.txt
+- 17:42 O00754 MAN2B1 | UniProt 4.0-4.5 | PMID 8910458 | CP | **optimum_human** | measured 4.5 | saved consensus_passages.md (work directory); record epmc/b266da6c15901097.txt | NEXT O00763
+- 17:43 O00763 ACACB | UniProt 7.5 | PMID 19236960 | AB | **unresolved_closed** | measured  | saved record epmc/775880abf7f23c37.txt (abstract only; no pH sentence)
+- 17:43 O00764 PDXK | UniProt 5.5-6.0 | PMID 10987144 | AB | **optimum_human** | measured 5.5-6.0 | saved record epmc/73aeb8043f62151f.txt
+- 17:43 O14638 ENPP3 | UniProt 8.5-9.0 | PMID 12846830 | AB | **unresolved_closed** | measured  | saved record epmc/212432846850fa5e.txt
+- 17:43 O14732 IMPA2 | UniProt 7.5-8.0 | PMID 17068342 | CP | **optimum_human** | measured 7.5-8.0 | saved consensus_passages.md (work directory); record epmc/28dcd163bbc1c04b.txt
+- 17:43 O14735 CDIPT | UniProt 9.0 | PMID 8110188 | AB | **optimum_human** | measured 9.0 | saved record epmc/faae1d09a914c2b2.txt
+- 17:43 O14772 FPGT | UniProt 6.8-7.8 | PMID 9804772 | CP | **optimum_other_species** | measured about 6.8 to 7.8 | saved consensus_passages.md (work directory); record epmc/bc89e0478e2662e8.txt | NEXT O15229
+- 17:47 O15229 KMO | UniProt 7.5 | PMID 10672018 | AB | **optimum_human** | measured 7.5 | saved record epmc/100443cac37c3488.txt
+- 17:47 O15496 PLA2G10 | UniProt 7.4 | PMID 9188469 | CP | **optimum_human** | measured 'physiological pH'; rapid drop below 6.0 and above 8.0 | saved consensus_passages.md (work directory); record epmc/1a6d15ffbbef3301.txt
+- 17:47 O43451 MGAM | UniProt 7.0 | PMID 18356321 | AB | **unresolved_closed** | measured  | saved record epmc/dc805a14e852f01c.txt (abstract only; no pH sentence)
+- 17:47 O43505 B4GAT1 | UniProt 7.0 | PMID 25279699 | FT | **optimum_human** | measured near 7.0 | saved epmc/d45323398ff93a30.txt (PMC4227050 fullTextXML); record epmc/61fa7cd40cca5768.txt
+- 17:47 O60701 UGDH | UniProt 8.6 | PMID 25478983 | AB | **unresolved_closed** | measured  | saved record epmc/4fcd08fd843467f8.txt (abstract only)
+- 17:47 O75354 ENTPD6 | UniProt 7.0-7.4 | PMID 14529283 | AB | **unresolved_closed** | measured  | saved record epmc/25443b14740a0329.txt (abstract only; no pH sentence)
+- 17:47 O75356 ENTPD5 | UniProt 7.5-8.0 | PMID 15698960 | AB | **unresolved_closed** | measured  | saved record epmc/89301b4773c35e13.txt (abstract only; no pH sentence) | NEXT O75608
+- 17:49 O75608 LYPLA1 | UniProt 7.4 | PMID 19439193 | AB | **optimum_human** | measured 'neutral pH' (no number in the abstract) | saved record epmc/5fb3113108031b36.txt
+- 17:49 O75828 CBR3 | UniProt 5.5-7.0 | PMID 15537833;18493841 | AB | **unresolved_closed** | measured  | saved records epmc/b46369dd44272cc9.txt, epmc/1fbafc6995443889.txt (abstracts only; no pH sentence in either)
+- 17:49 O75897 SULT1C4 | UniProt 7.4 | PMID 28222028 | FT | **optimum_human** | measured 7.4 | saved pmc_oai/2ad159a2ac03307f.txt (PubMed Central OAI-PMH record of PMC5608031, author manuscript); record epmc/7ca160b87ff41c1f.txt
+- 17:49 O94760 DDAH1 | UniProt 8.5 | PMID 18171027;19663506 | FT (19663506 only); AB (18171027) | **unresolved_closed** | measured  | saved pmc_oai/3c1be35eb2ecac43.txt (PMC2746464, author manuscript of 19663506); records epmc/3991de3034b6f0e5.txt, epmc/5eb990251113c178.txt
+- 17:49 O95848 NUDT14 | UniProt 8.0-9.5 | PMID 12429023 | AB | **unresolved_closed** | measured  | saved record epmc/a5eb8a4636a5a99c.txt (abstract only; no pH sentence)
+- 17:49 O95989 NUDT3 | UniProt 7.0-7.5 | PMID 34788624;9822604 | AB | **unresolved_closed** | measured  | saved records epmc/347d42489ef40374.txt, epmc/a8d09e502151868b.txt (abstracts only; no pH sentence)
+- 17:49 P00338 LDHA | UniProt 8.2 | PMID 35646544 | FT | **optimum_human** | measured 8.2 | saved epmc/b7d56ae8cf9d3f0a.txt (PMC9136605 fullTextXML); record epmc/68aef33c6c71fbf4.txt
+- 17:49 P00352 ALDH1A1 | UniProt 7.1-9.0 | PMID 17175089 | AB | **unresolved_closed** | measured  | saved record epmc/a0ca18ecd966d7bd.txt | NEXT P00505
+- 17:50 P00505 GOT2 | UniProt 8.5 | PMID 26902786 | AB | **optimum_human** | measured 8.5 | saved record epmc/d9042fde42bdedeb.txt
+- 17:50 P00918 CA2 | UniProt 6.0-8.0 | PMID 15667203;17330962;18942852;8262987;9398308 | FT (18942852 only); AB (the other four) | **unresolved_silent** | measured no single optimum stated: kcat/Km maximal at high pH; proton-transfer rate bell-shaped | saved pmc_oai/ (PMC2702124, author manuscript of 18942852; path in oai_index.jsonl); records epmc/db3d5a28f4701758.txt, be2212880f50e46b.txt, d60307cfe638fd45.txt, 338859671aed02ab.txt, 97c114c38247c58e.txt
+- 17:50 P04062 GBA | UniProt 5.3 | PMID 24211208 | AB | **optimum_human** | measured about 5.3 | saved record epmc/ddb5a74900c6a799.txt
+- 17:50 P05165 PCCA | UniProt 7.2-8.8 | PMID 6765947 | AB | **optimum_human** | measured 7.2-8.8 (broad) | saved record epmc/eeed35f3a1d0fdcc.txt
+- 17:50 P05166 PCCB | UniProt 7.2-8.8 | PMID 6765947 | AB | **optimum_human** | measured 7.2-8.8 (broad) | saved record epmc/eeed35f3a1d0fdcc.txt
+- 17:50 P06132 UROD | UniProt 6.8 | PMID 18004775 | AB | **unresolved_closed** | measured  | saved record epmc/e64804af82a0aaca.txt (abstract only; no pH sentence)
+- 17:50 P06746 POLB | UniProt 7.0-9.0 | PMID 9614142 | AB | **optimum_human** | measured 'broad alkaline pH optimum' (no number in the abstract) | saved record epmc/d6987e0e0ea38650.txt
+- 17:50 P06865 HEXA | UniProt 4.0 | PMID 4346630 | AB | **unresolved_closed** | measured  | saved record epmc/c8625f050a5873a3.txt (no abstract in the record) | NEXT P07195
+- 17:51 P07195 LDHB | UniProt 8.2 | PMID 35646544 | FT | **optimum_human** | measured 8.2 | saved epmc/b7d56ae8cf9d3f0a.txt (PMC9136605 fullTextXML); record epmc/68aef33c6c71fbf4.txt
+- 17:51 P07686 HEXB | UniProt 4.0 | PMID 11329289;4346630 | AB | **unresolved_closed** | measured  | saved records epmc/a076f0a161c83011.txt, epmc/c8625f050a5873a3.txt
+- 17:51 P07864 LDHC | UniProt 7.5 | PMID 35646544 | FT | **optimum_human** | measured 7.5 | saved epmc/b7d56ae8cf9d3f0a.txt (PMC9136605 fullTextXML); record epmc/68aef33c6c71fbf4.txt
+- 17:51 P07954 FH | UniProt 7.5-8.0 | PMID 30761759 | AB | **unresolved_closed** | measured  | saved record epmc/7939882e5e9e652e.txt (abstract only; no pH sentence)
+- 17:51 P08263 GSTA1 | UniProt 8.0 | PMID 11152686 | CP | **optimum_human** | measured bell-shaped profile; pKa 6.1 and 9.5 for kcat (midpoint 7.8), 6.1 and 8.7 for kcat/Km (midpoint 7.4) | saved consensus_passages.md (work directory); record epmc/562a85d16114e0e9.txt
+- 17:51 P08397 HMBS | UniProt 8.2 | PMID 18004775 | AB | **unresolved_closed** | measured  | saved record epmc/e64804af82a0aaca.txt (abstract only; no pH sentence)
+- 17:51 P09172 DBH | UniProt 5.2 | PMID 8546710 | AB | **unresolved_closed** | measured  | saved record epmc/66e7287058dbea51.txt (abstract only; no pH sentence)
+- 17:51 P11117 ACP2 | UniProt 3.5-5.0 | PMID 6090300 | AB | **unresolved_closed** | measured  | saved record epmc/1ae7f247bdc255de.txt | NEXT P13686
+- 17:52 P13686 ACP5 | UniProt 5.5-5.7 | PMID 2775236 | AB | **optimum_human** | measured 5.7 | saved record epmc/9633e3cc9cfc8c32.txt
+- 17:52 P13716 ALAD | UniProt 6.8-7.3 | PMID 11032836 | CP | **optimum_human** | measured about 7 (pH 6 is called below the optimum and pH 8 above it); no number stated in the passages | saved consensus_passages.md (work directory); record epmc/5f9970e3b6bfc4a8.txt
+- 17:52 P14618 PKM | UniProt 6.0-6.5 | PMID 15996096;1854723 | AB | **unresolved_closed** | measured  | saved records epmc/19d075f8659135b9.txt, epmc/29a4fbb229353b4f.txt (abstracts only; no pH sentence)
+- 17:52 P14621 ACYP2 | UniProt 4.8-5.8 | PMID 8268218 | AB | **unresolved_closed** | measured  | saved record epmc/41618df41973f5d2.txt (abstract only; no pH sentence)
+- 17:52 P14920 DAO | UniProt 9.5-10.0 | PMID 29326945 | FT | **optimum_human** | measured 10 with D-alanine; 9.5 with D-serine | saved epmc/e6a48b599bda220a.txt (PMC5737116 fullTextXML); record epmc/87a212e9d40325a2.txt
+- 17:52 P15121 AKR1B1 | UniProt 5.8-6.7 | PMID 4402695 | AB | **unresolved_closed** | measured  | saved record epmc/da2ff8ff7a43bd0e.txt (no abstract in the record)
+- 17:52 P15289 ARSA | UniProt 4.5 | PMID 19224915 | CP | **optimum_human** | measured highest between 4.0 and 4.5 ('around pH 4.3' in the abstract) | saved consensus_passages.md (work directory); record epmc/298a5026ceef7a16.txt
+- 17:52 P16050 ALOX15 | UniProt 7.0 | PMID 8334154 | AB | **optimum_human** | measured 7.0 | saved record epmc/274b81f99c4bfa3a.txt
+- 17:52 P16233 PNLIP | UniProt 7.0 | PMID 17401110 | CP | **optimum_human** | measured 7.0 (high from 5.5 to 7.5) | saved consensus_passages.md (work directory); record epmc/e7f0bad88d123370.txt | NEXT P16278
+- 17:54 P16278 GLB1 | UniProt 4.5-5.5 | PMID 24737316 | CP | **unresolved_silent** | measured 4.5-5.5 is the pH range of highest residual activity after 40 min at 48 °C, assayed at pH 4.5 (a stability experiment); activity optimum attributed to an earlier report | saved consensus_passages.md (work directory); record epmc/1d345531d08cb30c.txt; UniProt entry uniprot_entries/ (sha256 1e9237d9b1b0ec2f)
+- 17:54 P17812 CTPS1 | UniProt 7.0-9.0 | PMID 20739275 | AB | **unresolved_closed** | measured  | saved record epmc/3bc4fb2b97c1c9a2.txt (abstract only; no pH sentence)
+- 17:54 P18054 ALOX12 | UniProt 7.5-8.0 | PMID 8319693 | AB | **optimum_human** | measured 7.5-8 | saved record epmc/fc55b4bc722500ac.txt
+- 17:54 P21549 AGXT | UniProt 7.5-8.5 | PMID 10960483 | CP | **optimum_human** | measured 7.5-8.5 (broad) | saved consensus_passages.md (work directory); record epmc/ed4e2a5c1882a72f.txt
+- 17:54 P21673 SAT1 | UniProt 8.0 | PMID 17516632 | AB | **optimum_human** | measured bell-shaped profile, apparent pKa 7.27 and 8.87 (midpoint 8.07) | saved record epmc/6f1c1a84b11d73b9.txt
+- 17:54 P23141 CES1 | UniProt 6.5 | PMID 9490062 | AB | **optimum_human** | measured near 6.5 | saved record epmc/dadb9243a265c020.txt
+- 17:54 P28332 ADH6 | UniProt 10.0 | PMID 1755855 | AB | **optimum_human** | measured 10 | saved record epmc/57bee14c344c5b74.txt
+- 17:54 P28907 CD38 | UniProt 5.0 | PMID 16690024 | AB | **unresolved_closed** | measured  | saved record epmc/cabe3aefedba9a7b.txt (abstract only; no pH sentence)
+- 17:54 P29218 IMPA1 | UniProt 7.0-7.5 | PMID 17068342 | CP | **optimum_human** | measured 7.0-7.5 (about 30% of maximum at 8.0) | saved consensus_passages.md (work directory); record epmc/28dcd163bbc1c04b.txt | NEXT P30793
+- 17:56 P30793 GCH1 | UniProt 7.7 | PMID 2500984 | AB | **optimum_human** | measured 7.7 in sodium phosphate buffer | saved record epmc/b157fb63a7a4fe10.txt
+- 17:56 P32189 GK | UniProt 7.7 | PMID 37021775 | FT | **optimum_human** | measured 7.5 | saved epmc/3e5ea75ae4e9888c.txt (PMC10130975 fullTextXML); record epmc/c23307837ee57130.txt
+- 17:56 P32929 CTH | UniProt 8.2 | PMID 10212249 | AB | **optimum_human** | measured 8.2 | saved record epmc/30e53b890a1aaca1.txt
+- 17:56 P35557 GCK | UniProt 6.0-8.0 | PMID 7742312 | AB | **unresolved_closed** | measured  | saved record epmc/e3a8be20cf2ba60f.txt (abstract only; no pH sentence)
+- 17:56 P38571 LIPA | UniProt 4.5-5.0 | PMID 8112342 | AB | **optimum_human** | measured 4.5-5.0 | saved record epmc/4798ae258a68c94a.txt
+- 17:56 P41247 PNPLA4 | UniProt 5.8 | PMID 15955102 | AB | **unresolved_closed** | measured  | saved record epmc/22e8b8f7a9a8c365.txt | NEXT P30838 (ALDH3A1, waiting on Crossref), then P37059, P39877, then P48163
+- 17:58 P30838 ALDH3A1 | UniProt 8.5 | PMID 1737758 | CP | **optimum_human** | measured 'above pH 8.5' (open-ended; data not shown) | saved consensus_passages.md (work directory); record epmc/06edf6868a63aa57.txt
+- 17:58 P37059 HSD17B2 | UniProt 9.0 | PMID 8099587 | CP | **optimum_human** | measured 9-9.5 for oxidation of testosterone and estradiol; 5.5-6 for reduction of androstenedione and estrone | saved consensus_passages.md (work directory); record epmc/10fec6f9dd07ab8c.txt
+- 17:58 P39877 PLA2G5 | UniProt 6.5 | PMID 8300559 | AB | **optimum_human** | measured 'neutral to alkaline pH' (no number in the abstract) | saved record epmc/c60beaef6f8bba60.txt | NEXT P48163
+- 18:00 P48163 ME1 | UniProt 7.8-8.1 | PMID 7757881 | AB | **unresolved_closed** | measured  | saved record epmc/1e4d3fe7a8519605.txt (abstract only; no pH sentence)
+- 18:00 P48651 PTDSS1 | UniProt 7.0-7.5 | PMID 19014349 | AB | **unresolved_closed** | measured  | saved record epmc/93102b1b03295d43.txt (abstract only; no pH sentence)
+- 18:00 P49189 ALDH9A1 | UniProt 9.4 | PMID 30914451 (read); candidates 2925663, 2071588, 8645224, 10702312 (not reached) | FT (30914451); CP passage search (2925663, 2071588) | **unresolved_silent** | measured a later paper calls 7.5 'the known optimal pH' from earlier studies; 9.4 with propionaldehyde not found | saved epmc/84ced01ccb0a68e2.txt (PMC6487263 fullTextXML of 30914451); UniProt entry uniprot_entries/4465af131c55f8cc.txt; records for the candidates under epmc/
+- 18:00 P49327 FASN | UniProt 6.5-6.7 | PMID 7567999 | AB | **unresolved_closed** | measured  | saved record epmc/3a6354966b8605ee.txt (abstract only; no pH sentence)
+- 18:00 P49961 ENTPD1 | UniProt 7.0-7.5 | PMID 8529670 | AB | **optimum_human** | measured 7.0-7.5 with ATP; 7.5-8.0 with ADP | saved record epmc/43e2681eb1c60b68.txt
+- 18:00 P50897 PPT1 | UniProt 7.4 | PMID 10658183 | AB | **edge_of_tested_range** | measured two-point comparison, 7.4 against 4.0; another substrate 'with optimal activity at pH 4.0' | saved record epmc/e25e610d5525c0c0.txt
+- 18:00 P51580 TPMT | UniProt 7.5 | PMID 657528 | AB | **optimum_human** | measured approximately 7.5 | saved record epmc/e4edee12d1f87972.txt
+- 18:00 P51648 ALDH3A2 | UniProt 9.8 | PMID 9133646 | AB | **optimum_human** | measured 9.8 (liver enzyme); a second paper gives approximately 9.5 (recombinant) | saved records epmc/cea9029e15049147.txt, epmc/8a4198c4f4a987e8.txt
+- 18:00 P51690 ARSL | UniProt 7.0 | PMID 7720070 | AB | **unresolved_closed** | measured  | saved record epmc/1a12865dff0fa112.txt (abstract only; no pH sentence) | NEXT P51857
+- 18:00 P51857 AKR1D1 | UniProt 6.0 | PMID 21255593 | FT | **optimum_human** | measured 6.0 (inflection points pKa 5.5 and pKb 7.2) | saved pmc_oai/5284bf9a268f839d.txt (PubMed Central OAI-PMH record of PMC3056882, author manuscript); record epmc/bb5b5f8d2ad1802c.txt
+- 18:00 P52209 PGD | UniProt 8.6 | PMID 3965621 | AB | **unresolved_closed** | measured  | saved record epmc/306abcb4d40ee008.txt (abstract only; no pH sentence)
+- 18:00 P53816 PLAAT3 | UniProt 9.0 | PMID 19615464 | AB | **unresolved_closed** | measured  | saved record epmc/3193f1fd03e0f245.txt (abstract only; no pH sentence)
+- 18:00 P54317 PNLIPRP2 | UniProt 8.8 | PMID 17401110 | CP | **optimum_human** | measured 8.8 lipase (range 8.0-9.0); 8.5 phospholipase A1; 8.0 galactolipase | saved consensus_passages.md (work directory); record epmc/e7f0bad88d123370.txt
+- 18:00 P54707 ATP12A | UniProt 7.2-7.8 | PMID 11341842 | AB | **unresolved_closed** | measured  | saved record epmc/169caccfec411637.txt
+- 18:00 P54803 GALC | UniProt 4.0-4.4 | PMID 8399327 | AB | **unresolved_closed** | measured  | saved record epmc/d8107fa8ad5a5ae1.txt (abstract only; no pH sentence)
+- 18:00 P54840 GYS2 | UniProt 7.5-8.5 | PMID 1731614 | AB | **unresolved_closed** | measured  | saved record epmc/5e476daf8478fd2a.txt
+- 18:00 P55263 ADK | UniProt 6.5 | PMID 6246102 | AB | **optimum_human** | measured 6.5 | saved record epmc/770132cfa9974a24.txt
+- 18:00 P55786 NPEPPS | UniProt 7.5 | PMID 10978616 | AB | **optimum_human** | measured 7.5 to 8.0 | saved record epmc/0b0458a6a37c2882.txt
+- 18:00 P78417 GSTO1 | UniProt 8.0 | PMID 11511179;17226937 | AB | **unresolved_closed** | measured  | saved records epmc/9b3057c19217026d.txt, epmc/e7c4a301219dddd5.txt (abstracts only; no pH sentence) | NEXT P80108
+- 18:01 P80108 GPLD1 | UniProt 4.5-8.0 | PMID 2760042 | AB | **unresolved_closed** | measured abstract: 'active over a broad pH range (4.0-8.5)' | saved record epmc/2c964a0f38954a27.txt
+- 18:01 Q02083 NAAA | UniProt 4.5 | PMID 18793752 | AB | **optimum_human** | measured sharp peak around 4.5 | saved record epmc/17685c55b18bbf61.txt
+- 18:01 Q05932 FPGS | UniProt 9.6 | PMID 8662720 | CP | **optimum_human** | measured 9.6 (results); 'approximately 9.4' (discussion) | saved consensus_passages.md (work directory); record epmc/6aa1a0217b880829.txt
+- 18:01 Q06278 AOX1 | UniProt 8.0 | PMID 26842593 | AB | **unresolved_closed** | measured  | saved record epmc/1f55b5507007b249.txt (abstract only; no pH sentence)
+- 18:01 Q08477 CYP4F3 | UniProt 7.5 | PMID 9675028 | AB | **unresolved_closed** | measured  | saved record epmc/3422d51d48e45498.txt (abstract only; no pH sentence)
+- 18:01 Q08AH1 ACSM1 | UniProt 8.8 | PMID 10434065 | AB | **unresolved_closed** | measured  | saved record epmc/c9c096c688f68f89.txt (abstract only; no pH sentence)
+- 18:01 Q09328 MGAT5 | UniProt 6.5 | PMID 10395745 | AB | **optimum_human** | measured 6.5 | saved record epmc/19d5ffc7fbc763ce.txt
+- 18:01 Q10588 BST1 | UniProt 6.5 | PMID 7805847 | AB | **unresolved_closed** | measured  | saved record epmc/c39203b2c26643a2.txt (abstract only; no pH sentence)
+- 18:01 Q11130 FUT7 | UniProt 7.5 | PMID 9405391 | AB | **optimum_human** | measured 7.5 | saved record epmc/7d525acaa92ed47b.txt | NEXT Q12794 (HYAL1, one Consensus attempt pending), then Q13126
+- 18:04 Q12794 HYAL1 | UniProt 3.8 | PMID none on the comment; 12084718 read from the entry's reference list | CP | **unresolved_silent** | measured a listed paper restates 4.2 (range 4.0-4.3) from earlier work; 3.8 not found | saved consensus_passages.md (work directory); UniProt entry uniprot_entries/9d87c5a87e780d56.txt; records for 12084718, 9223416, 17503783 under epmc/
+- 18:04 Q13126 MTAP | UniProt 7.2-7.6 | PMID 3091600 | AB | **optimum_human** | measured 7.2 to 7.6 | saved record epmc/b5e3f29254e7be1a.txt
+- 18:04 Q13510 ASAH1 | UniProt 3.8-5.0 | PMID 12815059 | AB | **optimum_human** | measured 4.5 (hydrolysis) | saved record epmc/e3560565e5ad9480.txt
+- 18:04 Q13822 ENPP2 | UniProt 9.0 | PMID 18175805 | CP | **optimum_human** | measured 9 (beta isoform), 8 (gamma isoform); alpha isoform almost insensitive to pH | saved consensus_passages.md (work directory); record epmc/a8c139a39f58a5e3.txt
+- 18:04 Q15067 ACOX1 | UniProt 7.5-8.5 | PMID 17603022 | AB | **unresolved_closed** | measured  | saved record epmc/af2662d347f6edf3.txt (abstract only; no pH sentence)
+- 18:04 Q15067 ACOX1 | UniProt 8.5 | PMID 17603022 | AB | **unresolved_closed** | measured  | saved record epmc/af2662d347f6edf3.txt (abstract only; no pH sentence)
+- 18:04 Q16719 KYNU | UniProt 8.25 | PMID 11985583 | AB | **optimum_human** | measured 8.25 | saved record epmc/302935bcf334b4de.txt
+- 18:04 Q16790 CA9 | UniProt 6.5 | PMID 19805286 | AB | **unresolved_closed** | measured  | saved record epmc/be7f109292ddafe8.txt
+- 18:04 Q16873 LTC4S | UniProt 8.0 | PMID 9153254 | AB | **unresolved_closed** | measured  | saved record epmc/4373fb1b6b59bd1e.txt
+- 18:04 Q2M3T9 HYAL4 | UniProt 4.5-5.0 | PMID 19889881 | AB | **unresolved_closed** | measured  | saved record epmc/d5c680a502eaaddb.txt (abstract only; no pH sentence)
+- 18:04 Q3LIE5 ADPRM | UniProt 8.5 | PMID 25692488 | FT | **optimum_human** | measured 8.5 | saved epmc/ab138196531f5a24.txt (PMC4334965 fullTextXML); record epmc/236a0da81ff116da.txt
+- 18:04 Q3LXA3 TKFC | UniProt 6.6 | PMID 4688871 | AB | **unresolved_closed** | measured  | saved record epmc/ba49f9aef7362092.txt (no abstract in the record) | NEXT Q3MJ16
+- 18:05 Q3MJ16 PLA2G4E | UniProt 8.0 | PMID 29447909 | AB | **unresolved_closed** | measured  | saved record epmc/2b6f301b438def07.txt (abstract only; no pH sentence)
+- 18:05 Q3V5L5 MGAT5B | UniProt 8.0 | PMID 19846580 | AB | **optimum_human** | measured 8.0 | saved record epmc/8888c648f62eaf90.txt
+- 18:05 Q4FZB7 KMT5B | UniProt 8.0 | PMID none on the comment; 24396869 from the entry's reference list | AB | **unresolved_closed** | measured  | saved UniProt entry uniprot_entries/4e6d7ada7a68fe30.txt; record epmc/bb18d7fa96390603.txt (abstract only; no pH sentence)
+- 18:05 Q5QJU3 ACER2 | UniProt 7.5-9.0 | PMID 20089856 | CP | **optimum_human** | measured 7.5 to 9.0 | saved consensus_passages.md (work directory); record epmc/056d160a5d50166f.txt
+- 18:05 Q68CK6 ACSM2B | UniProt 8.8 | PMID 10434065 | AB | **unresolved_closed** | measured  | saved record epmc/c9c096c688f68f89.txt (abstract only; no pH sentence)
+- 18:05 Q6GMR7 FAAH2 | UniProt 9.0 | PMID 17015445 | CP | **optimum_human** | measured near-maximal at 9.0 | saved consensus_passages.md (work directory, under O00519 FAAH); record epmc/af4ba235aa51504e.txt
+- 18:05 Q6UWR7 ENPP6 | UniProt 8.5-7.5 | PMID 15788404 | CP | **different_value** | measured 8.5-9.5 (data not shown) | saved consensus_passages.md (work directory); record epmc/89225c847c99507c.txt
+- 18:05 Q86SQ9 DHDDS | UniProt 8.0-9.0 | PMID 28842490 | CP | **optimum_human** | measured 'a broad pH optimum' over a tested range of 5.5 to 9.3; no number in the passages | saved consensus_passages.md (work directory); record epmc/2e9a84434355dd7a.txt
+- 18:05 Q86Y97 KMT5C | UniProt 8.0 | PMID 24396869 | AB | **unresolved_closed** | measured  | saved record epmc/bb18d7fa96390603.txt (abstract only; no pH sentence)
+- 18:05 Q8IWW8 ADHFE1 | UniProt 7.5 | PMID 16435184 | AB | **unresolved_closed** | measured  | saved record epmc/0084e7b873e5dc44.txt (abstract only; no pH sentence) | NEXT Q8IY26
+- 18:07 Q8IY26 PLPP6 | UniProt 7.0-8.0 | PMID 16464866 | AB | **optimum_human** | measured 7.0 to 8.0 | saved record epmc/43e93df8b4eccdf5.txt
+- 18:07 Q8N2K0 ABHD12 | UniProt 7.2-9.0 | PMID 22969151 | CP | **optimum_human** | measured broad, 7.2 to 9.1; 9.1 is the highest pH tested | saved consensus_passages.md (work directory); record epmc/3f2fae56a9dd73b1.txt
+- 18:07 Q8N4T0 CPA6 | UniProt 8.0 | PMID 20855895 | CP | **optimum_human** | measured 7.5-8.0 | saved consensus_passages.md (work directory); record epmc/947e5ca7c6dd4fde.txt
+- 18:07 Q8N4T8 CBR4 | UniProt 6.0-8.0 | PMID 19000905 | AB | **unresolved_closed** | measured  | saved record epmc/9d3df70e1465f7fb.txt (abstract only; no pH sentence)
+- 18:07 Q8N5Z0 AADAT | UniProt 7.0-9.0 | PMID 18620547 | FT | **optimum_human** | measured broad, 7-9 | saved pmc_oai/5367c568eb399952.txt (PubMed Central OAI-PMH record of PMC2559858, author manuscript); record epmc/9ae11a26213b2c47.txt
+- 18:07 Q8NCC3 PLA2G15 | UniProt 4.0-4.5 | PMID 29724779 | FT | **optimum_human** | measured 4.5 (stated as the enzyme's optimum; the wild-type profile is shown in a figure) | saved epmc/e37c99cab98d48a0.txt (PMC6027918 fullTextXML); record epmc/718a5e6edee19cf1.txt
+- 18:07 Q8NCG7 DAGLB | UniProt 7.0 | PMID 14610053 | FT | **optimum_human** | measured 7 (not depicted) | saved epmc/9708457b99450014.txt (PMC2173631 fullTextXML); record epmc/7c30b112bb8dccf1.txt
+- 18:07 Q8NF37 LPCAT1 | UniProt 5.5-7.5 | PMID 18156367 | AB | **unresolved_closed** | measured  | saved record epmc/1b8f0835379dd0d1.txt (abstract only; no pH sentence)
+- 18:07 Q8NFF5 FLAD1 | UniProt 6.5-7.5 | PMID 21951714;31351152 | AB | **unresolved_closed** | measured  | saved records epmc/e13244ed78136f81.txt, epmc/3e480d826e50bf34.txt
+- 18:07 Q8NFP7 NUDT10 | UniProt 8.5 | PMID 12121577 | FT | **optimum_human** | measured 8.5 (over 70% of maximum between 7.5 and 9) | saved epmc/938d5dc7f3b75bbe.txt (PMC117780 fullTextXML); record epmc/75fb88ee953044f0.txt | NEXT Q8TCT0
+- 18:08 Q8TCT0 CERK | UniProt 6.0-7.8 | PMID 11956206 | AB | **optimum_human** | measured 6.0-7.5 | saved record epmc/e7d4dd8d26aeee6b.txt
+- 18:08 Q8TCT1 PHOSPHO1 | UniProt 6.7 | PMID 15175005 | AB | **optimum_human** | measured approx. 6.7 | saved record epmc/5d09d832a81c0266.txt
+- 18:08 Q8TDN7 ACER1 | UniProt 8.0 | PMID 17713573 | AB | **unresolved_closed** | measured  | saved record epmc/3a4922dacf3f9d39.txt (abstract only; no pH-optimum sentence)
+- 18:08 Q8TE99 PXYLP1 | UniProt 5.8 | PMID 24425863 | CP | **optimum_human** | measured 5.8 | saved consensus_passages.md (work directory); record epmc/b7fa8384e281847d.txt
+- 18:08 Q8WVB3 HEXD | UniProt 6.7 | PMID 27149221 | FT | **optimum_human** | measured 6.5-7.0 for kcat/KM (limb pKa values 5.6 and 7.8, midpoint 6.7) | saved epmc/017d69f65c533572.txt (PMC4878814 fullTextXML); record epmc/94d35d2b9e32d276.txt
+- 18:08 Q8WVQ1 CANT1 | UniProt 6.8 | PMID 12234496 | AB | **optimum_human** | measured between 6.2 and 7.2 | saved record epmc/f1b569df84caf948.txt
+- 18:08 Q8WWR8 NEU4 | UniProt 3.2 | PMID 14962670 | AB | **unresolved_closed** | measured  | saved record epmc/19b925df5e169061.txt
+- 18:08 Q8WZA1 POMGNT1 | UniProt 6.0 | PMID 11709191;11742540 | AB | **unresolved_closed** | measured  | saved records epmc/cf738c5f9de0a935.txt, epmc/a9366d474d37aa7d.txt (abstracts only; no pH sentence)
+- 18:08 Q92781 RDH5 | UniProt 7.5-8.0 | PMID 9115228 | CP | **optimum_human** | measured 7.5-8.0 | saved consensus_passages.md (work directory); record epmc/67def433f04cb91e.txt
+- 18:08 Q96AD5 PNPLA2 | UniProt 7.5 | PMID 17032652 | CP | **optimum_human** | measured 7.5 | saved consensus_passages.md (work directory); record epmc/b42a9cb0e73e90e3.txt | NEXT Q96G61
+- 18:10 Q96G61 NUDT11 | UniProt 8.5 | PMID 12121577 | FT | **optimum_human** | measured 8.5 (over 70% of maximum between 7.5 and 9) | saved epmc/938d5dc7f3b75bbe.txt (PMC117780 fullTextXML); record epmc/75fb88ee953044f0.txt
+- 18:10 Q96GW9 MARS2 | UniProt 7.8-8.2 | PMID 15274629 | AB | **unresolved_closed** | measured  | saved record epmc/87719e91333d2677.txt (abstract only; no pH sentence)
+- 18:10 Q96KN2 CNDP1 | UniProt 8.5 | PMID 12473676 | AB | **optimum_human** | measured 8.5 | saved record epmc/d3c1210ea42d4844.txt
+- 18:10 Q96RP7 GAL3ST4 | UniProt 6.0-7.0 | PMID 11333265 | CP | **optimum_human** | measured 6-7 | saved consensus_passages.md (work directory); record epmc/282481b3c3b56516.txt
+- 18:10 Q99489 DDO | UniProt 8.3-12.5 | PMID 25747990 | AB | **unresolved_closed** | measured  | saved record epmc/1f2af45a258db6de.txt (abstract only; no pH-optimum sentence)
+- 18:10 Q99519 NEU1 | UniProt 4.6 | PMID 9020182 | AB | **optimum_human** | measured 4.6 | saved record epmc/0646c06646d54296.txt
+- 18:10 Q99538 LGMN | UniProt 5.5 | PMID 23776206 | AB | **unresolved_closed** | measured  | saved record epmc/8f5b296f73456c50.txt (abstract only; no optimum stated)
+- 18:10 Q99714 HSD17B10 | UniProt 9.3 | PMID 12917011 | AB | **unresolved_closed** | measured  | saved record epmc/4b75665d84483379.txt (abstract only; no pH sentence)
+- 18:10 Q9BQ50 TREX2 | UniProt 7.5-8.0 | PMID none on the comment; 11279105 from the entry's reference list | CP | **optimum_human** | measured 7.5-8.0 | saved consensus_passages.md (work directory); UniProt entry uniprot_entries/0b915e42ab1a7914.txt; record for 11279105 under epmc/
+- 18:10 Q9BQG2 NUDT12 | UniProt 8.0-9.0 | PMID 12790796 | AB | **unresolved_closed** | measured  | saved record epmc/097ca0971fcef958.txt (abstract only; no pH sentence)
+- 18:10 Q9BSE5 AGMAT | UniProt 10.0 | PMID 36543883 | FT | **optimum_human** | measured 10 (apparent) | saved epmc/73b7120017185c74.txt (PMC9772407 fullTextXML); record epmc/b17145e3c1b8412d.txt
+- 18:10 Q9BUT1 BDH2 | UniProt 7.5-9.0 | PMID 16380372 (the table's value); 35150746 (the comment's second value) | CP (16380372, no optimum passage); FT (35150746) | **unresolved_silent** | measured 7.5 and 9.0 are the two buffers of the 2006 paper's kinetic table for (R)-3-hydroxybutyrate; 6.5-7.0 with 4-oxo-L-proline is confirmed in the 2022 paper | saved epmc/5e95480ad869f6b7.txt (PMC8914325 fullTextXML of 35150746); consensus_passages.md for 16380372; records under epmc/ | NEXT Q9BV23
+- 18:13 Q9BV23 ABHD6 | UniProt 7.2-9.0 | PMID 22969151 | CP | **optimum_human** | measured broad, 7.2 to 9.1; 9.1 is the highest pH tested | saved consensus_passages.md (work directory, under Q8N2K0 ABHD12); record epmc/3f2fae56a9dd73b1.txt
+- 18:13 Q9BVG9 PTDSS2 | UniProt 7.5 | PMID 19014349 | AB | **unresolved_closed** | measured  | saved record epmc/93102b1b03295d43.txt (abstract only; no pH sentence)
+- 18:13 Q9BXI3 NT5C1A | UniProt 7.0 | PMID 8967393 | AB | **unresolved_closed** | measured  | saved record epmc/3c0b2812cfea8f2f.txt (abstract only; no pH sentence)
+- 18:13 Q9BXS1 IDI2 | UniProt 8.0 | PMID 17202134 | AB | **optimum_human** | measured 8.0 | saved record epmc/1a5d3613c8cc8a81.txt (abstract)
+- 18:13 Q9BY32 ITPA | UniProt 10.0 | PMID 11278832 | AB | **optimum_human** | measured 10.0 | saved record epmc/148bd9f450316225.txt (abstract)
+- 18:13 Q9BYF1 ACE2 | UniProt 6.5 | PMID 11815627 | AB | **optimum_human** | measured 6.5 | saved record epmc/8434e4bce74d8238.txt (abstract)
+- 18:13 Q9BZQ4 NMNAT2 | UniProt 6.0-9.0 | PMID 12359228; 16118205; 17402747 | AB (12359228, 17402747); CP (16118205, no pH passage) | **unresolved_silent** | measured  | saved consensus_passages.md; records epmc/67e7666b0aea2440.txt, epmc/28a2e0368cf86445.txt, epmc/34f5e0d50b1a0024.txt
+- 18:13 Q9H008 LHPP | UniProt 7.0 | PMID 12801912 | AB | **unresolved_closed** | measured  | saved record epmc/fe5e085c472fc067.txt (abstract only; no pH sentence)
+- 18:13 Q9H227 GBA3 | UniProt 6.0-7.0 | PMID 11784319; 17595169; 20728381 | AB (11784319, 20728381); CP (17595169) | **optimum_human** | measured 6-7 (CBE-insensitive glucosylceramidase activity of human fibroblast lysate) | saved consensus_passages.md; records epmc/e31672b9f4da603c.txt, epmc/0a1847e653760923.txt, epmc/7439d4e7b39276ab.txt
+- 18:13 Q9H3Q3 GAL3ST2 | UniProt 6.0-6.5 | PMID 11029462 | CP | **optimum_human** | measured 6.0-6.5 (MES buffer) | saved consensus_passages.md; record epmc/1f152aaa755a1fad.txt
+- 18:13 Q9H4Y5 GSTO2 | UniProt 7.5 | PMID 15970797 | AB | **unresolved_closed** | measured  | saved record epmc/35f650b7b310cd7f.txt (abstract only; no pH sentence)
+- 18:13 Q9HCC8 GDPD2 | UniProt 7.4 | PMID 32917725 | CP | **optimum_human** | measured 7.4 | saved consensus_passages.md; record epmc/66a98bd6eec034dc.txt | NEXT Q9HCG7
+- 18:15 Q9HCG7 GBA2 | UniProt 5.0 | PMID 9111029 | AB | **different_value** | measured 5.0-6.4 (a range; UniProt gives its lower bound) | saved record epmc/52dcabc04b50e156.txt (abstract)
+- 18:15 Q9NP80 PNPLA8 | UniProt 8.0 | PMID 10744668 | AB | **optimum_human** | measured 8.0 | saved record epmc/c2cf4e042a671c43.txt (abstract)
+- 18:15 Q9NR71 ASAH2 | UniProt 7.5-9.5 | PMID 10781606; 16229686; 17475390 | CP (10781606); AB (16229686, 17475390) | **optimum_human** | measured 7.5-9.5 (broad; lysate of HEK 293 cells overexpressing the human enzyme, 10781606); 7.5 (16229686) | saved consensus_passages.md; records epmc/d61344e1fa56ba02.txt, epmc/90f2f0b456bc8dac.txt, epmc/5c3f14c60340bb3e.txt
+- 18:15 Q9NRF8 CTPS2 | UniProt 8.1 | PMID 20739275 | AB | **unresolved_closed** | measured  | saved record epmc/3bc4fb2b97c1c9a2.txt (abstract only; no pH sentence)
+- 18:15 Q9NRN7 AASDHPPT | UniProt 6.0-10.0 | PMID 12815048 | CP | **optimum_human** | measured very broad, 6 to 10 | saved consensus_passages.md; record epmc/5d457c1fccc4084b.txt
+- 18:15 Q9NWM0 SMOX | UniProt 9.5 | PMID 12141946; 12398765; 18422650 | AB | **unresolved_closed** | measured  | saved records epmc/30929e73487067f5.txt, epmc/6fade1de0fb6ee17.txt, epmc/67753096b7f823ea.txt (abstracts; no pH sentence)
+- 18:15 Q9NWW6 NMRK1 | UniProt 6.5-9.0 | PMID 8809081; 17914902 | AB (8809081); FT (17914902, silent) | **optimum_human** | measured region 6.5-9.0 | saved record epmc/233431b63cfa1435.txt (abstract of 8809081); epmc/593cd5ef24be220f.txt (PMC1994991 fullTextXML of 17914902)
+- 18:15 Q9NWW9 PLAAT2 | UniProt 8.0 | PMID 19615464 | AB | **unresolved_closed** | measured  | saved record epmc/3193f1fd03e0f245.txt (abstract only; no pH sentence)
+- 18:15 Q9NXE4 SMPD4 | UniProt 7.0 | PMID 16517606 | AB | **optimum_human** | measured 7 | saved record epmc/1fb0613528d2b2a3.txt (abstract)
+- 18:15 Q9NY59 SMPD3 | UniProt 7.5 | PMID none named in the comment; 14741383 is the reference of the entry's kinetic values | AB | **unresolved_closed** | measured  | saved UniProt entry uniprot_entries/dd2ad362c61ea2be.txt; record epmc/96c4554440d84990.txt (abstract of 14741383; no pH sentence)
+- 18:15 Q9NYA1 SPHK1 | UniProt 7.4 | PMID 10947957 | AB | **unresolved_closed** | measured  | saved record epmc/4e2155992856f9fe.txt (abstract only; no pH sentence)
+- 18:15 Q9NZK5 ADA2 | UniProt 6.6 | PMID 15926889 | AB | **unresolved_closed** | measured  | saved record epmc/29fabbc9b9b742d5.txt (abstract; no optimum sentence) | NEXT Q9UBR1
+- 18:17 Q9UBR1 UPB1 | UniProt 6.5 | PMID 29976570 | AB | **unresolved_closed** | measured  | saved record epmc/aa7539d63424ca57.txt (abstract; pH sentences but no optimum)
+- 18:17 Q9UBT6 POLK | UniProt 6.5-7.5 | PMID 11024016 | AB | **optimum_human** | measured 6.5-7.5, tested only between 6.5 and 8.5 | saved record epmc/b7d36e7c9b713c17.txt (abstract)
+- 18:17 Q9UHJ6 SHPK | UniProt 8.5 | PMID 18186520 | AB | **unresolved_closed** | measured  | saved record epmc/cd1073beac3dec69.txt (abstract only; no pH sentence)
+- 18:17 Q9UHK6 AMACR | UniProt 7.0-8.0 | PMID 7649182 | AB | **optimum_human** | measured 7-8 | saved record epmc/fe07d97c7357bb58.txt (abstract)
+- 18:17 Q9UJA2 CRLS1 | UniProt 8.2 | PMID 16678169 | AB | **optimum_human** | measured NUMBER NOT SEEN ('alkaline pH optimum') | saved record epmc/afff22a4ca6788c1.txt (abstract)
+- 18:17 Q9UKM7 MAN1B1 | UniProt 6.5-6.9 | PMID 10521544 | AB | **unresolved_closed** | measured  | saved record epmc/72cbb0fc775188b5.txt (abstract only; no pH sentence)
+- 18:17 Q9UL01 DSE | UniProt 5.5 | PMID 7092807 | AB | **unresolved_closed** | measured 5.6 in the abstract (UniProt 5.5); species not stated | saved record epmc/6d5ea99e473fecc5.txt (abstract)
+- 18:17 Q9ULC5 ACSL5 | UniProt 7.5-8.5 | PMID 17681178 | AB | **unresolved_closed** | measured  | saved record epmc/ff43ccbc54e23c21.txt (abstract)
+- 18:17 Q9ULC5 ACSL5 | UniProt 9.5 | PMID 17681178 | AB | **optimum_human** | measured NUMBER NOT SEEN ('active at a highly alkaline pH', full-length protein) | saved record epmc/ff43ccbc54e23c21.txt (abstract)
+- 18:17 Q9UM07 PADI4 | UniProt 6.5-9.0 | PMID 15629448 | AB | **unresolved_closed** | measured  | saved record epmc/c7ed254d7da8de1c.txt (abstract)
+- 18:17 Q9UMR5 PPT2 | UniProt 7.0 | PMID 9341199 | CP | **optimum_human** | measured broad, peak at 7.0; half-maximal between 4.5 and 5.0 | saved consensus_passages.md; record epmc/47485e88c6299adc.txt
+- 18:17 Q9UNK4 PLA2G2D | UniProt 7.0-9.0 | PMID 10455175 | CP | **optimum_human** | measured broad, 6-10 (UniProt 7-9; same midpoint 8.0) | saved consensus_passages.md; record epmc/4aec5d6444711a84.txt
+- 18:17 Q9UP65 PLA2G4C | UniProt 6.5 | PMID 19501189 | AB | **unresolved_closed** | measured  | saved record epmc/4bdd05dc7d7b1df2.txt (abstract) | NEXT Q9UQ49
+- 18:18 Q9UQ49 NEU3 | UniProt 4.5-6.5 | PMID 10405317; 11298736 | AB | **unresolved_closed** | measured  | saved records epmc/c192c8f0703b0a73.txt, epmc/e7ac75df3a0746bd.txt (abstracts; no pH sentence)
+- 18:18 Q9Y217 MTMR6 | UniProt 7.0 | PMID 19038970 | CP | **optimum_human** | measured 7.0 | saved consensus_passages.md; record epmc/9b2da10c9b346326.txt
+- 18:18 Q9Y251 HPSE | UniProt 4.0-6.0 | PMID 10446189; 10764835; 12713442; 15848168 | CP (10446189); AB (10764835, 12713442, 15848168) | **optimum_human** | measured 4.2 (peak; 'No significant activity' below 3.5 and above 7.0) | saved consensus_passages.md; records epmc/fbd3d97418148915.txt, epmc/0130282eb8efdf10.txt, epmc/c02ac0b37b3ebaeb.txt, epmc/92ad62b441a4d9d4.txt
+- 18:18 Q9Y2E5 MAN2B2 | UniProt 4.0 | PMID 16115860; 19722277 | CP (16115860); AB (19722277) | **optimum_human** | measured ~4.0 | saved consensus_passages.md; records epmc/edadae4fd010a1b0.txt, epmc/b49b135feb8271d8.txt
+- 18:18 Q9Y3R4 NEU2 | UniProt 5.6 | PMID 14613940 | AB | **optimum_human** | measured 5.6 | saved record epmc/3b7f9a55f9f1b56b.txt (abstract)
+- 18:18 Q9Y4D2 DAGLA | UniProt 7.0 | PMID 14610053 | FT | **optimum_human** | measured 7 (data not shown in the paper) | saved epmc/9708457b99450014.txt (PMC2173631 fullTextXML); record epmc/7c30b112bb8dccf1.txt
+- 18:18 Q9Y5L3 ENTPD2 | UniProt 6.0 | PMID 18404504 | FT | **optimum_human** | measured 6.0 (ATP hydrolysis); >50% of maximum from 4.5 to 8.5 | saved epmc/14c50048c4817d04.txt (PMC2096530 fullTextXML); record epmc/9998eabf63c76065.txt
+- 18:18 Q9Y617 PSAT1 | UniProt 6.9 | PMID 36851825 | FT | **optimum_human** | measured 6.9 (bell-shaped profile) | saved epmc/d2736a3116791ca3.txt (PMC10031235 fullTextXML); record epmc/aeb4008d6bec9278.txt
+- 18:18 Q9Y697 NFS1 | UniProt 8.0 | PMID 18650437 | CP | **optimum_human** | measured 8.0 (Nfs1 delta1-55 in complex with Isd11; data not shown) | saved consensus_passages.md; record epmc/639115e1042bb71e.txt | NEXT NONE_SET_COMPLETE
+- 18:20 SET COMPLETE: all 194 proteins have a row (196 rows of this pass + 13 carried). No next accession. Report sections 3-7 written. Own rows: 105 optimum_human, 1 optimum_other_species, 1 edge_of_tested_range, 2 different_value, 6 unresolved_silent, 81 unresolved_closed. Crossref entry for SRR (10.1074/jbc.m109.050062) arrived 18:13 UTC: vor CC BY 4.0 from 2020-09-24. A restart should begin with the 81 unresolved_closed rows by another route (e.g. PMC OAI for PMC3631774, SMOX), not with a new accession.
