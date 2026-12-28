@@ -839,3 +839,46 @@ the strike, neither file carries an entry for 9.126 at all, so the two sides of 
 both gone and only the row's own note remains. The question it names is bookkeeping on a row that is
 now closed, so nothing in the graph turns on it; it is recorded here because a note pointing at files
 that no longer hold the entry is the kind of thing that is easy to lose. It is not this row's to fix.
+
+## 21. The 97 corrected check lines, read 28 December 2026: not owed
+
+Section 18 lists "the 97 corrected check lines never applied to the November batch reports" as an open
+item, carried from the reconciliation of 23 December, which recorded them as "deliberately not
+applied". Read at main, they are not work owed, and this section takes them off the list.
+
+**Where the 97 are.** Checks 1, 2, 6, 7 and 8 head a corrections section each: 36, 32, 10, 5 and 14
+lines, which is the 97. Checks 3, 4 and 5 record none, and two of them head a section "Renderings not
+counted as corrections" instead.
+
+**Why they were never applied, and should not be.** Every check file opens with the same sentence:
+"Nothing in the repository and neither batch file was edited." The check is an independent reading of
+its report, so it writing back into that report is not a step that was skipped, it is the thing the
+design forbids. Applying the 97 would leave one document where there are now two, and the second one
+is what makes the first checkable.
+
+**What they say.** Checks 1 and 2, 68 of the 97, state outright that "no verdict is overturned"; they
+correct `where_read`, the rendering of a quotation (PubMed's string against the saved page's) and
+incomplete notes. Check 8's 14 are headed "all to notes". The remaining 15, in checks 6 and 7, do
+question a verdict's strength, and both point the same way, toward more support rather than less:
+
+- **Check 6, C1, 10 lines**: PMID 12506116 on RXFP2 is labelled "not about this receptor", which the
+  check calls "too strong", since the abstract reports a cAMP response carried by a chimera whose
+  transmembrane region is RXFP2's.
+- **Check 7, C1, 5 lines**: PMID 7946358 on BDKRB2 GNA11 line 35 is labelled "supports", which the
+  check calls "stronger than the sentence", because the antibodies are raised against Gq and G11
+  jointly and so do not identify the gene.
+
+**Neither changes a unit's state, which is why nothing downstream moves.** RXFP2's two units hold 14
+and 7 family-level supporting citations without the corrected lines, so loosening "not about this
+receptor" adds support where there is already support. BDKRB2 Gq/11 holds 7 "supports" and 13
+family-level, so moving one from the first to the second leaves 20 supporting citations. Both
+corrections would therefore be recorded and change no row's tier and no row's standing.
+
+**One thing this reading raised and did not settle, left here deliberately rather than as a figure.**
+Counting at unit level, 79 of the in-scope units have no citation supporting them at any resolution,
+and those units cover 350 rows, while the pass's own `all_citations_fail_rows_batches1to8.csv` holds
+544 citation lines whose row keys meet 214 of those 350. The 214 is the set this record has worked
+with throughout. Whether the other 136 rows are genuinely unsupported or whether the two counts
+differ because one is "every citation fails" per row and the other "no citation supports" per unit is
+not established here, and it should be settled by reading the pass's own definition before any figure
+is quoted. It is not a new finding and should not be reported as one until that is done.
