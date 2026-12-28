@@ -7878,6 +7878,13 @@
       "append_only": true,
       "what": "the ten unread UK SmPCs of decision 9.176, read live on the eMC on 28 December 2026 and each sentence checked word for word against its saved copy: 42 products, 26 stating a figure and 16 nothing, only moclobemide naming a protein so no carrier moves; the 14 December human-check refusal no longer holds; three corrections the check made to the reading it verified; the Fable appraisal and the MHRA service still owed",
       "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/report_record_duplication_2026-12-28.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "what the two duplicate-counting gaps of decision 9.192 change, measured on release v0.5 by experiments/measure_report_record_duplication.py: the record-key fallback lifts 2,217 of 9,746 pairs above one record and would change 2,000 pairs' tempered count, all of it dormant while --soft-prior-strength defaults to 0; the case-series count reaches 348 monogenic pairs and the duplicate the KRAKEN recheck named reaches none, because a pair holding an OMIM entry takes grade A from the synopsis whatever the count, leaving 41 of the release's 5,497 grade A records resting on a group-level Orphanet entry counted beside a specific one. Nothing ruled; section 5 puts three readings to the owner",
+      "topic": "Labels, evidence and symptoms"
     }
   }
 }

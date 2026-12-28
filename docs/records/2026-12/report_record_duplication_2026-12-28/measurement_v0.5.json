@@ -1,0 +1,58 @@
+{
+ "reports_table": "data/releases/v0.5/evidence_full/evidence_reports.parquet",
+ "reports": 21555,
+ "reports_by_source": {
+  "SIDER-label": 8200,
+  "HPO-Orphanet": 6007,
+  "HPO-OMIM": 4125,
+  "OnSIDES-label": 2920,
+  "SIDER-indication": 203,
+  "curated-label": 92,
+  "Open Targets target safety": 6,
+  "curated-label-indication": 2
+ },
+ "the_record_key_gap": {
+  "positive_reports": 21364,
+  "positive_reports_whose_key_is_a_pubmed_id": 2637,
+  "pairs": 9746,
+  "pairs_by_distinct_record_keys": {
+   "1": 6901,
+   "2": 2298,
+   "3": 283,
+   "4": 160,
+   "5": 48,
+   "6": 25,
+   "7": 15,
+   "8": 6,
+   "9": 4,
+   "10": 2,
+   "11": 1,
+   "12": 1,
+   "14": 2
+  },
+  "pairs_with_two_or_more_keyless_keys": 2217,
+  "pairs_with_two_or_more_keyless_keys_by_how_the_keys_differ": {
+   "several sources and several record ids": 1748,
+   "one source, several record ids": 469
+  },
+  "pairs_whose_record_count_falls_if_keyless_reports_are_one_record": 2217,
+  "pairs_whose_tempered_count_would_change": 2000,
+  "tempering": {
+   "cap": 2,
+   "exponent": 0.5
+  }
+ },
+ "the_case_series_gap": {
+  "monogenic_pairs": 6388,
+  "monogenic_pairs_with_two_or_more_entries": 1616,
+  "monogenic_pairs_holding_an_omim_entry": 3244,
+  "orphanet_only_pairs": 3144,
+  "pairs_whose_grade_a_rests_on_the_entry_count_alone": 348,
+  "of_those_holding_a_group_level_entry": 49,
+  "of_those_falling_below_two_entries_without_group_level_entries": 41,
+  "group_level_entry_gene_threshold": 20,
+  "group_level_entries": 10,
+  "pairs_holding_both_an_omim_and_an_orphanet_entry": 1197,
+  "of_those_sharing_a_disease_name_word_for_word": 157
+ }
+}

@@ -1,0 +1,133 @@
+# What the two duplicate-counting gaps change, measured on release v0.5 (28 December 2026)
+
+Status: a measurement. Nothing here is built or ruled. The two changes it sizes sit inside the registered model, so
+each needs an amendment, and what counts as one record is the owner's to settle (section 5).
+
+The owner's condition on decision 9.192, given 28 December 2026 on being asked whether they decline KRAKEN: "i don't
+reject any of it. just make sure it doesn't double count sources". They had asked the day before, 27 December 2026,
+"Can you please fix the duplicate detection issues?". Both point at the same two gaps, which the Fable recheck of
+26 December 2026 named in section 4.5 of `docs/records/2026-12/kraken_source_overlap_2026-12-26.md`. **The gaps are in
+this project's own counting, not in KRAKEN's**, so they are measured here whether or not anything is ever taken from
+KRAKEN. The third gap of that day, the shared walk's repeated report, was fixed at its root in `460b9512` and ruled
+under decision 9.93.
+
+Measured by `experiments/measure_report_record_duplication.py` on
+`data/releases/v0.5/evidence_full/evidence_reports.parquet` (release v0.5 of 15 December 2026, git commit
+`80274838`), 21,555 reports, 21,364 of them positive. The script's output is
+`report_record_duplication_2026-12-28/measurement_v0.5.json` beside this file. Run on Opus: a measurement script is
+engineering under CLAUDE.md "Models", and section 5's reading of what counts as one record is not taken here.
+
+## 1. The answer in brief
+
+- **The case-series gap changes almost nothing, and the case the recheck named changes nothing at all.** A monogenic
+  pair takes grade A from `independent_case_series_count >= 2` **or** from `has_omim_clinical_synopsis`, so a pair
+  holding an OMIM entry is grade A whatever the count. The recheck's example, one disease arriving under both its
+  OMIM and its MONDO or Orphanet name, is exactly such a pair. 3,244 of the 6,388 monogenic pairs hold an OMIM entry,
+  and the duplicate cannot move any of them. **At most 41 pairs of the release's 5,497 grade A records (0.75%) rest on
+  a count this gap can inflate** (section 3).
+- **The record-key gap is larger and is dormant.** 2,217 of 9,746 pairs hold two or more record keys that cite no
+  PubMed id, and 2,000 of those would see their tempered count fall from 1.41 to 1.0 if every key-less report of a
+  pair were one record. But the soft-prior arm is off in the registered model, `--soft-prior-strength` defaulting to
+  0.0 in `experiments/run_main_model.py`, so **nothing trained today is affected** and the number is what the gap
+  would cost when the arm is switched on (section 2).
+- **One question has to be answered before either is closed**, and it is not a measurement: whether two label sources
+  reporting one event, and a group-level disease entry standing beside a specific one, are one record or two
+  (section 5).
+
+## 2. The record-key gap
+
+`record_key` (`mechanistic_pathway_learning/evidence/soft_priors.py`) keys a report by its cited PubMed id where it
+has one, and by the source and the source's own record id where it has none: `f"{row.source}|{record}"`. On the v0.5
+positives only 2,637 of 21,364 reports carry a PubMed id key, and every one of them is an HPO-OMIM report: by source,
+66.4% of HPO-OMIM reports have one and 0% of HPO-Orphanet, SIDER-label, SIDER-indication, OnSIDES-label,
+curated-label and Open Targets reports do.
+
+| | pairs |
+|---|---|
+| pairs with a positive report | 9,746 |
+| with one distinct record key | 6,901 |
+| with two or more | 2,845 |
+| with two or more **that cite no PubMed id** | 2,217 |
+| of those: several sources and several record ids | 1,748 |
+| of those: one source, several record ids | 469 |
+| whose tempered count would change if every key-less report of a pair were one record | 2,000 |
+
+The 469 one-source pairs are 448 HPO-Orphanet, 19 HPO-OMIM, 1 OnSIDES-label and 1 curated-label: a pair whose gene
+carries two Orphanet disease entries for the same symptom. Those are two disease entries and not obviously one event,
+which is the question of section 5.
+
+The 1,748 cross-source pairs are the recheck's case. A record id differs between the sources even where the event is
+the same, because SIDER keys a drug by its STITCH flat id (`SIDER-label|CID100000444`), OnSIDES by its own identifier
+(`OnSIDES-label|10239`), and `curated-label` by the DailyMed document address, so the fallback gives two keys for one
+(compound, symptom) pair whatever the underlying documents are.
+
+**The collapse measured is the most aggressive one** and is an upper bound, not a recommendation: it puts every
+key-less report of a pair under one record. The tempering bounds what any of this is worth. `tempered_count` is
+`min(count, 2) ** 0.5`, so a pair lifted from one record to two gains a factor of 1.41 and no more, and a pair already
+at two or more loses nothing. That is why 2,000 of the 2,217 change and not all of them.
+
+## 3. The case-series gap
+
+`assign_evidence_grade` (`mechanistic_pathway_learning/evidence/assign_evidence_grades.py`):
+
+```
+if record.independent_case_series_count >= 2 or record.has_omim_clinical_synopsis:
+    return "A"
+```
+
+and `independent_case_series_count` is `len(disease_ids)` over the pair's positive reports
+(`assemble_evidence_table.py` line 357). So the count decides a grade only where the synopsis does not.
+
+| | monogenic pairs |
+|---|---|
+| with a positive report | 6,388 |
+| with two or more distinct disease entries | 1,616 |
+| **holding an OMIM entry, so grade A from the synopsis whatever the count** | 3,244 |
+| Orphanet-only | 3,144 |
+| **whose grade A rests on the entry count alone** | 348 |
+| of those, holding a group-level Orphanet entry (annotated to 20 or more genes among the reports) | 49 |
+| of those, falling below two entries if group-level entries did not count | 41 |
+
+So the gap's whole reach on the current tables is 348 pairs, and the part of it that is a duplicate in the sense the
+recheck meant, a heterogeneous group entry counted beside a specific one, is 41 pairs against 5,497 grade A records in
+the release.
+
+**The same disease under two identifiers is bounded, not measured.** 1,197 pairs hold both an OMIM and an Orphanet
+entry, and 157 of those have an entry of each namespace carrying the same disease name word for word. The true overlap
+is between those two numbers and cannot be settled from the release: no OMIM-to-Orphanet crosswalk is a source of this
+project, and the names diverge where the diseases agree (OMIM's "Epileptic encephalopathy, early infantile, 29"
+against Orphanet's "Non-specific early-onset epileptic encephalopathy"). **It does not matter for the grade**, because
+every such pair holds an OMIM entry and is grade A already. It would matter to any count that is not the grade's, and
+to anything ever taken from a source that renames identifiers.
+
+## 4. What the repository already does with group-level entries
+
+`disease_cluster_ids` refuses to link genes through a disease entry annotated to 20 or more genes among the records,
+with the reason in its docstring: on the full graph those are "Orphanet group-level entries (non-specific early-onset
+epileptic encephalopathy, familial dilated cardiomyopathy, systemic lupus erythematosus and the like), which are
+heterogeneous groups rather than one disease, and chaining through them joined a third of all genes into one cluster".
+Ten entries of the v0.5 reports are over that threshold. The project therefore already holds that such an entry is not
+one disease for the purpose of linking; it still counts as one independent case series for the purpose of a grade.
+Making the two agree is the narrowest change that answers the owner's condition, and it is an amendment.
+
+## 5. For the owner
+
+Neither gap can be closed without a reading that is not a measurement, and CLAUDE.md has these settled one by one.
+
+1. **Are two label sources reporting one event one record or two?** SIDER 4.1 is a 2015 time slice and OnSIDES is the
+   current slice, so a shared (compound, symptom) pair may be one label document read twice or two documents a decade
+   apart. CLAUDE.md's reading rule for sources says "Two renderings of one document are one source", and the
+   registered model's own note says "two arms of one trial, or one paper in two sources, are one record"
+   (`docs/records/2026-10/soft_priors.md`). The session's recommendation is that they are **one** record per
+   (compound, symptom, primary source document) and that the key should be the label event rather than the source's
+   row id, with the two slices recorded on the row; the alternative, that a 2015 label and a current label are two
+   observations of a persisting event, is defensible and is the owner's to take. 1,748 pairs, worth at most a factor
+   of 1.41 each, and nothing until the soft-prior arm is on.
+2. **Does a group-level Orphanet entry count as an independent case series beside a specific entry of the same
+   gene?** The session's recommendation is no, for the reason `disease_cluster_ids` already gives. 41 pairs would
+   fall from grade A, out of 5,497.
+3. **Should an OMIM-to-Orphanet crosswalk become a source?** It is what would turn the 157-to-1,197 bound into a
+   number. It changes no grade in v0.5 and would be wanted only if a count other than the grade's ever rests on
+   distinct entries. Not recommended before the rebuild.
+
+Nothing is changed in code until these are answered, since both counts are registered.
