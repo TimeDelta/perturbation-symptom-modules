@@ -577,3 +577,72 @@ is recorded as a possibility to check rather than as advice, and the owner's rul
 Nothing on the tier's design. Its scope, its four values, the place of cultured primary
 cells, the place of a co-transfected G-alpha and its consumer are all ruled. The amendment
 can be drafted, and the rows marked, with the note that the consumer waits on O4.
+
+## 16. What reads the tier, corrected and re-ruled 28 December 2026
+
+### Why section 15 is wrong about what was decided
+
+Section 15 records the owner's words of 25 December, "the weight on coupling edge unless you
+can think of a better idea", as a ruling that the tier feeds a coupling edge's weight. The
+quotation is accurate; what it is recorded as deciding is not.
+
+He was choosing from options this session wrote, one of which read "the weight on a coupling
+edge". In this repository a coupling edge is a thing, the receptor-to-G-protein edge typed
+`couples_primary` and `couples_secondary` under 9.86. He read "coupling" as a mechanism
+instead, and said so on 28 December: "i thought you meant like some additional mechanism
+that encourages similar outcomes for similar gate choices". So he was agreeing to something
+the option did not offer, and the fault is the option's wording.
+
+### What he ruled instead
+
+Told what the phrase meant here, and that the edge priors record of October holds that "a
+confidence is not a transmission magnitude" and that "an edge prior never sets how much
+signal an edge carries", his words were **"the prior is definitely a place for it though"**.
+So the tier feeds the gate prior. Row 9.99 now records that in place of the weight.
+
+He added a note for later, in his words, that **"once enough data is available ... another
+good home for it would be the presence of an edge at all"**. Worth keeping beside 9.20's own
+earlier position, which this row's section 1 quotes as "a non-physiological context is
+excluded, not down-weighted": presence is the same lever his rulings of 24 and 25 December
+moved away from, and he is noting that it becomes reachable again once the evidence can
+carry it, by measurement rather than by fiat.
+
+### The machinery this lands in, read at main rather than remembered
+
+`configs/edge_prior_tiers.csv` gives each (family, kind) a prior probability that the edge is
+present and a unit strength, eleven rows, every value marked provisional and owed to the
+development folds under 9.50. Each gated edge carries `g_e = sigmoid(theta_e)` initialised at
+its tier's `p_e`, and the loss adds `n_e * KL(Bernoulli(p_e) || Bernoulli(g_e)) / W`.
+
+Two rows of that file already have the shape the evidence tier needs, each replacing a kind's
+tier for an evidential weakness rather than sitting beside it:
+`transcription,nonhuman_only_evidence` at 0.5 and `transcription,factor_below_detection` at
+0.3, both from decision 9.76. An evidence_system value would slot in the same way.
+
+"Contested" in this machinery is narrower than the word suggests: it means IntAct curators
+recorded the pair as not interacting, 54 edges on the v4 graph, and it lowers the prior by a
+Beta update rather than through any tier.
+
+### What the prior route still owes
+
+Which (family, kind) the coupling rows actually take. The file's project-curated row
+describes "this project's curated tables, each row with a PubMed id and a supporting quote",
+which fits the coupling table, but the v4 graph puts 88 edges in that family against the 734
+coupling edges reported for v0.5, and those two do not reconcile. This session did not settle
+it: the build is what would answer it, and this repository's standing instruction is not to
+read the build as current. The amendment needs it settled first, because it decides whether
+the tier splits one row of that file or several.
+
+### A separate idea of his, not yet a decision
+
+The mechanism he had in mind when he misread the option is not in the decision sheets at all.
+A search of `docs/open_decisions.md` and the edge priors record for pooling, hierarchy,
+shrinkage, tying and smoothing across gates found nothing that relates one gate to another:
+today each gate is pulled independently to its own fixed provisional prior, and no term
+relates `g_e` to `g_f` for similar edges.
+
+Two shapes it could take, this session's reading and not his words: each gate shrinking
+toward its group's learned level, which would replace the grid search over provisional
+numbers that 9.50 owes; or a penalty on the difference between gates that share a tier, a
+source node or a relation type. Under either, the evidence tier is what would define which
+edges count as similar. Recorded as his idea and open, not as a decision.
