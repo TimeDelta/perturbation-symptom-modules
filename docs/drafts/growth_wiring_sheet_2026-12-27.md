@@ -204,3 +204,32 @@ line 3199 — the answer decides that silently — and the epoch count at 3131.
 - **Its question 8, the registered rule id and the `Amends:` trailer.** Resolved from the files: no rule id is owed
   and a growth commit carries no trailer, because 9.158 (9) leaves the module count unfixed and so the quantity 9.119
   wanted registered no longer exists.
+
+---
+
+## 8. Added 28 December 2026: decision 9.137, which is not one of the five but answers with them
+
+**Why it is here.** The sheet above was compiled from decision 9.158's own wiring, and 9.137 sits in
+a row of its own, so it was left out. It belongs beside these five: it asks whether a grown module
+must contain a sink, which is a condition on what growth returns, and question 1's matching has to
+cope with modules that come and go as that condition takes effect.
+
+**Ruled already.** The sink requirement is kept whether or not the seed requirement is dropped (the
+owner, 19 November 2026: "P1. Yes. Separate decision is good"), and a seed is the node a perturbation
+enters at (20 November 2026: "1. yes"). Nothing enforces either today: the preregistration says there
+is no registered seed-to-sink requirement, and the growth code has none.
+
+**What must be decided**, as row 9.137 carries it: what counts as a sink, how strict "contain" is,
+and, added on 28 December 2026, what the requirement is called, "sink" already naming two other
+things in the repository. The owner's recorded leaning is sinks sourced and curated, a node already
+in another module still counting, and "contain" strict.
+
+**Options as the files give them.** None in the repository. A report of 27 December 2026 proposed
+defining a sink by the relation types that cross the plasma membrane, and proposed reporting the
+requirement beside the results rather than enforcing it; both are recorded in row 9.137 as proposed
+and not ruled, and that report could not confirm its own model and has two statements found wrong, so
+nothing from it is offered here as an option.
+
+**What it blocks.** Nothing in the code today. Under a strict reading it changes which modules exist,
+which puts it before the folds are drawn
+(`docs/records/2026-12/before_the_draw_chain_2026-12-28.md`, section 6).

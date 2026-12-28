@@ -513,9 +513,9 @@
   },
   "9.137": {
    "class": "owner",
-   "reason": "what a sink is, and how strict 'contain' is",
-   "row_sha256": "923e1b19bd002ca7e1dafeaa2c9e5cafa88c8d2100a14fc638b8ad22b12d712a",
-   "checked": "2026-12-02"
+   "reason": "what a sink is, how strict 'contain' is, and what it is called",
+   "row_sha256": "ddd2869cb685bab931ac26603e39a5913c2c4bc340f3ced13b5acfc2e50976f8",
+   "checked": "2026-12-28"
   },
   "9.138": {
    "class": "record",

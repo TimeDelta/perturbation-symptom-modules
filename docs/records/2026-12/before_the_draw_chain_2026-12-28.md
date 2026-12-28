@@ -86,3 +86,14 @@ beside the mean over folds and deciding nothing.
   sitting in the preregistration without one.
 - Two entries in the generated amendment history come from commit bodies whose wrapping put a line
   under the trailer word (`e37a564a`, `e8099372`); the count of amendments made is nineteen.
+
+## 6. Dated addition, 28 December 2026: decision 9.137 belongs in layer E
+
+Section 2 above does not name decision 9.137, the sink requirement, and it should. The row asks what
+counts as a sink and how strict "contain" is, and the owner's recorded leaning reads "contain"
+strictly. Read strictly it is a filter on module growth, so it changes which modules exist and
+therefore what every fold is scored on; on that reading it lands with layer E, the reference design
+step of 9.161, and before the folds are drawn. Read instead as a reading reported beside the results,
+which a report of 27 December 2026 proposed and nothing has ruled, it moves nothing in this chain.
+Which of the two it is has not been ruled, so the layer it falls in is conditional, and this addition
+records the row rather than settling it. Nothing else in sections 1 to 5 changes.
