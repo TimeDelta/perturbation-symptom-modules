@@ -800,9 +800,9 @@
    "checked": "2026-12-27"
   },
   "9.192": {
-   "class": "owner",
-   "reason": "the two readings of section 5 of docs/records/2026-12/report_record_duplication_2026-12-28.md: whether two label sources reporting one event are one record, and whether a group-level Orphanet entry is an independent case series",
-   "row_sha256": "59b856e0b772b93708dd53f803f8005cec0bf24343c7d2e989206b68dd6a826f",
+   "class": "record",
+   "reason": "ruled, built and corrected on 28 December 2026; the condition is met and the follow-up is counted under 9.196",
+   "row_sha256": "40d97b6bdae05a3f41928b75eabf728fcf63b2aed2a6e077283a887742addcf6",
    "checked": "2026-12-28"
   },
   "9.193": {
@@ -815,6 +815,12 @@
    "class": "owner",
    "reason": "which of (a) an assertion now, (b) the guard inside 9.165's build, or (c) none; nothing fails while the registered bootstrap_unit text and the scorer disagree",
    "row_sha256": "e0bf9f7f85dfe97a0a9b7c16c611c746d3ab47b34b49c81cb3654a46dd1d4c76",
+   "checked": "2026-12-28"
+  },
+  "9.196": {
+   "class": "session",
+   "reason": "after the next rebuild: the crosswalk's source chosen and its licence verified, then the overlap between the 157 and 1,197 bounds measured",
+   "row_sha256": "59e9138e6e44fbadf1913e982b4562a3951959beec01b24183bbe64e16e39fed",
    "checked": "2026-12-28"
   }
  }

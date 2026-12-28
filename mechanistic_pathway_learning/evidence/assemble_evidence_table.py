@@ -327,12 +327,15 @@ def grade_weighting_rows(pair_reports: pd.DataFrame) -> pd.DataFrame:
     return pair_reports[(pair_reports.report_value == 1) | zero_fraction]
 
 
-def evidence_record_from_positive_reports(pair_reports: pd.DataFrame) -> EvidenceRecord:
+def evidence_record_from_positive_reports(pair_reports: pd.DataFrame, group_level_disease_entries: set[str] | None = None) -> EvidenceRecord:
     """The EvidenceRecord that assign_evidence_grade and loss_weight_for_record read for one pair, from its grade_weighting_rows.
 
     Monogenic: provenance counts, the clinical-synopsis flag and the version 0.3 case-series proxy over the
     positive reports' disease entries, the largest positive frequency, the summed patient denominators, the
-    distinct references and the earliest date. Pharmacological: one label event per preferred term; the record
+    distinct references and the earliest date. group_level_disease_entries, when given, are the entries that do not
+    count as an independent case series (amendment item 63): they stay in disease_identifiers, in the provenance
+    counts and in the synopsis flag, and only independent_case_series_count leaves them out, as
+    disease_cluster_ids leaves them out of the linking. Pharmacological: one label event per preferred term; the record
     carries the label frequency (mean of that term's frequency reports) of the term with the largest grade
     weight, because the downstream loader took the maximum weight over the one-row-per-term table of earlier
     revisions and the default weighting has to reproduce it. A pair with no positive report yields a record
@@ -354,7 +357,8 @@ def evidence_record_from_positive_reports(pair_reports: pd.DataFrame) -> Evidenc
         return EvidenceRecord(
             perturbation_identifier=first.perturbation_id, symptom_identifier=first.symptom, relation=first.relation, evidence_class="monogenic",
             source="HPO genes_to_phenotype; diseases=" + ";".join(disease_ids),
-            independent_case_series_count=len(disease_ids), has_omim_clinical_synopsis=any(disease_id.startswith("OMIM:") for disease_id in disease_ids),
+            independent_case_series_count=len([disease_id for disease_id in disease_ids if disease_id not in (group_level_disease_entries or set())]),
+            has_omim_clinical_synopsis=any(disease_id.startswith("OMIM:") for disease_id in disease_ids),
             disease_identifiers=disease_ids,
             omim_entry_count=sum(1 for disease_id in disease_ids if disease_id.startswith("OMIM:")),
             orpha_entry_count=sum(1 for disease_id in disease_ids if disease_id.startswith("ORPHA:")),
@@ -488,11 +492,14 @@ def aggregate_reports_to_observations(
     rows: list[dict] = []
     if not len(reports):
         return pd.DataFrame(rows)
+    # Taken over the whole table, because a group-level entry is one by how many genes it covers and a single pair
+    # cannot see that (amendment item 63).
+    group_level_disease_entries = group_level_disease_entries_in_reports(reports)
     for (perturbation_id, symptom, relation), pair_reports in reports.groupby(["perturbation_id", "symptom", "relation"], sort=False):
         first = primary_report(pair_reports)
         positive = pair_reports[pair_reports.report_value == 1]
         graded = grade_weighting_rows(pair_reports)
-        record = evidence_record_from_positive_reports(pair_reports)
+        record = evidence_record_from_positive_reports(pair_reports, group_level_disease_entries)
         grade = assign_evidence_grade(record, grade_a_policy)
         weight = loss_weight_for_record(record, grade_a_policy=grade_a_policy) if len(graded) else 0.0
         node_ids = [node_id for node_id, _, _ in json.loads(first.perturbation_nodes)] if first.perturbation_nodes else []
@@ -1162,6 +1169,26 @@ def non_linking_disease_entries(gene_observations: pd.DataFrame, max_genes: int 
             if disease_id:
                 genes_by_disease[disease_id].add(gene)
     return {disease_id: len(genes) for disease_id, genes in sorted(genes_by_disease.items(), key=lambda item: -len(item[1])) if len(genes) >= max_genes}
+
+
+def group_level_disease_entries_in_reports(reports: pd.DataFrame, max_genes: int = DEFAULT_DISEASE_CLUSTER_MAX_GENES) -> set[str]:
+    """The disease entries of the monogenic reports annotated to max_genes or more genes: the group-level entries.
+
+    The same measure non_linking_disease_entries takes over the finished observations and disease_cluster_ids takes
+    over the records, read here from the report table so that aggregate_reports_to_observations can have it before
+    any observation exists. Alleles of one gene count as that gene, as they do for the linking. Amendment item 63
+    keeps these entries out of independent_case_series_count; they stay in the evidence and in every other count.
+    """
+    if not len(reports) or "evidence_class" not in reports.columns:
+        return set()
+    monogenic = reports[(reports.evidence_class == "monogenic") & (reports.report_value == 1)]
+    if not len(monogenic):
+        return set()
+    genes_by_entry: dict[str, set[str]] = defaultdict(set)
+    for perturbation_id, disease_id in zip(monogenic.perturbation_id, monogenic.source_record_id):
+        if disease_id:
+            genes_by_entry[str(disease_id)].add(gene_of_perturbation(perturbation_id))
+    return {disease_id for disease_id, genes in genes_by_entry.items() if len(genes) >= max_genes}
 
 
 def disease_cluster_concentration(gene_observations: pd.DataFrame, top_clusters: int = 3) -> dict:

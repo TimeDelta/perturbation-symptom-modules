@@ -131,3 +131,39 @@ Neither gap can be closed without a reading that is not a measurement, and CLAUD
    distinct entries. Not recommended before the rebuild.
 
 Nothing is changed in code until these are answered, since both counts are registered.
+
+## 6. Correction and the rulings, added 28 December 2026
+
+**Correction: sections 1 and 3 overstated the case-series gap, and the true size on the registered policy is zero.**
+Both sections read the grade off the first branch of `assign_evidence_grade`, `independent_case_series_count >= 2 or
+has_omim_clinical_synopsis`, and did not read the branch below it: under `grade_a_policy ==
+"curated_synopsis_provenance"` a monogenic pair takes grade A from `omim_entry_count > 0 or orpha_entry_count > 0`.
+That policy is the registered one (`configs/evidence_assembly.yaml`, `DEFAULT_GRADE_A_POLICY`), so **a monogenic pair
+with any disease entry, Orphanet entries included, is grade A whatever the count, and the case-series count decides no
+grade at all.** Assigning every monogenic pair of release v0.5 with the count as it was and with the group-level
+entries dropped gives grade A 5,497 and C 979 both ways: **0 pairs move**, not the 41 section 1 stated. Under the
+alternative policy, `two_distinct_disease_entries`, 32 of 3,476 grade A pairs move to C; the 41 of section 3 are the
+pairs that fall below two entries, and 9 of them keep grade A through `has_omim_clinical_synopsis`.
+
+The error was found by assigning the grades rather than reasoning from the entry counts, which the measurement script
+now does under both policies (`grades_before_and_after`), and which is how the numbers above were taken. Sections 1
+and 3 are left as they were written, as this record is append-only; the figures to rely on are the ones here. The
+measurement of the record-key gap in section 2 is unaffected and was checked the same way: after the change below, no
+pharmacological pair of release v0.5 holds more than one record key, against 1,748 before.
+
+**The owner's rulings, 28 December 2026**, on the three readings section 5 put to them: "1 agreed. label event key.
+one source / 2 agreed / 3 sure but if you think it should still be done, then mark it for follow-up after the next
+rebuild".
+
+1. **A pair's label events are one record, keyed on the event** (amendment item 62). Built in
+   `soft_priors.record_key`: a pharmacological report takes `label-event|{perturbation}|{symptom}|{relation}`, before
+   the PubMed branch, so a cited publication does not split the event. Nothing trained today changes, since
+   `--soft-prior-strength` defaults to 0.0.
+2. **A group-level disease entry is not an independent case series** (amendment item 63). Built in
+   `assemble_evidence_table.group_level_disease_entries_in_reports` and passed to
+   `evidence_record_from_positive_reports`; the entries stay in the evidence and in every other count. It changes no
+   grade on the registered policy, for the reason in the correction above, and 32 under the alternative one.
+3. **The OMIM-to-Orphanet crosswalk is marked for follow-up after the next rebuild** (decision 9.196), not dropped.
+   The session's reading of "if you think it should still be done" is that it should: the 157-to-1,197 bound is the
+   only unmeasured part of either gap, and a count other than the grade's may yet rest on distinct entries. It stays
+   out of the critical path for the rebuild and the draw.

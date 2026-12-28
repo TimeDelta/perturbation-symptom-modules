@@ -15,8 +15,10 @@ Gap 2, the case-series count. `assign_evidence_grade` gives a monogenic pair gra
 `independent_case_series_count >= 2` **or** `has_omim_clinical_synopsis`, and the count is the distinct disease
 entries among the pair's positive reports. One disease arriving under two identifiers therefore counts twice. The
 script splits the monogenic pairs by whether they hold an OMIM entry, since a pair that does takes grade A from the
-synopsis whatever the count, and reports how many of the rest rest on counting a group-level Orphanet entry beside a
-specific one. Group-level is the repository's own notion: an entry annotated to at least
+synopsis whatever the count, reports how many of the rest hold a group-level Orphanet entry beside a specific one, and
+then assigns the grades themselves under both grade-A policies, before and after the change. The last is what settles
+the size: under the registered policy, `curated_synopsis_provenance`, a monogenic pair with any disease entry is
+already grade A, so the case-series count decides no grade and the change moves nothing. Group-level is the repository's own notion: an entry annotated to at least
 `DEFAULT_DISEASE_CLUSTER_MAX_GENES` genes among the reports, which `disease_cluster_ids` already refuses to link
 clusters through.
 
@@ -36,7 +38,16 @@ from pathlib import Path
 
 import pandas as pd
 
-from mechanistic_pathway_learning.evidence.assemble_evidence_table import DEFAULT_DISEASE_CLUSTER_MAX_GENES
+from mechanistic_pathway_learning.evidence.assemble_evidence_table import (
+    DEFAULT_DISEASE_CLUSTER_MAX_GENES,
+    evidence_record_from_positive_reports,
+    group_level_disease_entries_in_reports,
+)
+from mechanistic_pathway_learning.evidence.assign_evidence_grades import (
+    DEFAULT_GRADE_A_POLICY,
+    GRADE_A_POLICIES,
+    assign_evidence_grade,
+)
 from mechanistic_pathway_learning.evidence.soft_priors import (
     DEFAULT_COUNT_CAP,
     DEFAULT_TEMPERING_EXPONENT,
@@ -107,8 +118,16 @@ def measure_the_record_key_gap(positive_reports: pd.DataFrame) -> dict:
     }
 
 
-def measure_the_case_series_gap(positive_reports: pd.DataFrame) -> dict:
-    """Where the distinct-entry count, and not the OMIM synopsis, is what gives a monogenic pair grade A."""
+def measure_the_case_series_gap(positive_reports: pd.DataFrame, reports: pd.DataFrame) -> dict:
+    """Where the distinct-entry count, and not the pair's provenance, is what gives a monogenic pair grade A.
+
+    Added 28 December 2026, after the first run of this script stated a change of 41 grade A records that the code
+    does not make: under the registered grade-A policy, `curated_synopsis_provenance`, a monogenic pair takes grade A
+    from `omim_entry_count > 0 or orpha_entry_count > 0`, so the case-series count decides no grade at all and
+    dropping the group-level entries from it moves nothing. The grades are therefore assigned here with
+    `assign_evidence_grade` under both policies, before and after the change, rather than reasoned about from the
+    entry counts.
+    """
     monogenic = positive_reports[positive_reports.evidence_class == "monogenic"]
     entries_per_pair = monogenic.groupby(PAIR_COLUMNS).source_record_id.apply(lambda ids: sorted(set(ids)))
     holds_an_omim_entry = entries_per_pair.apply(lambda ids: any(i.startswith("OMIM:") for i in ids))
@@ -144,7 +163,7 @@ def measure_the_case_series_gap(positive_reports: pd.DataFrame) -> dict:
         "monogenic_pairs_with_two_or_more_entries": int((entry_count >= 2).sum()),
         "monogenic_pairs_holding_an_omim_entry": int(holds_an_omim_entry.sum()),
         "orphanet_only_pairs": int((~holds_an_omim_entry).sum()),
-        "pairs_whose_grade_a_rests_on_the_entry_count_alone": int(len(orphanet_only_with_two_or_more)),
+        "orphanet_only_pairs_with_two_or_more_entries": int(len(orphanet_only_with_two_or_more)),
         "of_those_holding_a_group_level_entry": int(holds_a_group_level_entry.sum()),
         "of_those_falling_below_two_entries_without_group_level_entries": int(
             falls_below_two_without_group_entries.sum()
@@ -153,6 +172,38 @@ def measure_the_case_series_gap(positive_reports: pd.DataFrame) -> dict:
         "group_level_entries": len(group_level_entries),
         "pairs_holding_both_an_omim_and_an_orphanet_entry": int(pairs_holding_both.sum()),
         "of_those_sharing_a_disease_name_word_for_word": int(shared_names.sum()),
+        "grades_before_and_after_dropping_group_level_entries": grades_before_and_after(reports),
+    }
+
+
+def grades_before_and_after_dropping_group_level_entries(reports: pd.DataFrame, grade_a_policy: str) -> dict:
+    """The monogenic grades assigned under one policy with the group-level entries counted and not counted."""
+    group_level_entries = group_level_disease_entries_in_reports(reports)
+    monogenic = reports[reports.evidence_class == "monogenic"]
+    before: dict[str, int] = {}
+    after: dict[str, int] = {}
+    pairs_whose_grade_changes = 0
+    for _, pair_reports in monogenic.groupby(PAIR_COLUMNS, sort=False):
+        grade_before = assign_evidence_grade(evidence_record_from_positive_reports(pair_reports), grade_a_policy)
+        grade_after = assign_evidence_grade(
+            evidence_record_from_positive_reports(pair_reports, group_level_entries), grade_a_policy
+        )
+        before[grade_before] = before.get(grade_before, 0) + 1
+        after[grade_after] = after.get(grade_after, 0) + 1
+        pairs_whose_grade_changes += grade_before != grade_after
+    return {"before": before, "after": after, "pairs_whose_grade_changes": pairs_whose_grade_changes}
+
+
+def grades_before_and_after(reports: pd.DataFrame) -> dict:
+    """The same, under every grade-A policy, the registered one named. Under `curated_synopsis_provenance` a pair with
+    any disease entry is grade A, so the case-series count decides nothing and nothing moves; the count decides a grade
+    only under `two_distinct_disease_entries`."""
+    return {
+        "registered_policy": DEFAULT_GRADE_A_POLICY,
+        **{
+            policy: grades_before_and_after_dropping_group_level_entries(reports, policy)
+            for policy in GRADE_A_POLICIES
+        },
     }
 
 
@@ -174,7 +225,7 @@ def main() -> None:
         "reports": int(len(reports)),
         "reports_by_source": {source: int(n) for source, n in reports.source.value_counts().items()},
         "the_record_key_gap": measure_the_record_key_gap(positive_reports),
-        "the_case_series_gap": measure_the_case_series_gap(positive_reports),
+        "the_case_series_gap": measure_the_case_series_gap(positive_reports, reports),
     }
     text = json.dumps(measurement, indent=1)
     print(text)

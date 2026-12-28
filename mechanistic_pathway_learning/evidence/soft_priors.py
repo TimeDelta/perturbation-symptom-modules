@@ -8,8 +8,8 @@ C pairs were set aside and grades D and E never left the report table. Here each
     target     = the tier's prior probability (positive evidence) or 0 (an absence),
     weight     = global strength * tier unit strength * min(n, cap) ** tempering,
 
-where n is the number of independent records behind the pair (distinct PMIDs where the reports cite one, else distinct
-source records). The loss that takes them is the weighted binary cross-entropy already in use: with a fractional
+where n is the number of independent records behind the pair (one record for the pair's label events, taken together
+since 28 December 2026; otherwise distinct PMIDs where the reports cite one, else distinct source records). The loss that takes them is the weighted binary cross-entropy already in use: with a fractional
 target q the per-pair loss is the expectation of the hard loss over a Bernoulli(q) truth, which is the proper way to
 say "probably positive". The weight is a power-prior exponent times a tempered count (Ibrahim et al. 2015, "The power
 prior: theory and applications"): the step from one independent publication to two carries the signal (Cusick et al.
@@ -58,6 +58,9 @@ LITERATURE_SOURCES_ADMITTED = ("PubTator3-cause", "PubTator3-stimulate", "PubTat
 # lower 95 percent bound of the risk difference (Newcombe's score interval, clinical_trial_adverse_events) is above 0,
 # and an absence only when the upper bound is below this margin: the drug adds at most five in a hundred.
 TRIAL_ARM_SOURCE = "ClinicalTrials-arms"
+# The class whose reports are label events: SIDER-label, SIDER-indication, OnSIDES-label and the curated-label rows all
+# carry it. One such report is one event however many sources serve it (record_key, amendment item 62).
+LABEL_EVENT_EVIDENCE_CLASS = "pharmacological"
 ABSENCE_RISK_DIFFERENCE_MARGIN = 0.05
 # Decision 9.48, option 3 (the owner, 16 October 2026: "Carrying stat to calibrated proper is the way"): a report that
 # carries its comparison's own statistic (evidence/comparison_statistics.py) passes it on, so the calibrated reliability
@@ -101,7 +104,19 @@ def tempered_count(count, cap: int = DEFAULT_COUNT_CAP, exponent: float = DEFAUL
 
 
 def record_key(row) -> str:
-    """What makes two reports of one pair independent: the cited PMID where there is one, else the source record."""
+    """What makes two reports of one pair independent: the label event for a label report, else the cited PMID where
+    there is one, else the source record.
+
+    A label report is one label event, whichever source serves it. SIDER 4.1 and OnSIDES read label documents a decade
+    apart and key a compound differently (a STITCH flat id, an OnSIDES id, a DailyMed address), so the source-record
+    fallback gave one adverse-event statement two records and a pair two independent records where it had one event
+    (measured at 1,748 pairs of release v0.5, docs/records/2026-12/report_record_duplication_2026-12-28.md). The owner
+    ruled on 28 December 2026, asked whether two label sources reporting one event are one record or two: "1 agreed.
+    label event key. one source" (decision 9.192, amendment item 62). So every pharmacological report of one pair,
+    direction and relation takes one key, which is the event, and a PMID a label report may cite does not split it.
+    """
+    if str(getattr(row, "evidence_class", "")) == LABEL_EVENT_EVIDENCE_CLASS:
+        return f"label-event|{row.perturbation_id}|{row.symptom}|{row.relation}"
     pmid = getattr(row, "pmid", None)
     if pmid is not None and not pd.isna(pmid) and str(pmid).strip():
         return f"PMID:{str(pmid).strip()}"

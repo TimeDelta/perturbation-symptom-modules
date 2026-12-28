@@ -5769,6 +5769,81 @@ written to end.
 rewiring control, the expression propagation or these features, so the commit that registers this item carries no
 trailer, on the footing of items 51, 53, 56, 59 and 60.
 
+## Amendment, 28 December 2026 (one record for a pair's label events; a group-level entry is not a case series)
+
+Both items answer the condition the owner put on decision 9.192 ("just make sure it doesn't double count sources",
+28 December 2026) and their ask of 27 December 2026 to fix the duplicate detection. Each was measured before it was
+written: `docs/records/2026-12/report_record_duplication_2026-12-28.md`, on release v0.5.
+
+**62. A pair's label events are one independent record, keyed on the event and not on the source's row** (the owner,
+28 December 2026, asked whether two label sources reporting one event are one record or two: "1 agreed. label event
+key. one source"). `soft_priors.record_key` keyed a report with no cited PubMed id by its source and the source's own
+record id. SIDER 4.1 and OnSIDES read label documents a decade apart and key a compound differently - a STITCH flat
+id, an OnSIDES id, a DailyMed document address - so one adverse-event statement served by both became two records and
+lifted the pair's tempered count from 1.0 to 1.41. **Every pharmacological report of one pair, relation and direction
+now takes one key**, `f"label-event|{perturbation_id}|{symptom}|{relation}"`.
+
+**a. The size, measured.** 2,217 of the 9,746 pairs of release v0.5 held two or more record keys citing no PubMed id,
+1,748 of them across sources; 2,000 pairs' tempered count would change under the most aggressive collapse, of which
+the label pairs are 1,748. `min(n, 2) ** 0.5` bounds what any one pair gains at 1.41.
+
+**b. Nothing trained before 28 December 2026 is affected**, because `--soft-prior-strength` defaults to 0.0 in
+`experiments/run_main_model.py` and the soft-prior arm is off in the registered model. The item is written now so the
+count is right when the arm is switched on, which is also why it is registered rather than treated as a bug fix.
+
+**c. A PMID on a label report does not split the event.** The key is taken before the PubMed branch, so a label report
+that cites a publication is still one event with the label reports of the same pair that cite none. The alternative,
+letting a cited publication count as a second record, would restore exactly the duplicate this item removes: the two
+sources cite different documents for one statement.
+
+**d. What it does not reach.** The monogenic path is unchanged: an HPO report keeps its cited PMID as its key, and
+`soft_evidence_from_records` still counts distinct PubMed references, else reports. The graph's edge evidence
+(`graph/edge_evidence.py`) is unchanged, since it counts distinct PubMed ids and never saw a label event.
+
+**63. A group-level disease entry is not an independent case series** (the owner, 28 December 2026, asked whether such
+an entry counts beside a specific entry of the same gene: "2 agreed"). `assign_evidence_grade` gives a monogenic pair
+grade A on `independent_case_series_count >= 2` or on `has_omim_clinical_synopsis`, and the count was the distinct
+disease entries among the pair's positive reports. A heterogeneous Orphanet group entry - non-specific early-onset
+epileptic encephalopathy, familial dilated cardiomyopathy - therefore counted as a second case series beside a
+specific entry of the same gene, although `disease_cluster_ids` already refuses to link genes through those entries
+because they are "heterogeneous groups rather than one disease". The count now leaves them out.
+
+**a. The same measure as the linking, taken over the whole table.** `group_level_disease_entries_in_reports` marks an
+entry annotated to `DEFAULT_DISEASE_CLUSTER_MAX_GENES` (20) or more genes among the monogenic positive reports,
+alleles of one gene counting as that gene, and `aggregate_reports_to_observations` passes the set to
+`evidence_record_from_positive_reports`. A pair cannot see this for itself, which is why the set is taken before the
+per-pair loop.
+
+**b. Only the count changes.** The entries stay in `disease_identifiers`, in `omim_entry_count`, in
+`orpha_entry_count`, in `has_omim_clinical_synopsis` and in every report the fit reads: their annotations stay
+evidence, as they stay evidence for the linking. This mirrors `disease_cluster_ids`, which drops their linking alone.
+
+**c. The size, measured by assigning the grades: under the registered policy it is zero.** `grade_a_policy` is
+`curated_synopsis_provenance` (`configs/evidence_assembly.yaml`, `DEFAULT_GRADE_A_POLICY`), under which a monogenic
+pair takes grade A from `omim_entry_count > 0 or orpha_entry_count > 0`. **So the case-series count decides no grade
+at all on the registered policy**, and dropping the group-level entries from it moves nothing: assigning every
+monogenic pair of release v0.5 both ways gives A 5,497 and C 979 before and after. Under the alternative policy,
+`two_distinct_disease_entries`, 32 pairs move from A to C, of 3,476. 348 Orphanet-only pairs hold two or more entries
+at all, 49 of them a group-level entry and 41 falling below two entries without it; the 32 are those 41 less the ones
+an OMIM entry keeps at A through `has_omim_clinical_synopsis`. 10 entries of the table are group-level.
+
+**d. It takes effect at the next build, and changes no label while the registered policy stands.** The count is
+computed where the report table is aggregated, so release v0.5 and every table built before 28 December 2026 keep the
+grades they were built with. On the registered policy the next rebuild writes the same grades; the 32 move only if
+the policy is ever switched to `two_distinct_disease_entries`. The item is registered rather than treated as a tidy-up
+because the count is part of the registered grade rule under one of its two policies, and because the switch would
+otherwise silently restore the duplicate.
+
+**e. The duplicate the KRAKEN recheck named is not this one and needed no item.** One disease arriving under both its
+OMIM and its Orphanet or MONDO identifier is a pair holding a disease entry of each namespace, so the provenance of
+paragraph (c) decides its grade and the duplicate moves nothing, on either policy. Whether the two entries are the same disease is bounded and not measured (1,197 pairs
+hold both, 157 share a disease name word for word) and is left for after the rebuild, on the owner's "3 sure but if
+you think it should still be done, then mark it for follow-up after the next rebuild" (decision 9.196).
+
+**f. No `Amends:` trailer.** `configs/registered_rules.json` holds fifteen rules and none of them names the record
+key, the case-series count or the grade bar, so the commit that registers these items carries no trailer, on the
+footing of items 51, 53, 56, 59, 60 and 61.
+
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
 go/no-go; B5 language model and prompt; power statement for the
 GWAS enrichment test; the open questions 8 to 10 of design section 11 (frequency as weight or target;
