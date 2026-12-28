@@ -815,3 +815,27 @@ the 14 resting on a paper nobody has opened is named as such. The per-paper verd
 **Nothing is written to the table by this.** The `evidence_system` column does not exist yet; its
 amendment still waits on which signalling row of `configs/edge_prior_tiers.csv` the coupling edges
 take, as section 18 records. This section is the reading the column will be filled from.
+
+## 20. Where 9.20's position went, and a note on 9.126, checked 28 December 2026
+
+Another session struck eight rows on 28 December as settled by newer ones, 9.20 and 9.126 among them.
+Both are cited around this decision, so both were checked here at main `37f9d85e`.
+
+**9.20 resolves into this row.** Its strike note reads: "Closed 28 December 2026 as settled by newer
+rows: (a) ruled 26 October 2026, (b) and (c) closed 25 December 2026, and the rest rides on 9.99's
+`transducer_supplied` tier." So the part of 9.20 that is not separately ruled now lives in the tier
+the owner ruled on this row. That closes a loop worth naming: 9.20 held that a coupling seen only at
+non-physiological receptor density is **excluded, not down-weighted**, and the owner's rulings of 24
+and 25 December replaced exclusion with a weaker tier, so the tier is what carries that question now.
+Section 15 of this record quotes 9.20's position as an earlier one, which is still accurate; a session
+that goes looking for it should be sent to `transducer_supplied` rather than to the struck row.
+The same sentence appears in `docs/records/2026-10/edge_priors.md` section 1, where it is written as
+history and so needs no change.
+
+**9.126 was struck with a question still under it.** Its cell carries "A discrepancy reported and not
+resolved here": the cell opens "the owner's" while `configs/decision_status.json` and `docs/status.md`
+both classed the row as a record, "so one of the two is wrong and which is the owner's to say". Since
+the strike, neither file carries an entry for 9.126 at all, so the two sides of that discrepancy have
+both gone and only the row's own note remains. The question it names is bookkeeping on a row that is
+now closed, so nothing in the graph turns on it; it is recorded here because a note pointing at files
+that no longer hold the entry is the kind of thing that is easy to lose. It is not this row's to fix.
