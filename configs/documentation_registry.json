@@ -7941,6 +7941,13 @@
       "append_only": true,
       "what": "which generated pages rest on data/raw inputs that no hash is compared against: 2 fetched with no hash, 4 with a hash recorded but never checked, 5 directories the question does not fit",
       "topic": "The physiology graph"
+    },
+    "docs/records/2026-12/sign_bottleneck_412b_cannot_land_2026-12-28.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "why backup/2026-12-08/sign-bottleneck-412b cannot be landed as built: its two 4.12b commits predate decision 9.157's root-finder, which replaced the propagation the bottleneck is defined over",
+      "topic": "Models, pilots and results"
     }
   }
 }
