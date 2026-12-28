@@ -646,3 +646,50 @@ toward its group's learned level, which would replace the grid search over provi
 numbers that 9.50 owes; or a penalty on the difference between gates that share a tier, a
 source node or a relation type. Under either, the evidence tier is what would define which
 edges count as similar. Recorded as his idea and open, not as a decision.
+
+## 17. Which tier row the coupling edges take, measured 28 December 2026
+
+**This corrects section 16**, which left this open and said the project-curated row of
+`configs/edge_prior_tiers.csv` "fits their description". It does not. Section 16 also said
+the question needed the build, which this repository's standing instruction says not to read
+as current. That was the wrong call: which tier row an edge takes is a count over the
+released edge file and a committed config, both artefacts rather than source, so it is a
+measurement of the release and not a reading of what the model does. It is measured below,
+from `data/releases/v0.5/graph_full/edges.parquet` at main.
+
+### What the release says
+
+| | |
+|---|---|
+| Edges in v0.5 `graph_full` | 274,506 |
+| Of those, coupling edges | 666, being 580 `couples_primary` and 86 `couples_secondary` |
+| Their `evidence_source`, all 666 | `OmniPath` |
+| Edges whose `evidence_source` is a bare PubMed id | **0** |
+
+The family is read from `evidence_source`, so every coupling edge falls in the **signalling**
+family, pooled with the other 118,088 OmniPath edges, and takes a signalling row. The
+project-curated row, described in that file as "this project's curated tables, each row with
+a PubMed id and a supporting quote", matches no edge in v0.5 at all. The 88 curated edges
+counted on the v4 graph are therefore not these, and the 88 against 734 that section 16 could
+not reconcile was a comparison of two unrelated things. The v0.5 coupling count is 666, not
+the 734 reported elsewhere in this channel.
+
+Which signalling kind they take, of `curated`, `text_mined_only` and `unreferenced`, is not
+in the release: the kind is written into `edge_evidence.parquet` from the raw OmniPath rows,
+and neither is released. That is the one part of this question still owed, and it decides
+whether the tier splits a row that today carries a prior of 0.9, 0.7 or 0.6.
+
+### The consequence worth more than the tier row
+
+**The per-row citations this decision has spent its passes establishing do not reach the
+released edge file.** Every coupling edge carries `OmniPath` and no PubMed id. So an
+`evidence_system` value cannot ride on `evidence_source`: it has to be joined onto an edge by
+receptor, G-alpha gene and relation type.
+
+And the join is far from onto. The admitted table holds 1,972 rows over 253 receptors; v0.5
+holds 666 coupling edges over 184 receptors. The owner ruled on 24 December that the mark
+covers every row of the table, which stands, but a prior is a property of an edge, so for
+most admitted rows there is no edge in v0.5 for the prior to sit on. The tier will mark rows
+the graph does not carry, and what the gate reads will be the subset that becomes an edge.
+
+Nothing in the table or the graph was changed by this measurement.
