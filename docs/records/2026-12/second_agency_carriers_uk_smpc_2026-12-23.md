@@ -197,3 +197,14 @@ show that a compound absent from one search is worth a second look under its bra
 here are those decision 9.176 lists, and no other compound's UK label was checked against the redirect fault,
 so an earlier pass that recorded a compound as having no UK product may have made the same mistake. Nothing
 here was taken from a session's memory.
+
+
+## Added 28 December 2026: the clause about which compounds these are was wrong
+
+The paragraph above says "The nine compounds here are those decision 9.176 lists". They are not. This record read
+the compounds that carried no MHRA row at all - agomelatine, flupenthixol, lormetazepam, pizotifen, reboxetine,
+sertindole, zuclopenthixol, benperidol and promazine - of which only benperidol is on 9.176's open list. So the
+ten compounds 9.176 listed as unread stayed unread after this record, and the clause made them look answered.
+
+They were read on 28 December 2026, separately and live:
+`docs/records/2026-12/uk_emc_reads_verified_2026-12-28.md`.

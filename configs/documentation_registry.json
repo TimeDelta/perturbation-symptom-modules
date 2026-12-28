@@ -7871,6 +7871,13 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/enzyme_ph_local_training_data_2026-12-27.md",
       "topic": "Models, pilots and results"
+    },
+    "docs/records/2026-12/uk_emc_reads_verified_2026-12-28.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "the ten unread UK SmPCs of decision 9.176, read live on the eMC on 28 December 2026 and each sentence checked word for word against its saved copy: 42 products, 26 stating a figure and 16 nothing, only moclobemide naming a protein so no carrier moves; the 14 December human-check refusal no longer holds; three corrections the check made to the reading it verified; the Fable appraisal and the MHRA service still owed",
+      "topic": "Drugs: targets, exposure and entry"
     }
   }
 }
