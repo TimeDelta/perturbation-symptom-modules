@@ -211,21 +211,22 @@ line 3199 — the answer decides that silently — and the epoch count at 3131.
 
 **Why it is here.** The sheet above was compiled from decision 9.158's own wiring, and 9.137 sits in
 a row of its own, so it was left out. It belongs beside these five: it asks whether a grown module
-must contain a sink, which is a condition on what growth returns, and question 1's matching has to
-cope with modules that come and go as that condition takes effect.
+must contain a boundary node, which is a condition on what growth returns, and question 1's matching
+has to cope with modules that come and go as that condition takes effect.
 
-**Ruled already.** The sink requirement is kept whether or not the seed requirement is dropped (the
+**Ruled already.** The requirement is kept whether or not the seed requirement is dropped (the
 owner, 19 November 2026: "P1. Yes. Separate decision is good"), and a seed is the node a perturbation
 enters at (20 November 2026: "1. yes"). Nothing enforces either today: the preregistration says there
-is no registered seed-to-sink requirement, and the growth code has none.
+is no registered seed-to-sink requirement, and the growth code has none. The requirement's name was
+ruled on 28 December 2026 ("Boundary node is good"), replacing the "sink" of the rulings above, which
+already named two other things in the repository; those rulings are quoted here as they were made.
 
-**What must be decided**, as row 9.137 carries it: what counts as a sink, how strict "contain" is,
-and, added on 28 December 2026, what the requirement is called, "sink" already naming two other
-things in the repository. The owner's recorded leaning is sinks sourced and curated, a node already
-in another module still counting, and "contain" strict.
+**What must be decided**, as row 9.137 carries it: what a boundary node is and how strict "contain"
+is. The owner's recorded leaning is that they are sourced and curated, that a node already in another
+module still counts, and that "contain" is strict.
 
 **Options as the files give them.** None in the repository. A report of 27 December 2026 proposed
-defining a sink by the relation types that cross the plasma membrane, and proposed reporting the
+defining it by the relation types that cross the plasma membrane, and proposed reporting the
 requirement beside the results rather than enforcing it; both are recorded in row 9.137 as proposed
 and not ruled, and that report could not confirm its own model and has two statements found wrong, so
 nothing from it is offered here as an option.

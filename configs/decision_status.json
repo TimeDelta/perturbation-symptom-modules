@@ -513,8 +513,8 @@
   },
   "9.137": {
    "class": "owner",
-   "reason": "what a sink is, how strict 'contain' is, and what it is called",
-   "row_sha256": "ddd2869cb685bab931ac26603e39a5913c2c4bc340f3ced13b5acfc2e50976f8",
+   "reason": "what a boundary node is, and how strict 'contain' is (the name was ruled 28 December 2026)",
+   "row_sha256": "87379a89366723d0381a724083ceba8e4d19cd1ef4dcf943d7457096af99ea0d",
    "checked": "2026-12-28"
   },
   "9.138": {
