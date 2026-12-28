@@ -109,12 +109,6 @@
    "row_sha256": "0e9e09309c702107ee3ca58d6dbed89e9bbdf5c6ae14900e41599a9742288d5d",
    "checked": "2026-12-02"
   },
-  "9.17": {
-   "class": "session",
-   "reason": "the remap to MAM01442, ruled 5 December 2026 under 9.151 step (3), is built with the pin's move to v2.1.1",
-   "row_sha256": "620b3e3ea7efc96cce7ccb4cb4abb1a446af668e35c991ae2a1896f35fdea13c",
-   "checked": "2026-12-05"
-  },
   "9.20": {
    "class": "record",
    "reason": "closed on the owner's side 25 December 2026; nothing owed on this row: the limit rides on 9.99's transducer_supplied tier, whose writing, registration and consumer are counted under 9.99",
