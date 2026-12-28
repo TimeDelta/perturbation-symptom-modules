@@ -774,6 +774,12 @@
    "reason": "re-read and save the five texts whose quotations cannot be checked; the 82 closed rows stay unread, so the set carries a floor and not a rate",
    "row_sha256": "34a906b07588fd429d34303e777ac679586a029a5f115ee818ed72ed6b796475",
    "checked": "2026-12-28"
+  },
+  "9.199": {
+   "class": "session",
+   "reason": "ruled 28 December 2026; owed by a session with 9.118's build, which waits until after 21 January 2027: the carrier chosen, the label-free sign check of R4 and R5, and a Fable recheck of the row's reading of the two design records",
+   "row_sha256": "ce7e633ce999939df92006eefa1cafc6d74dbd14c996e7fc36e616033b2c1935",
+   "checked": "2026-12-28"
   }
  }
 }
