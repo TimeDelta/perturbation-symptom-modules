@@ -796,8 +796,8 @@
   "9.191": {
    "class": "owner",
    "reason": "the exception list beyond the edge gates: which of the three blocks the session could not place stay learnable",
-   "row_sha256": "b903af11aedaa74f2bface57c26bb41c129a2dab965f7c276bc9e7337d4b4dcc",
-   "checked": "2026-12-27"
+   "row_sha256": "9f06ed4a3bc4488b6865878b43d350a0d50e3069745a84e65261bb1dec308d96",
+   "checked": "2026-12-28"
   },
   "9.192": {
    "class": "record",
