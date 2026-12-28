@@ -167,3 +167,43 @@ rebuild".
    The session's reading of "if you think it should still be done" is that it should: the 157-to-1,197 bound is the
    only unmeasured part of either gap, and a count other than the grade's may yet rest on distinct entries. It stays
    out of the critical path for the rebuild and the draw.
+
+## 7. What the grade-A policy does to item 63, measured 28 December 2026
+
+The owner, on being told item 63 changes nothing under the registered policy: "do you think the policy stopping ruling
+2 from being useful should change?" These are the numbers that bear on it, on release v0.5, with the grades assigned
+by `assign_evidence_grade`.
+
+| | pairs |
+|---|---|
+| grade A under the registered policy, `curated_synopsis_provenance` | 5,497 |
+| of those, resting on exactly one Orphanet entry and no OMIM entry | 2,021 |
+| of those, whose every disease entry is a group-level entry | 320 |
+| grade A under `two_distinct_disease_entries` | 3,476 |
+
+**Switching the policy demotes exactly the 2,021.** 5,497 less 3,476 is 2,021, the same number as the pairs resting on
+one Orphanet entry, so the two policies differ on that set and nowhere else.
+
+**The alternative policy is itself a double-counting rule**, which is the reason it is not the default:
+`assign_evidence_grades` says it "is kept for comparison because it counted an OMIM entry and its Orphanet counterpart
+as independent case series and zeroed single-entry genes such as HMBS (acute intermittent porphyria)". The first half
+is the duplicate of section 3 that the owner ruled against on 28 December 2026; switching to make item 63 bite would
+buy 32 pairs of duplicate protection by adopting a rule whose own defect is the same duplicate. The second half no
+longer holds for HMBS itself, which carries OMIM:176000, OMIM:620711 and ORPHA:79276 in v0.5.
+
+**Where the registered policy is weak is the provenance branch, not the count**, and extending item 63 to it does not
+work as the threshold stands. The 320 pairs above would fall to grade C if a group-level entry stopped counting as
+curated provenance, and they divide by which entry carries them: Non-specific early-onset epileptic encephalopathy 87,
+Amyotrophic lateral sclerosis 80, Early infantile developmental and epileptic encephalopathy 44, Familial isolated
+dilated cardiomyopathy 35, Hereditary steroid-resistant nephrotic syndrome 25, Fanconi anemia 15, Leber congenital
+amaurosis 15, Hereditary atrial fibrillation 15, Autosomal recessive primary microcephaly 4, Systemic lupus
+erythematosus 2. **Only the first and third are heterogeneous groups in the sense the threshold is after**; the rest
+are specific diagnoses that happen to have twenty or more genes. A rule of twenty genes finds genetic heterogeneity,
+not a grab-bag, and demoting an ALS or a Fanconi anemia annotation would be an error of the same kind as counting a
+group entry twice.
+
+**What would settle it is Orphanet's own classification level** (its product 1 and product 4 distinguish a disorder, a
+group of disorders and a subtype), which is not a source of this project and is the same trip as the crosswalk of
+9.196. Until then the session's reading is that neither the policy nor the provenance branch should change: the
+registered policy is right about these ten entries more often than the threshold is, and item 63 stands as a
+correction that bites only if the policy is ever switched.
