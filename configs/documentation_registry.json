@@ -1270,7 +1270,7 @@
       "class": "record",
       "recorded": "2026-12-02",
       "append_only": true,
-      "what": "a Fable check of Schwarz 1978 read in full from the article the owner supplied, against the price report's restatements of it, with its bibliography entry; the editors of the MIT Press volume holding Grünwald's MDL tutorial and what is stated of its review; and a repeated request for the full text of PMC1470914",
+      "what": "a Fable check of Schwarz 1978 read in full from the article the owner supplied, against the price report's restatements of it, with its bibliography entry; the editors of the MIT Press volume holding Gr\u00fcnwald's MDL tutorial and what is stated of its review; and a repeated request for the full text of PMC1470914",
       "topic": "Models, pilots and results"
     },
     "docs/records/2026-12/schwarz_grunwald_2026-12-02.progress.md": {
@@ -8085,6 +8085,13 @@
       "append_only": true,
       "what": "the working log of docs/records/2026-12/clearing_enzyme_answers_q9_q11_2026-12-28.md",
       "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/coupling_edge_tiers_derived_2026-12-28.md": {
+      "class": "record",
+      "recorded": "2026-12-28",
+      "append_only": true,
+      "what": "the prior tier of the 666 receptor-to-G-alpha coupling edges, derived from the pinned OmniPath download and the v0.5 release rather than read from the built edge evidence table, which is on no reachable machine: 536 curated, 130 unreferenced, none text-mined",
+      "topic": "The physiology graph"
     }
   }
 }
