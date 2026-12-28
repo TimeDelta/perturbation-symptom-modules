@@ -449,7 +449,7 @@
       },
       "fingerprints": {
         "decision:9.112": "672b1481d92d0989e7725226a0cb9329f3ea2017abb8257a043a8b279a120b58",
-        "decision:9.113": "b969bde530fdcdebe0b8cb1cc5ac4dd96c950fef4c91bc400e5c6d7c03f69d2d",
+        "decision:9.113": "7728f37c688a490b636526a6eb0bb70d193ab3394bd68f0a9256988850e31ed8",
         "decision:9.129": "4eef0bc91f4c6b84914a899576f6076e3b93e289d9dab6ae993d8fce9941b47d",
         "decision:9.132": "8e87bf4fe3fe650eedea2eac32e93a11f53a1b70f213198c9235ec3ae44d6234",
         "decision:9.118": "3df7090a457c6e7d3d8eb0f63826e801a524cad4c60fc3823bab21603e24b36e",
@@ -460,8 +460,8 @@
         "file:mechanistic_pathway_learning/graph/reactome_import.py": "64530df1fb91321852d9adb6441af4e1b03c732f309e3127ea071247169c7ee8",
         "file:docs/item37_rulings_draft_2026-11-13.md": "befaf026c7e86aae5d2d61ebd9d4eb3b7129ca06236d386d400f70882ff1b0c9"
       },
-      "checked": "2026-12-27",
-      "checked_at_commit": "d22aff7a",
+      "checked": "2026-12-28",
+      "checked_at_commit": "ea9cf1e2",
       "figure": "15_membrane_potential_as_decided",
       "source_sha256": "d6b124e1230ee69240809c0b422eb08fd1c38c368ad549bc44318f1e577eb31e",
       "revision": 311
