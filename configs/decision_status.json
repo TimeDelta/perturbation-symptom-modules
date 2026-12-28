@@ -810,6 +810,12 @@
    "reason": "the fetch script under the 26 October exception, then a Fable pass on what the LINCS files hold",
    "row_sha256": "65cb35cc05741a128c1c934ec2407215b9b63748a7c3b28d34f5bf724112538f",
    "checked": "2026-12-28"
+  },
+  "9.195": {
+   "class": "owner",
+   "reason": "which of (a) an assertion now, (b) the guard inside 9.165's build, or (c) none; nothing fails while the registered bootstrap_unit text and the scorer disagree",
+   "row_sha256": "e0bf9f7f85dfe97a0a9b7c16c611c746d3ab47b34b49c81cb3654a46dd1d4c76",
+   "checked": "2026-12-28"
   }
  }
 }
