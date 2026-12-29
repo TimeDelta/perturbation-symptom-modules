@@ -786,6 +786,12 @@
    "reason": "no learned share is ruled; the fallback for a row with no sourced share waits on the owner, who asked to balance the 88 medications lost against the deviation an even split carries",
    "row_sha256": "ef787e3a9219080fe27a7fac405fdec86516151bdc99e1b1182ddaa5cc34a236",
    "checked": "2026-12-29"
+  },
+  "9.204": {
+   "class": "owner",
+   "reason": "whether the edge tier probabilities are derived, by what method, and whether the record count enters it",
+   "row_sha256": "b5326513dccc8e65c2556556df2b03baee4fe3c7b411fff0255b92e202be0eed",
+   "checked": "2026-12-29"
   }
  }
 }

@@ -5890,7 +5890,14 @@ nats whatever its record count.
 record could not be read off a fitted graph, and why the reason given for (iii) does not survive the owner's reading
 of it.
 
-**b. The tier's unit strength no longer acts on a hard gate.** It entered a hard gate only through n, so a tier whose
+**b. The tier values themselves are hand-set, and stay so.** Every row of `configs/edge_prior_tiers.csv` ends in
+"provisional", the signalling curated row adding "chosen on the development folds as the label tiers are", so the
+probabilities below are the table's current hand-set values and not derived ones (the owner, 29 December 2026: "The
+prior is going to be derived though. Those new numbers don't seem derived"; decision 9.204). This item does not set
+them. It decides what the gate does with whichever value the table holds, and under (i) a derived value reaches the
+gate as it stands, where under (iii) it was multiplied again by the edge's own record count.
+
+**c. The tier's unit strength no longer acts on a hard gate.** It entered a hard gate only through n, so a tier whose
 unit strength is 0.5 was pulled toward one half and now takes its stated probability. Signalling text-mined-only
 starts at 0.600 rather than 0.551 (closing 0.41 nats against 0.20), signalling and transcription unreferenced at
 0.700 rather than 0.604 (0.85 against 0.42), transcription factor-below-detection at 0.300 rather than 0.396 (so it
@@ -5899,22 +5906,22 @@ curated at 0.850 rather than 0.850 on one record and 0.921 on two, and transcrip
 way. The tier table's stated probabilities now reach the gates as the curators wrote them, in both directions: the
 weak tiers are weaker and the strong tiers no longer gain from a second record.
 
-**c. The soft gates are unchanged.** `EdgeGates.kl_penalty` passes the tempered count to
+**d. The soft gates are unchanged.** `EdgeGates.kl_penalty` passes the tempered count to
 `anchored_link_prior_penalty` as the weight of its penalty, which is decision 9.57's own use of it, and the count
 stays on the layout for that. This item reaches the hard-concrete arm alone.
 
-**d. What was built and measured under (iii) is history.** The simulations of 16 and 17 October 2026
+**e. What was built and measured under (iii) is history.** The simulations of 16 and 17 October 2026
 (`docs/records/2026-10/edge_gate_simulation.md`) planted each edge as real with probability sigmoid(n logit p), which
 is how their priors were calibrated by construction; `experiments/simulate_edge_gate_recovery.py` now plants at p, so
 a rerun is not comparable with those batches and they are not restated here. `docs/figures/edge_priors.png` is of
 17 October 2026 and draws the earlier reading; it is redrawn when the v5 graph it reads is next built, and
 `experiments/make_explanatory_figures.py` already draws p.
 
-**e. Nothing registered as tested changes.** The registered model runs with `--edge-prior-strength 0.0` and has no
+**f. Nothing registered as tested changes.** The registered model runs with `--edge-prior-strength 0.0` and has no
 edge gates; the gates are the exploratory arm `v4_*_edge_priors` of `experiments/run_main_model_batch.py`. No fit
 reported so far was run with hard gates on v5.
 
-**f. No `Amends:` trailer.** `configs/registered_rules.json` holds fifteen rules and none of them names the edge
+**g. No `Amends:` trailer.** `configs/registered_rules.json` holds fifteen rules and none of them names the edge
 gates or the edge priors, so the commit that registers this item carries no trailer, on the footing of items 51, 53,
 56, 59, 60, 61, 62 and 63.
 
