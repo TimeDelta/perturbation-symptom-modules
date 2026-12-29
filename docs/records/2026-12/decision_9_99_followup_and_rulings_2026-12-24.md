@@ -1183,3 +1183,67 @@ on.
 thread's reports and in the channel's notes. It matches no slice that can be reproduced from the batch
 files: the reproducible figures are 72 rows whose every citation is unread, 136 rows with no read
 support, and 215 rows whose every citation was read and failed. The 22 should not be quoted again.
+
+## 28. The owner's eight full texts, read on Fable, 29 December 2026
+
+The owner supplied all eight papers of section 27 and asked that they be read on Fable or through the
+science connector. The connector cannot open a local file, so they were read by four Fable subagents,
+two papers each, each given the paper's extracted text and the exact rows it had to answer for, and
+each told that a review is not evidence, that evidence must be this paper's own experiment rather than
+a citation, and that a downstream readout the paper does not attribute to a G protein is not evidence
+of a family. **The verdicts below are those readings, relayed. The mapping from verdict to row is mine
+and was checked twice**, the first attempt having keyed on the G-alpha family alone and so credited
+LPAR1 rows from a verdict asked only about LPAR2 and LPAR3.
+
+**The tier question is settled, and the last candidate does not move.** 8389617's pertussis-sensitive
+phospholipase D response was measured in **both** preparations: Table 4 in retinoic-acid-differentiated
+HL-60 cells and Table 5 in isolated human polymorphonuclear leukocytes, with the results text saying
+"the LXA4-mediated PLD activity evoked within the lower concentration range ... was sensitive to IAP
+treatment in both cell types". Human neutrophils are primary cells, so **FPR2 Gi/o primary keeps
+`native`**, and differentiating HL-60 with retinoic acid does not make that arm primary either.
+**So 13 of the 14 candidates move to `endogenous_line` and one stays where it is**, which is close to
+the caution section 19 carried: an abstract-level pass over-called the move, as it did by a factor of
+four in November, though this time by one unit in fourteen rather than by most of them.
+
+**Support, paper by paper.**
+
+| PMID | receptor | verdict | the preparation behind it |
+| --- | --- | --- | --- |
+| 15141213 | SUCNR1 | Gi/o and Gq/11 both supported; "a pertussis-toxin-sensitive Gi/Go pathway and a pertussis-toxin-insensitive Gq pathway" | heterologous, 293 cells stably expressing human GPR91 |
+| 12629551 | FFAR1 | Gq/11 supported, Gi/o supported weakly, Gs not; "couples mainly with a G-protein a-subunit of the Gq family (Gqa) and partially with Gia" | heterologous, CHO cells stably expressing human GPR40 |
+| 11040035 | LPAR2, LPAR3 | LPAR2's G12/13 and LPAR3's Gq/11 both supported, each by inference from inhibitor and toxin sensitivity | heterologous, B103 neuroblastoma cells infected by retrovirus |
+| 15221007 | GPR4 | no family supported; the only signalling experiment is a reporter-gene panel naming no G protein, and the one Gs statement cites Ludwig 2003 | heterologous, HEK293 transfected |
+| 18297070 | LPAR6 | no family supported, and Gi/o is actively excluded: "We excluded the involvement of Gi proteins in the responses to ... activation of the P2Y5 receptor" | heterologous, Flp-In-CHO stably expressing P2Y5 |
+| 17696420 | NPSR1 | neither family supported; the paper names no G-alpha protein at all and its only functional readout is a calcium rise used to rank peptide analogues | heterologous, HEK293 stably expressing mouse NPSR |
+| 15718104 | TAAR1 | neither family supported; no G protein named anywhere, the one cAMP measurement being unattributed | heterologous, HEK293 stably expressing TAAR1 |
+
+**What this does to the rows. Of the 72 rows citing these eight papers with an unread verdict, 28 were
+already supported by another citation and are unaffected. Of the remaining 44: 18 become supported and
+26 become read-and-failed.**
+
+- **Supported, 18 rows**: FFAR1 Gi/o secondary (8), SUCNR1 Gq/11 secondary (4), LPAR3 Gq/11 primary (4)
+  and LPAR2 G12/13 primary (2). **Every one is heterologous**, so under the owner's ruling of 25
+  December each enters marked at the weaker tier rather than at full strength, and none is removed.
+- **Read and failed, 26 rows**: GPR4 across all four families (16), TAAR1 Gq/11 secondary (4), and
+  FFAR1 Gs secondary, GPR4 Gs primary, LPAR6 Gs primary and NPSR1 Gs secondary (2 each). These join
+  the 215 of section 22 and fall under the owner's standing removal question.
+
+**The ranking in section 27 held.** Four papers were put last there on the guess that they might name
+no G protein at all. Three of them name none (15221007, 17696420, 15718104) and the fourth names Gi
+only to exclude it (18297070). That guess was made from abstracts and is now confirmed from the texts,
+which is worth noting beside the November case where an abstract-level guess went the other way.
+
+**Caveats the supported rows carry, each from the reading itself.** FFAR1's Gq/11 and Gi/o both rest on
+results the paper reports as "data not shown", with no figure behind the pertussis-toxin or cAMP
+measurements, and the Gi/o claim is qualified as partial and human-specific. SUCNR1's Gq is inferred
+from the part of the inositol-phosphate response surviving pertussis toxin, with no Gq inhibitor,
+antibody or knockdown, and the authors' own verb is "suggest". LPAR2's G12/13 is stated as "likely",
+inferred from Rho-kinase dependence and pertussis-insensitivity, and applied to LPA1 and LPA2 jointly;
+LPAR3's Gq is stated for all three receptors collectively. None of the three papers establishes the
+named family as the receptor's *primary* transducer, which the rows assert: each paper's own thesis is
+coupling to several families at once. **That is a question about the role column, not the family, and
+it is the owner's.**
+
+**Nothing in the November batch files was edited.** The verdicts there still read `unread`, as section
+21 records for the earlier check lines, because changing a recorded verdict is a change to a record the
+owner has not ruled on.
