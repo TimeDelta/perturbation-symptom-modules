@@ -1,26 +1,29 @@
-# The unresolved-subunit rows: a Fable pass that stopped on a model fallback, 28 December 2026
+# The unresolved-subunit rows: two Fable passes, both stopped by the same model fallback
 
-Class: draft. Written 28 December 2026.
+Class: draft. Written 28 December 2026, extended 29 December 2026.
 
 **What this is.** A research pass on the thirteen rows of `docs/curated_presynaptic_receptors.csv` whose mechanism
 cell says the cited study does not resolve the subunit, asking of each whether any source names that subunit for
 that step, under the owner's rule of 8 December 2026 that a gene goes on a step only where a source names it there.
 
-**Why it is partial.** The pass began on Fable and a system notice mid-run reported it had fallen back to Opus. It
-stopped itself, as `CLAUDE.md` requires: "A research step whose model falls back from Fable is stopped and reported,
-not finished on the fallback model." That was the right call and it is why eight of the thirteen rows have no
-verdict. **Nothing here was finished on the fallback model, and the session that received it did not finish the
-research either.** It is preserved because it existed only in a container's scratchpad.
+**Why it is still partial, twice over.** The first pass began on Fable, was told mid-run it had fallen back to Opus,
+and stopped itself as `CLAUDE.md` requires: "A research step whose model falls back from Fable is stopped and
+reported, not finished on the fallback model." The owner asked for a restart; **the restart fell back the same way,
+at roughly the same depth of work, and stopped for the same reason.** Neither was finished on the fallback model and
+this session did not finish the research either. Six of the thirteen rows still have no verdict.
 
-**Nothing is applied.** No CSV row is edited, no gene added or removed, no licence verified. Two findings below are
-corrections the rows appear to need, and they are **recorded as findings, not made**: the ruling is the owner's.
+**Two consecutive passes cut short the same way is itself a finding for the owner**, who may want to weigh that
+before a third is spent.
 
-**What has not been done to it:** the quotations have had no independent check; the licences are unverified; eight
-rows have no verdict; four cited full texts were never read, and one, PMC5057237, answered HTTP 500 three times,
-which is transient and should be retried rather than treated as a refusal.
+**Nothing is applied.** No CSV row is edited, no gene added or removed, no licence verified. The findings below that
+read as corrections the table needs are recorded as findings, not made: the ruling is the owner's.
+
+**What has not been done:** the quotations have had no independent check; the licences are unverified; six rows have
+no verdict; and several primaries behind the key statements were never read, which the work list at the end names.
 
 **The saved pages are not committed**, as third-party pages always stay out of git; `manifest.tsv` beside this file
-records their addresses and SHA-256. The pass noted they sat in the scratchpad rather than `data/raw/public_pages/`.
+records their addresses and SHA-256. They are also copied into `data/raw/public_pages/`, where this project keeps
+saved pages, which is likewise outside git.
 
 ---
 
@@ -164,3 +167,67 @@ Which claim each row makes: choices among subtypes, all three.
    gamma subtype in raphe serotonergic or GABAergic neurons (rows 26, 27, 78, 79) - single-cell transcript data for
    dorsal raphe GAD and TPH neurons would be the route.
 6. A second independent group for alpha1 at the calyx of Held (row 74), Turecek being an author of both sources held.
+
+---
+
+# Restart of 2026-12-29 (Fable 5.2, repository at b744186f)
+
+Also stopped by a fallback to Opus 5, after reading three of the four full texts owed. Rows 25, 57, 71 and 74 were
+not redone. Nothing was committed and no row edited.
+
+How the three were read. Europe PMC's `fullTextXML` answered HTTP 500 again for all three (transient, not a refusal;
+two further attempts each). `www.jneurosci.org` answered 403 (a refusal) for the two J Neurosci papers, and
+`www.nature.com`'s robots file answered 503 twice, so that page was not read. A failed source is not a finished
+search: the second source tried, PMC's own article pages, served all three, read with
+`experiments/read_public_page.py` (saved copies with address, time and SHA-256 under `pages/`). The PubMed
+connector's full-text tool returned abstract only for two of them.
+
+## Rows 55-56, second pass - histaminergic TMN alpha and beta subunits
+
+Three statements were found, and they disagree about the beta subtype.
+
+1. **The cited study itself, Sun et al. 2016** (PMID 27498778, doi 10.1038/aps.2016.66), discussion: "The GABAergic
+   synapses formed on histaminergic TMN neurons express at least nine different GABAA receptor subunits: alpha1,
+   alpha2, alpha5, beta1, beta2, beta3, gamma1, gamma2, and epsilon". (The saved page writes the Greek letters as
+   single characters.) This is a review sentence carrying one superscript citation, whose identity was not confirmed
+   before the stop - the reference list was printed but not counted, so it must not be reported as a particular
+   paper. Sun's own conclusion on subtype is: "Hence, the specific GABAA receptor subtype responsible for the effect
+   of ethanol in the TMN remains to be examined in further studies."
+2. **Zecharia et al. 2012** (PMID 22993424, doi 10.1523/JNEUROSCI.2931-12.2012), introduction: "Because histaminergic
+   neurons express the GABAA receptor alpha1, alpha2, alpha5, beta1, beta3, and gamma2 subunit genes (Sergeeva et
+   al., 2002, 2010; Zecharia et al., 2009; Yanovsky et al., 2012)". **No beta2.**
+3. **Uygun et al. 2016** (PMID 27807161, doi 10.1523/JNEUROSCI.3714-15.2016), twice: "Histaminergic neurons express
+   alpha1beta3gamma2 and alpha2beta3gamma2 GABAA receptors (Fritschy and Mohler, 1995; Sergeeva et al., 2002;
+   Zecharia et al., 2009, 2012; May et al., 2013)" and, in the discussion, "Histaminergic neurons principally express
+   alpha1beta3gamma2 and alpha2beta3gamma2 GABAA receptors". **beta3, not beta2.**
+
+So **row 55 (GABRA1, histaminergic) now has sources that name alpha1 for this population** - two of them, Zecharia
+2012 and Uygun 2016, from the same laboratory group (Wisden/Franks), both citing Sergeeva 2002 and Fritschy & Mohler
+1995 as the primary evidence; those primaries were not themselves read, and Sergeeva 2002's single-cell RT-PCR table
+remains the first thing a restart should read. Which of the two kinds this is: alpha1 is **named as the particular
+alpha**, not inferred from obligatory composition - but named alongside alpha2 in the same breath, so it is one of
+two named alphas rather than the alpha.
+
+**Row 56 (GABRB2, histaminergic) is contradicted by the better evidence.** Two sources name beta1 and beta3 for these
+neurons and omit beta2, one of them stating the composition as alpha1beta3gamma2/alpha2beta3gamma2; the single
+sentence that does list beta2 is a review sentence in the cited study whose own citation was not resolved, and that
+same paper says the subtype is unresolved. A Fable pass should read Sergeeva 2002 and Yanovsky 2012 (Pflugers Arch
+463:187-199, doi 10.1007/s00424-011-0988-4, "GABAA receptors involved in sleep and anaesthesia: beta1- versus
+beta3-containing assemblies") before this is final, but on what is read the row's gene looks wrong, with GABRB3 the
+candidate the sources name.
+
+## Row 57 confirmation found while reading (not redone, recorded because it is now verbatim)
+
+Zecharia 2012 is a second conditional deletion of the named gene in the named population, independent of Uygun:
+"crossing HDC-Cre mice with a line containing a conditional gabrg2 allele (gamma2I77lox) (Wulff et al., 2007), where
+exon 4 is flanked by loxP sites, to produce HDC-Delta-gamma2 mice", and "immunocytochemistry with a gamma2
+subunit-specific antibody showed loss of signal in HDC-positive neurons (Fig. 5B), but not other brain regions".
+
+## Still owed when the pass stopped a second time
+
+Rows 26, 27, 72, 73, 78 and 79 have no verdict and nothing read this restart bears on them. The work list is the
+predecessor's, less what is above: Sergeeva 2002 (PMID 12405960) full text and its RT-PCR table; Paul 2012 (PMID
+22522945) full text and a second independent source for alpha1 in myelinated-afferent terminals; a beta or gamma
+subtype for raphe serotonergic or GABAergic neurons (single-cell transcript data for dorsal raphe TPH and GAD
+neurons); a second independent source for alpha1 on GAD-positive raphe neurons (row 77); a second independent group
+for alpha1 at the calyx of Held (row 74); and Yanovsky 2012 for the TMN beta subtype.

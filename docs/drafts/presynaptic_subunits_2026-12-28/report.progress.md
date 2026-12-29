@@ -36,3 +36,20 @@ on the fallback model." This pass is research (reading sources and judging wheth
 stops here. No row was edited, nothing was committed, no licence was verified, and no verdict was recorded beyond the
 notes above. Everything read on Fable is in this log and in report.md; the searches still owed are listed at the end
 of report.md.
+
+# RESTART, 2026-12-29 (UTC). Model: Fable 5.2 (claude-fable-5-2). Repository at b744186f.
+- R0: read predecessor's report.md, report.progress.md, pages/ listing; re-read the 13 rows at b744186f (unchanged). Scope of this restart: rows 26, 27, 55, 56, 72, 73, 78, 79; plus second sources for 74 and 77, and the autoreceptor defect of 77-79. Rows 25, 57, 71, 74 not redone.
+- Next: retry Europe PMC fullTextXML for PMC5057237; then PMC5148237, PMC3466043; Sergeeva 2002 and Paul 2012 full texts.
+- R1 (2026-12-29T00:24-00:27Z): Europe PMC fullTextXML answered HTTP 500 again for PMC5057237, PMC5148237, PMC3466043 (transient, not refusals; two attempts each this restart). www.jneurosci.org answered 403 for both J Neurosci full texts (a refusal). www.nature.com's robots file answered 503 twice (rules unknown; not read). Second source tried and it worked: PMC's own article pages, read with experiments/read_public_page.py --
+    PMC3466043 (Zecharia 2012) -> pages/a67781521d9e8338.html sha256 a67781521d9e833834092a5c680bc417c82b9877cac7522c6f08ed7403706dad (plain text pages/PMC3466043.plain.txt)
+    PMC5148237 (Uygun 2016)   -> pages/26c6513b89d35b54.html sha256 26c6513b89d35b5446722c5cdc4fb3593a2e2f4362ceceb9525006ed17dc403f (plain text pages/PMC5148237.plain.txt)
+    PMC5057237 (Sun 2016)     -> pages/71bf5c248df35304.html sha256 71bf5c248df3530439317943b67f14c380567d85df12f0ec204a70470103f5a3 (plain text pages/PMC5057237.plain.txt)
+  The PubMed connector's full-text tool returned title and abstract only for PMC5057237 and PMC3466043 ("PMC sent no full text").
+- R2: the three full texts grepped for subunit statements. Three findings, all bearing on rows 55 and 56 (histaminergic TMN); see report.md section "Rows 55-56, second pass". Nothing yet read this restart bears on rows 26, 27, 72, 73, 78, 79; Sergeeva 2002's own RT-PCR table was not reached.
+
+## STOP, 2026-12-29: the model fell back from Fable 5.2 to Opus 5 (second time)
+A system notice in this turn states the pass is now powered by Opus 5 (claude-opus-5). CLAUDE.md, "Models": "A
+research step whose model falls back from Fable is stopped and reported, not finished on the fallback model." The
+brief for this restart repeats it. So the pass stops here, at the same point in the work as its predecessor, after
+reading three full texts. No row was edited, nothing was committed, no licence was verified. Next step when a Fable
+pass restarts: Sergeeva et al. 2002 (PMID 12405960) single-cell RT-PCR table, then the raphe beta/gamma searches.
