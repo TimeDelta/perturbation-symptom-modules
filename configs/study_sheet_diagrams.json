@@ -751,7 +751,7 @@
       "fingerprints": {
         "decision:9.119": "8330943817da48a5537dfe4687b1fe15535c21439a7b3729d68fce4d209826e9",
         "decision:9.150": "7c5809e9a0414cd8fdaf34d26bfe5d169308c13da6f21350724e9e73d11b9def",
-        "decision:9.137": "87379a89366723d0381a724083ceba8e4d19cd1ef4dcf943d7457096af99ea0d",
+        "decision:9.137": "67f5e93c555b9d47e5508133fd697f9831387acd216d375997d54eb01f144447",
         "decision:9.158": "b001a98da61be2f4c71819bcd39e72a2754e42f9d899959ef73d43854efff458",
         "decision:9.159": "2af4a5eae3ea15c9d1f1f40e951738cb5ff5663c4205ecda2b4116623a74b756",
         "decision:9.160": "22218102143c34395b63b3b367ea01c09dc29ee5722e9d3075b6e085791af22c",
@@ -761,8 +761,8 @@
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "7682dd0f6cd6d76adbd01958188283636747319b17f6d578a82d75496d593b57",
         "file:mechanistic_pathway_learning/models/support_reach.py": "e2017488abed23e948fa963233246fab69417a05a6ed56f6c684a22f61c7a484"
       },
-      "checked": "2026-12-28",
-      "checked_at_commit": "5666b56a",
+      "checked": "2026-12-29",
+      "checked_at_commit": "289900d5",
       "figure": "09b_modules_as_decided",
       "source_sha256": "012cd173f343c5f9719366d775d7b9aaa814d4c9d027fc9b8d5b510514b16c3f",
       "revision": 310
