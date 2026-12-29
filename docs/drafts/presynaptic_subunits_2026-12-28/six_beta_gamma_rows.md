@@ -341,3 +341,59 @@ histaminergic sets on the evidence of their own cited studies, and **unresolved 
 source names two possible locations and the row picks one. That is a narrower and more precise finding than either
 "the rows may not be presynaptic" or "the site column settles it", and both of those were written in this draft
 earlier today.
+
+---
+
+## Corteen 2015 was read after all, and this draft's "every route closed" was wrong (29 December 2026)
+
+**The table above, "every route this container has, tried and closed", is wrong, and so is the commit that landed
+it.** A Fable pass of 29 December 2026 reached the full text. The route this session did not try: the authors'
+accepted manuscript, served openly by the University of Portsmouth's PURE repository at
+`pure.port.ac.uk/ws/files/1437025/Corteen_et_al_2014._Localisation_and_stress_induced_plasticity_of_GABAA_receptor_subunits_within_the_cellular_networks_of_the_mouse_dorsal_raphe_nucleus._Brain_Structure_Function.pdf`,
+read with `experiments/read_public_page.py`, **robots file serving no rules, HTTP 200**, saved with SHA-256
+`8feffdd1be64d163f7d03462c41fdd3df6fbb1af5cb7fd813d6453733bb6f2ae`.
+
+**This is not a refusal routed around.** The 403 recorded above was `researchportal.port.ac.uk`, the portal's web
+pages, which refused again today. `pure.port.ac.uk` is a different host, it is the repository's own file service,
+and it served the file without a robots rule or a check for a human. The lesson for later sessions is narrow and
+worth keeping: **a repository's portal pages and its file service can be different hosts, and a 403 from one says
+nothing about the other.**
+
+### What the full text settles
+
+For the site question of rows 77 and 79, it is decisive where Bagdy was not:
+
+- "Within the DRN, GAD67-GFP immunopositive neurons exhibited the highest levels of GABAAR gamma2 subunit
+  immunoreactivity (Fig. 8a2) with the signal being localised to **somatic and dendritic compartments** on these
+  putative GABAergic neurons (Fig. 8a1)."
+- Figure 8's legend: "(a3) GABAAR alpha1 subunit immunoreactivity patterns closely followed that of the GABAAR
+  gamma2 subunit being localised to the somatic and dendritic domains of these GAD67-GFP-immunopositive neurons."
+
+So `site=somatodendritic` on rows 77 (GABRA1) and 79 (GABRG2) **has direct evidence**, on Corteen rather than on
+Bagdy. Gao et al. 1993 (PMID 8393540, doi 10.1016/0306-4522(93)90582-z) is an independent second source for the cell
+type in the rat, abstract only: "both the alpha 1- and alpha 3-subunit-immunoreactivities are present in glutamate
+decarboxylase-positive neurons."
+
+### And it settles row 78 against GABRB2
+
+Corteen states plainly: "the expression of all other subunits (**beta**; gamma1, 3; epsilon; pi) was not
+investigated." So the one cell-identified study of this population did not look for a beta at all, which leaves
+GABRB2 on row 78 with no source naming it, as the three earlier passes also found.
+
+### Two checks are owed before any of this is relied on, and both are this session's to make
+
+1. **The licence of the repository copy is unverified.** Crossref holds exactly one licence entry for the version of
+   record and its `content-version` is **`tdm`**, `http://www.springer.com/tdm`, start 29 June 2014. CLAUDE.md is
+   explicit that "an entry for text and data mining does not verify it". The repository's own landing page for the
+   item answered **403**. Routes tried: Crossref (tdm only), `researchportal.port.ac.uk` (403), the file service
+   itself (serves the file, states no terms on it). **For the owner to open**, if they wish to settle it:
+   `https://researchportal.port.ac.uk/en/publications/localisation-and-stress-induced-plasticity-of-gabaa-receptor-subu`.
+2. **The quotations are from the authors' manuscript, not the version of record**, so they need a word-for-word
+   check against the published text, which Springer's 503 still blocks.
+
+### A new caution on the autoreceptor role, from the same pass
+
+Bagdy's abstract reports **no tetrodotoxin control for muscimol**, so it does not show that the effect on
+[3H]GABA release is direct rather than network-mediated. The `role=autoreceptor` on rows 77 to 79 therefore rests on
+the natural reading of the experiment and not on a demonstrated one. Muscimol is also not subunit-selective, so that
+study names none of the three genes. This is the pass's finding and is recorded, not applied.

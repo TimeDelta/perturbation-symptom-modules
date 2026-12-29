@@ -8137,6 +8137,13 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/ph_profile_check_2026-12-29.md",
       "topic": "Models, pilots and results"
+    },
+    "docs/records/2026-12/item_37f_build_gate_2026-12-29.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "what blocks the build of amendment item 37f, part by part, with the five gating counts and the four choices the gate measurement needs from the owner",
+      "topic": "Models, pilots and results"
     }
   }
 }
