@@ -1115,3 +1115,71 @@ which binds EP1 and EP3 alike, and the paper's own conclusion is that "the EP1 a
 subtypes couple to Gi proteins", attributing the coupling to both rather than resolving it to EP3. So
 the citation does state PTGER3's coupling, as November graded it, but cannot exclude that EP1 alone
 carries it. Recorded as a limit, not as a re-grading.
+
+## 27. What else on this row waits on a paper, 29 December 2026
+
+The owner asked whether any more papers were wanted. Counting properly first, rather than compiling a
+list and asking, because that is what went wrong earlier today.
+
+**The slice.** 136 rows hold no citation that anyone has read and found supporting, while holding at
+least one citation marked `unread`. Behind them stand 23 distinct citation ids. Twenty-one are numeric
+PubMed ids; the other two are a paper's title and the literal word `none`, on which see below.
+
+**Fourteen of the twenty-one are reviews**, by PubMed's own `article_types` field rather than by
+anyone's judgement: 9131252, 7623957, 9974152, 19112153, 2840317, 12069813, 6143332, 10977869,
+11698691, 12957828, 17191385, 14609720, 11337028 and 12037135, among them three IUPHAR classifications
+and five journals whose titles carry the word. **Decision 9.99 excludes a review as a row's evidence,
+so no amount of reading rescues a row that holds nothing else.**
+
+**The 136 therefore split three ways:**
+
+- **72 rows rest only on reviews.** No paper is wanted for them. They are unsupported now and will be
+  unsupported after any reading, and the only question they raise is the owner's standing one about
+  removal. They sit on GRM1 and GRM5 (14 rows each), ADRA2C, GPR68, ADRB1 and AGTR1 (8 each), MTNR1A
+  and FPR2 (4 each), and ADRA1A and CNR2 (2 each).
+- **44 rows hold a non-review paper that reading could still settle**, over seven papers.
+- **20 rows hold only a malformed citation id** and so cite nothing that can be fetched at all.
+
+**A coincidence to guard against: 72 is also the number of rows whose every citation is unread, and
+the two sets are not the same set.** They overlap in 38 rows. Anyone quoting 72 must say which slice
+is meant.
+
+**The seven papers, all of them closed here.** The Consensus connector refused all seven as having no
+open-access copy, and none carries a PubMed Central identifier, so no route in this session reaches
+them. With 8389617 from section 26 that makes **eight papers, deciding 52 rows**:
+
+| PMID | rows | receptors | what it is |
+| --- | --- | --- | --- |
+| 15221007 | 16 | GPR4 | Sin and seven others, *Oncogene* 23:6299-303 (2004) |
+| 12629551 | 10 | FFAR1 | Itoh and twenty-one others, *Nature* 422:173-6 (2003) |
+| 8389617 | 8 | FPR2 | Fiore, Romano, Reardon and Serhan, *Blood* 81:3395-403 (1993); also the last tier candidate |
+| 11040035 | 6 | LPAR2, LPAR3 | Ishii, Contos, Fukushima and Chun, *Mol Pharmacol* 58:895-902 (2000) |
+| 15141213 | 4 | SUCNR1 | He and eight others, *Nature* 429:188-93 (2004) |
+| 15718104 | 4 | TAAR1 | Lindemann and five others, *Genomics* 85:372-85 (2005) |
+| 17696420 | 2 | NPSR1 | Tancredi and nine others, *J Med Chem* 50:4501-8 (2007) |
+| 18297070 | 2 | LPAR6 | Pasternack and twelve others, *Nat Genet* 40:329-34 (2008) |
+
+Every author above was read off PubMed in this session, under the rule section 26 sets.
+
+**A caution on four of them, which is a reading and not a finding.** By their abstracts, 15718104 is a
+phylogeny and nomenclature paper with no signalling experiment, 17696420 an NMR conformational study of
+peptide analogues, 18297070 a hair-growth genetics paper whose receptor work is reporter-gene and
+binding, and 15221007 reports transformation and SRE- and CRE-driven reporter activation without naming
+a G protein. Each may well fail to state a G-alpha family at all, which would leave its rows
+unsupported rather than supported. That is a guess from an abstract, of exactly the kind this row has
+already been wrong about by a factor of four, so it ranks the list and settles nothing.
+
+**A data defect found on the way: 58 row-citations carry a malformed `pubmed_id`.** Five distinct
+values, four of them a paper's title sitting in the identifier field and one the literal word `none`:
+`Intracellular Signal Pathways Utilized by the Hypocretin/Orexin Receptors.` (HCRTR1), `Endothelin
+receptors and signalling mechanisms.` and `Cell signalling by endothelin peptides.` (EDNRB),
+`b3-adrenergic regulation of cardiac L-type Ca2+ current in human atrial myocytes.` (ADRB3), and
+`none` (MLNR). Three of the four titles name reviews, so those rows fail on the same ground as the 72.
+**The defect is in the November batch files, not in the coupling table**, and it is recorded here
+rather than repaired, because repairing a citation id is a change to a record the owner has not ruled
+on.
+
+**Correcting a figure I have been quoting him.** "22 rows resting on unread support" appears in this
+thread's reports and in the channel's notes. It matches no slice that can be reproduced from the batch
+files: the reproducible figures are 72 rows whose every citation is unread, 136 rows with no read
+support, and 215 rows whose every citation was read and failed. The 22 should not be quoted again.
