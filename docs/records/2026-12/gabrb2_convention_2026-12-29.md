@@ -104,3 +104,31 @@ reference, and this session used one in a decision row, a record, a draft and a 
 same hour. Later text in this record and in row 9.201 names rows by gene and population, with the index given only
 as of a stated date. Earlier text above is left as it was written, since this record is append-only, and is read
 against the table above.
+
+## The renumbering was already corrected, and a lead it turned up outside the grid (29 December 2026, later still)
+
+A message relayed with the owner's approval gave the same numbering correction this record already carries above,
+and it checks out: old 71 is now **69** (GABRA1, glutamatergic, `presynaptic_terminal`, PMID 26463733) and row 25 is
+unchanged. Its sharper point also checks out: **position 71 now holds a different row**, GLRA1 on glutamatergic at
+`presynaptic_terminal`, PMID 25339867. So a pass handed "row 71" would have worked a glycine-receptor row that also
+declares an unresolved subunit, and nothing inside that task would have looked wrong. That is the failure mode the
+stale index invites, and it is why the mapping is here.
+
+**One correction to the message, and the lead it opens.** It describes that GLRA1 row as "one of the rows declaring
+an unresolved gene", which is nearly right but not the same template. Its mechanism reads "ionotropic chloride,
+depolarizing in terminals (**alpha-homomeric GlyR; subunit not resolved in cited study**)", where the twelve of the
+GABA-A grid read "principal *alpha*, *beta* or *gamma* subunit, composition not resolved in cited study". The
+difference is real: "alpha-homomeric" is a structural claim the cited study can support, while the grid's "principal
+X subunit" asserts an identity no cited study addressed.
+
+**But the gene is still picked.** "Subunit not resolved" and then GLRA1 in the gene column is the same move as the
+grid's, in more honest wording: the row names GLRA1 where its own mechanism says the subunit was not resolved, and
+GLRA2 and GLRA3 are equally alpha subunits. **This row is outside the twelve the owner ruled on, so 9.201 does not
+cover it**, and nothing is changed here. It is recorded as a lead: the convention may not stop at the GABA-A grid,
+and a sweep of the table for genes named where the row's own mechanism says the subunit or composition was not
+resolved would find any others.
+
+**What the grid looks like now.** Eight rows still carry the grid's exact template, and they are exactly the four
+GABRA1 and four GABRG2 rows: 25 and 26 (serotonergic), 54 and 55 (histaminergic), 69 and 70 (glutamatergic), 74 and
+75 (raphe GABAergic). No other row in the table carries it, which confirms the four GABRB2 rows were the whole of
+the beta row set.
