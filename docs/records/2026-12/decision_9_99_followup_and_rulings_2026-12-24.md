@@ -1048,3 +1048,70 @@ three of the ten. **The access list for the owner is at
 `/mnt/project-files/decision-9-99-access-list-2026-12-29/papers_behind_the_14_tier_movers.md`**, and
 on the evidence here the papers worth his access first are 7532011, for three units, and 2553931 and
 3040912, for two each.
+
+## 26. The owner's full texts, and a fabrication in my own access list, 29 December 2026
+
+**The error first, because it is mine and he acted on it.** The access list compiled earlier today gave
+a first author, journal and year for each of the thirteen papers behind the 14 tier candidates. **Six
+of the thirteen author names were wrong.** Checked against PubMed one by one:
+
+| PMID | the list said | PubMed gives |
+| --- | --- | --- |
+| 8058044 | Grosse, Mol Pharmacol 1994 | Shah and Milligan, same journal and year |
+| 8898346 | Hsieh, Mol Cell Endocrinol 1996 | Poulin and six others, same journal and year |
+| 8389617 | Prossnitz, Blood 1993 | Fiore, Romano, Reardon and Serhan |
+| 22266325 | McHugh, Biochem Biophys Res Commun 2012 | Takenouchi, Inoue, Kambe and Miyata |
+| 3040912 | Snider, J Neurochem 1986 | Amar, Kitabgi and Vincent, 1987 |
+| 3018165 | Amar, J Neurochem 1987 | Snider, Forray, Pfenning and Richelson, 1986 |
+
+The last two are each other's: Snider and Amar were swapped. The owner checked the first of these
+himself, found no Grosse paper on GnRH-receptor coupling in that journal and year, and was right.
+Acting on the second he fetched Gromoll, Pekel and Nieschlag, *Genomics* 35:308-311 (1996), on the
+structure of the follicle-stimulating hormone receptor gene, which concerns a different receptor and
+contains no signalling work at all. That fetch was wasted by my list.
+
+**Where the names came from: not from the data.** The batch files carry
+`receptor_gene_symbol, g_alpha_gene_symbol, g_alpha_family, transducer_role, pubmed_id, verdict,
+quotation, where_read, held, system, species, receptor_density, note`, with **no author, title or
+journal column**, and neither name appears anywhere in the repository in connection with these PMIDs.
+So the names were not read from the repository and not read from PubMed; they were produced while
+filling in a table that wanted an author column. The seven that were right are exactly the seven whose
+papers had already been read. **The rule this leaves: a bibliographic field that no source supplied is
+not to be written at all. Where a table wants an author and only a PMID is in hand, the cell stays
+empty until PubMed is called.** The PMIDs and the units each paper decides came from the batch files
+and are unaffected.
+
+**What the owner's two full texts settle.** Bylund and Ray-Prenger, *J Pharmacol Exp Ther* 251:640-4
+(1989), PMID 2553931: the Methods carry two cell-culture paragraphs, HT29 and NG108-15, and the cyclic
+AMP assay that is the Gi/o evidence runs in both; the human platelet and neonatal rat lung appear only
+in the introduction, the discussion and reference titles. Schwaner and four others, *Biochim Biophys
+Acta* 1265:8-14 (1995), PMID 7532011: section 2.2 is "HEL cells were cultured exactly as described in
+[24]", and the GTPase, cholera-toxin ADP-ribosylation and GTP azidoanilide assays all use HEL
+membranes; platelets, CHO cells and oocytes appear only as others' work in the discussion. **Both are
+immortalised lines carrying the receptor, so five units take `endogenous_line`.**
+
+**Where the 14 now stand, in three bands of confidence and one still open.**
+
+- **Methods read, 9 units and 44 rows**: ADORA2B Gq/11 secondary and Gs primary (7560091, HMC-1),
+  S1PR2 G12/13 primary (17283075, RAW 264.7), VIPR1 Gs primary (208077, HT 29 and HRT 18), ADRA2A and
+  ADRA2B Gi/o primary (2553931), and PTGER3 Gi/o primary with both PTGIR units (7532011).
+- **The abstract names the line and describes no other preparation, 3 units and 16 rows**: GNRHR
+  Gq/11 primary, whose two papers are both the alpha T3-1 line, called "an immortalized gonadotroph
+  cell line" in 8058044's own abstract; and both NTSR1 units, whose two papers are both the N1E-115
+  neuroblastoma clone, named in both titles. **This band is weaker than a Methods read but is not the
+  reading that failed in November**: that one inferred `native` from a bare line with no preparation
+  named, while these name the immortalised line outright.
+- **The line carries the coupling step but the paper has a primary arm elsewhere, 1 unit and 8 rows**:
+  GPR18 Gi/o primary (22266325), where the pertussis-toxin and siRNA work is in RAW264.7 and the mouse
+  peritoneal macrophages appear only for expression and viability. Weakest of the settled bands.
+- **Still open, 1 unit and 8 rows**: FPR2 Gi/o primary (8389617). **This one may keep `native` rather
+  than move.** The paper monitors phospholipase D activation in HL-60 cells *and* in human
+  polymorphonuclear leukocytes, which are primary cells, and the abstract does not say which carried
+  the islet-activating-protein-sensitive phase that is the Gi/o evidence. Only the full text decides
+  it, and it is the one paper still worth the owner's access.
+
+**A limit on 7532011 worth recording, which changes no row.** Its Gi evidence rests on sulprostone,
+which binds EP1 and EP3 alike, and the paper's own conclusion is that "the EP1 and EP3 receptor
+subtypes couple to Gi proteins", attributing the coupling to both rather than resolving it to EP3. So
+the citation does state PTGER3's coupling, as November graded it, but cannot exclude that EP1 alone
+carries it. Recorded as a limit, not as a re-grading.
