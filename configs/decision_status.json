@@ -774,6 +774,18 @@
    "reason": "the next step is a pass of its own on rows 25, 55 and 71, which have had none, and on row 27 against Corteen's enrichment clause; only once a pass names a sourced gene, or none, does the owner have the replacement question to rule on",
    "row_sha256": "0e415c99423a6c451a61af8519429ee1273269c895533a8115a4ed52da6c4d92",
    "checked": "2026-12-29"
+  },
+  "9.202": {
+   "class": "session",
+   "reason": "ruled 29 December 2026; the member edges for rivastigmine, pyridostigmine and phenelzine are not built, and the commit that builds one also corrects item 37k's sentence that the clears edges are silent in every perturbation",
+   "row_sha256": "e7da80258853b22b5e3a355a5bc25a42000ef99822dad3fc4d27b95476c732e2",
+   "checked": "2026-12-29"
+  },
+  "9.203": {
+   "class": "owner",
+   "reason": "no learned share is ruled; the fallback for a row with no sourced share waits on the owner, who asked to balance the 88 medications lost against the deviation an even split carries",
+   "row_sha256": "ef787e3a9219080fe27a7fac405fdec86516151bdc99e1b1182ddaa5cc34a236",
+   "checked": "2026-12-29"
   }
  }
 }
