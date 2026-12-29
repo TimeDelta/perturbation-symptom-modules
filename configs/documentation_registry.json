@@ -8294,6 +8294,20 @@
       "append_only": true,
       "what": "the working log of the Fable pass that wrote docs/records/2026-12/ph_own_rows_read_2026-12-29.md",
       "topic": "The physiology graph"
+    },
+    "docs/records/2026-12/alpha1_lamina_check_2026-12-29.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "whether the lamina has to match for the alpha-1 adrenoceptor subtype at spinal inhibitory terminals: the sources read, the rat lamina II test that names alpha-1B rather than alpha-1A, and what it means for the two terminal rows decision 9.208 removed",
+      "topic": "The physiology graph"
+    },
+    "docs/records/2026-12/alpha1_lamina_check_2026-12-29.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "the working log of the lamina check: every source read, where its saved copy is and what it showed",
+      "topic": "The physiology graph"
     }
   }
 }
