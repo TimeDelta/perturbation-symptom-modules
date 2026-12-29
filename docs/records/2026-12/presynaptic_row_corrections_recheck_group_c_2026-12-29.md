@@ -116,3 +116,68 @@ on Opus during the check of 23 December.
 
 The three second sources (Salminen et al. 2004, Champtiaux et al. 2003, Cui et al. 2003) remain unread: no search for
 them was run in the second pass.
+
+# Verdicts of the third Fable pass, 29 December 2026
+
+Appended by a third pass on Fable 5.2, continuing from step 8 of the progress log. Nothing above this heading is
+changed. Every verdict below rests on the saved full text and the four saved figure images named above, and on the
+checks logged in steps 1, 2 and 6 of the progress log.
+
+## 1. "What holds for all four rows" (record, lines 382 to 399): stands with this correction
+
+**The quote.** Stands. The shared quote is the abstract's alpha5 sentence; it names no other gene, so it has to be
+replaced on rows 8, 10 and 11, and on row 9 it supports only a caudate-putamen-restricted row. Nothing read here
+bears against that.
+
+**The mechanism cell.** Stands. "ionotropic cation" rests on no sentence of this source: the word searches of step 1
+found no statement about ion permeation, a channel or depolarisation anywhere from the abstract to the end of the
+discussion. Empty it or carry it from a second source.
+
+**The species cell.** Stands. Mouse striatal slices read by fast-scan cyclic voltammetry.
+
+**"What is thin" (lines 396 to 399): stands with this correction.** The section's claim is correct about the
+paper's *sentences*: the pass re-read the saved full text, which that section could not reach, and found no sentence
+giving a direction of release in dorsal caudate-putamen for any of the four subunits. The correction is that the
+section's further implication, that the caudate-putamen half of each row therefore rests only on a necessity
+statement and that no direction is shown there, does not stand. Figures 3a and 4a give the direction:
+
+- Figure 3a plots mean peak [DA]o, normalised to the single pulse, against frequency, in control, with the
+  alpha6-selective antagonist, and with that plus the broad-spectrum antagonist, in wild type and in each of the
+  four nulls. The legend states that the symbols mark treatment effects *within* genotypes against control by
+  two-way ANOVA with Bonferroni post hoc t tests. So the direction at each frequency is a marked statistical result
+  of the paper, not an impression of a curve.
+- In every genotype the broad-spectrum antagonist lowers evoked dopamine at the single pulse and at 5, 10 and 25 Hz
+  and raises it at 100 Hz. In wild type the alpha6-selective antagonist alone produces a small lowering at the low
+  frequencies; in the beta3 null it produces none; in the alpha4 and alpha5 nulls it carries the whole effect and
+  the broad-spectrum antagonist adds nothing to it.
+- Figure 4a and 4b: the desensitising agent lowers the single-pulse transient in all five genotypes, the ratio of
+  the four-pulse 100 Hz response to the single pulse rising from about 1.1 in control to about 3.
+
+So the direction in dorsal caudate-putamen is the same as the one the accumbens sentence states, and it is figure
+evidence rather than absent. **How far it resolves.** It resolves to the receptor class in each genotype, and, by
+the paper's own attribution of the two antagonists (the alpha6-selective one addresses alpha6-containing receptors,
+the broad-spectrum one the remaining non-alpha6 ones, which the paper says are alpha4-containing in striatum), to
+the small alpha6/beta3-dependent component and to the large alpha4-type remainder. It does **not** resolve to
+alpha5, which no antagonist in this paper addresses: alpha5's place is established by what changes between
+genotypes, not by a block, so row 9's caudate-putamen direction stays inferred from the alpha4-type component of
+the alpha5-null panel rather than measured for alpha5 itself.
+
+**The two restrictions (the sign).** The section's requirement of a subregion and a stimulation frequency stands,
+and this pass fixes what each should say.
+
+- *Subregion.* Both subregions now carry the same sign, so the restriction is no longer "accumbens core only": it is
+  that the evidence is region-resolved, stated in a sentence for accumbens core and shown in a figure for the dorsal
+  quartile of caudate-putamen, and that each row's strength differs by region (rows 8, 10, 11 are supported by a
+  dependence sentence in accumbens core; row 9 only in caudate-putamen). A row restricted to one subregion should
+  say which, and say that the paper recorded from these two sites only.
+- *Stimulation frequency.* The sign `1` holds for a single pulse and for trains up to 25 Hz, and reverses at 100 Hz,
+  in both subregions. The section wrote the boundary as "100 Hz against 10 Hz and below"; the correction is that
+  25 Hz goes with the low frequencies, not with 100 Hz, which the figures show in both regions and which the
+  accumbens sentence (written for 10 Hz and below) leaves open. The paper's methods call the low end tonic and treat
+  100 Hz as a probe of release probability above the phasic range they define, so the restriction is best written as
+  "lowered at single-pulse and tonic-to-low-phasic rates, raised at the 100 Hz probe".
+- The section's further point stands: in alpha5 nulls the antagonist acted with effects in both directions, and the
+  desensitising agent lowers single-pulse release, so the direction depends on receptor state as well as on firing
+  pattern.
+
+Verdict: **stands with this correction.**

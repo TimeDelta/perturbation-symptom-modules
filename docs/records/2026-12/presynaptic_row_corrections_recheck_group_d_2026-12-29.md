@@ -80,3 +80,52 @@ search found no full text) and PMID 30981866 (`ibroneuroscience.org` disallowed 
 the Elsevier landing page; its abstract is on disk); PMC4397405 and PMC2430888, whose Europe PMC `fullTextXML`
 answered HTTP 500 a third time each, which stays transient and to be retried. Row 21's own search for a
 subtype-resolved functional source in the raphe was not reached.
+
+## Third pass of 29 December 2026, on Fable 5.2: the three verdicts
+
+This pass read steps 0 to 8 of the progress log, the report above, the saved sources named there, and then Group D's
+section (lines 437 to 546 of the 21 December record). It fetched nothing: every source a verdict rests on was
+already on disk. Model read at the start and at each verdict: Fable 5.2 (`claude-fable-5-2`).
+
+### Row 86 (ADRA1A, GABAergic, presynaptic terminal): stands with this correction
+
+The section's facts are right and its division of labour is not. Checked again in the saved copies: in the 2022
+paper's Materials and methods (Additional file 1, in `group_d_uchiyama2022_supplementary_unzipped/`) the recorded
+event is the spontaneous IPSC at a holding potential of 0 mV, the only compounds applied in the slice are
+noradrenaline and silodosin, and the words tetrodotoxin, strychnine, bicuculline and glycine appear nowhere in the
+methods or the body; the body's conclusion sentence is that noradrenaline "activates Vgat+ inhibitory neurons in the
+SDH"; and its reference 4 is Baba 2000 part 2, the somatodendritic paper, with part 1 - the paper this row cites -
+absent from both reference lists.
+
+Those three facts bear on the row in one direction, which the section does not draw. A spontaneous IPSC without
+tetrodotoxin rises when the release site is excited and equally when the parent neuron fires more, so the
+measurement cannot place the receptor; the authors place it themselves, at the neuron, and they cite for the prior
+finding the part of Baba 2000 that put alpha-1 receptors on somatodendritic sites, not the part that put them on
+terminals. So the gene this paper names is named for a somatodendritic step in Vgat+ inhibitory neurons of the
+substantia gelatinosa. Row 86 is a terminal step. Under the owner's rule of 8 December 2026 that a gene goes on an
+edge only where a source names it for that step, this paper does not name ADRA1A for row 86's step, however exactly
+it matches the row in region, ligand, population and sign.
+
+The section's sentence that "the 2000 paper carries the site and the transmitters, the 2022 paper carries the gene"
+therefore needs correcting: splitting one row's evidence across two papers works only where each paper's part is
+compatible with the other's, and here the 2022 paper's own attribution of its effect is to the other site. Taking
+its subtype across to a terminal step is an inference no source makes, of the kind the rule's reason - a gene
+network too chaotic for a poorly vetted step across - is aimed at.
+
+What does name ADRA1A at a terminal of this kind is the other source in Group D: Ohashi et al. 2019, which used
+miniature currents and subtype antagonists and concluded for presynaptic terminals of GABAergic and glycinergic
+interneurons - in lamina X. So **row 86 stands in the same position as row 95, not in a better one**: its gene rests
+on a lamina X source, and the lamina question the section puts to the owner for row 95 is put for row 86 too. The
+rest of the section's reading of row 86 stands: the 2000 part 1 paper does carry the terminal site (miniature
+currents are recorded in tetrodotoxin), both transmitters and the sign, its pharmacology is class-level as the row's
+mechanism cell says, and the Uta et al. 2017 caution is rightly recorded, since it reports an alpha-1 ligand acting
+in this preparation through something other than an alpha-1 receptor.
+
+Proposed correction, in place of the section's: row 86 keeps ADRA1A **only on the same footing as row 95**, citing
+Ohashi et al. 2019 beside the cited paper with the lamina recorded as the limit; the 2022 paper is cited as
+supporting evidence for the subtype in this region and population, with its site recorded as somatodendritic and its
+recording as spontaneous, and not as the source that names the gene for a terminal step. If the owner holds that a
+lamina X source does not name the gene for a lamina II row, row 86 takes no gene, exactly as row 95 would, and falls
+under the same loader consequence as row 21.
+
+**Verdict: stands with this correction.**

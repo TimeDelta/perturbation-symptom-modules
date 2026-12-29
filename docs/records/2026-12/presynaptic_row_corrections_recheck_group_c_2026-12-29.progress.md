@@ -260,3 +260,84 @@ Next: verdicts for rows 8, 9, 10, 11, written into the report one at a time.
   It should read this log, the report and the saved copies first, and need not fetch the paper or its figures again.
 - Nothing was committed, no CSV was edited, no file outside this log, the pass's report and the pass's saved-sources
   folder was touched, nothing was measured on any graph and no licence was verified.
+
+## Step 8. THIRD pass, on Fable 5.2 (model id claude-fable-5-2), 29 December 2026
+
+- Runs on Fable 5.2; starts no agents. Read first, fetching nothing: this log (steps 0 to 7), the report, lines 282
+  to 412 and 548 to 569 of the record, and Figures 3 and 4 as saved images (looked at again: Figure 3a's wild-type
+  panel marks the broad-spectrum antagonist's lowering at 1p, 5, 10 and 25 Hz and its raising at 100 Hz, and the
+  alpha6-selective antagonist's small lowering at the low frequencies; Figure 4b's ratio is about 1.1 in control and
+  about 3 in nicotine in all five genotypes). Steps 1, 2 and 6 are taken as established.
+- Order: (1) what holds for all four rows; (2) row 9's quotation; (3) rows 8, 10, 11, 9; (4) the three second
+  sources. Each verdict goes into the report the moment it is formed, and is named here.
+
+## Step 9. STOPPED: the model changed from Fable 5.2 to Opus 5, for the third time
+
+- Step 8 and the verdict written under it ran on Fable 5.2 (model id claude-fable-5-2). Immediately after the
+  verdict on "What holds for all four rows" was appended to the report, the environment reported the model as
+  Opus 5 (claude-opus-5), as it did to the passes of steps 4 and 7.
+- The brief: "If you find you are on another model, append to the progress log at once, stop, and say so. Do not
+  finish on it. Verdicts already written to the report while on Fable stand; name them in the log." So this pass
+  stops here. This entry is the stopping itself, not new research.
+- **The verdict that stands**, written to the report on Fable and named here as the brief asks: item 1, "What holds
+  for all four rows" (record lines 382 to 399) - **stands with this correction**. Its four parts, as written in the
+  report: the quote and the mechanism and species cells stand as the section has them; the section's "no sentence
+  states a sign for release in dorsal CPu" is right about the sentences but its implication that no direction is
+  shown there does not stand, because Figures 3a and 4a give it, marked within genotype by two-way ANOVA with
+  Bonferroni post hoc t tests, resolving to the receptor class and, through which antagonist carries it, to the
+  small alpha6/beta3-dependent component and the large alpha4-type remainder, but not to alpha5, which no
+  antagonist addresses; and the two restrictions are corrected to (a) a region-resolved sign with the same direction
+  in both subregions, sentence evidence in NAc core and figure evidence in the dorsal quartile of CPu, each row's
+  strength differing by region, and (b) a frequency boundary with 25 Hz on the low side, so "lowered at
+  single-pulse and tonic-to-low-phasic rates, raised at the 100 Hz probe", not "100 Hz against 10 Hz and below".
+- **No other verdict is recorded.** The verdicts for row 9's quotation and for rows 8, 10, 11 and 9 had been formed
+  on Fable from the checks of step 6 but were not yet written to the report; they are deliberately not written down,
+  because recording a research judgement on the fallback model is what the rule forbids.
+- **What a fourth, restarted Fable pass owes:**
+  - which of row 9's two candidate quotations the row should carry (both are established in the saved full text,
+    step 6);
+  - the verdict for each of rows 8, 10, 11 and 9 against the record's account, proposed correction and limits;
+  - the three second sources (Salminen et al. 2004, doi 10.1124/mol.65.6.1526; Champtiaux et al. 2003, doi
+    10.1523/JNEUROSCI.23-21-07820.2003; Cui et al. 2003, doi 10.1523/JNEUROSCI.23-35-11045.2003), still **not read**
+    by any of the three passes: no search for them was run in this pass either. A PubMed search that requires every
+    term fails; few terms (first author and year) is the route the brief names.
+  It should read this log, the report and the saved copies first, and need not fetch the paper or its figures again.
+  Item 1 is done and need not be re-judged.
+- Nothing was committed, no CSV was edited, no file outside this log and the pass's report was touched, nothing was
+  measured on any graph and no licence was verified.
+
+## Step 10 - fourth pass, 29 December 2026: stopped on a model fallback, no verdict written
+
+- **The pass was started on Fable and fell back to Opus before any judging.** Its brief named the model rule
+  ("This pass runs on Fable. If you find you are on another model, append to the progress log at once, stop, and say
+  so. Do not finish on it."). At the pass's start the environment named the model as Fable 5.2 (model id
+  `claude-fable-5-2`); after the first two tool calls - reading the tail of this log and listing the saved
+  `group_c_` sources under `data/raw/public_pages/fable_2026-12-29_presynaptic_judgement_recheck/` - the environment
+  named it as Opus 5 (model id `claude-opus-5`). This is the second pass in a row to fall back this way; the third
+  pass's step 9 records the same thing.
+- **What the pass had done when it stopped:** read the tail of this progress log, including the third pass's step 9
+  and its verdict on "What holds for all four rows", and listed the saved sources. It had **not** read the report,
+  the saved full text, the four figures, or lines 338 to 350 of
+  `docs/records/2026-12/presynaptic_row_corrections_2026-12-21.md`, and had **not** begun judging.
+- **No verdict is recorded, and none was formed.** Neither item of the brief - row 9's choice between its two
+  candidate quotations, nor the verdicts for rows 8, 10, 11 and 9 - was judged, on Fable or after the fallback.
+  Nothing from this pass needs to be distinguished as "formed on Fable": there is nothing.
+- **What a fifth, restarted Fable pass owes** is what step 9 already lists, unchanged: row 9's quotation choice, and
+  the four row verdicts against the record's account, proposed correction and limits, carrying over the third pass's
+  correction to "What holds for all four rows". The three second sources stay with the other pass that holds them,
+  as the fourth pass's brief said ("Do not take up the three second sources"). The paper and its figures are on disk
+  and need not be fetched again.
+- Nothing was committed, no CSV was edited, no file outside this log was touched, nothing was measured on any graph
+  and no licence was verified. The report
+  `docs/records/2026-12/presynaptic_row_corrections_recheck_group_c_2026-12-29.md` is untouched by this pass.
+
+## Step 11 (the session, on Opus, 29 December 2026: one line in step 9 disambiguated)
+
+Step 9's closing line, "Item 1 is done and need not be re-judged.", numbers the items of the *third* pass's brief, in
+which item 1 was "What holds for all four rows". The fourth pass's brief renumbered, making row 9's quotation its
+item 1, and the pass read the line as contradicting the list of what is owed immediately above it. Both statements are
+true as written and neither is corrected: **"What holds for all four rows" is judged and need not be re-judged; row
+9's quotation, the four row verdicts and the three second sources are owed.** Later briefs name each item rather than
+number it.
+
+Bookkeeping only: no source was read, no judgement formed, nothing above this line changed.

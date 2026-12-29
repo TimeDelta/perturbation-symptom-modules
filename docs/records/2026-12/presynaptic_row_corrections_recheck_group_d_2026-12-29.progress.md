@@ -257,3 +257,72 @@ safety classifier at this point, and the owner's standing rule is to stop when t
 route around it. Nothing was concluded in the report.
 
 What a successor needs: this step plus steps 5 to 7; the verdicts for rows 21, 86 and 95 are still owed.
+
+## Step 9 (third pass of 29 December 2026; row 86 judged and written)
+
+- Model read at the start of this pass and as the row 86 verdict was written: Fable 5.2 (`claude-fable-5-2`). Read:
+  steps 0 to 8 above, the report, the saved 2022 full text and Additional file 1, the saved Europe PMC abstracts of
+  PMID 10691235, 10691236, 30981866, 34980215 and 25547714, and then lines 437 to 546 of the 21 December record.
+  Nothing fetched: no verdict needed a source nobody had read.
+- Checks made before the verdict, in the saved copies: Additional file 1 names only noradrenaline and silodosin as
+  applied in the slice and records sIPSCs at 0 mV; no tetrodotoxin, strychnine, bicuculline or glycine in methods or
+  body; "miniature" and "glycin" absent from the full text; the one "terminal" and the two "presynaptic" mentions
+  are about alpha-2 on primary afferents; reference 4 is Baba 2000 part 2 and part 1 appears nowhere. All of step
+  1's and step 5's readings hold.
+- Row 86 verdict written to the report: **stands with this correction** - the 2022 paper names the gene for a
+  somatodendritic step, not for this row's terminal step, so row 86's gene rests on the same lamina X source
+  (Ohashi 2019) as row 95 and falls under the same question to the owner.
+- Next: row 95.
+
+## Step 10 (STOPPED: the model changed from Fable to Opus, with row 86 done)
+
+- Immediately after the row 86 verdict was written, the environment reported the model as Opus 5
+  (`claude-opus-5`), where it had reported Fable 5.2 (`claude-fable-5-2`) at the start of this pass and as that
+  verdict was formed and written. This is the eighth such fall-back in this line of passes (steps 6, 8, 12, 14, 16
+  and 20 of `presynaptic_row_corrections_2026-12-21.progress.md`, and steps 3 and 6 above).
+- Under CLAUDE.md "Models" and the brief, the pass stops here and is not finished on the other model.
+- **What stands, written on Fable:** the row 86 section appended to the report in step 9 (verdict: stands with this
+  correction), and the source checks recorded in step 9. Those were formed and written while the model was Fable.
+- **What is still owed:** the verdicts for rows 95 and 21. No judgement on either was written. Row 21's fifth
+  search is done (step 8) and its material is complete; row 95's material is complete too (the Ohashi 2019 abstract
+  on disk, the Baba 2000 part 1 abstract on disk, and the 2022 paper's methods). A successor needs no fetching:
+  it reads steps 0 to 9, the report, and the saved sources, then writes the two remaining sections.
+- **One thing a successor should carry over from this pass's reading, because it changes row 95's framing:** row 86
+  was judged to rest on the same lamina X source as row 95, so the lamina question the 21 December section puts to
+  the owner for row 95 alone applies to both rows. Row 95's section, when it is written on Fable, should say so.
+
+## Step 11 (STOPPED: the model changed from Fable to Opus, with no verdict written)
+
+- Fourth pass of 29 December 2026. Model read at the start of this pass: Fable 5.2 (`claude-fable-5-2`). Read, in
+  this order: steps 0 to 10 above; the report beside them, including the row 86 verdict of step 9; the saved
+  sources in `data/raw/public_pages/fable_2026-12-29_presynaptic_judgement_recheck/` (the 2022 paper's full text
+  `1210810a1b66039d.txt` with word-by-word contexts for "terminal", "presynaptic", "somatodendritic", "lamina",
+  "GABA" and the conclusion sentence; Additional file 1's Materials and methods in
+  `group_d_uchiyama2022_supplementary_unzipped/`; the Europe PMC core records `1029fd001def73d2.txt` and
+  `056193c0d6750396.txt`, whose abstracts for PMID 34980215, 33726812, 30981866, 25547714, 10691235, 10691236,
+  29108742, 28993250, 16256247, 15174080, 12872296, 12814371, 12629522, 11543763, 10383619 and 9303423 were read);
+  and lines 437 to 546 of the 21 December record. Nothing was fetched.
+- Immediately after that reading, and before any verdict was formed or written, the environment reported the model
+  as Opus 5 (`claude-opus-5`). This is the ninth such fall-back in this line of passes (steps 6, 8, 12, 14, 16 and 20
+  of `presynaptic_row_corrections_2026-12-21.progress.md`, and steps 3, 6 and 10 above).
+- Under CLAUDE.md "Models" and the brief, the pass stops here and is not finished on the other model. **No judgement
+  on row 95 or row 21 was formed or written**, and nothing was appended to the report.
+- **What stands:** the row 86 verdict written on Fable in step 9 (stands with this correction). **Still owed:** the
+  verdicts for rows 95 and 21.
+- **What a successor gains from this pass, all of it reading and none of it judgement:** every source either verdict
+  needs was confirmed readable on disk in this pass, so a successor needs no fetching and no further search.
+  Specifically: (a) Additional file 1's methods paragraph for the patch-clamp recording, quoted in step 1, is intact
+  in the extracted text, and its compound list is "L-norepinephrine hydrochloride (NA, 20 M; Sigma) and silodosin
+  (40 nM; Wako)" with no tetrodotoxin, strychnine, bicuculline, gabazine or picrotoxin, and its RNAscope probes are
+  `Mm-Adra1a` and `Mm-Slc32a1-C3` only; (b) in the 2022 full text the one "terminal" and all three "presynaptic"
+  mentions sit in sentences about alpha-2 receptors on primary afferents, the two "somatodendritic" mentions sit in
+  reference 4 (Baba 2000 part 2, pages 485-492), and the conclusion sentence reads "These results indicate that NA
+  activates Vgat + inhibitory neurons in the SDH via alpha-1A-ARs"; (c) the Ohashi 2019 abstract on disk states the
+  lamina X finding, the mIPSC method, the alpha-1A antagonist block and both transmitters, in the authors' words;
+  (d) the Baba 2000 part 1 abstract on disk states the miniature-current method, both transmitters, the sign and
+  the class-level pharmacology (phenylephrine, prazosin, WB-4101); (e) for row 21, the abstracts on disk confirm
+  what step 8's five searches found - PMID 15174080 names alpha-1b in dorsal raphe serotonergic neurons by in situ
+  hybridization alone, PMID 9303423 is the alpha-1A expression survey, PMID 16256247, 12872296, 12629522, 12814371
+  and 10383619 are class-level (phenylephrine, cirazoline, prazosin) and PMID 11543763 is the voltammetry study in
+  which phenylephrine decreased release in both the dorsal and the median raphe, that is the class-level source
+  disagreeing on the sign.
