@@ -899,16 +899,18 @@ def figure_allele_perturbations() -> None:
 
 
 def figure_edge_priors() -> None:
-    """The prior that an edge is real, by its evidence (decision 9.57), in the binary form decided on 16 October 2026
-    (decision 9.62: pi = sigmoid(n logit p), the cost of closing an edge n logit p nats), and how a hard concrete gate
-    started at that prior reads, which is why the decided build ends with a binary pass."""
+    """The prior that an edge is real, by its evidence (decision 9.57), in the binary form the gates take since
+    29 December 2026 (decision 9.62 sub-choice (i), amendment item 64: pi = p, the cost of closing an edge logit p
+    nats), and how a hard concrete gate started at that prior reads, which is why the decided build ends with a binary
+    pass. The committed drawing of 17 October 2026 is under the earlier sub-choice (iii), pi = sigmoid(n logit p); it
+    is redrawn when the v5 graph this reads is next built."""
     from experiments.measure_edge_gate_readings import binary_priors, hard_concrete_masses, log_alpha_for_open_probability
     from mechanistic_pathway_learning.graph.edge_evidence import edge_priors, read_edge_tiers
 
     evidence = pd.read_parquet(CONFIRMATORY_GRAPH_DIRECTORY / "edge_evidence.parquet")
     gated, probability, pseudo_count = edge_priors(evidence, read_edge_tiers(EDGE_PRIOR_TIERS))
     gated_evidence = evidence[gated].assign(p=probability[gated], n=pseudo_count[gated])
-    gated_evidence["prior"] = binary_priors(gated_evidence.p.to_numpy(), gated_evidence.n.to_numpy())["log_odds_times_n"]
+    gated_evidence["prior"] = binary_priors(gated_evidence.p.to_numpy(), gated_evidence.n.to_numpy())["p"]
     gated_evidence["tier"] = np.where(gated_evidence.contested, "lowered by an IntAct absence",
                                       gated_evidence.family.str.replace("_", " ") + ", " + gated_evidence.kind.str.replace("_", " "))
     tiers = gated_evidence.groupby("tier").agg(edges=("prior", "size"), low=("prior", "min"), high=("prior", "max")).sort_values("edges")
@@ -927,7 +929,7 @@ def figure_edge_priors() -> None:
     tier_axis.set_xlabel("gated edges (log scale)")
     tier_axis.spines[["top", "right"]].set_visible(False)
     tier_axis.set_title(f"{int(gated.sum()):,} of {len(evidence):,} edges carry a prior that they are real\n"
-                        "prior = sigmoid(n logit p): p from the evidence tier, n from its tempered record count", fontsize=10.5, fontweight="bold")
+                        "prior = p, the edge's evidence tier's own probability (9.62 sub-choice (i))", fontsize=10.5, fontweight="bold")
 
     prior_grid = np.linspace(0.5, 0.995, 200)
     masses = hard_concrete_masses(log_alpha_for_open_probability(prior_grid))
@@ -946,7 +948,7 @@ def figure_edge_priors() -> None:
     figure.suptitle("Edge priors (decision 9.57) and the hard gates decided and built on 16 October 2026 (decision 9.62; figures 13 to 16)", fontsize=12.5, fontweight="bold")
     below_one_half = gated_evidence.prior < 0.5
     cheaper_closed, cheaper_closed_by_intact = int(below_one_half.sum()), int((below_one_half & gated_evidence.contested).sum())
-    figure.text(0.5, 0.055, "Closing an edge costs logit(prior) = n logit p nats of fit; with the gate's entropy, the per-edge cost is the KL divergence to "
+    figure.text(0.5, 0.055, "Closing an edge costs logit(prior) = logit p nats of fit; with the gate's entropy, the per-edge cost is the KL divergence to "
                 f"Bernoulli(prior). A positive closing cost keeps open an edge the data say nothing about;\nonly the {cheaper_closed} edges whose prior is below "
                 f"one half ({cheaper_closed_by_intact} of them lowered by an IntAct absence) are cheaper closed. The binary second pass trains the gates alone with the read-out in the forward pass and a surrogate gradient, a "
                 "steep sigmoid at the threshold,\nin the backward pass. Numbers from experiments/measure_edge_gate_readings.py.", ha="center", va="top", fontsize=8)
@@ -985,9 +987,10 @@ def framed_row(axis, boxes: list[tuple[float, str, str, str]], top: float, title
 def figure_edge_gate_training() -> None:
     """How the hard edge gates of decision 9.62 (e) are fitted (models/edge_gates.py, models/edge_gate_passes.py): the
     stages in order; the per-edge cost the prior sets in each pass; and the proxy gradient of the binary pass, drawn
-    from the functions the code uses (binary_edge_prior, HardConcreteEdgeGates.apply_flip_gradient's sigmoid)."""
+    from the functions the code uses (HardConcreteEdgeGates.__init__ since amendment item 64, and that class's
+    apply_flip_gradient's sigmoid)."""
     from mechanistic_pathway_learning.models.edge_gate_passes import DEFAULT_SURROGATE_WIDTH
-    from mechanistic_pathway_learning.models.edge_gates import HARD_CONCRETE_BETA, HARD_CONCRETE_GAMMA, HARD_CONCRETE_ZETA, binary_edge_prior
+    from mechanistic_pathway_learning.models.edge_gates import HARD_CONCRETE_BETA, HARD_CONCRETE_GAMMA, HARD_CONCRETE_ZETA
 
     figure = plt.figure(figsize=(18.5, 8.8))
     grid = figure.add_gridspec(2, 2, height_ratios=[0.44, 1.0], hspace=0.24, wspace=0.18)
@@ -995,8 +998,8 @@ def figure_edge_gate_training() -> None:
     flow_axis.axis("off")
     stages = [
         (0.095, "1. The prior that an edge is real",
-         "p from the edge's evidence tier and n from\nthe tier's tempered record count (9.57):\n"
-         "π = sigmoid(n · logit p), 9.62 sub-choice (iii)\n\nclosing the edge costs logit π nats of fit;\n"
+         "π = p, the probability of the edge's\nevidence tier, the tempered record count\nno longer entering (9.62 sub-choice (i),\n"
+         "ruled 29 December 2026)\n\nclosing the edge costs logit π nats of fit;\n"
          "reopening a closed edge pays them back", BOX_COLOURS["input"]),
         (0.297, "2. Stochastic pass, with the whole model",
          f"one hard concrete sample per gate and\nminibatch (γ {HARD_CONCRETE_GAMMA:g}, ζ {HARD_CONCRETE_ZETA:g}, β {HARD_CONCRETE_BETA:.2g};\n"
@@ -1017,17 +1020,18 @@ def figure_edge_gate_training() -> None:
          "per edge, its closing frequency over\nrefits on halves (stability selection;\nsimulated, not yet in the trainer)", BOX_COLOURS["output"]),
     ]
     framed_row(flow_axis, stages, top=0.97)
-    flow_axis.set_title("Fitting the hard edge gates (decision 9.62 (e), built 16 October 2026)", fontsize=12, fontweight="bold", loc="left")
+    flow_axis.set_title("Fitting the hard edge gates (decision 9.62 (e), built 16 October 2026; the prior it starts at changed on 29 December 2026)",
+                        fontsize=12, fontweight="bold", loc="left")
 
     cost_axis = figure.add_subplot(grid[1, 0])
     open_share = np.linspace(1e-4, 1 - 1e-4, 400)
-    tiers = (("curated", 0.9, 1.0, "#2b6ca3"), ("unreferenced", 0.7, 0.5, "#e08e2b"), ("text-mined only", 0.55, 0.5, "#8e44ad"))
-    for offset, (name, p, n, colour) in enumerate(tiers):
-        prior = float(binary_edge_prior(np.array([p]), np.array([n]))[0])
+    tiers = (("curated", 0.9, "#2b6ca3"), ("unreferenced", 0.7, "#e08e2b"), ("text-mined only", 0.55, "#8e44ad"))
+    for offset, (name, p, colour) in enumerate(tiers):
+        prior = p
         kl = open_share * np.log(open_share / prior) + (1 - open_share) * np.log((1 - open_share) / (1 - prior))
         closed_cost, open_cost = -np.log(1 - prior), -np.log(prior)
         cost_axis.plot(open_share, kl, color=colour, linewidth=2,
-                       label=f"{name}: p {p:g}, n {n:g}, π {prior:.3f}; closing costs logit π = {np.log(prior / (1 - prior)):.2f} nats")
+                       label=f"{name}: π = p = {p:g}; closing costs logit π = {np.log(prior / (1 - prior)):.2f} nats")
         cost_axis.plot([0, 1], [closed_cost, open_cost], "o", color=colour, markersize=6)
         # the gap between the two end points, drawn at q = 1 where the open end sits
         cost_axis.annotate("", xy=(1.0 - 0.025 * (offset + 1), open_cost), xytext=(1.0 - 0.025 * (offset + 1), closed_cost),

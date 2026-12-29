@@ -5873,6 +5873,51 @@ you think it should still be done, then mark it for follow-up after the next reb
 key, the case-series count or the grade bar, so the commit that registers these items carries no trailer, on the
 footing of items 51, 53, 56, 59, 60 and 61.
 
+## Amendment, 29 December 2026 (a hard edge gate starts at its tier's own probability)
+
+**64. The hard edge gates take the prior probability itself, not sigmoid(n logit p)** (the owner, 29 December 2026,
+on being shown that a record count moves a gate standing for one yes-or-no fact: "let's change the hard gates to use
+the prior instead of record count then"). Decision 9.62 put three readings of a tier's (p, n) to the owner, and on
+16 October 2026 they chose (iii), pi = sigmoid(n logit p), for the reason "It's closer to the physiology". This item
+takes the sub-choice (i) of that same menu, "pi = p, which drops n", for the hard gates.
+`HardConcreteEdgeGates.__init__` now starts each gate at its tier's probability, so closing an edge costs logit p
+nats whatever its record count.
+
+**a. What the count could move, measured.** `edge_priors` tempers a tier's record count as `unit_strength * min(n, 2)
+** 0.5`, so a second record multiplies the log-odds by 1.41 and a third changes nothing. A curated signalling edge
+(p 0.9, unit strength 1.0) therefore started at 0.900 on one record and 0.957 on two or more, and closing it cost
+2.20 nats against 3.11. That 41 percent is the whole of what the count ever moved, which is why one duplicated
+record could not be read off a fitted graph, and why the reason given for (iii) does not survive the owner's reading
+of it.
+
+**b. The tier's unit strength no longer acts on a hard gate.** It entered a hard gate only through n, so a tier whose
+unit strength is 0.5 was pulled toward one half and now takes its stated probability. Signalling text-mined-only
+starts at 0.600 rather than 0.551 (closing 0.41 nats against 0.20), signalling and transcription unreferenced at
+0.700 rather than 0.604 (0.85 against 0.42), transcription factor-below-detection at 0.300 rather than 0.396 (so it
+is 0.85 nats cheaper closed, against 0.42), transcription text-mined-only at 0.550 rather than 0.525, transcription
+curated at 0.850 rather than 0.850 on one record and 0.921 on two, and transcription non-human-only at 0.500 either
+way. The tier table's stated probabilities now reach the gates as the curators wrote them, in both directions: the
+weak tiers are weaker and the strong tiers no longer gain from a second record.
+
+**c. The soft gates are unchanged.** `EdgeGates.kl_penalty` passes the tempered count to
+`anchored_link_prior_penalty` as the weight of its penalty, which is decision 9.57's own use of it, and the count
+stays on the layout for that. This item reaches the hard-concrete arm alone.
+
+**d. What was built and measured under (iii) is history.** The simulations of 16 and 17 October 2026
+(`docs/records/2026-10/edge_gate_simulation.md`) planted each edge as real with probability sigmoid(n logit p), which
+is how their priors were calibrated by construction; `experiments/simulate_edge_gate_recovery.py` now plants at p, so
+a rerun is not comparable with those batches and they are not restated here. `docs/figures/edge_priors.png` is of
+17 October 2026 and draws the earlier reading; it is redrawn when the v5 graph it reads is next built, and
+`experiments/make_explanatory_figures.py` already draws p.
+
+**e. Nothing registered as tested changes.** The registered model runs with `--edge-prior-strength 0.0` and has no
+edge gates; the gates are the exploratory arm `v4_*_edge_priors` of `experiments/run_main_model_batch.py`. No fit
+reported so far was run with hard gates on v5.
+
+**f. No `Amends:` trailer.** `configs/registered_rules.json` holds fifteen rules and none of them names the edge
+gates or the edge priors, so the commit that registers this item carries no trailer, on the footing of items 51, 53,
+56, 59, 60, 61, 62 and 63.
+
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
 go/no-go; B5 language model and prompt; power statement for the
 GWAS enrichment test; the open questions 8 to 10 of design section 11 (frequency as weight or target;

@@ -220,8 +220,8 @@
   "9.62": {
    "class": "owner",
    "reason": "how closures are read, stability selection, and the annealing default",
-   "row_sha256": "0df230af3831ea935acb135be0916610c4d7c8e92deab199150e6e2c61372764",
-   "checked": "2026-12-02"
+   "row_sha256": "8b36b90119388da2f05dcf3166073db08aa46ffdda7af16dcc7dd5c5b9698220",
+   "checked": "2026-12-29"
   },
   "9.63": {
    "class": "owner",

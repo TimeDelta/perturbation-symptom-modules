@@ -1,5 +1,5 @@
-"""Hard edge gates (decision 9.62 (e), models/edge_gates.HardConcreteEdgeGates): started at the binary prior
-sigmoid(n logit p); sampled as hard concrete in the stochastic phase and read out as exactly 0 or 1 otherwise; a read-out
+"""Hard edge gates (decision 9.62 (e), models/edge_gates.HardConcreteEdgeGates): started at the tier's own prior
+probability, the record count no longer entering (9.62 sub-choice (i), amendment item 64); sampled as hard concrete in the stochastic phase and read out as exactly 0 or 1 otherwise; a read-out
 is the same as deleting the closed edges, in both encoders and through the limiting-step bottleneck; the penalty is the
 KL divergence to Bernoulli(prior) in the stochastic phase and -log Bernoulli(z; prior) in the binary one; and the flip
 estimates of the binary pass are exact where the loss is linear in the adjacency and see a sole input's deletion,
@@ -41,8 +41,9 @@ def linear_response(edges, gates=None, **keywords) -> LinearResponseEncoder:
 
 def test_the_gates_start_at_the_binary_prior_and_sample_hard_concrete():
     gates = HardConcreteEdgeGates(np.array([True, True, False]), np.array([0.9, 0.7, np.nan]), np.array([1.0, 0.5, 0.0]))
-    assert np.allclose(gates.prior_open.numpy(), binary_edge_prior([0.9, 0.7], [1.0, 0.5]), atol=1e-6)
-    assert abs(float(gates.prior_open[1]) - 1.0 / (1.0 + np.exp(-0.5 * np.log(0.7 / 0.3)))) < 1e-6, "n = 0.5 halves the log-odds"
+    assert np.allclose(gates.prior_open.numpy(), [0.9, 0.7], atol=1e-6), "the tier's own probability, not sigmoid(n logit p)"
+    assert abs(float(gates.prior_open[1]) - binary_edge_prior([0.7], [0.5])[0]) > 0.05, "the record count no longer moves it"
+    assert abs(float(gates.prior_open[1]) - binary_edge_prior([0.7], [1.0])[0]) < 1e-6, "which is what n = 1 would have given"
     torch.testing.assert_close(gates.open_probability().detach(), gates.prior_open)
     assert gates.read_out().tolist() == [1.0, 1.0] and gates.edge_values().detach().tolist()[2] == 1.0, "an ungated edge is always open"
     many = hard_gates(20000, prior=0.9)

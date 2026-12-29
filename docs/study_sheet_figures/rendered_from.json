@@ -55,15 +55,15 @@
   },
   "07_robustness_arms": {
     "widget": "e45d7aa9-175e",
-    "source_sha256": "9110af778739ce5a2c617ba89c39696caae604edf38c55769e81e8b3295862da",
-    "png_sha256": "2e17eab544d5bb1c15917fa8d243bc1c71338e4c20cc74c7b7acb5367f1cfa02",
-    "rendered": "2026-12-03"
+    "source_sha256": "652c635d34ecb8b84241913789d235e28353e9359ee4a0316140ed85c9ca2081",
+    "png_sha256": "71bd03fffe99d5d67c4f048fb0e66921f3fbced829c48b4bca8b67dfd9621219",
+    "rendered": "2026-12-29"
   },
   "07b_robustness_arms_as_decided": {
     "widget": "a2c305c9-428b",
-    "source_sha256": "6bacec7ca2300ac457e1bdf9e74544ee9987aecc629128b31c5addf072309b5d",
-    "png_sha256": "2d887da2eaedc171e99ac7c141d4ea4383ecd95e093e3147daf1758ade243d5a",
-    "rendered": "2026-12-25"
+    "source_sha256": "efeb6ff42bbb553fa51506d7b2570c7cafb5d121dffbcf66e9be91fb6cb3ec61",
+    "png_sha256": "3627b7302cecda18ac52c0d36533b896933be1e9b3b89913c08c7d0b3974f64e",
+    "rendered": "2026-12-29"
   },
   "08_propagation": {
     "widget": "14499161-f021",

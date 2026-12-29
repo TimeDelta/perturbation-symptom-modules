@@ -223,7 +223,10 @@ paper; 3 pairs whose sources disagree and 2,760 that no source types stay untype
 ![edge priors](figures/edge_priors.png)
 
 Left: the 163,276 gated edges of the v5 graph by evidence tier, with the prior that each is real in the form decided on
-16 October 2026, sigmoid(n logit p), and the cost of closing it, n logit p nats (decision 9.62). Only the 15 edges an
+16 October 2026, sigmoid(n logit p), and the cost of closing it, n logit p nats (decision 9.62). **The drawing is of
+17 October 2026 and the form is the earlier one**: on 29 December 2026 the owner changed the hard gates to the tier's
+own probability, so the prior is p and closing costs logit p nats (9.62 sub-choice (i), amendment item 64). The script
+draws p already; the figure is redrawn when the v5 graph it reads is next built. Only the 15 edges an
 IntAct absence lowered below one half are cheaper closed; that count is of 17 October 2026, before decision 9.88
 (22 October 2026) stopped an isoform record from contesting a gene pair, and before decision 9.88 (a) (4 November
 2026) set aside the records IntAct cautions as one unconfirmed isoform; it has not been measured on v5 since. Right: a
@@ -236,11 +239,13 @@ read-out (open when P(open) is at least one half) in the forward pass and a surr
 ![edge gate training](figures/edge_gate_training.png)
 
 Top: the stages of decision 9.62 (e) as built on 16 October 2026 (`models/edge_gates.py`, `models/edge_gate_passes.py`
-and the trainer's `--edge-gate-kind hard_concrete`, the default kind, which acts only when edge priors are on). Lower
+and the trainer's `--edge-gate-kind hard_concrete`, the default kind, which acts only when edge priors are on), with
+the prior each gate starts at as the owner changed it on 29 December 2026: the tier's own probability p, the tempered
+record count no longer entering (9.62 sub-choice (i), amendment item 64). Lower
 left: the prior is the cost per edge (the owner, 16 October 2026: "Yes the prior probability should be the cost per
 edge absolutely"). In the stochastic pass each gate pays KL(Bern(q) ‖ Bern(π)), which is 0 at its prior; in the
 binary pass it pays −log Bern(z; π) at its read-out, the curve's end points. The gap between them, logit π, is what
-closing costs: 2.20 nats for a curated edge, 0.42 for an unreferenced one and 0.10 for a text-mined one. Lower right:
+closing costs: 2.20 nats for a curated edge, 0.85 for an unreferenced one and 0.20 for a text-mined one. Lower right:
 the owner's proxy for the read-out's cliff ("a proxy gradient that resembles the cliff discontinuity"): the forward
 pass reads the step, and the backward pass sends each gate the estimated change D of its own flip through
 σ'(m / T) / T. The exact flip checks of stage 4 test the largest promised falls one at a time; in the simulations about

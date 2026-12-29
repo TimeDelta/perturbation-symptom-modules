@@ -24,9 +24,12 @@ Hard gates (decision 9.62 (e), the owner, 16 October 2026: "Yes the prior probab
 absolutely. That's the only valid way. It acting like KLD to the Bernoulli proper is good."). HardConcreteEdgeGates
 asks whether an edge is there, a yes-or-no fact, and lets a gate be exactly 0 or exactly 1:
 
-  - the prior that edge e is real is pi_e = sigmoid(n_e logit p_e) (binary_edge_prior: n = 1 gives p, more independent
-    evidence at the tier's strength moves it further from one half; the owner: "Sigmoid option for the pseudo count
-    point you raised. It's closer to the physiology");
+  - the prior that edge e is real is pi_e = p_e, its tier's own probability (9.62 sub-choice (i), "which drops n").
+    **Changed 29 December 2026** (the owner: "let's change the hard gates to use the prior instead of record count
+    then", decision 9.62, amendment item 64), on being shown that the record count moves a yes-or-no decision here.
+    Until then it was sub-choice (iii), pi_e = sigmoid(n_e logit p_e) (binary_edge_prior, kept for the simulations and
+    figures that compare the two), under which an edge's second record moved the closing cost of a curated signalling
+    edge from 2.20 to 3.11 nats and a third moved nothing, the count being capped at 2;
   - the stochastic pass samples hard concrete gates (Louizos, Welling and Kingma 2018, arXiv 1712.01312; gamma -0.1,
     zeta 1.1, beta 2/3, their values), one sample per batch as they did ("We used a single sample of the gate z for each
     minibatch of datapoints during the optimization"), started at P(open) = pi_e, and the penalty is
@@ -61,9 +64,12 @@ EDGE_GATE_PHASES = ("stochastic", "binary")
 
 
 def binary_edge_prior(prior_probability, pseudo_count):
-    """pi = sigmoid(n logit p): the prior that an edge is real as one yes-or-no fact (decision 9.62, sub-choice (iii)).
-    A Beta pseudo-count acts on one shared binary fact only through its mean, so the evidence strength enters here,
-    as the number of independent observations at the tier's strength: n = 1 gives p."""
+    """pi = sigmoid(n logit p): decision 9.62's sub-choice (iii), which the hard gates used until 29 December 2026.
+
+    **The gates no longer call this** (amendment item 64): they take the tier's probability itself, 9.62's sub-choice
+    (i). It is kept because the simulations and the explanatory figures compare the two readings, and because a run
+    recorded before 29 December 2026 was started at these values.
+    """
     probability = np.clip(np.asarray(prior_probability, dtype=float), PROBABILITY_FLOOR, 1.0 - PROBABILITY_FLOOR)
     count = np.asarray(pseudo_count, dtype=float)
     log_odds = count * np.log(probability / (1.0 - probability))
@@ -159,7 +165,10 @@ class HardConcreteEdgeGates(GateLayout):
         if not (gamma < 0.0 and zeta > 1.0 and beta > 0.0):
             raise ValueError("hard concrete needs gamma < 0, zeta > 1 and beta > 0")
         self.beta, self.gamma, self.zeta = float(beta), float(gamma), float(zeta)
-        prior_open = binary_edge_prior(self.prior_probability.numpy(), self.pseudo_count.numpy())
+        # The tier's own probability, not sigmoid(n logit p): a record count must not move a yes-or-no decision
+        # (the owner, 29 December 2026; 9.62 sub-choice (i), amendment item 64). pseudo_count stays on the layout,
+        # where the soft gates read it as the weight of their penalty.
+        prior_open = self.prior_probability.numpy()
         self.register_buffer("prior_open", torch.as_tensor(prior_open, dtype=torch.float32))
         # started at P(open) = prior: log alpha = logit(prior) + beta log(-gamma / zeta), from eq. 12
         self.log_alpha = nn.Parameter(torch.logit(self.prior_open.clone()) + self.beta * float(np.log(-self.gamma / self.zeta)))

@@ -46,10 +46,9 @@ def test_tiers_come_in_the_v5_proportions_and_the_truth_is_calibrated_to_the_pri
     world = make_world(1000, 6.0, 20, 2, 6, seed=0)
     masks = tier_masks(world)
     for name, p, n, share in TIERS:
-        prior = 1.0 / (1.0 + math.exp(-n * math.log(p / (1.0 - p))))
         assert abs(masks[name].mean() - share) < 0.02, name
-        assert np.allclose(world.prior[masks[name]], prior), "pi = sigmoid(n logit p)"
-        assert abs(world.real[masks[name]].mean() - prior) < 0.05, f"{name}: each edge is real with probability pi"
+        assert np.allclose(world.prior[masks[name]], p), "pi = p, the tier's own probability (9.62 sub-choice (i))"
+        assert abs(world.real[masks[name]].mean() - p) < 0.05, f"{name}: each edge is real with probability pi"
 
 
 def test_a_miscalibrated_tier_changes_only_that_tier_of_the_truth():

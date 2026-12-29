@@ -47,7 +47,7 @@ from mechanistic_pathway_learning.models.edge_gate_passes import (
     set_gate_state,
 )
 from mechanistic_pathway_learning.models.edge_gate_passes import closure_evidence as shared_closure_evidence
-from mechanistic_pathway_learning.models.edge_gates import HardConcreteEdgeGates, binary_edge_prior
+from mechanistic_pathway_learning.models.edge_gates import HardConcreteEdgeGates
 from mechanistic_pathway_learning.models.linear_response_encoder import LinearResponseEncoder
 
 RELATIONS = ["activates", "inhibits"]
@@ -99,7 +99,11 @@ def make_world(num_nodes: int, mean_in_degree: float, num_perturbations: int, nu
     tier = generator.choice(len(TIERS), size=len(edges), p=[share for *_, share in TIERS])
     prior_p = np.array([TIERS[index][1] for index in tier])
     prior_n = np.array([TIERS[index][2] for index in tier])
-    prior = binary_edge_prior(prior_p, prior_n)
+    # The gates start at the tier's own probability since 29 December 2026 (9.62 sub-choice (i), amendment item 64),
+    # so the planted truth is drawn at that probability and the priors stay calibrated by construction. Before
+    # then this line read binary_edge_prior(prior_p, prior_n), sub-choice (iii), which every batch recorded in
+    # docs/records/2026-10/edge_gate_simulation.md was run under.
+    prior = prior_p.copy()
     truth_probability = prior.copy()
     for name, value in (truth_real_probability or {}).items():
         names = [tier_name for tier_name, *_ in TIERS]
