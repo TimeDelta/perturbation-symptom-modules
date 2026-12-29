@@ -589,3 +589,24 @@ quotation in both sections was checked against the saved sources: 19 quotations,
 No row of `docs/curated_presynaptic_receptors.csv` has been edited by any pass in this record. The corrections are
 proposals, and the ones the owner has ruled on live here and in row 9.122 until the table has the subregion column
 that Groups B, C and D all need.
+
+## The Fable recheck this record owed was done on 29 December 2026
+
+The section added on 24 December 2026 says that neither the Group C nor the Group D section is certified as written
+on Fable and that both are flagged for a Fable recheck before anything rests on them. **That recheck is done**, on the
+owner's instruction of 29 December 2026, and this record is not edited by it:
+
+- Group D (rows 21, 86, 95): `docs/records/2026-12/presynaptic_row_corrections_recheck_group_d_2026-12-29.md`.
+- Group C (rows 8 to 11 and the second sources):
+  `docs/records/2026-12/presynaptic_row_corrections_recheck_group_c_2026-12-29.md`.
+
+All seven items come back "stands with this correction", so no proposal in this record is withdrawn and each is
+narrowed or sharpened; the corrections are in those two records, section by section, with the quotations they rest on.
+Two of them change what the owner is asked. **Rows 86 and 95 are now one question, not two**: the 2022 conditional
+knockout names the gene for a somatodendritic step, not the terminal step row 86 asserts, so both rows rest on the
+same lamina X source and the lamina question covers both. **Row 21 has a third outcome**: beside removal and a loader
+change, a source read at abstract level attributes the effect in the dorsal raphe to the sibling subtype in passing,
+which this record's Group D section left out, so whether such a naming suffices is the owner's reading of their own
+rule.
+
+Nothing was built, no CSV row was edited and no graph was measured by the recheck either.
