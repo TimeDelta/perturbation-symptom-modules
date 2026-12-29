@@ -882,3 +882,59 @@ with throughout. Whether the other 136 rows are genuinely unsupported or whether
 differ because one is "every citation fails" per row and the other "no citation supports" per unit is
 not established here, and it should be settled by reading the pass's own definition before any figure
 is quoted. It is not a new finding and should not be reported as one until that is done.
+
+## 22. The unsupported-row count settled, and MLNR and P2RY6 searched, 29 December 2026
+
+**The count question of section 21 is settled, and there is no gap.** Section 21 left open whether a
+unit-level count of 350 unsupported rows against the 214 this record has used was a real difference
+or a definitional one. It is definitional, and the test is exact: **of the 136 rows that differ, 136
+hold at least one citation whose verdict begins `unread`, and the pass's own
+`all_citations_fail_rows_batches1to8.csv` holds no row with an unread citation at all.** So the two
+counts measure different things, and the pass's is right for its purpose:
+
+- **215 rows**: every citation has been read and every one fails. These are the removal candidates
+  the rule speaks to, and the set this record has worked with.
+- **350 rows**: no citation supports, which also admits rows whose only non-failing citation has not
+  been read.
+
+The 136 between them are the category the reconciliation of 23 December already named: "The rule
+speaks of a source that *fails*; an unread source has not been shown to fail, so these rows are
+neither sound nor removable." Nothing new is owed, and **no figure of 350 or 136 should be reported
+as unsourced rows**: they are rows with reading still to do, which is the same thing the 124 unread
+citations already record from the other direction.
+
+**MLNR and P2RY6, searched at PubMed, 29 December 2026.** Both are in the 106 and hold twelve rows
+between them whose `primary_pubmed_id` is the string `nan`, so they have never had a citation to
+check rather than a failing one. According to PubMed:
+
+| unit | rows | what the search found |
+| --- | --- | --- |
+| MLNR Gq/11 primary | 4 | nothing that names a G-alpha |
+| MLNR G12/13 primary | 2 | nothing |
+| P2RY6 Gq/11 primary | 4 | one candidate, family level, heterologous |
+| P2RY6 G12/13 secondary | 2 | nothing |
+
+- **MLNR.** The receptor's identification, Feighner et al. 1999 ([DOI](https://doi.org/10.1126/science.284.5423.2184),
+  PMID 10381885), names only "a heterotrimeric guanosine triphosphate-binding protein (G protein)-coupled
+  receptor" and reports calcium. Thielemans et al. 2002 ([DOI](https://doi.org/10.1016/S0006-291X(02)00356-X),
+  PMID 12054506) measures calcium fluxes in CHO cells carrying the cloned receptor. Both are
+  effector-only by the batches' own convention, which records a calcium or phospholipase C response
+  with no transducer tested as not supporting, and neither names a G-alpha family. PMID 11813507 is a
+  review and so barred outright. **No source meeting this row's standard was found for either MLNR unit.**
+- **P2RY6, one candidate worth checking.** Filippov et al. 2004 ([DOI](https://doi.org/10.1124/mol.66.3.),
+  PMID 15322238) states that inhibition of the GIRK current by P2Y6 "was insensitive to PTX and was
+  significantly reduced after coexpression of RGS2 protein, known to inhibit G(q)alpha signaling", and
+  concludes that the inhibition "is mediated by G(q)alpha". That names this receptor, this family and
+  this role, by an intervention rather than by assertion. **Two limits**: RGS2 acts on Gq-alpha as a
+  class, so this is family level and not GNAQ against GNA11; and P2Y6 was coexpressed by plasmid
+  injection into rat sympathetic neurons, so its system value is `heterologous`, which under the
+  owner's ruling of 24 December enters at a weaker tier rather than being excluded.
+- Two other P2Y6 papers assert the receptor is "Gq-coupled" as background and test only phospholipase C
+  and calcium (PMIDs 21317391 and 24123515), so they are assertion rather than evidence; and three
+  papers reached on a Rho search either concern P2Y2 or report that the contraction does not involve
+  the RhoA pathway (PMIDs 11934835, 18192588, 20022380), so nothing was found for either G12/13 unit.
+
+**What this leaves.** Eight of the twelve rows have no candidate at all, and four have one that is
+family level and heterologous. Whether that one is entered, and what becomes of the eight, are the
+owner's, and they belong with the 30 unsourced rows rather than with the removal candidates, since
+these rows have never carried a citation to fail.
