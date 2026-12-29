@@ -5951,6 +5951,45 @@ reported so far was run with hard gates on v5.
 gates or the edge priors, so the commit that registers this item carries no trailer, on the footing of items 51, 53,
 56, 59, 60, 61, 62 and 63.
 
+**65. Item 37f (4)'s learned headroom per relation type is withdrawn; where a ceiling is not sourced for a node, the
+median of its sourced siblings stands in its place, fixed** (the owner, 27 December 2026, ruling that most of the
+physiology graph's learnable parameters go: "I'm gonna rule this with the 'not all' part yet to be clarified", the
+direction being that "most of the learnable parameters of the physiology graph go and the values they stood for are
+fixed at what their sources give"; decision 9.191, whose row records of this block and two others that all three are
+"removed, with the sourced siblings' median standing in for the headroom", and that "this settles that 37f (4) is not
+learned"). Item 37f (4) registered "a learned headroom per relation type as the fallback where no value is sourced,
+and none where no ceiling exists". The learned fallback is withdrawn. Its grounds are the Fable pass of
+27 December 2026 recorded in `docs/records/2026-12/headroom_and_ambient_fixed_values_2026-12-27.md`, which was asked
+what the physiology loses if the value is no longer learned and what stands in its place, and answered for this block
+"Not learned. Remove the learned fallback."
+
+**a. What stands in its place.** Where a node has sourced siblings, their median, fixed, which that record attributes
+to the owner's S2 ruling of 20 November 2026. Where none exists, no ceiling, and the edge stays linear, as decision
+9.167's plan already provides for an unsourced constant. So the fallback is a sourced quantity or nothing, and in
+neither case a parameter fitted to the labels.
+
+**b. What this does not settle.** It leaves decision 9.167's question of what a node's headroom does once it has one.
+It also leaves item 37f (3)'s sourced headroom per node, `[P 13]`, which item 37e owes and which this fallback
+depends on: the same 27 December record states that its own count for this block "cannot be taken because the sourced
+headroom tables do not exist yet". **So this item is registered and not built**, and the commit that builds it is the
+one that first has those tables.
+
+**c. Why it is not a numerical choice.** The setting is data-sparse, and a free parameter per relation type fitted to
+symptom labels is not a measurement of any ceiling: it is a quantity the labels move. Replacing it with the median of
+what was measured for sibling nodes keeps the ceiling a statement about physiology, and the case where nothing was
+measured is then reported as no ceiling rather than filled in. Nine populations are already sourced as unbounded, so
+"no ceiling" is a reading the sources give and not an absence to be papered over.
+
+**d. A stale count that came up with this, and is not in this item.** The same record verified that "at most 22" is
+the v4 relation count and is now stale: 26 relation types are measured on the v0.5 release. That figure is **not in
+item 37f**; the record's own grep of 27 December 2026 places it in `docs/study_sheet.md` (lines 444 and 497, where
+the sheet still prints "at most 22 + 45; the class count is open") and in two draft lines. It is noted here only so
+the correction is not lost, and it belongs to the study sheet rather than to this amendment.
+
+**e. No `Amends:` trailer.** `configs/registered_rules.json` holds fifteen rules and none of them names item 37f's
+headroom, so the commit that registers this item carries no trailer, on the footing of items 51, 53, 56, 59, 60, 61,
+62, 63 and 64.
+
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
 go/no-go; B5 language model and prompt; power statement for the
 GWAS enrichment test; the open questions 8 to 10 of design section 11 (frequency as weight or target;
