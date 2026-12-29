@@ -3314,8 +3314,11 @@ decision 9.157, 30 November 2026, the owner: "moving to the commit that adds sat
 the linear encoder, and the rule and its test leave in the commit that puts saturation inside the loop, since a linear
 map without the divisor can have no stable state.) **`[R 5]`: whether
 the per-round readings of the unclamped iteration enter a registered prediction, or stay a reading reported beside
-the tested model.** The owner ruled that both readouts exist; which one the confirmatory prediction uses is the
-noisy-OR across stable steady states above, and the place of the per-round readings is not ruled.
+the tested model.** The owner ruled that both readouts exist. **Amendment item 40 of 24 November 2026 answers this**: "the
+per-round readings of the iteration are not a registered prediction", because a round is not physical time
+while the relations carry no timescale, so they stay a reading beside the tested model and nothing is claimed
+from them. The same item replaces the noisy-OR across stable steady states as the confirmatory readout with
+each symptom's highest logit along the branch continued from rest, its rule (5).
 
 **37g. A learned parameter is clamped to whatever bound its own evidence supplies, and one with no bound of any kind
 stays fixed.** The owner, 18 November 2026: "1a and 2a being the only depletion nulls for clamping is fine. it should
@@ -3719,7 +3722,10 @@ recorded beside the row and not used, and a comparison of serotonin's ambient le
 marked method-dependent. The peptide receptor bands take option (b) per peptide, with (c) as its fallback: where a
 peptide's extracellular level is sourced, its ambient value is a band from the measured dialysate concentration to
 that concentration divided by the lowest sourced recovery for that peptide, learned inside the band under 37g; where
-none is sourced, the receptor takes 37f (4)'s learned per-relation-type fallback headroom.)
+none is sourced, the receptor takes what **amendment item 65 of 27 December 2026** puts in place of 37f (4)'s
+withdrawn learned fallback: the median of its sourced siblings, fixed, and where it has no sourced siblings no
+ceiling at all, the edge staying linear. Item 65 does not say which receptors count as a peptide receptor's
+siblings, so that class is unsettled.)
 
 **What this amendment changes in the registration, and what it does not.** It registers the rules above before they
 are built, which is what decision 9.129 left owed and what the owner asked for; every number a rule still needs is a
