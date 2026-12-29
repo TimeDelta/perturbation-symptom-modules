@@ -1,0 +1,29 @@
+D1, D2 ok: MM and Hill in deviation coordinates
+floor/rest/ceiling and rest slopes ok
+no-ceiling limits ok: MM->linear, Hill->power law, exp->linear
+D4 ok: MM o MM = MM with H = H1H2/(H1+H2+1)
+harmonic H u/(H+u) at u=-1, H=3: -1.5 (below -1)
+D5 ok: elasticity in (0,1]; MM is logistic in log input
+chain of 10 steps, H=2 each: d(out)/d(in) at first input u0
+  u0=  0.0  MM 1.734e-02   sat-exp 1.230e-01   H*tanh(u/H) 1.000e+00
+  u0=  2.0  MM 1.972e-03   sat-exp 1.261e-02   H*tanh(u/H) 4.091e-02
+  u0= 10.0  MM 1.479e-04   sat-exp 2.341e-04   H*tanh(u/H) 8.511e-06
+  u0= 50.0  MM 6.900e-06   sat-exp 2.062e-11   H*tanh(u/H) 0.000e+00
+  MM per-step slope lower bound for inner steps (H=2, H_prev=2): 0.24
+positive 3-loop, Hill n=3, H=4 (rest gain 2.4 per step), undamped: (14, array([3.9204636 , 3.83756894, 3.82936485]))
+positive 3-loop, power law n=3, no ceiling, state after 8 iterations: [1.79935849e+086 5.82576670e+258 5.17278921e+028] (diverging)
+positive 3-loop, power law n=0.9, no ceiling: (215, array([1.63302616, 1.3900647 , 1.19062829]))  closed form 1.3^(1/(1-0.729))-1 = 1.6330261634848968
+negative 2-loop undamped: None
+negative 2-loop damped alpha=0.3: 20000 None
+negative 2-loop damped alpha=0.1: 357 [ 0.16714371 -0.2996354 ]
+   eigenvalues of J_F at the fixed point: [0.+2.82313746j 0.-2.82313746j]  loop gain g = 7.970105112177688  bound alpha < 2/(1+g) = 0.22296282763563477
+negative 2-loop damped alpha=0.03: 737 [ 0.16714372 -0.2996354 ]
+   eigenvalues of J_F at the fixed point: [0.+2.82313746j 0.-2.82313746j]  loop gain g = 7.97010511038849  bound alpha < 2/(1+g) = 0.22296282768010744
+  ring n=2 loop gain      5.00: max Re eig of ODE Jacobian -1.000  (sec^n bound inf)
+  ring n=2 loop gain     50.00: max Re eig of ODE Jacobian -1.000  (sec^n bound inf)
+  ring n=3 loop gain      4.00: max Re eig of ODE Jacobian -0.206  (sec^n bound 8.0)
+  ring n=3 loop gain     16.00: max Re eig of ODE Jacobian +0.260  (sec^n bound 8.0)
+  ring n=4 loop gain      2.00: max Re eig of ODE Jacobian -0.159  (sec^n bound 4.0)
+  ring n=4 loop gain      8.00: max Re eig of ODE Jacobian +0.189  (sec^n bound 4.0)
+  ring n=8 loop gain      0.94: max Re eig of ODE Jacobian -0.083  (sec^n bound 1.88)
+  ring n=8 loop gain      3.77: max Re eig of ODE Jacobian +0.091  (sec^n bound 1.88)
