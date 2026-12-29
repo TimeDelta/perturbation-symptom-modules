@@ -9,23 +9,26 @@ proportion. pH is the log-scale absolute, enzyme pH-activity curves are bell-sha
 having an absolute leaves Henderson-Hasselbalch available for the question these values will be needed for next, a
 drug's ionisation against a compartment's pH and so the trapping of bases in the lysosome.
 
-No code reads these values yet (checked 27 November 2026: only a test imports this module). The pH weight,
-`compartment_ph_weight` in models/linear_response_encoder.py, is a function of the change in pH alone,
+The encoder reads these values since 29 December 2026 (decision 9.200); until then no code did (checked 27 November
+2026: only a test imported this module). graph/compartment_ph.py hands each governed compartment's resting pH to the
+encoder, and `compartment_ph_weight` in models/linear_response_encoder.py uses it for a reaction with sourced
+ionisation constants: that weight is the enzyme's two-ionisation activity at the compartment's absolute pH, its
+resting value plus the shift, over the same activity at rest (the owner, 29 December 2026: "Scale to 1 at rest"). For
+every other node the weight is a function of the change in pH alone,
 
     delta pH = -log10(1 + sensitivity * deviation)
 
 where sensitivity * deviation is the fractional change in [H+], so the sensitivity stays learned (the model's
-deviations are in arbitrary units). Each reaction's optimum is taken as its own compartment's resting state, so the
-resting value cancels out of the weight (graph/compartment_ph.py has the reasoning). The values are kept for the uses
-that need an absolute pH: the drug ionisation named above, and per-enzyme pH optima from sourced values, the
-physiological option decision 9.135 (ruling S3b of item 37) chose on 6 December 2026, not built until the optima are
-curated per protein (ruled 7 December 2026): the weight would then compare each enzyme's optimum with the compartment's
-absolute pH, its resting value plus the shift. Under the same decision, a protein with no measured optimum (human, else
-the same protein in another species) learns its optimum and width, the optimum started at the mean of these resting
-values over the compartments of its sourced localisation, else of Human-GEM's placements of its reactions (ruled 7
-December 2026); the width's start and bounds wait for the curation pass. Centring every curve on its compartment's
-resting state is what the weight already does, and it needs no value here; until 28 November 2026 this paragraph listed
-that centring as the unbuilt use. Until 27 November 2026 it said the weight read the resting value, which it never did.
+deviations are in arbitrary units). Such a node's optimum is taken as its own compartment's resting state, so the
+resting value cancels out of its weight (graph/compartment_ph.py has the reasoning). So the uses that need an absolute
+pH are the drug ionisation named above, which is not built, and per-enzyme pH optima from sourced values, the
+physiological option decision 9.135 (ruling S3b of item 37) chose on 6 December 2026, which is built for the human
+optima that pass the owner's bar (graph/enzyme_ph_optima.py). Under 9.135 a protein with no measured human optimum
+takes the same protein's in another species, which is not built; the optimum and width learned per protein that the
+ruling of 7 December 2026 put after that fall under decision 9.191's removal of the learned parameters. Centring a
+curve on its compartment's resting state is what the weight still does for a node without sourced constants, and it
+needs no value here; until 28 November 2026 this paragraph listed that centring as the unbuilt use. Until 27 November
+2026 it said the weight read the resting value, which it did not do before 29 December 2026.
 
 **Provenance, per value, because they are not all of one kind.** The values marked `review` are from a curated
 database entry read on 13 October 2026, whose primary source is the review it names; the ones marked `reasoned` are

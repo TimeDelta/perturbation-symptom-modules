@@ -47,17 +47,25 @@ two the same weight; the log form is not, because acidifying and alkalinising by
 different amounts, and that mirror was withdrawn on 13 October 2026 (the encoder's docstring has the reasoning; the
 registration calls the asymmetry the chemistry and not a defect, item 22a).
 
-**Why no pH constants are needed, which is not obvious.** Converting a deviation to pH units would need the resting
-proton concentration per compartment and a scale from the model's arbitrary units to molar, and a pH-activity curve
-would need each enzyme's pH optimum. Enzyme-specific optima are not available at the scale of 13,793 reactions. The
-defensible simplification is that each reaction's optimum is its own compartment's resting state, which is where the
-compartment sits when nothing is perturbed. The weight is then a function of the deviation from rest alone, the
-resting value cancels out of the form, and no compartment pH constant enters. This is also why the module claims
-nothing about absolute pH: it says that moving a compartment away from its resting proton balance costs throughput,
-and how much is learned. Decision 9.135 ruled on 6 December 2026 that this simplification is a defect to repair (the
-owner: "how can that not be a defect?"), and on 7 December 2026 set what replaces it: a measured optimum per protein,
-else the same protein's in another species, else an optimum and width learned per protein. None of that is built yet,
-so the weight here is still centred on rest.
+**Where a pH constant enters, and where none does.** Until 29 December 2026 none entered anywhere: converting a
+deviation to pH units would need the resting proton concentration per compartment, a pH-activity curve would need
+each enzyme's pH optimum, and with no optima at the scale of 13,793 reactions each reaction's optimum was taken to be
+its own compartment's resting state. The weight was then a function of the deviation from rest alone and the resting
+value cancelled out of the form. Decision 9.135 ruled on 6 December 2026 that this simplification is a defect to
+repair (the owner: "how can that not be a defect?"), and on 7 December 2026 set what replaces it: a measured optimum
+per protein, else the same protein's in another species, else an optimum and width learned per protein; decision
+9.191 of 27 December 2026 then removed the learned pair, so a protein with no sourced optimum stays at the resting pH
+of its compartments, flagged as unsourced.
+
+**What is built, since 29 December 2026 (decision 9.200).** A reaction whose catalyst has a sourced human optimum
+that passes the owner's bar carries two fixed ionisation constants (graph/enzyme_ph_optima.py), and
+`compartment_ph_inputs` hands the encoder those constants and each compartment's resting pH
+(graph/compartment_resting_ph.py), because that curve is read on absolute pH and the resting value no longer
+cancels. Its weight is the enzyme's activity at the shifted pH over its activity at rest, so it is still 1 while the
+compartment is unmoved (the owner, 29 December 2026: "Scale to 1 at rest"). **What is not built:** the other-species
+fallback of 9.135, whose rows sit in the curated table unverified as orthologues and unused. Every node without a
+pair therefore still takes the weight centred on rest, with the width learned per compartment (ruling S3a), which
+says that moving a compartment away from its resting proton balance costs throughput.
 
 The constants would be needed for a different question, the ionisation of a drug against a compartment's pH and so
 the trapping of bases in the lysosome, which is not this module.

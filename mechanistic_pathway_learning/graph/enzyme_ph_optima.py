@@ -13,13 +13,23 @@ separation)"), because the check could not separate the two readings - the edges
 docs/records/2026-12/ph_profile_check_2026-12-29.md).
 
 **Which centres qualify**, ruled the same day on the question "Which centres are well enough derived to carry a bell?":
-a single stated value, or the midpoint of a stated range up to 1.0 pH units wide. That is 286 of the 326 proteins with
+a single stated value, or the midpoint of a stated range up to 1.0 pH units wide. That is 284 of the 324 proteins with
 a usable optimum claim; the 40 whose centre is the midpoint of a wider range keep the Gaussian, as does every protein
 with no sourced optimum at all. The audit behind the bar is section 14 of
-docs/records/2026-12/curated_enzyme_ph_optima_2026-12-28.md: of the 326, 117 are confirmed against the paper behind
-them, 111 are midpoints rather than measured maxima, 119 rest on a database sentence not checked against its source,
-and 2 are known to disagree with it. The owner's condition was "only if the derived optima are well derived"; the bar
-is what came of it.
+docs/records/2026-12/curated_enzyme_ph_optima_2026-12-28.md: of the 326 it counted, 117 are confirmed against the
+paper behind them, 111 are midpoints rather than measured maxima, and 119 rest on a database sentence not checked
+against its source. The owner's condition was "only if the derived optima are well derived"; the bar is what came of
+it. **The bar reads the table's verdicts, so a primary read has to reach the table to count.** The build of 29
+December 2026 took 286 of 326, because four rows the primary reads of 28 December had contradicted still carried
+`single_source`; they were corrected the same day (section 15 of that record): ENPP6's centre is 9.0 from BRENDA's
+row and not UniProt's slip of 8.0, GBA2's is 5.8 and not the lower end of its paper's range, and FPGT (the pig
+enzyme's value) and PPT1 (one of two pH values compared) have no human optimum and carry no pair.
+
+**A protein's centre is one row's value**: the first qualifying row of its best route. Where a route holds several
+rows for one protein they are not compared with each other, although catalysts of one reaction are (below); on the
+corrected table 20 of the 284 have more than one qualifying row in the route taken and 18 of those differ by more
+than 0.1 pH units, 9 by more than 1.0 (MDH1, MDH2, PON1, MPST, SRD5A2, TPP1, BLVRA, ACSL5, CTSD). Whether such a
+protein should carry a pair at all is put to the owner as decision 9.205 and not decided here.
 
 **Why the pair lands on reaction nodes and not on protein nodes.** The pH weight multiplies a node's throughput, and
 it reaches only nodes that sit in one compartment (graph/compartment_ph.py). Protein nodes carry no compartment in
@@ -31,8 +41,13 @@ which is also where the physiology puts them: the curve is a property of catalys
 sources state values in. Isozymes in parallel would physiologically be governed by the most tolerant of them and
 subunits of a complex by the least, but neither combination is itself a curve of this form, and inventing a pair from
 two disagreeing ones would be a number no source states. On release v0.5's 7,739 reactions that carry a gene rule,
-1,920 have exactly one sourced catalyst and 133 have several that agree, so 2,053 carry a pair; 425 have catalysts
-that disagree and keep the Gaussian with their disagreement counted.
+1,920 have exactly one sourced catalyst and 133 have several that agree, so 2,053 carry a pair; 423 have catalysts
+that disagree and keep the Gaussian with their disagreement counted. "One sourced catalyst" counts the sourced genes
+of the rule and not the genes: a rule naming five isozymes of which one has a curated optimum takes that one's pair.
+
+**Carrying a pair is not being weighed.** The encoder reads a pair only on a node in a single governed compartment,
+so 1,311 of the 2,053 are weighed; the other 742 span compartments (691 of them cytosol and extracellular space, the
+transport reactions) and take a weight of 1, as they did before.
 """
 from __future__ import annotations
 

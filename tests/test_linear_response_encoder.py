@@ -12,6 +12,7 @@ from mechanistic_pathway_learning.models.linear_response_encoder import (
     LinearResponseEncoder,
     project_onto_simplex,
     two_ionisation_ph_weight,
+    two_ionisation_ph_weight_from_rest,
 )
 
 # gene 0 catalyses reaction 1, which turns substrate 2 into product 3; product 3 is the substrate of reaction 4,
@@ -1060,9 +1061,10 @@ def two_constant_weight_as_written(ph, acid_constant, alkaline_constant):
 
 
 def test_the_two_ionisation_weight_is_one_at_its_optimum_falls_either_side_and_matches_the_written_form():
-    """Decision 9.200, ruled 29 December 2026. The weight is the fraction of enzyme in the singly-protonated state,
-    so it peaks midway between the constants, falls on both sides, and never exceeds 1, which is what keeps it from
-    raising a norm."""
+    """Decision 9.200, ruled 29 December 2026. The curve is the fraction of enzyme in the singly-protonated state,
+    scaled to 1 at its optimum, so it peaks midway between the constants and falls on both sides. This is the pH
+    profile as it is drawn; the encoder multiplies a node by the ratio of this curve to its value at rest
+    (`two_ionisation_ph_weight_from_rest`, the test after this one)."""
     acid, alkaline = torch.tensor(6.0), torch.tensor(8.5)
     optimum = (acid + alkaline) / 2
     assert float(two_ionisation_ph_weight(optimum, acid, alkaline)) == pytest.approx(1.0, rel=1e-6)
@@ -1082,27 +1084,58 @@ def test_the_two_ionisation_weight_is_one_at_its_optimum_falls_either_side_and_m
     assert float(wide) > float(narrow)
 
 
+def test_the_weight_from_rest_is_one_at_rest_and_rises_towards_the_optimum():
+    """The owner, 29 December 2026, on the question decision 9.135 had left open: "Scale to 1 at rest". The weight is
+    the enzyme's activity at the shifted pH over its activity at rest, so it is 1 at rest whatever the optimum, above 1
+    when the shift moves towards the optimum, below 1 when it moves away, and largest at the optimum, where it is the
+    reciprocal of the profile's value at rest."""
+    acid, alkaline, rest = torch.tensor(5.36), torch.tensor(7.64), torch.tensor(7.2)  # optimum 6.5, 0.7 below rest
+    assert float(two_ionisation_ph_weight_from_rest(rest, rest, acid, alkaline)) == pytest.approx(1.0, rel=1e-6)
+    towards = two_ionisation_ph_weight_from_rest(rest - 0.3, rest, acid, alkaline)
+    away = two_ionisation_ph_weight_from_rest(rest + 0.3, rest, acid, alkaline)
+    assert float(towards) > 1.0 > float(away)
+    ph = torch.linspace(0.0, 14.0, 141)
+    weight = two_ionisation_ph_weight_from_rest(ph, rest.expand_as(ph), acid.expand_as(ph), alkaline.expand_as(ph))
+    written = (two_constant_weight_as_written(ph.double(), acid.double(), alkaline.double())
+               / two_constant_weight_as_written(rest.double(), acid.double(), alkaline.double()))
+    assert torch.allclose(weight.double(), written, rtol=1e-5, atol=1e-6)
+    at_the_optimum = two_ionisation_ph_weight_from_rest(torch.tensor(6.5), rest, acid, alkaline)
+    assert float(at_the_optimum) == pytest.approx(float(weight.max()), rel=1e-4)
+    assert float(at_the_optimum) == pytest.approx(1.0 / float(two_ionisation_ph_weight(rest, acid, alkaline)), rel=1e-5)
+    assert float(at_the_optimum) == pytest.approx(1.0 / 0.8311, rel=1e-3)  # the profile reads 0.831 at this rest
+    far = two_ionisation_ph_weight_from_rest(torch.tensor(-40.0), rest, acid, alkaline)
+    assert float(far) >= 0.0 and math.isfinite(float(far))
+
+
 def test_a_node_with_sourced_constants_takes_the_bell_and_a_node_without_keeps_the_gaussian():
     """The defect decision 9.135 ruled on 6 December 2026 is that every enzyme peaks at its compartment's resting pH.
-    With constants sourced for node 1 and an optimum away from rest, node 1 is below its maximum at rest, while node 2,
-    which has none, keeps S3a's Gaussian and so still reads exactly 1 there."""
+    With constants sourced for node 1 and an optimum below rest, node 1 reads exactly 1 at rest (the owner, 29 December
+    2026: "Scale to 1 at rest"), gains when the compartment acidifies towards its optimum and loses when it
+    alkalinises, while node 2, which has no constants, keeps S3a's Gaussian and loses either way."""
     constants = torch.full((6, 2), float("nan"))
     constants[1] = torch.tensor([5.0, 6.0])  # optimum 5.5, well below the compartment's resting 7.2
     resting = torch.tensor([7.2])
     encoder = build_ph_encoder(sensitivity=1.0, ionisation_constants=constants, resting_ph=resting)
+    acidified, alkalinised = torch.zeros(6, 1, 1), torch.zeros(6, 1, 1)
+    acidified[5], alkalinised[5] = 1.0, -0.5  # [H+] doubled and halved: pH 0.301 below and above rest
     with torch.no_grad():
         at_rest = encoder.compartment_ph_weight(torch.zeros(6, 1, 1))  # every deviation 0, so pH is the resting value
-    expected = two_constant_weight_as_written(torch.tensor(7.2).double(), torch.tensor(5.0).double(), torch.tensor(6.0).double())
-    assert float(at_rest[1]) == pytest.approx(float(expected), rel=1e-5)
-    assert float(at_rest[1]) < 0.1  # 1.7 pH units above the optimum of a narrow curve
-    assert float(at_rest[2]) == pytest.approx(1.0, rel=1e-6)  # no constants, so centred on rest as before
-    assert torch.allclose(at_rest[[0, 3, 4, 5]], torch.ones(4, 1, 1))  # no compartment, no weight
-    # an enzyme whose optimum is the resting pH reads 1 at rest, so the bell does not cost a node that is already right
-    centred = torch.full((6, 2), float("nan"))
-    centred[1] = torch.tensor([7.2 - 1.14, 7.2 + 1.14])
-    matched = build_ph_encoder(sensitivity=1.0, ionisation_constants=centred, resting_ph=resting)
-    with torch.no_grad():
-        assert float(matched.compartment_ph_weight(torch.zeros(6, 1, 1))[1]) == pytest.approx(1.0, rel=1e-6)
+        towards, away = encoder.compartment_ph_weight(acidified), encoder.compartment_ph_weight(alkalinised)
+    assert torch.equal(at_rest, torch.ones_like(at_rest))  # sourced or not, nothing is weighed while pH is unmoved
+
+    def written_ratio(ph):
+        acid, alkaline = torch.tensor(5.0).double(), torch.tensor(6.0).double()
+        return float(two_constant_weight_as_written(torch.tensor(ph).double(), acid, alkaline)
+                     / two_constant_weight_as_written(torch.tensor(7.2).double(), acid, alkaline))
+
+    shift = math.log10(2.0)
+    assert float(towards[1]) == pytest.approx(written_ratio(7.2 - shift), rel=1e-4)
+    assert float(away[1]) == pytest.approx(written_ratio(7.2 + shift), rel=1e-4)
+    assert float(towards[1]) > 1.8 and float(away[1]) < 0.56  # on the limb, activity nearly follows [H+]
+    assert float(towards[2]) < 1.0 and float(away[2]) < 1.0  # no constants: the Gaussian centred on rest falls both ways
+    assert float(towards[2]) == pytest.approx(float(away[2]), rel=1e-5)
+    for weight in (towards, away):
+        assert torch.allclose(weight[[0, 3, 4, 5]], torch.ones(4, 1, 1))  # no compartment, no weight
 
 
 def test_the_bell_leaves_no_not_a_number_in_the_gradient_of_a_node_without_constants():
@@ -1308,12 +1341,18 @@ def test_the_trainers_inputs_carry_the_ionisation_constants_when_the_tables_are_
     relations = ["substrate_of", "product_of"]
     encoder = LinearResponseEncoder(7, relations, torch.tensor([2, 1, 1]), torch.tensor([1, 0, 3]), torch.tensor([0, 1, 1]),
                                     torch.ones(3), torch.eye(7), 4, num_propagation_steps=6, fixed_point_tolerance=None, **inputs)
+    acidified = torch.zeros(7, 1, 1)
+    acidified[0] = 1.0  # the cytosolic proton doubled: pH 0.301 below the resting 7.2, towards the optimum of 6.5
     with torch.no_grad():
         weight = encoder.compartment_ph_weight(torch.zeros(7, 1, 1))  # every deviation 0, so each node sits at rest
-    # optimum 6.5, so the pair is 5.36 and 7.64, and at the cytosol's resting 7.2 the bell reads
-    # (1 + 2 * 10 ** -1.14) / (1 + 10 ** -1.84 + 10 ** -0.44) = 0.831: 0.7 pH units off the optimum costs about a sixth
-    assert float(weight[1]) == pytest.approx(0.831, abs=5e-4)
+        shifted = encoder.compartment_ph_weight(acidified)
+    # the bell is scaled to 1 at rest (the owner, 29 December 2026), so at rest the sourced reaction reads 1 as every
+    # other node does; the pair is 5.36 and 7.64, and at pH 6.899 the ratio to rest is
+    # (1 + 10 ** -1.84 + 10 ** -0.44) / (1 + 10 ** -1.539 + 10 ** -0.741) = 1.139
+    assert float(weight[1]) == pytest.approx(1.0, rel=1e-6)
+    assert float(shifted[1]) == pytest.approx(1.139, abs=2e-3)
     assert float(weight[2]) == pytest.approx(1.0), "a node with no pair still peaks at its compartment's resting pH"
+    assert float(shifted[2]) < 1.0, "and loses when its compartment leaves rest in either direction"
 
 
 

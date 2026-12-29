@@ -457,19 +457,26 @@ STORE_SENSITIVITY_TARGET_ARGUMENT = 0.5
 # the optimum started at the mean resting pH of the compartments of its sourced localisation (else Human-GEM's placements
 # of its reactions). Ruled on 6 December 2026 (centring every enzyme on its compartment's resting pH is a defect to
 # repair) and 7 December 2026 (the fallback, curation per protein, the optimum's start and its compartments; the
-# learned width's start and bounds wait for the curation pass); it waits on the optima being curated per protein. The per-compartment width above is what
-# the encoder does until then. The curation pass has now run (28 December 2026, docs/records/2026-12/
+# learned width's start and bounds wait for the curation pass); it waited on the optima being curated per protein. The per-compartment width above is what
+# the encoder did everywhere until then, and still does for a node without a sourced pair. The curation pass has now run (28 December 2026, docs/records/2026-12/
 # curated_enzyme_ph_optima_2026-12-28.md and ph_plateau_question_2026-12-28.md): a centre is sourced for 308 proteins
 # of 2,863 and a width readable for 108, and the same BRENDA field that gave the three numbers above now gives a median
 # w of 1.60 over 1,386 rows and 475 EC numbers, with tenth and ninetieth percentiles 0.97 and 2.70, against the 1.47
 # and 0.7 to 2.8 of the 71 rows behind S3a. Whether those registered numbers move is still the owner's to rule, and
 # nothing here is built from the 1.60. **Two ionisation constants in place of a centre and a width were ruled in on 29
 # December 2026** (decision 9.200, the owner: "Rule it in, check profiles beside it"): a node whose pair is sourced
-# takes `two_ionisation_ph_weight` on its compartment's absolute pH, and the width below is the fallback for every
-# node without a pair, which is what S3a registers it as. Where the pair itself comes from, the edges of the stated
-# range or a common separation around the sourced optimum, is the one question left open on that row: the profile
-# check of 29 December could not separate the two (8 of 14 limbs to the edges, 6 of 12 on tier 3 alone,
-# docs/records/2026-12/ph_profile_check_2026-12-29.md), so the data layer, not this file, decides it.
+# takes the two-ionisation bell on its compartment's absolute pH, and the width below is the fallback for every
+# node without a pair, which is what S3a registers it as. Where the pair comes from was ruled the same day: a common
+# separation of 2.28 around the sourced optimum and not the edges of the stated range (the owner: "i lean towards A
+# (common separation)"), since the profile check could not separate the two (8 of 14 limbs to the edges, 6 of 12 on
+# tier 3 alone, docs/records/2026-12/ph_profile_check_2026-12-29.md); graph/enzyme_ph_optima.py sets it. **The bell
+# is scaled to 1 at rest and not at the optimum** (the owner, 29 December 2026, on the question decision 9.135 had
+# left open, "Rescale the sourced pH bell to 1 at rest, as 9.135 left open?": "Scale to 1 at rest"): the weight is the
+# enzyme's activity at the shifted pH over its activity at its compartment's resting pH
+# (`two_ionisation_ph_weight_from_rest`), so it is 1 while pH is unmoved, above 1 when the shift moves the
+# compartment towards the optimum and below 1 when it moves it away. The first build of that day scaled it to 1 at the
+# optimum, which multiplied every sourced reaction's settled value by a constant whether or not pH moved (median 0.78
+# over the 1,311 reactions weighed on release v0.5, 191 of them below 0.1, section 13 of the profile record).
 DEFAULT_PH_ACTIVITY_WIDTH = 1.5  # pH units, the seed; see the comment above
 PH_ACTIVITY_WIDTH_BOUNDS = (0.7, 2.8)  # pH units, the tenth and ninetieth percentiles of the sourced widths
 SMALLEST_PROTON_FRACTION = -0.999999
@@ -531,9 +538,11 @@ def two_ionisation_ph_weight(ph: Tensor, acid_constant: Tensor, alkaline_constan
 
     which is the fraction of enzyme in the singly-protonated state when one group must be deprotonated and the other
     protonated for catalysis, so the two constants are a mechanism and not a curve fitted to a shape. It is largest at
-    (pKa1 + pKa2) / 2, where the denominator is 1 + 2 * 10 ** ((pKa1 - pKa2) / 2); dividing by that puts the weight in
-    (0, 1] with 1 at the optimum, which is what keeps the weight from raising a norm, as the per-compartment Gaussian
-    it replaces does (see DEFAULT_PH_ACTIVITY_WIDTH and `compartment_ph_weight`).
+    (pKa1 + pKa2) / 2, where the denominator is 1 + 2 * 10 ** ((pKa1 - pKa2) / 2); dividing by that puts this function
+    in (0, 1] with 1 at the optimum. That is the curve as a pH profile is drawn, and what the profile fits use. **It is
+    not what the encoder multiplies a node by**: the encoder takes the ratio of this curve at the shifted pH to this
+    curve at the compartment's resting pH, `two_ionisation_ph_weight_from_rest` (the owner, 29 December 2026: "Scale
+    to 1 at rest"; see DEFAULT_PH_ACTIVITY_WIDTH and `compartment_ph_weight`).
 
     Computed through logaddexp in natural logarithms rather than as written, because 10 ** (pKa1 - pH) overflows
     float32 once a compartment sits about 38 pH units from a constant, which a clamped proton deviation can reach.
@@ -543,14 +552,43 @@ def two_ionisation_ph_weight(ph: Tensor, acid_constant: Tensor, alkaline_constan
     mechanism, not a better fit; and that a profile shows only one limb within the pH tested in 5 of 11 proteins, so a
     constant on the limb a paper did not reach is an extrapolation of the model and not a reading.
     """
+    half_separation = 0.5 * (acid_constant - alkaline_constant) * math.log(10.0)
+    log_denominator_at_the_optimum = torch.logaddexp(torch.zeros_like(half_separation),
+                                                     half_separation + math.log(2.0))
+    return torch.exp(log_denominator_at_the_optimum
+                     - log_two_ionisation_denominator(ph, acid_constant, alkaline_constant))
+
+
+def log_two_ionisation_denominator(ph: Tensor, acid_constant: Tensor, alkaline_constant: Tensor) -> Tensor:
+    """The natural logarithm of 1 + 10 ** (pKa1 - pH) + 10 ** (pH - pKa2), the reciprocal of the fraction of enzyme
+    in the singly-protonated state, through logaddexp so that it stays finite far from both constants."""
     natural_log_of_ten = math.log(10.0)
     rising = (acid_constant - ph) * natural_log_of_ten
     falling = (ph - alkaline_constant) * natural_log_of_ten
-    log_denominator = torch.logaddexp(torch.logaddexp(torch.zeros_like(rising), rising), falling)
-    half_separation = 0.5 * (acid_constant - alkaline_constant) * natural_log_of_ten
-    log_denominator_at_the_optimum = torch.logaddexp(torch.zeros_like(half_separation),
-                                                     half_separation + math.log(2.0))
-    return torch.exp(log_denominator_at_the_optimum - log_denominator)
+    return torch.logaddexp(torch.logaddexp(torch.zeros_like(rising), rising), falling)
+
+
+def two_ionisation_ph_weight_from_rest(ph: Tensor, resting_ph: Tensor, acid_constant: Tensor,
+                                       alkaline_constant: Tensor) -> Tensor:
+    """An enzyme's activity at `ph` over its activity at its compartment's resting pH: the encoder's pH weight for a
+    node with sourced ionisation constants.
+
+        w = (1 + 10 ** (pKa1 - rest) + 10 ** (rest - pKa2)) / (1 + 10 ** (pKa1 - pH) + 10 ** (pH - pKa2))
+
+    Ruled by the owner on 29 December 2026 ("Scale to 1 at rest"), closing the question decision 9.135 had left open,
+    "whether the weight is rescaled to 1 at rest". The reason is what the encoder's state is: a deviation from rest,
+    on a graph whose fluxes are already those of the resting cell. How far an enzyme sits below its own peak at rest
+    is part of that baseline and not a response to anything, so only the change in activity with the shift belongs
+    in the weight. It is therefore exactly 1 while pH is unmoved, like the Gaussian of the unsourced nodes; unlike the
+    Gaussian it is **above 1 when the shift moves the compartment towards the enzyme's optimum** and below 1 when it
+    moves it away, which is the physiology of an enzyme working off its optimum and is why the weight of such a node
+    is not bounded by 1. Its largest value is the reciprocal of `two_ionisation_ph_weight` at rest, reached only if
+    the compartment arrives at the optimum. The store weight beside it (`w_store`) is not bounded by 1 either, and
+    both are applied after the fixed point, so neither touches the contraction.
+
+    The scale at the optimum cancels in the ratio, so only the two denominators are computed."""
+    return torch.exp(log_two_ionisation_denominator(resting_ph, acid_constant, alkaline_constant)
+                     - log_two_ionisation_denominator(ph, acid_constant, alkaline_constant))
 
 
 def project_onto_simplex(logit: Tensor, dim: int) -> Tensor:
@@ -1010,11 +1048,12 @@ class LinearResponseEncoder(nn.Module):
             self.compartment_ph_sensitivity_report: dict[str, float] | None = None
             # The two ionisation constants a node carries, [N, 2], not-a-number on both entries where none is sourced
             # for it (decision 9.200, ruled 29 December 2026). They are set from the sourced range by the data layer
-            # and never learned, so they are buffers and not parameters; a node that has them takes the bell of
-            # `two_ionisation_ph_weight` on its compartment's absolute pH in place of the per-compartment Gaussian,
-            # and a node without them keeps that Gaussian, which stays S3a's registered fallback. Absolute pH is why
-            # the resting values are needed here: the Gaussian is a function of the shift alone and cancels them, the
-            # bell is not (graph/compartment_resting_ph.py holds the values and their provenance).
+            # and never learned, so they are buffers and not parameters; a node that has them takes
+            # `two_ionisation_ph_weight_from_rest`, its activity at the compartment's shifted pH over its activity at
+            # the compartment's resting pH, in place of the per-compartment Gaussian, and a node without them keeps
+            # that Gaussian, which stays S3a's registered fallback. Absolute pH is why the resting values are needed
+            # here: the Gaussian is a function of the shift alone and cancels them, the bell is not
+            # (graph/compartment_resting_ph.py holds the values and their provenance).
             if ph_node_ionisation_constants is None:
                 self.ph_node_ionisation_constants = None
             else:
@@ -1548,8 +1587,9 @@ class LinearResponseEncoder(nn.Module):
 
         state is the settled response, node-major. The deviation is read per channel, so each cell class carries its own
         proton balance, and it is taken as a fractional change in [H+] so that the shift in pH is its negative base-ten
-        logarithm (see PH_SENSITIVITY_TARGET_ARGUMENT above). Bounded in (0, 1], so it cannot raise a norm, and applied
-        after the fixed point, so the contraction is untouched.
+        logarithm (see PH_SENSITIVITY_TARGET_ARGUMENT above). Applied after the fixed point, so the contraction is
+        untouched. The Gaussian of a node without sourced constants lies in (0, 1]; the weight of a node with them is 1
+        at rest and can exceed 1, as the last paragraph says.
 
         One property the linear form had, the log form does not. The linear form was even in the deviation, so it gave
         a gain and a loss of function the same weight. A pH shift is not even: acidifying by a given fraction and
@@ -1559,10 +1599,16 @@ class LinearResponseEncoder(nn.Module):
         take different weights at a node whose compartment the perturbation moves, and the two stop being exact
         negatives there. Positive homogeneity was already broken by the linear form.
 
-        A node whose two ionisation constants are sourced takes the bell of `two_ionisation_ph_weight` on its
-        compartment's absolute pH instead of that Gaussian (decision 9.200, ruled 29 December 2026). The Gaussian
-        stays for every node without them, which is S3a's registered fallback, so the two forms live side by side and
-        which a node takes is a question about its evidence and not about the model.
+        A node whose two ionisation constants are sourced takes `two_ionisation_ph_weight_from_rest` instead of that
+        Gaussian (decision 9.200, ruled 29 December 2026): its two-ionisation activity at the compartment's absolute
+        pH, resting value plus shift, over the same activity at the resting value (the owner, 29 December 2026, "Scale
+        to 1 at rest", closing the question decision 9.135 had left open). So it too is exactly 1 while pH is unmoved,
+        it rises above 1 when the shift moves the compartment towards the enzyme's optimum, and it falls below 1 when
+        the shift moves it away. Only a node in a single governed compartment is weighed: a pair on a reaction that
+        spans compartments, as a transport reaction does, is never read and that node takes 1 (742 of the 2,053
+        reactions that carry a pair on release v0.5, 691 of them between cytosol and extracellular space). The
+        Gaussian stays for every node without constants, which is S3a's registered fallback, so the two forms live
+        side by side and which a node takes is a question about its evidence and not about the model.
         """
         deviation = state[self.ph_proton_node_index]  # [compartments, B, C]
         fraction = torch.exp(self.log_ph_sensitivity)[:, None, None] * deviation  # the fractional change in [H+]
@@ -1575,17 +1621,20 @@ class LinearResponseEncoder(nn.Module):
         gaussian_per_node = with_none[index_of_node]
         if self.ph_node_ionisation_constants is None:
             return gaussian_per_node
-        absolute_ph = self.ph_compartment_resting_ph[:, None, None] + change_in_ph  # [compartments, B, C]
+        resting_ph = self.ph_compartment_resting_ph[:, None, None].expand_as(change_in_ph)  # [compartments, B, C]
+        absolute_ph = resting_ph + change_in_ph
         # a node in no compartment reads the padding row, whose value is never used, so any finite pH will do there
         padded_ph = torch.cat([absolute_ph, torch.zeros_like(absolute_ph[:1])], dim=0)
-        ph_per_node = padded_ph[index_of_node]
+        padded_resting_ph = torch.cat([resting_ph, torch.zeros_like(absolute_ph[:1])], dim=0)
+        ph_per_node, resting_ph_per_node = padded_ph[index_of_node], padded_resting_ph[index_of_node]
         constants = self.ph_node_ionisation_constants
         sourced = ~torch.isnan(constants[:, 0]) & (self.ph_compartment_of_node >= 0)
         # the placeholder pair keeps the unsourced nodes out of the arithmetic: a not-a-number there would come back
         # through the gradient of `torch.where` even on the branch it does not choose
         placeholder = torch.tensor([-1.0, 1.0], dtype=constants.dtype, device=constants.device)
         safe = torch.where(torch.isnan(constants), placeholder.expand_as(constants), constants)
-        bell_per_node = two_ionisation_ph_weight(ph_per_node, safe[:, 0][:, None, None], safe[:, 1][:, None, None])
+        bell_per_node = two_ionisation_ph_weight_from_rest(ph_per_node, resting_ph_per_node,
+                                                           safe[:, 0][:, None, None], safe[:, 1][:, None, None])
         return torch.where(sourced[:, None, None], bell_per_node, gaussian_per_node)
 
     def calibrate_ph_sensitivity(self, state: Tensor) -> dict[str, float]:

@@ -489,9 +489,9 @@
   },
   "9.135": {
    "class": "session",
-   "reason": "the curation pass on Fable filed its first return on 8 December 2026 (coverage and a first tranche of 29 proteins, from which the build cannot start yet; docs/records/2026-12/ph_optimum_curation_9135_2026-12-08.md), and the rest of the pass is owed before the build, how far it goes being among its questions for the owner; controls 2 and 3 were run on 7 December 2026 (on main since 9 December 2026) and read on Fable (docs/records/2026-12/ph_optimum_controls_reading_2026-12-08.md, filed 8 December 2026), whose questions are the owner's, the row's two open questions (the rescaling at rest and the live deviation term) among them (its Q7); the learned width's start and bounds wait for the curation pass",
-   "row_sha256": "f5adbd23734f72750d9b027926949e40d2578b3b7b73ee41ca2166ab53147675",
-   "checked": "2026-12-24"
+   "reason": "built on 29 December 2026 under decision 9.200 for the human optima that pass the owner's bar, with the weight scaled to 1 at rest as the owner ruled that day; a session owes the other-species fallback, whose 253 other-vertebrate rows of configs/curated_enzyme_ph_optima_draft.csv are not verified as orthologues, on Fable; the owner's questions left on the row are the width's start and bounds against the curation pass's measurement and whether the deviation term is made live",
+   "row_sha256": "7be6465ecf337cf5fcdf36554bb714cfc014b375474c5fcad5af72605db9f3f4",
+   "checked": "2026-12-29"
   },
   "9.136": {
    "class": "session",
@@ -791,6 +791,12 @@
    "class": "owner",
    "reason": "whether the edge tier probabilities are derived, by what method, and whether the record count enters it",
    "row_sha256": "b5326513dccc8e65c2556556df2b03baee4fe3c7b411fff0255b92e202be0eed",
+   "checked": "2026-12-29"
+  },
+  "9.205": {
+   "class": "owner",
+   "reason": "whether a protein whose own qualifying optimum rows disagree carries a pair: no pair, no pair and a Fable read of the 18, or the first row as built",
+   "row_sha256": "a95a2a0756ef03182dc5a0024bc6b27a22391073b04bb47bc9aa0969d692159b",
    "checked": "2026-12-29"
   }
  }

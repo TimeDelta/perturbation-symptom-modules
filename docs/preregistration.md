@@ -1788,37 +1788,63 @@ loss of function produces. The owner never accepted that property and it should 
 It is withdrawn, 13 October 2026. It appears nowhere else in the registration, so nothing rests on it.)*
 
 **Amended 29 December 2026 (decision 9.200): an enzyme with a sourced pH optimum carries two ionisation constants
-instead of this Gaussian.** The owner ruled the form in ("Rule it in, check profiles beside it") and the weight of such
-a node is
+instead of this Gaussian.** The owner ruled the form in ("Rule it in, check profiles beside it"). The enzyme's
+pH-activity curve is
 
-`w_pH = (1 + 2 * 10 ** ((pKa1 - pKa2) / 2)) / (1 + 10 ** (pKa1 - pH) + 10 ** (pH - pKa2))`,
+`a(pH) = 1 / (1 + 10 ** (pKa1 - pH) + 10 ** (pH - pKa2))`,
 
-the fraction of enzyme in the singly-protonated state, scaled to 1 at its own optimum `(pKa1 + pKa2) / 2`, as
-`two_ionisation_ph_weight` implements it. This is the version closer to physiology: two ionisable groups are a
-mechanism, where a Gaussian is a shape. It reads an **absolute** pH, the compartment's resting value plus the shift,
-which is what repairs the centring defect decision 9.135 ruled on 6 December 2026; the Gaussian above is a function of
-the shift alone and so peaks at every compartment's resting pH whatever the enzyme.
+the fraction of enzyme in the singly-protonated state, largest at its own optimum `(pKa1 + pKa2) / 2`. This is the
+version closer to physiology: two ionisable groups are a mechanism, where a Gaussian is a shape. It reads an
+**absolute** pH, the compartment's resting value plus the shift, which is what repairs the centring defect decision
+9.135 ruled on 6 December 2026; the Gaussian above is a function of the shift alone and so peaks at every
+compartment's resting pH whatever the enzyme.
+
+**The weight is that curve at the shifted pH over the same curve at rest** (the owner, 29 December 2026, on the
+question decision 9.135 had left open, "Rescale the sourced pH bell to 1 at rest, as 9.135 left open?": "Scale to 1
+at rest"):
+
+`w_pH = a(rest + shift) / a(rest) = (1 + 10 ** (pKa1 - rest) + 10 ** (rest - pKa2)) / (1 + 10 ** (pKa1 - pH) + 10 ** (pH - pKa2))`,
+
+as `two_ionisation_ph_weight_from_rest` implements it. It is 1 while the compartment's pH is unmoved, as the Gaussian
+is, **above 1 when the shift moves the compartment towards the enzyme's optimum** and below 1 when it moves it away.
+The ground is what the encoder's state is: a deviation from rest on a graph whose fluxes are already those of the
+resting cell, so how far an enzyme sits below its own peak at rest is part of the baseline and not a response. The
+build first landed that day scaled the curve to 1 at the optimum instead, which multiplied every sourced reaction's
+settled value by a constant whether or not pH moved: a median of 0.78 over the 1,311 reactions weighed on release
+v0.5, with 409 below 0.5 and 191 below 0.1 (section 13 of `docs/records/2026-12/ph_profile_check_2026-12-29.md`). That
+build is replaced and no run was made on it.
 
 The constants are set from the curated optima and **neither is learned** (decisions 9.191 and 9.200): `pKa1` and
 `pKa2` are the sourced optimum less and plus half of 2.28, the separation whose full width at half maximum matches
 ruling S3a's seed of w = 1.5 (`graph/enzyme_ph_optima.py`). **A centre qualifies** when it is a single stated value or
 the midpoint of a stated range up to 1.0 pH units wide, which the owner ruled the same day on the question which
-centres are well enough derived: 286 of the 326 proteins with a usable optimum claim. The pair reaches a reaction
-whose gene rule names exactly one such protein, or several that agree to within 0.1 pH units; on release v0.5 that is
-2,053 reactions of the 7,739 that carry a rule, of which 1,311 sit in one compartment and so are weighed by it, while
-425 reactions whose sourced catalysts disagree keep the Gaussian rather than take an invented pair.
+centres are well enough derived: 284 of the 324 proteins with a usable optimum claim, human rows only. (The first
+build counted 286 of 326, because four rows that the primary reads of 28 December had contradicted still passed;
+they are corrected, section 15 of `docs/records/2026-12/curated_enzyme_ph_optima_2026-12-28.md`.) The pair reaches a
+reaction whose gene rule names exactly one such protein, or several that agree to within 0.1 pH units; on release v0.5
+that is 2,053 reactions of the 7,739 that carry a rule. **Only 1,311 of them are weighed**: the encoder reads a pair
+on a node in one governed compartment, and the other 742 span compartments, 691 of them between cytosol and
+extracellular space, and take a weight of 1. 423 reactions whose sourced catalysts disagree keep the Gaussian rather
+than take an invented pair.
 
 **The Gaussian stays as ruling S3a's fallback** for every node with no sourced pair, with its width learned per
 compartment inside 0.7 to 2.8, so the two forms live side by side and which a node takes is a question about its
-evidence. Two limits are registered with the form rather than left for a reader to find, both from the profile check
-the owner ruled beside the build (`docs/records/2026-12/ph_profile_check_2026-12-29.md`): on the five digitised
-profiles the bell and a Gaussian fit about equally, so the case for it is the mechanism and not the fit; and the form
-cannot be narrower than 1.36 pH units at half maximum while `pKa1 <= pKa2`, so a profile narrower than that, as FMO3's
-0.98 is, cannot be represented and that enzyme takes the narrowest bell the form allows.
+evidence. **The other-species fallback of decision 9.135 is not built**: the owner's first fallback for a protein
+with no human optimum is the same protein measured in another species, and the 253 other-vertebrate rows of the
+curated table are not verified as orthologues and are used nowhere, so such a protein is still centred on its
+compartment's resting pH. Two limits are registered with the form rather than left for a reader to find, both from
+the profile check the owner ruled beside the build (`docs/records/2026-12/ph_profile_check_2026-12-29.md`): on the
+five digitised profiles the bell and a Gaussian fit about equally, so the case for it is the mechanism and not the
+fit; and the curve cannot be narrower than 1.36 pH units at half maximum while `pKa1 <= pKa2`, so a profile narrower
+than that, as FMO3's 0.98 is, cannot be represented and that enzyme takes the narrowest bell the form allows.
 
 **What the weight does and does not do.** It is a multiplier on each node's settled value, applied once after the
 fixed point and after the bottleneck. It therefore does **not** attenuate the messages a node passes during the
-propagation: a collapse of lysosomal pH cannot change the field at any cytosolic node. The cell-class bottleneck
+propagation: a collapse of lysosomal pH cannot change the field at any cytosolic node. Both forms are 1 at rest, so a
+node is weighed only where a perturbation moves its compartment's pH; the Gaussian then lies in (0, 1], and the
+sourced form can exceed 1, by at most the reciprocal of the curve's value at rest. **In a run today neither does
+anything**: no trainer calls `calibrate_ph_sensitivity`, the settled shift is negligible, and both weights are 1;
+whether the deviation term is made live is still open on decision 9.135. The cell-class bottleneck
 does carry its ceiling along routes, through the max-min recurrence; this one does not.
 `docs/records/2026-10/physiological_adherence_review.md` section 5 holds its reach (18,928 of 49,796 nodes take a weight; 5,127
 transport reactions carry a multi-compartment label and take none, as do all 25,741 gene, protein and drug nodes)

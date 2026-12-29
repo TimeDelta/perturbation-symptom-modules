@@ -41,14 +41,31 @@ def test_a_centre_qualifies_on_a_stated_value_or_a_narrow_range_and_not_on_a_wid
 
 
 def test_a_range_written_backwards_is_read_by_its_distance():
-    """ENPP6 carries UniProt's own "Optimum pH is 8.5-7.5.", the one row of either draft table whose ends are the
-    wrong way round (section 14 of docs/records/2026-12/curated_enzyme_ph_optima_2026-12-28.md). Its width is 1.0, so
-    it qualifies; read as a difference it would be -1.0, which also passes, and a wide range written backwards would
-    pass wrongly."""
-    backwards = optima_rows([("Q6UWR7", "ENPP6", 8.0, "optimum", 8.5, 7.5, True, "uniprot_comment", "single_source"),
+    """A range whose larger end is written first has a width that is a distance and not a difference: read as a
+    difference, 8.5 to 7.5 is -1.0 and 10.0 to 6.0 is -4.0, and both would pass the bar, the second wrongly. The one
+    such row in the draft table is ENPP6's UniProt comment, "Optimum pH is 8.5-7.5."; the paper behind it gives 8.5 to
+    9.5, so that row was a slip and not a reversal and is marked `contradicted` since 29 December 2026 (the test
+    below), but the arithmetic still has to hold for any row written this way."""
+    backwards = optima_rows([("P00007", "GGG", 8.0, "optimum", 8.5, 7.5, True, "uniprot_comment", "single_source"),
                              ("P00008", "HHH", 8.0, "optimum", 10.0, 6.0, True, "uniprot_comment", "single_source")])
     centres = centres_passing_the_bar(backwards)
-    assert centres == {"Q6UWR7": 8.0}, "the 4.0-wide range written backwards is excluded, as it would be forwards"
+    assert centres == {"P00007": 8.0}, "the 4.0-wide range written backwards is excluded, as it would be forwards"
+
+
+def test_a_row_its_primary_read_contradicted_gives_no_centre():
+    """The bar reads the table's verdicts, so a primary read counts only once it is on the row. Four rows whose
+    papers were read on 28 December 2026 still carried `single_source` when the bar was first built on them (section 15
+    of docs/records/2026-12/curated_enzyme_ph_optima_2026-12-28.md): ENPP6 (the paper gives 8.5 to 9.5, not UniProt's
+    8.5-7.5), GBA2 (5.0 is the lower end of the paper's 5.0 to 6.4), FPGT (the pig enzyme's value on the human entry)
+    and PPT1 (7.4 is one of two pH values compared)."""
+    optima = pd.read_csv("configs/curated_enzyme_ph_optima_draft.csv")
+    centres = centres_passing_the_bar(optima)
+    assert centres["Q6UWR7"] == 9.0, "ENPP6 takes BRENDA's row from the same paper, 8.5 - 9.5"
+    assert centres["Q9HCG7"] == 5.8, "GBA2 takes BRENDA's 5.8, which lies inside its paper's range"
+    assert "O14772" not in centres and "P50897" not in centres, "FPGT and PPT1 have no human optimum"
+    uniprot = optima[optima.source_route == "uniprot_comment"].set_index("uniprot_accession")
+    assert uniprot.loc["Q6UWR7", "verdict"] == uniprot.loc["Q9HCG7", "verdict"] == uniprot.loc["P50897", "verdict"] == "contradicted"
+    assert not uniprot.loc["O14772", "organism_is_human"]
 
 
 def graph_nodes(rules):
@@ -113,8 +130,9 @@ def test_an_accession_reaches_its_ensembl_id_through_its_gene_symbol():
 
 def test_the_curated_table_and_the_release_give_the_counts_the_records_state():
     """The numbers decision 9.200's row and the records carry, on the table as committed and release v0.5's nodes:
-    286 proteins pass the bar, and 2,053 reactions carry a pair (1,920 with one sourced catalyst, 133 whose catalysts
-    agree), while 425 have catalysts that disagree."""
+    284 proteins pass the bar, and 2,053 reactions carry a pair (1,920 with one sourced catalyst, 133 whose catalysts
+    agree), while 423 have catalysts that disagree. Until four rows were corrected against their primary reads on 29
+    December 2026 the first and the last were 286 and 425."""
     from pathlib import Path
 
     nodes_path = Path("data/releases/v0.5/graph_full/nodes.parquet")
@@ -122,10 +140,10 @@ def test_the_curated_table_and_the_release_give_the_counts_the_records_state():
         pytest.skip("release v0.5 is not in this checkout")
     optima = pd.read_csv("configs/curated_enzyme_ph_optima_draft.csv")
     centres = centres_passing_the_bar(optima)
-    assert len(centres) == 286
+    assert len(centres) == 284
     constants, counts = ionisation_constants_per_node(pd.read_parquet(nodes_path), centres)
-    assert counts["proteins_with_a_centre_in_the_graph"] == 286
+    assert counts["proteins_with_a_centre_in_the_graph"] == 284
     assert counts["reactions_with_one_sourced_catalyst"] == 1920
     assert counts["reactions_whose_catalysts_agree"] == 133
-    assert counts["reactions_whose_catalysts_disagree"] == 425
+    assert counts["reactions_whose_catalysts_disagree"] == 423
     assert int((~np.isnan(constants[:, 0])).sum()) == 2053

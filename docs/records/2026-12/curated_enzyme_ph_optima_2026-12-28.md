@@ -727,3 +727,57 @@ with its ends the wrong way round in UniProt itself, so the row's `range_low` is
 midpoint, 8.0, is unaffected, which is why it passed unnoticed; an assignment taken from a range's edges would read
 this row backwards. It is left as the source states it and flagged here; both draft tables were then checked for the same
 shape, and it is the only row of either that runs backwards.
+
+## 15. Dated addition, 29 December 2026: four rows corrected against their primary reads, and section 14's reading of ENPP6
+
+Written by the session on Fable 5.2 (no fallback) after a review of the build of decision 9.200.
+
+**What was wrong.** The bar of decision 9.200 (`graph/enzyme_ph_optima.py`) reads this table's verdicts. The primary
+reads of 28 December (`configs/curated_enzyme_ph_optima_primary_checks_draft.csv`) were never carried back onto the
+rows they judged, so four rows whose papers say something else still read `single_source`, and all four gave a centre
+to the build of 29 December. Section 14 counted them ("2 gave a different value, 1 gave another species' and 1 put the
+value at the edge of the tested range") and did not say that they would still pass.
+
+**Section 14's paragraph on ENPP6 is wrong and is corrected here.** It read UniProt's "Optimum pH is 8.5-7.5." as a
+range written with its ends the wrong way round and concluded "The midpoint, 8.0, is unaffected". The paper the
+comment cites (PMID 15788404) says "Like other members of the NPP family, the optimal pH range was pH 8.5-9.5 (data not
+shown).", as the read ledger records and as BRENDA's row from the same paper has it ("pH Optimum: 8.5 - 9.5"). So the
+comment's lower figure is a slip for 9.5, the midpoint is 9.0 and not 8.0, and the centre built from that row was one
+pH unit low.
+
+| Protein | The row | What the primary read found | Change to the row | Centre before, after |
+|---|---|---|---|---|
+| ENPP6 (Q6UWR7) | UniProt comment, 8.5-7.5 | `different_value`: 8.5 to 9.5 | verdict `contradicted` | 8.0, then 9.0 from BRENDA's row of the same paper |
+| GBA2 (Q9HCG7) | UniProt comment, 5.0 | `different_value`: "a pH optimum between 5.0 and 6.4" (abstract of PMID 9111029) | verdict `contradicted` | 5.0, then 5.8 from BRENDA's row of another paper (PMID 26603294) |
+| FPGT (O14772) | UniProt comment, 6.8 to 7.8 | `optimum_other_species`: the enzyme purified from pig kidney | organism Sus scrofa, `organism_is_human` False | 7.3, then none |
+| PPT1 (P50897) | UniProt comment, 7.4 | `edge_of_tested_range`: 7.4 against 4.0, two points, and "optimal activity at pH 4.0" for another substrate | verdict `contradicted` | 7.4, then none |
+
+Each row's note now quotes its read and gives the date of the change; nothing else in the table moved. The weak
+points the ledger states stand and are on the notes: the ENPP6 passage does not say whether the human or the mouse
+recombinant protein was used, GBA2 and PPT1 were read from the abstract alone, and the FPGT passage does not itself
+name the species. GBA2's new centre rests on one BRENDA row citing a review, which passes the bar as the owner set it
+and lies inside the range of the paper UniProt cites. FPGT's row is now an other-species value, which is what the
+first fallback of decision 9.135 takes once that tier is built.
+
+**The counts after the correction**, on release v0.5 (run `run_rck7wq292v7j74tnpsm4y6zq7t`, 29 December 2026): 324
+proteins with a usable optimum claim under section 11's filter (326 before), 284 of them passing the bar (286), all 284
+in the graph; 2,053 reactions carry a pair, as before, since two peroxisomal reactions that PPT1 had kept from
+agreeing now carry one and two reactions lose theirs; 1,920 with one sourced catalyst and 133 whose catalysts agree,
+both as before; 423 whose catalysts disagree (425); 1,311 weighed. Six reaction nodes changed: MAR09805 (ENPP6) from
+a centre of 8.0 to 9.0, MAR12050 (GBA2) from 5.0 to 5.8, MAR04401 (FPGT) and MAR09499 (whose rule names PPT1 and one
+other gene) from a pair to none, and MAR00709 and MAR03015 (whose rule names PPT1 among nine genes) from none to a
+centre of 7.0.
+
+**The six `unresolved_silent` reads are left as they are.** There the paper read did not hold the value, which is not
+the same as holding another: GLB1 (the 4.5 to 5.5 is from a stability experiment in the paper read, and the activity
+optimum is attributed to an earlier report), ALDH9A1 (9.4 with propionaldehyde not found; a later paper calls 7.5 the
+known optimum), HYAL1 (3.8 against a listed paper's 4.2), CA2, BDH2 and NMNAT2 (ranges too wide to pass the bar in any
+case). GLB1, ALDH9A1 and HYAL1 still carry a centre.
+
+**One thing found while measuring, not changed.** A protein's centre is the first qualifying row of its best route,
+and rows of one route are not compared with each other. On the corrected table 20 of the 284 have more than one
+qualifying row in the route taken (17 from BRENDA, 3 from UniProt); 18 differ by more than 0.1 pH units, 13 by more
+than 0.5 and 9 by more than 1.0: MDH1 and MDH2 (2.5 apart, centre taken 6.5), PON1 (2.5, 8.0), MPST (2.3, 8.2), SRD5A2
+(2.0, 5.25), TPP1 (2.0, 3.0), BLVRA (2.0, 6.7), ACSL5 (1.5, 8.0) and CTSD (1.5, 3.5) (run
+`run_qpw48tk3zdyr60hr2y2bs2797r`). Why the rows of one protein differ was not read.
+Whether such a protein carries a pair is put to the owner as decision 9.205.

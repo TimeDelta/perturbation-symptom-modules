@@ -714,3 +714,63 @@ and are separated out in the table above, for the reason given there.
 **Pacing.** Europe PMC's figure archive answered 500 to 8 of 16 requests before serving them, which the rules retry; the
 smallest gap between request starts on `www.ebi.ac.uk` was 6.45 s, well inside the registered one a second, so the 17
 sub-second gaps of the first pass are not repeated.
+
+## 13. Dated addition, 29 December 2026: the weight at rest as first built, and the owner's ruling on its scale
+
+Written by the session on Fable 5.2 (no fallback) after a review of the build of decision 9.200 found that it had
+taken one side of a question row 9.135 still listed as open, "whether the weight is rescaled to 1 at rest".
+
+**What the first build did.** `two_ionisation_ph_weight` is scaled to 1 at the enzyme's optimum, and the encoder
+applied it to the compartment's absolute pH. At rest the shift is zero, so a sourced reaction's weight was the curve's
+value at its compartment's resting pH: a constant below 1 wherever the optimum is not the resting pH, multiplying the
+node's settled value whether or not a perturbation moved pH. Section 11.7 of this record reported the same curves the
+other way, as a multiplier relative to rest (FMO3 "0.52 / 1.80"), so the record and the build were not the same
+quantity.
+
+**How large the constant was**, measured on release v0.5 (`data/releases/v0.5/graph_full/nodes.parquet`) with the
+curated table and the code as they stood on `main` at commit `a41421b2`, 29 December 2026 (run
+`run_8zmfh5e21h1m03zafpxvf3njt6`): for each reaction that carries a pair and sits in a single governed compartment, the
+curve at that compartment's resting pH from `graph/compartment_resting_ph.py`.
+
+| Over the 1,311 reactions weighed | Weight at rest |
+|---|---|
+| minimum | 0.0010 |
+| tenth percentile | 0.053 |
+| lower quartile | 0.467 |
+| median | 0.780 |
+| upper quartile | 0.970 |
+| ninetieth percentile | 0.999 |
+| below 0.9 | 904 reactions |
+| below 0.5 | 409 |
+| below 0.1 | 191 |
+| below 0.01 | 4 |
+
+The distance between centre and resting pH has a median of 0.80 pH units, a ninetieth percentile of 2.45 and a largest
+value of 4.20. By compartment, as count and median weight: cytosol 528 and 0.780, mitochondrion 214 and 0.914,
+endoplasmic reticulum 192 and 0.656, peroxisome 137 and 0.661, lysosome 118 and 0.999, Golgi 57 and 0.876,
+extracellular 47 and 0.876, nucleus 18 and 0.905. The smallest weights are a centre of 3.0 on two cytosolic reactions
+(0.0010) and a centre of 9.5 on Golgi reactions (0.012). Of the 2,053 reactions that carry a pair, **742 are not
+weighed at all**, because they span compartments and the encoder reads a pair only on a node in one governed
+compartment: 691 between cytosol and extracellular space, 35 cytosol and lysosome, 10 cytosol and mitochondrion and 6
+others. After the four rows of section 15 of `curated_enzyme_ph_optima_2026-12-28.md` were corrected the same day
+(run `run_rck7wq292v7j74tnpsm4y6zq7t`), the counts are 1,311 weighed, 410 below 0.5 and 190 below 0.1, with the
+quantiles unchanged to three places.
+
+**The ruling.** Put to the owner on 29 December 2026 as "Rescale the sourced pH bell to 1 at rest, as 9.135 left
+open?", with three options: scale to 1 at rest; keep 1 at the optimum, as built; turn the bell off by default until
+ruled. The owner chose "Scale to 1 at rest". The recommendation put with the card was that one, on this ground: the
+encoder's state is a deviation from rest on a graph whose fluxes are already those of the resting cell, so how far an
+enzyme sits below its own peak at rest belongs to the baseline, and only the change in activity with the shift is a
+response. The Fable pass of 27 December 2026 behind decision 9.191 had reasoned in the same terms, as a change in log
+activity for a shift s at a distance d from the optimum.
+
+**What is built on it.** `two_ionisation_ph_weight_from_rest` in `models/linear_response_encoder.py`:
+
+`w = (1 + 10 ** (pKa1 - rest) + 10 ** (rest - pKa2)) / (1 + 10 ** (pKa1 - pH) + 10 ** (pH - pKa2))`,
+
+1 while pH is unmoved, above 1 when the shift moves the compartment towards the optimum, below 1 when it moves it
+away, and at most the reciprocal of the first build's constant, which would be reached only if the compartment arrived
+at the optimum. **What follows from it and is not a measurement:** no trainer calls `calibrate_ph_sensitivity`, so the
+settled shift is negligible in a run today and this weight, like the Gaussian of the unsourced nodes, is then 1
+everywhere; the bell changes a prediction only once the deviation term is live, which is the other question row
+9.135 lists as open.
