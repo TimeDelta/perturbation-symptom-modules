@@ -788,9 +788,9 @@
    "checked": "2026-12-29"
   },
   "9.204": {
-   "class": "owner",
-   "reason": "the estimator for the edge tier probabilities (fitted, measured or anchored on published rates) and the scope (every gated edge or the hand-curated tables)",
-   "row_sha256": "09cda8beeb2ec9a2f05a996161d5ec32942718cc07e65c615a9a190376532361",
+   "class": "session",
+   "reason": "a session owes the count of which attributes can be joined to the gated edges by script and how many edges each reaches, which needs the v5 graph; the estimator (fitted, measured or anchored) is then the owner's to rule",
+   "row_sha256": "a74f78b31992f166325461215b25099155998ef45413562b065eec1ce851f135",
    "checked": "2026-12-29"
   },
   "9.205": {
