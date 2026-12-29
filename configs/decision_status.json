@@ -771,9 +771,9 @@
   },
   "9.200": {
    "class": "owner",
-   "reason": "whether an enzyme carries two ionisation constants in place of the per-compartment Gaussian, and whether S3a's registered seed and bounds move to the twenty-times-larger measurement",
-   "row_sha256": "5e5c89dc741daed8b27806a032ccc5b0b69175622cbc8163e8a2438ef5ef84b4",
-   "checked": "2026-12-28"
+   "reason": "the form is ruled; whether the two constants come from the stated range's edges or from a common separation centred on the sourced optimum is open, the profile check of 29 December having failed to separate them",
+   "row_sha256": "8e6c4c246b29ad3fc0c2f8b0958f30472cfd302c2915a9c55bc9733b38df156e",
+   "checked": "2026-12-29"
   }
  }
 }
