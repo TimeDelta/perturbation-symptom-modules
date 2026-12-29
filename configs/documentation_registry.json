@@ -8266,6 +8266,13 @@
       "append_only": true,
       "what": "the ways around a state leaving a saturating edge's domain: the inhibiting edge's own law, the floor as a theorem under operators by type, the ratio form and a solver rule, with the counts of negative edges on v0.5 and the numerical checks",
       "topic": "Models, pilots and results"
+    },
+    "docs/records/2026-12/adra1a_lamina_ruling_2026-12-29.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "the owner's ruling that a lamina X source does not name the gene for a lamina II row, the removal of the three ADRA1A rows of the curated presynaptic receptor table, which source failed on which ground and what leaves the graph",
+      "topic": "The physiology graph"
     }
   }
 }

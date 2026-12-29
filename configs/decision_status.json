@@ -810,6 +810,12 @@
    "reason": "the rule is recorded; the rows the earlier ranking decided (temperature, liquid-junction potential, the HEK over oocyte preparation choice, the clearance fractions of option O6) have not been reread against it, and each reread is research and runs on Fable",
    "row_sha256": "98429efcdf43923f7daf2bcfcff46556a4d10392f0e53b7ba88f561237c621e2",
    "checked": "2026-12-29"
+  },
+  "9.208": {
+   "class": "owner",
+   "reason": "ruled and applied; what stays open is the owner's: whether the loader changes so that a row can carry a receptor class without a gene, whether ADRA1B may stand on the serotonergic row on a source naming alpha-1b in words, and whether a somatodendritic row for the GABAergic population is added on the conditional knockout",
+   "row_sha256": "05f2d3571f1932f3a0ba5c0f86526e569cb679b9420cca07c4fe2655e6a34b85",
+   "checked": "2026-12-29"
   }
  }
 }

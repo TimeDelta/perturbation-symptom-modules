@@ -146,3 +146,12 @@ it and reports no assembly experiment of its own.
 
 **The gene is unchanged.** GLRA1 stays, now with wording that matches its source. Eleven rows still carry "not
 resolved in cited study": the eight of the GABA-A grid and the three ADRA1A rows, which remain unsettled.
+
+## The three ADRA1A rows are ruled and removed (29 December 2026, later)
+
+This record left the three ADRA1A rows "unsettled rather than settled against", having read abstracts only. They are
+settled by decision 9.208: the Group D recheck of the same day read further, the owner ruled that a lamina X source
+does not name the gene for a lamina II row ("No, the lamina has to match"), and all three rows are removed, the table
+going from 91 rows to 88. The grounds are in `docs/records/2026-12/adra1a_lamina_ruling_2026-12-29.md`. Eight rows
+now carry "not resolved in cited study", the four GABRA1 and four GABRG2 rows of the GABA-A grid, at rows 24, 25, 53,
+54, 68, 69, 73 and 74 of the 88.
