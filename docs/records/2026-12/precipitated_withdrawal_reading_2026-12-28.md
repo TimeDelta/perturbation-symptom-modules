@@ -19,12 +19,26 @@ effect there is that such a label is a label on a combination perturbation
 
 ## 2. What the scheme needs that the encoder does not have
 
-The second solve has to remember the first, and nothing in the registered encoder carries a state across the swap. The
-decision log states of the registered encoder that "the update is bounded to a contraction, so the fixed point does
-not depend on the starting state" (the sentence occurs once in the log, in row 9.83). A contraction has one fixed
-point, so starting the antagonist's solve from the first compound's settled state reaches the same state as starting
-it from rest: written as two solves with nothing carried between them, the scheme returns the antagonist alone and the
-first stage has no effect.
+The second solve has to remember the first, and nothing in the tested encoder as built carries a state across the swap.
+Row 9.157 records of the linear-response encoder that "the map as built is a contraction with one fixed point (gains
+bounded by 0.9 in absolute value)", and
+`mechanistic_pathway_learning/models/linear_response_encoder.py` says the same of itself: "gains are bounded by
+contraction < 1, so the transition is a contraction in the max norm, the fixed point is unique". A contraction has one
+fixed point, so starting the antagonist's solve from the first compound's settled state reaches the same state as
+starting it from rest: written as two solves with nothing carried between them, the scheme returns the antagonist
+alone and the first stage has no effect.
+
+**Corrected on 29 December 2026.** As written on 28 December this section cited row 9.83's sentence that "the update
+is bounded to a contraction, so the fixed point does not depend on the starting state". That row is about the
+message-passing encoder, which decision 9.77 moved out of the tested family as a robustness reading, so the sentence
+does not carry the point even though the point holds for the encoder that is tested. The correction came from the
+FAERS indication-pair curation thread, not from the owner.
+
+**And it holds only as built.** Amendment item 37f puts saturation in the loop, where a fixed point need not be
+unique; its build is ruled and not made, 9.157 putting the root-finder first and 37f's saturation after it, with the
+clamp and divisor removed in the same v5 build change (9.171 ruling 1). So on carrier 1 below the clamped node is
+what carries the state, on carrier 2 the fold does it with no slow node at all, and neither can be measured on the
+encoder as it stands.
 
 Two things in the project can carry a state across the swap.
 

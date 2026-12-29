@@ -766,8 +766,8 @@
   "9.199": {
    "class": "session",
    "reason": "ruled 28 December 2026; owed by a session with 9.118's build, which waits until after 21 January 2027: the carrier chosen, the label-free sign check of R4 and R5, and a Fable recheck of the row's reading of the two design records",
-   "row_sha256": "ce7e633ce999939df92006eefa1cafc6d74dbd14c996e7fc36e616033b2c1935",
-   "checked": "2026-12-28"
+   "row_sha256": "20657d935e781a1727b2dd387dafde02287578d5f92091d15b12f6a307154e4d",
+   "checked": "2026-12-29"
   },
   "9.200": {
    "class": "owner",
