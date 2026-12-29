@@ -771,8 +771,8 @@
   },
   "9.200": {
    "class": "owner",
-   "reason": "the form is ruled; whether the two constants come from the stated range's edges or from a common separation centred on the sourced optimum is open, the profile check of 29 December having failed to separate them",
-   "row_sha256": "8e6c4c246b29ad3fc0c2f8b0958f30472cfd302c2915a9c55bc9733b38df156e",
+   "reason": "the form is ruled; the owner leans to a common separation around the sourced optimum, conditional on how well the centres are derived, with the five figures now read and the derivation audited",
+   "row_sha256": "e5fb99d09b047f854363948d746bc3ab1854614234646bf0ae5b6e5cdf59e776",
    "checked": "2026-12-29"
   }
  }

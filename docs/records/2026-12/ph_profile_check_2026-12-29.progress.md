@@ -131,3 +131,181 @@ Scratch: `data/raw/ph_profile_check_2026-12-29_work/`; saved pages:
 - **Next, for a pass that continues:** fetch and digitise the pending figures in this order: RNMT (PMC10894281 Fig. 1A), PRDX6
   (PMC8102515 Fig. 5A), GALC (PMC6838535), BDH2 (PMC8914325 Fig. 6B), FMO3 (PMC6691536 Fig. 1b); `supp_loop.py` and
   `springer.py` in the work folder do it; then re-run the tally. Next protein in the draw after those: S2 position 17 (FMO5).
+
+## Continuation, step C0 (2026-12-29, 14:45-14:50 UTC): a second Fable pass takes up the five pending figures
+
+- Fable pass (Fable 5.2, checked at the start; no fallback), started by the session after the owner asked to see "the unread
+  papers with those 5 figures" before ruling. Its whole job: RNMT, PRDX6, GALC, BDH2, FMO3, in that order. It writes section 11 of
+  the record, this log, and the five rows of `configs/curated_enzyme_ph_profile_fits_draft.csv`; nothing else, no commit, no push.
+- The checkout is on branch `claude/project-thread-yjovut` (one commit ahead of `main`, the encoder build), not on `main` as the
+  brief says; the three files written here are the same on both, and no branch was switched and no encoder file touched.
+- Read first: `CLAUDE.md`; the record, sections 0 to 10; this log, steps 0 to 9; the table (70 rows, 51 columns, the session's
+  `quotation_check` column included); `fitlib.py`, `rows.py`, `supp_loop.py`, `springer.py`.
+- `rows.save()` rewrites the table from `fits.jsonl` with 50 columns and would drop `quotation_check`; so the five rows are
+  updated in place by a csv reader and writer that keep the 51 columns, and `fits.jsonl` is left as the earlier pass wrote it.
+- On disk already (index of `epmc/`): open full text XML for PMC10894281 (RNMT, `epmc/f795bf3634dba772.txt`), PMC8102515 (PRDX6,
+  `epmc/874309d7d09fb41a.txt`), PMC8914325 and PMC11840923 (BDH2, `epmc/5e95480ad869f6b7.txt`, `epmc/5e3d3b83b9f48e66.txt`),
+  PMC6691536 (FMO3, `epmc/9d50bd7eb274ca48.txt`); also PMC12256330 and PMC6357108 (other GALC and PRDX6 papers). No saved full
+  text for PMC6838535 (GALC). No figure of any of the five.
+- Pacing for this continuation: every request to `www.ebi.ac.uk` at least 1.1 s after the last (a lock file holds the time of the
+  last request across scripts), backing off to 10 s on 429, 500, 502, 503 and timeouts; `media.springernature.com` the same.
+- Next: RNMT. The saved XML's Figure 1 caption and pH sentences, then the figure archive, then the publisher's image host.
+
+## Continuation, step C1 (2026-12-29, 14:48-14:58 UTC): RNMT, from the authors' own table of Figure 1A
+
+- Europe PMC's figure archive for PMC10894281 answered 200 on the first try at 14:48:51Z (195 s to arrive): a zip of 969,907 bytes,
+  saved `epmc/632c02f43db93319.txt` (SHA-256 632c02f43db93319...), unpacked under `figures/PMC10894281/`. It holds Figure 1
+  (`41598_2024_55184_Fig1_HTML.jpg`) **and the authors' source-data workbook** `41598_2024_55184_MOESM1_ESM.xlsx`, whose first sheet
+  ("Fig1A_1B_1C_1D_1E_1F_1G_1H_1I") tabulates Figure 1A: "RNMT_Activity (%)" at pH 7, 7.5, 8, 8.5, 9, three experiments each.
+  So no digitising: the points are the authors' numbers. The publisher's image host was not needed and not asked.
+- Paper: Perveen S, Yazdi AK, Hajian T, Li F, Vedadi M. Sci Rep 2024;14:4509, PMID 38402266, PMC10894281, doi
+  10.1038/s41598-024-55184-5; full text XML already saved, `epmc/f795bf3634dba772.txt`. It is BRENDA's own source for the row
+  (literature id 779352 = PMID 38402266, `brenda_lit.jsonl`), so **this is the figure BRENDA's two levels were read from**.
+- Points (mean of three, % of the mean at 7.5): 7.0: 74.49, 7.5: 100.03, 8.0: 84.98, 8.5: 46.23, 9.0: 50.01 (SD 6.4, 7.6, 9.2, 5.2,
+  2.7). The panel as drawn (bars with the same means) agrees with the table. BRENDA's "about 70%" at 7.0 and "about 50%" at 9.0
+  are these means.
+- Fit (run `run_gd2kbb229t6gn2a50ddrdm7sbj`): pKa1 6.58, pKa2 8.63, separation 2.05, width 2.32, rms 0.114 (Gaussian 0.103); the 15
+  replicate values give the same constants. Bell by the rule (0.745 at 7.0, 0.46 at 8.5). **Five points for three parameters**: the
+  acid limb rests on one point (7.0), and leaving out one pH at a time moves pKa1 between 6.06 and 7.01 (unidentified without 7.0)
+  and pKa2 between 8.13 and 8.97. The profile is not smooth on the alkaline side (46% at 8.5, 50% at 9.0).
+- Tier 2 (6.84, 8.86): errors 0.26 / 0.23. Default (6.86, 9.14): 0.28 / 0.51. Tier closer on both limbs, by 0.02 on the acid one
+  (the two assignments put pKa1 at 6.84 and 6.86, so that limb cannot tell them apart) and by 0.28 on the alkaline one.
+  For reference, tier 3's reading of the same range (7.21, 8.79) would be 0.63 / 0.16 off.
+- Licence sentence in the XML, recorded and not verified: "Open Access This article is licensed under a Creative Commons
+  Attribution 4.0 International License, which permits use, sharing, adaptation, distribution and reproduction in any medium or
+  format, as long as you give appropriate credit to the original author(s) and the source".
+- Figure archive for PMC8102515 (PRDX6) arrived meanwhile: 500 at 14:52:15Z, 200 at 14:53:32Z, `epmc/` zip of 894,581 bytes,
+  unpacked under `figures/PMC8102515/`. PMC6838535 (GALC): 500 four times so far (14:55 to 14:59), 75 s apart; still being asked.
+- Next: PRDX6, Figure 5A (bars, pH 2 to 10), then its row; RNMT's row is written with it.
+
+## Continuation, step C2 (2026-12-29, 14:58-15:05 UTC): PRDX6, Figure 5A read by image processing; rows written for RNMT and PRDX6
+
+- Paper: Chowhan RK, Hotumalani S, Rahaman H, Singh LR. Sci Rep 2021;11:9657, PMID 33958651, PMC8102515, doi
+  10.1038/s41598-021-89093-8 (fields from the saved XML `epmc/874309d7d09fb41a.txt`). It is BRENDA's own source for the row
+  (literature id 765792), and BRENDA's commentary lists five of the figure's nine bars. Figure file
+  `figures/PMC8102515/41598_2021_89093_Fig5_HTML.jpg` (709 x 296 pixels).
+- Figure 5, caption: "Effect of pH (2.0–10.0) on hPrdx6’s glutathione peroxidase and aiPLA2 activity. (A) Plot of specific
+  glutathione peroxidase activity (%) versus pH. The percent specific activity of the enzyme at pH 7.0 is considered as 100%".
+  Bar charts, y "Specific Activity (%)" 0 to 120, x "pH" 2 to 10. Bars located by colour; scale from the bars' foot (0) and the
+  top of the pH 7 bar (100); run `run_pqsk0tvwsbzrm05j1bfrqy48t4`.
+- Panel A (peroxidase, the activity of BRENDA's EC 1.11.1.27 row), % of pH 7: 2: 6.3, 3: 7.3, 4: 7.8, 5: 10.3, 6: 37.0, 7: 100,
+  8: 91.4, 9: 66.2, 10: 59.7. Panel B (phospholipase A2, % of pH 4): 17.8, 79.4, 100, 46.4, 12.8, 6.8, 5.8, 3.8, 2.8; a second
+  profile of the same protein, fitted 2.72 / 4.82, recorded and not scored.
+- Fit of panel A (run `run_m44npvt9aszfh77t7mwzewc1tx`): pKa1 6.02, pKa2 10.19, separation 4.17, width 4.20, rms 0.100 (Gaussian
+  0.107). Bell by the rule. **Not a good bell**: a step from 37% to 100% between pH 6 and 7 and a floor of 6 to 10% at pH 2 to 5;
+  the authors put the step down to a change of oligomer. pKa2 rests on the last bar (60% at pH 10; 9.19 without it); pKa1 is
+  stable (5.68 to 6.19 leaving one bar out; 6.11 with the floor subtracted).
+- Tier 2 (6.19, 10.15): errors 0.17 / 0.04. Default (6.86, 9.14): 0.84 / 1.05. Tier closer on both limbs, by a wide margin; a
+  default bell 2.5 wide cannot hold a profile 4.2 wide. Tier 3's reading of the same range (6.02, 9.98) would be 0.00 / 0.21 off.
+- Rows written in place for O43148 (RNMT) and P30041 (PRDX6) by `cont_rows.py` in the work folder (run
+  `run_aent1kq7esw4yzntyc1p1844ez`): `outcome` profile_fitted, `counts_toward_score` both limbs, `tier` tier2, `quotation_check`
+  left empty. The other 68 rows were compared before and after and are unchanged; the table round-trips byte for byte through
+  the csv module. Quoted sentences then corrected to the saved text's own characters (en dashes, the ± sign).
+- Europe PMC figure archive for PMC6838535 (GALC): 500 four times, then 200 at 15:00:29Z (688,036 bytes; 316 s to arrive),
+  unpacked under `figures/PMC6838535/`. Gaps between requests on `www.ebi.ac.uk` so far: 75 s or more (`cont_fetch.log`).
+- Next: GALC. No full text of PMC6838535 is saved yet; it is asked for after the figure loop. Then BDH2, FMO3.
+
+## Continuation, step C3 (2026-12-29, 15:05-15:16 UTC): GALC, Figure 2A read by image processing; row written
+
+- Paper: Ullal AJ et al., Pract Lab Med 2020;18:e00141, PMID 31720353, PMC6838535, doi 10.1016/j.plabm.2019.e00141 (the earlier
+  row's "J Biol Chem" was wrong; the fields are now from the saved XML). Full text XML fetched at 15:13:11Z after one 500, saved
+  `epmc/966b8beda39bd6fd.txt`; figure zip `epmc/cf4bd5158cd4e301.txt`, unpacked under `figures/PMC6838535/`. BRENDA's own source
+  for the row (literature id 775429).
+- Figure 2A (`gr2.jpg`), caption: "Optimal pH for GALC enzyme activity. Extracts from 9 punches from presumed normal DBS (3.2 mm
+  each) were pooled and used as GALC enzyme source. The enzyme activity was measured at pH 3.4, 3.7, 4.0, 4.3, 4.6, 4.9, 5.2, and
+  5.5. The figure shows mean activity of eight replicates with error bars indicating the standard deviation from the mean."
+  y "GALC activity (μmol/l/h)" 0 to 2.5, x "pH" 3 to 6. Eight markers located by erosion on a fourfold enlargement, y calibrated
+  on six tick marks (run `run_5fwr1fp7ynryje83dfv2vns1p6`): 0.771, 1.296, 1.906, 1.932, 1.665, 1.180, 0.874, 0.853.
+  A check from the text: "1.45 μmol/l/h at pH 4.7 vs 2.0 μmol/l/h at pH 4.3"; read 1.93 at 4.3, and 1.67 / 1.18 either side of 4.7.
+- Fit (run `run_s17fcbh8ahgt75e88w8pr9aekz`): pKa1 3.79, pKa2 4.82, separation 1.03, width 1.71, rms 0.078 (Gaussian 0.083). Bell.
+  Stable leaving one point out (pKa1 3.65 to 3.95, pKa2 4.60 to 4.91). The alkaline side flattens at 0.44 to 0.45 (pH 5.2, 5.5)
+  instead of falling on.
+- Tier 2 (3.85, 4.69): errors 0.06 / 0.13. Default (3.16, 5.44): 0.63 / 0.62. Tier closer on both limbs: the profile is 1.7 wide
+  and the default's bell is 2.5 wide.
+- Method note: a crude extract of dried blood spots, 17 h incubation, a synthetic substrate with bile salt; human, but not a
+  purified enzyme. Recorded on the row as method-dependent.
+- Licence sentence met, recorded and not verified: "This is an open access article under the CC BY-NC-ND license
+  (http://creativecommons.org/licenses/by-nc-nd/4.0/)." **Not CC BY**: the session's licence step should see this one.
+- Row written in place for P54803 (run `run_ewcr2c1cpyceatqc5e0g1881be`).
+- Figure archive for PMC8914325 (BDH2, the 2022 J Biol Chem paper): 500 at 15:05:46Z, 200 at 15:07:02Z (6,607,848 bytes),
+  unpacked under `figures/PMC8914325/`; it holds `gr6.jpg` and a source-data workbook `mmc2.xlsx`. PMC11840923: 500 at 15:12:29Z,
+  still being asked.
+- Next: BDH2. `mmc2.xlsx` first (it may tabulate Figure 6B), then `gr6.jpg`; the 2025 paper's reported constants (7.3 and 8.7 on
+  kcat/KM) are already in the saved text. Then FMO3.
+
+## Continuation, step C4 (2026-12-29, 15:13-15:19 UTC): BDH2, Figure 6B read by image processing; a second profile from the 2025 paper's text; two rows
+
+- `mmc2.xlsx` of PMC8914325 holds proteomics tables only (four sheets of protein and peptide identifications): no profile data.
+- Figure 6B (`figures/PMC8914325/gr6.jpg`), Kwiatkowski et al., J Biol Chem 2022;298(3):101708, PMID 35150746, one of the two
+  papers UniProt's comment cites. Caption: "Effect of the pH on the activity of the recombinant rat and human BDH2. The activity
+  of (A) rat and (B) human enzyme was followed spectrophotometrically by measuring the conversion of NADH into NAD+ (λ = 340
+  nm)." y "BDH2 activity (μmol min-1 mg-1 protein)", x "pH". Panel B, nine markers by erosion, y on four tick marks (run
+  `run_9mbeje6y187a1sma2dmrctjnny`): phosphate 5.5: 8.12, 6.0: 20.32, 6.5: 28.38, 7.0: 28.13, 7.5: 25.09, 8.0: 24.12; Tris 8.0:
+  21.54, 8.5: 22.50, 9.0: 24.89. Panel A is the rat enzyme and was not used.
+- Fit (run `run_6adwjqn1n6z5w8g39tnrxjqbaf`): pooled pKa1 5.59, pKa2 9.93 (outside the range tested, not identified), rms 0.105;
+  phosphate points alone 5.80 / 8.44, monotone rising by the rule. **One limb only**: an acid limb near 5.6 to 5.8, then a top
+  that stays at 0.76 to 0.88 of the maximum to pH 9.0.
+- A judgement recorded as one: the rule on the pooled points calls the alkaline limb seen (the Tris point at 8.0 is 0.76); the
+  row marks it not seen, because the caption says the drop at 8.0 is between buffers and within Tris activity rises to 9.0.
+- The stated range on the row (7.5 to 9.0) is UniProt's for (R)-3-hydroxybutanoate; this profile is with 4-oxo-L-proline (UniProt:
+  6.5 to 7.0). Against the row as held: assigned pKa1 7.11, error 1.52 (tier 4 = default, width 1.5). Against 6.5 to 7.0: assigned
+  5.61 / 7.89, acid error 0.02, and a fall at 7.9 the figure does not show.
+- Second profile, from text already saved (`epmc/5e3d3b83b9f48e66.txt`, Pečaver et al., Biochemistry 2025;64(4):860, PMID
+  39883584, PMC11840923): the authors' fit of kcat/KM, "an apparent pKa of 7.3 ± 0.2" and "an apparent pKa of 8.7 ± 0.2", the
+  second "considered with caution"; their kcat profile shows neither limb between 6 and 9. Added as a second BDH2 row,
+  `authors_fit_reported`, not counted (as TYMP's second row is). The table now has 71 rows.
+- Europe PMC figure archive for PMC11840923: 500 at 15:12:29Z; a further try in flight. Its Figure 2B is not needed for the row
+  (the constants are in the text) and would only check them.
+- Rows written by run `run_wb6pg7x3g1era104n0q3pvvr3r`.
+- Next: FMO3, PMC6691536 Figure 1b: the figure archive, then the publisher's image host.
+
+## Continuation, step C5 (2026-12-29, 15:19-15:33 UTC): FMO3, Figure 1b read by image processing; row written; the tally
+
+- `media.springernature.com` asked three times for FMO3's Figure 1 through `experiments/read_public_page.py` (15:19:38Z,
+  15:20:31Z, 15:21:14Z, 43 s or more apart): 503 each time, an HTML body of 8,739 bytes, which the reader calls busy and not a
+  refusal. Not asked again once the archive arrived.
+- Europe PMC figure archives: PMC11840923 (BDH2, 2025) 200, requested 15:13:17Z, 727 s to arrive, `epmc/37ed55da52219162.txt`;
+  PMC6691536 (FMO3) 200 on the first try, requested 15:25:26Z, `epmc/d347b3355736dbab.txt`. Both unpacked under `figures/`.
+  The background loop then asked for PMC6838535's full text a second time (15:28:28Z, 200, the same bytes): a duplicate request
+  of mine, one more than was needed.
+- BDH2's Figure 2B (2025 paper) looked at, not digitised: log kcat/KM and log kcat against pH, nine points, 6.0 to 9.0; it agrees
+  with the reported constants. The second BDH2 row's cell now says so.
+- BRENDA literature id 718455 resolved through the reader (15:29:45Z, 200, `brenda_literature/f43af7a974da8289.html`): PMID
+  21859392, Fedejko-Kap et al., Xenobiotica 2011. **So BRENDA's FMO3 range is not from the paper whose figure is read here**: this
+  row is independent of the stated range, as the four abstract rows of the first pass are.
+- FMO3, Gao and Zheng, Microb Cell Fact 2019;18:133, PMID 31405378, PMC6691536. Figure 1 is the free purified enzyme (the
+  earlier row's "immobilised in whole cells" was wrong; that is Figure 3). Figure 1b, y "Relative activity (%)", x "pH"; ten
+  markers by erosion, both axes on their tick marks (run `run_568q7cgzr5p39nbjybvs93yrkj`): pH 5.9: 0.5, 6.4: 6.8, 6.8: 18.7, 7.3:
+  37.5, 7.7: 77.1, 8.1: 99.5, 8.4: 44.2, 8.8: 20.2, 9.2: 10.1, 9.6: 2.5 (%).
+- Fit (run `run_rvffvwsg7vem9jwa8nar5cshbt`): **the form cannot hold it**. Half-activity points by interpolation 7.42 and 8.37,
+  width 0.95, under the 1.14 floor of any single-step bell; the fit goes to the limit with crossed constants (9.35 / 6.51, width
+  1.15, rms 0.065). Tier 3 for a stated width of 1.0 is itself "not attainable" in `fitlib.tier_constants`, which returns both
+  constants at the midpoint 7.90. By the uniform rule the error columns are 1.45 / 1.39 (tier) and 2.59 / 2.53 (default), which
+  are not position errors; on half-activity points, tier 0.20 / 0.21, default 0.77 / 0.78. Tier closer on both limbs either way.
+- Row written in place for P31513 (run `run_p763v5qsefhv4bzf78xjyk62vh`).
+- Tally recomputed from the table (run `run_m4ydvrg68172eqbfxbegeqv7a1`). Without the five it reproduces the record: 17 limbs,
+  tiers 2 and 3 8 to 6, tier 3 6 to 6. With the five: 26 limbs on 16 proteins; tiers 2 and 3 **16 to 6** (73%, interval 52 to 87%);
+  tier 2 **8 to 0**; tier 3 **8 to 6**; tier 4 four limbs identical. One limb only in 6 of 16.
+- The tier-2 test: PRDX6 and GALC meet its numbers on all four limbs; RNMT does not (0.26 against 0.28; 0.23 against 0.51). All
+  three profiles are BRENDA's own source figures, so the test is not met on independent evidence: unanswered as posed.
+- Requests on `www.ebi.ac.uk` this continuation: 16 (8 answered 200, 8 answered 500), smallest gap between starts 6.45 s
+  (`cont_fetch.log`); no gap under 1.1 s.
+- Next: sections 11.6 to 11.9 of the record; the full test suite; then the hand-back. Nothing is running in the background.
+- **Next, for a pass that continues after this one:** the draw's next protein is S2 position 17 (FMO5). What would answer the
+  tier-2 question is a second lab's profile for a tier-2 protein, or the owner's PDFs listed in section 8 (XYLT1 and XYLT2, PADI4,
+  HPSE, NUDT5, CERK), with the caution that a BRENDA paper's own figure is circular however it is obtained.
+
+## Continuation, step C6 (2026-12-29, 15:33-15:50 UTC): record finished; suite run; hand-back
+
+- Sections 11.6 to 11.9 of the record written; two sentences of 11.7 corrected after a re-read (the centres, and which rest value
+  PRDX6's multipliers are for).
+- Full suite on this checkout (branch `claude/project-thread-yjovut`): 28 failures, all in
+  `tests/test_study_sheet_diagrams_current.py`, each naming `mechanistic_pathway_learning/models/linear_response_encoder.py` as
+  changed since its diagram or passage was checked. That file is changed by the branch's own held commit (`d531a975`), not by
+  this pass, which touched only the record, this log and the table; every other test passes, the two PubMed-id guards included.
+  The suite was not run on `main`.
+- Working tree: three files modified (`configs/curated_enzyme_ph_profile_fits_draft.csv`, the record, this log); nothing staged,
+  committed or pushed. Scratch added to the work folder: `cont_fetch.py`, `cont_fetch.log`, `cont_fetch.lock`, `cont_rows.py`,
+  one line appended to `brenda_lit.jsonl`. Saved pages added under `epmc/`, `figures/` (PMC10894281, PMC8102515, PMC6838535,
+  PMC8914325, PMC11840923, PMC6691536) and `brenda_literature/`.
+- Nothing is running. This continuation is complete as far as its job goes: all five proteins have a profile and a row.

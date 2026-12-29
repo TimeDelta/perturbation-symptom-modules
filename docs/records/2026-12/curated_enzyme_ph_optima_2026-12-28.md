@@ -690,3 +690,40 @@ pages of 2.3.1.B43 (10 rows) and 2.3.1.B46 (3 rows) were never parsed. **So the 
 short**, and whether any of the 13 names a universe accession is unexamined. The parser is scratch under `data/raw/`
 and not repository code. Nothing else in this record is affected: the screen's verdicts rest on rows that were read,
 and 13 rows over two EC numbers cannot move a count of 356 in 439.
+
+## 14. Dated addition, 29 December 2026: how each centre is derived, asked by the owner
+
+The owner, 29 December 2026, on whether the bell's two constants come from a common separation around the sourced
+optimum: "i lean towards A (common separation) but only if the derived optima are well derived". That turns on how
+the centre itself is got, which this record's counts do not break down, so it is broken down here, on Opus, from this
+table as committed (runs `run_5q568kwfaky0mvvrpz505v58y7`, `run_v6nj6dqdv0eztjhz3gdbwey2f8`).
+
+**The 326 proteins with a usable optimum claim**, under section 11's filter (human row, `value_kind == optimum`,
+verdict `curated` or `single_source`, EpHod excluded), carry 411 such rows. Where two routes answer, the UniProt
+comment is the one a centre would come from, and on that basis:
+
+| How the centre is derived | Proteins |
+|---|---|
+| A single pH stated as the optimum, no range | 215 |
+| **The midpoint of a stated range**, which is not itself a measured maximum | 111 |
+| of those, range 0.5 wide or less | 29 |
+| of those, range wider than 2.0 | 23 (widest 4.2) |
+| Route: UniProt pH-dependence comment | 247 |
+| Route: BRENDA 2026.1 `pH_Optimum` page, non-assay row | 79 |
+| Confirmed by a second source somewhere in its rows (`curated`) | 38 |
+
+**What the primary papers said, for the 207 whose paper was read on 28 December** (`configs/
+curated_enzyme_ph_optima_primary_checks_draft.csv`): 117 gave the human optimum, 82 were closed, 6 were silent on pH,
+2 gave a different value, 1 gave another species' and 1 put the value at the edge of the tested range. **119 of the
+326 have had no primary read at all** - the 79 BRENDA-only proteins and 40 others.
+
+So, in the terms the owner's condition sets: of 326 centres, **117 are confirmed against the paper behind them, 111
+are the midpoint of a range rather than a measured maximum, 119 rest on a database sentence no one has checked
+against its source, and 2 are known to disagree with it.** The three groups overlap; the first and the last are from
+the read ledger, the second from this table's own range columns.
+
+**One defect found while counting.** ENPP6 (Q6UWR7) carries the UniProt sentence "Optimum pH is 8.5-7.5.", written
+with its ends the wrong way round in UniProt itself, so the row's `range_low` is 8.5 and its `range_high` 7.5. The
+midpoint, 8.0, is unaffected, which is why it passed unnoticed; an assignment taken from a range's edges would read
+this row backwards. It is left as the source states it and flagged here; both draft tables were then checked for the same
+shape, and it is the only row of either that runs backwards.
