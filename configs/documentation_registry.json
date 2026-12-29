@@ -8267,6 +8267,20 @@
       "what": "the working log of docs/records/2026-12/derived_edge_prior_objections_2026-12-29.md: each source read, its address, saved copy and SHA-256, and what it showed",
       "topic": "Models, pilots and results"
     },
+    "docs/records/2026-12/derived_edge_prior_reference_measurements_2026-12-29.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "the search for reference measurements that docs/records/2026-12/derived_edge_prior_objections_2026-12-29.md left open in its sections 2.2 and 7 (decision 9.204): what was found, at which level and with which counts, for fast-scan cyclic voltammetry, heterologous cells, transcription factor to target edges and BRENDA's in vitro enzyme regulation, the strongest objection to using each, and the attribute an edge record would need for each row of configs/edge_prior_tiers.csv and of the curated presynaptic table",
+      "topic": "Models, pilots and results"
+    },
+    "docs/records/2026-12/derived_edge_prior_reference_measurements_2026-12-29.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "the working log of docs/records/2026-12/derived_edge_prior_reference_measurements_2026-12-29.md: each search run and source read, its address, saved copy and SHA-256, what it showed, and each refusal",
+      "topic": "Models, pilots and results"
+    },
     "docs/records/2026-12/floor_and_pole_ways_around_2026-12-29.md": {
       "class": "record",
       "recorded": "2026-12-29",
