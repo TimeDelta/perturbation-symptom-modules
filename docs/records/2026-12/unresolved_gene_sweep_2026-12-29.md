@@ -65,3 +65,67 @@ them:
    these weighed one at a time, as the standing rule for related decisions asks?
 
 A pass on these four needs Fable and would read four full texts: 25547714, 10691235 (two rows), and 25339867.
+
+## The four papers read (29 December 2026): row 71's gene is sourced, and this record had it backwards
+
+A Fable pass, on Fable 5.2 throughout with no fallback, read what it could of the four cited studies. **One result
+corrects this record.** Nothing is applied.
+
+| row | gene | does the cited study name the subtype? | what was read |
+| --- | --- | --- | --- |
+| 71 | GLRA1 | **Yes**, alpha1, at the right terminal | full text |
+| 21 | ADRA1A | **No, on what was read**: the class only | abstract, plus an index of the body |
+| 82 | ADRA1A | **No, on what was read**: the class only | abstract |
+| 91 | ADRA1A | **No**: the same sentences as row 82 | abstract |
+
+### Row 71: the gene is supported and the row's own hedge is the error
+
+**This record put row 71 with the convention cases. That was wrong.** Trojanova et al. 2014 (PMID 25339867,
+doi 10.3389/fncir.2014.00120) names the alpha1 subunit throughout its body, at the population and site the row
+gives. Four quotations, each checked word for word against the saved copy by this session:
+
+- Introduction: "GlyRs on nerve terminals form homomers of α1 subunits which disperse onto the presynaptic plasma
+  membrane"
+- Methods: "We used polyclonal rabbit antibodies recognizing the second intracellular loop of the α1 subunit of
+  GlyR (0.75 µg/ml)"
+- Results: "plasma membrane-associated labeling with anti-GlyRα1-coupled IG particles in calyceal segments"
+- Abstract, for the site: "we examined the distribution of GlyRs in the rat glutamatergic calyx of Held nerve
+  terminal using high-resolution pre-embedding immunoelectron microscopy"
+
+A check of the saved text found **no occurrence of alpha2, alpha3 or any GLRA string**: the paper writes "α1 subunit
+of GlyR" and never a gene symbol. So **the defect on row 71 is its mechanism text, not its gene**: the cell reads
+"subunit not resolved in cited study" when the cited study resolves it. Only the abstract leaves the number off,
+with "α homomeric GlyRs", which is likely where the row's wording came from.
+
+**Two limits on that, from the pass.** The paper's own evidence is one polyclonal anti-alpha1 antibody with no test
+against alpha2 or alpha3 reported in it, and "homomeric" is carried from the earlier works it cites, which were not
+read. So the gene is named for the step, which the rule asks, while the assembly claim rests on citation.
+
+### Rows 21, 82 and 91: not settled, and both full texts were refused
+
+Weber et al. 2015 (PMID 25547714) names only the class in its abstract, "α1-adrenoceptor-mediated excitation was
+unchanged", with no subtype MeSH heading. Its body was not read. As a substitute the pass queried Europe PMC's
+**search index of the body** term by term, which returned hits for phenylephrine, norepinephrine and "α1-adrenoceptor"
+and **no hits for α1A, α1B, α1D, Adra1a/b/d, "subtype", prazosin, 5-methylurapidil, BMY, WB4101, cirazoline, A61603
+or methoxamine**, against a nonsense control. That is suggestive and the pass says plainly what it is: "an index, not
+the text", with no body quotation behind it.
+
+Baba, Shimoji and Yoshimura 2000 (PMID 10691235), behind rows 82 and 91, names the class for both populations at the
+terminal: "This augmentation was mimicked by an alpha1-receptor agonist, phenylephrine (10-60 microM), and inhibited
+by alpha1-receptor antagonists prazosin (0.5 microM) and 2-(2,6-dimethoxyphenoxyethyl) amino-methyl-1,4-benzodioxane
+(0.5 microM)." **Phenylephrine and prazosin do not separate the three subtypes.** The third compound is WB-4101 by
+its chemical name, historically alpha-1A-preferring, which is the one open point: the body might say more than the
+abstract, though WB-4101 also binds alpha-1D with high affinity and at 0.5 µM would likely block all three.
+
+**For the owner to open**, both refused here: `https://pmc.ncbi.nlm.nih.gov/articles/PMC4397405/` (Weber), and for
+Baba, which OpenAlex lists as free to read at the publisher,
+`https://pubs.asahq.org/anesthesiology/article-pdf/92/2/473/405508/0000542-200002000-00030.pdf`. Routes already tried
+and refused are listed in the pass's report; lww.com and asahq.org answered 403 or a robots rule, Europe PMC's
+full-text service answered 500 or timed out eight times for Weber, and Consensus was not used because neither article
+carries an open licence.
+
+### So the sweep's four rows are now three
+
+GLRA1 on row 71 leaves the list of genes picked by convention; its wording is what needs correcting, and that is a
+separate and smaller matter. The three ADRA1A rows remain, unsettled rather than settled against: their abstracts
+name the class, their compounds do not separate the subtypes, and neither body has been read.
