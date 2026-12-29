@@ -7359,6 +7359,34 @@
       "what": "the working log of docs/records/2026-12/presynaptic_row_corrections_2026-12-21.md, whose last step records the stop and what a continuing Fable pass picks up",
       "topic": "The physiology graph"
     },
+    "docs/records/2026-12/presynaptic_row_corrections_recheck_group_c_2026-12-29.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "the Fable recheck owed on the Group C sections of docs/records/2026-12/presynaptic_row_corrections_2026-12-21.md (rows 8 to 11, the nicotinic subunits, and their second sources), neither of which is certified as written on Fable: two passes of 29 December 2026 re-read the cited paper and its four figures and established the sentences each judgement turns on, including that the paper gives a direction of release in prose for nucleus accumbens core only while its figures 3a and 4a bear on dorsal caudate-putamen, and both stopped before a verdict when their model fell back from Fable to Opus, so every row verdict, the verdict on what holds for all four rows, row 9's choice of quotation and the three second sources are still owed",
+      "topic": "The physiology graph"
+    },
+    "docs/records/2026-12/presynaptic_row_corrections_recheck_group_c_2026-12-29.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "the working log of docs/records/2026-12/presynaptic_row_corrections_recheck_group_c_2026-12-29.md, whose last steps record the two fall-backs and what a continuing Fable pass picks up",
+      "topic": "The physiology graph"
+    },
+    "docs/records/2026-12/presynaptic_row_corrections_recheck_group_d_2026-12-29.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "the Fable recheck owed on the Group D section of docs/records/2026-12/presynaptic_row_corrections_2026-12-21.md (rows 21, 86 and 95, ADRA1A), which is not certified as written on Fable: two passes and the session itself, all on Fable on 29 December 2026, obtained the 2022 conditional-knockout paper's full text and its Materials and methods for the first time, confirmed that its recordings are spontaneous currents with no agent separating the two transmitters and that it cites part 2 rather than the part 1 rows 86 and 95 cite, corrected the DOI recorded for the lamina X paper, and ran a fifth search finding no source that names an alpha-1 subtype functionally in the dorsal or median raphe; each stopped before a verdict when its model fell back from Fable to Opus or when a safety classifier stopped the reply, so the verdicts for all three rows are still owed",
+      "topic": "The physiology graph"
+    },
+    "docs/records/2026-12/presynaptic_row_corrections_recheck_group_d_2026-12-29.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "the working log of docs/records/2026-12/presynaptic_row_corrections_recheck_group_d_2026-12-29.md, whose last steps record the two fall-backs, the safety-classifier stop and what a continuing Fable pass picks up",
+      "topic": "The physiology graph"
+    },
     "docs/records/2026-12/brenda_activator_w18_w19_v5_recheck_2026-12-21.md": {
       "class": "record",
       "recorded": "2026-12-21",

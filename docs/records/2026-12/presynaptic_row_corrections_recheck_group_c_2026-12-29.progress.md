@@ -1,0 +1,262 @@
+# Progress log: judgement recheck of Group C (rows 8 to 11) of the presynaptic row corrections
+
+Fable pass (model id claude-fable-5-2), 29 December 2026. Recheck of the judgement in
+`docs/records/2026-12/presynaptic_row_corrections_2026-12-21.md`, lines 282 to 412 ("Group C. Rows 8 to 11") and
+lines 548 to 569 ("Group C's second sources, found 24 December 2026"). Report:
+`presynaptic_row_corrections_recheck_group_c_2026-12-29.md`. Saved sources:
+`data/raw/public_pages/fable_2026-12-29_presynaptic_judgement_recheck/group_c_*`.
+
+Order of work, as the brief asks: my own reading of each row from the sources first, logged here, and only then the
+comparison with the record's section.
+
+## Step 0. Orientation (no source read yet)
+
+- Read `CLAUDE.md` (Modelling, Reading sources, Models, Research passes keep their work on disk) and lines 1 to 22 of
+  the record (the table's design: a row's `effect_on_release` is a sign; site kept in the evidence; every row needs a
+  gene).
+- Read data rows 8 to 11 of `docs/curated_presynaptic_receptors.csv` as they stand: CHRNA4, CHRNA5, CHRNA6, CHRNB3,
+  each `acetylcholine, dopaminergic, heteroreceptor, presynaptic_terminal, 1, ionotropic cation, rodent,
+  22396410`, all four carrying the same abstract sentence ("We show that the nAChR subtypes that dominantly regulate
+  dopamine transmission depend critically upon alpha5 subunits in the dorsal CPu ...").
+- NOT yet read: lines 282 to 412 and 548 to 569 of the record, and the earlier progress log. They are read after my
+  own reading is logged (step 3 onward).
+- Next: PubMed record and PubMed Central full text of PMID 22396410 (Exley et al. 2012), through the PubMed connector.
+
+## Step 1. The cited paper, PMID 22396410 (Exley, McIntosh, Marks, Maskos, Cragg 2012, J Neurosci 32(7):2352-6, doi 10.1523/JNEUROSCI.4985-11.2012, PMC3742968)
+
+Routes.
+- PubMed connector, `get_article_metadata` for PMID 22396410: answered (title, abstract, authors, PMCID PMC3742968).
+- PubMed connector, `get_full_text_article` for PMC3742968: answered with an EMPTY `full_text` ("PMC sent no full text
+  for PMC3742968 ... Some publishers do not let PMC give out their full text as XML"). A failed route, not a finding.
+- Second route: `PYTHONPATH=. python experiments/read_public_page.py https://pmc.ncbi.nlm.nih.gov/articles/PMC3742968/`
+  (robots file read by the script; page allowed), 29 December 2026 15:34:56Z, status 200, 167,775 bytes.
+  Saved: `data/raw/public_pages/fable_2026-12-29_presynaptic_judgement_recheck/group_c_exley2012_PMC3742968.html`
+  SHA-256 `797fe336d14be4667ff6649743383fed0ada344ab21458c6a15095dc825f66c4` (the reader's own record beside it as
+  `.html.json`). Text extracted from it (tags stripped, entities unescaped, whitespace collapsed):
+  `group_c_exley2012_PMC3742968.txt`, SHA-256 `c7ac8a0046763fd33a5d3a547c480d60b1e56194986ba256e62f101c97a8dddf`.
+  The page holds the whole article: abstract, introduction, methods, four figure legends, results, discussion,
+  footnotes, references. It is a Brief Communication; there is no supplement named.
+
+What it showed (my reading, before reading the record's section).
+- Preparation: mouse coronal striatal slices, fast-scan cyclic voltammetry, DA release evoked by local electrical
+  stimulation (single pulses or four-pulse trains, 1 to 100 Hz). Two recording regions only: NAc core and "the dorsal
+  quartile of CPu". Subunit-null mice for alpha4, alpha5, alpha6, beta3; antagonists alpha-CtxMII (alpha6-selective)
+  then DHbetaE; nicotine 500 nM read as desensitisation ("with the same outcome as nAChR antagonism").
+- Where the receptors are: stated, not shown, in this paper: "available in striatal DA axons" (introduction, citing
+  earlier work) and "the functions of nAChRs we show at axon terminals" (last sentence of the discussion).
+- The only sentences that give a direction of release (not of a ratio or of "frequency sensitivity") are for NAc core
+  in wild type: "In NAc core in wild-type mice as shown previously, α-CtxMII (30 nm) reduced [DA]o evoked by low
+  frequencies (≤10 Hz) but promoted frequency sensitivity, which increased [DA]o evoked by high frequency (100 Hz)
+  (Exley et al., 2008, 2011)." and (NAc core paragraph) "nicotine in wild types reduced 1p release, which promoted the
+  sensitivity of [DA]o to activity (4p/100 Hz vs 1p) (Fig. 2)." So: block or desensitisation lowers release for a
+  single pulse and for low-frequency trains (receptor's effect +) and raises it for a four-pulse 100 Hz train
+  (receptor's net effect -). The paper's own account of why: "high initial DA release probability and accompanying
+  short-term depression".
+- CPu paragraphs: every statement is about "frequency sensitivity" ("significantly promoted by the broad-spectrum
+  antagonist DHβE"), about which component is alpha-CtxMII sensitive, or about the 4p/1p ratio ("significantly
+  enhanced by nicotine (500 nm)"). I find no sentence that says [DA]o went up or down in CPu at any stimulus. The
+  direction in CPu is in Figures 3a and 4a only (to be looked at next, if the images can be read).
+- alpha4: NAc core: required (deletion: "significant loss of nAChR control of DA release"; "depend strongly on α6,
+  α4, and β3 subunits"). CPu: normally dominant as alpha4(non-alpha6)beta2*, but not necessary (after deletion "the
+  substantial remaining nAChR control was entirely α-CtxMII sensitive").
+- alpha5: NAc core: NOT required ("In α5 nulls by contrast ... as seen in wild-type mice"; "but less so on α5
+  subunits"; "essential to α4* nAChR function in CPu but not in NAc core"). CPu: required for the alpha-CtxMII-
+  resistant (alpha4) control ("normally dominant α4β2* control depends critically on the availability of α5 subunits,
+  presumably through the α4α5β2 nAChRs").
+- alpha6: NAc core: required, and the direction sentence above is an alpha6-selective antagonist, so alpha6 is the one
+  subunit with a direction stated for it directly. CPu: minor normally ("α6* nAChRs appear to have a minor role"),
+  able to substitute after alpha4 or alpha5 deletion.
+- beta3: NAc core: required ("this control codepends on β3 subunits, through presumably α4α6β2β3 nAChRs"). CPu:
+  carries the minor alpha6 component ("Deletion of β3 subunits, however, eliminated the modest α-CtxMII effects";
+  "α6 function requires β3").
+- Mechanism: the body (abstract to discussion) holds none of the words "ionotropic", "channel", "ligand-gated",
+  "depolar", "permea", "influx"; "cation" occurs only inside "application", "locations", "modifications"; Ca2+ only in
+  "Release was Ca2+ dependent and TTX sensitive (data not shown)", which is about release, not the receptor. So this
+  paper says nothing about how the receptor acts.
+- Row 7 (CHRNB2), outside scope: the paper treats beta2 as the given frame ("β2* nAChRs"), tests no beta2 deletion,
+  and uses DHβE as "the broad-spectrum β2-antagonist". Noted only.
+
+Next: the figure images (Figures 1 to 4) from the addresses in the saved page, to see whether Figure 3a/4a show the
+direction in CPu that the text does not state.
+
+## Step 2. The paper's four figures (images read by eye; a figure reading, not a sentence)
+
+Read with `experiments/read_public_page.py` from the addresses in the saved PMC page (host `cdn.ncbi.nlm.nih.gov`,
+robots file read by the script, allowed), 29 December 2026 15:36Z, each status 200. Saved in the pass's folder (the
+reader's record beside each as `.jpg.json`):
+- `group_c_exley2012_figure1.jpg` (address .../d24b0abad161/zns9991114620001.jpg), SHA-256
+  `9e831e3b83e4b1ab4f2f2c0e490591c627a3db8f7d0e1d97315907782a7b7663`. Figure 1, NAc core, peak [DA]o against frequency.
+- `group_c_exley2012_figure2.jpg` (.../ecb51b1f3ba8/zns9991114620002.jpg), SHA-256
+  `7889f615a11c047bede5b3c0edb1e83061652a8637b754f375eaad0bda345d3e`. Figure 2, NAc core, nicotine.
+- `group_c_exley2012_figure3.jpg` (.../98c47a5bf40b/zns9991114620003.jpg), SHA-256
+  `2257b0e9c2666a75de566eab25b1e3a0ee38a91310df77e5396cf06d1cbcf06a`. Figure 3, CPu, peak [DA]o against frequency.
+- `group_c_exley2012_figure4.jpg` (.../9a12e1faf415/zns9991114620004.jpg), SHA-256
+  `3760c39f8931d32fd56ab97f1f6fe95ae8ecb76b25147a54f41d79991b9eb442`. Figure 4, CPu, nicotine.
+
+What they showed (values read off 720-pixel images, approximate; peak [DA]o is normalised to the single pulse in control).
+- Figure 3a, CPu, wild type: DHβE lowers peak [DA]o at 1p, 5 Hz and 10 Hz (to about 0.5) and at 25 Hz (about 0.8),
+  and raises it at 100 Hz (about 1.3 against about 1.0); alpha-CtxMII alone lowers it a little (about 0.8) at 1p to
+  10 Hz. So the direction in CPu, which no sentence states, is in the figure: block lowers release from a single
+  pulse up to 25 Hz and raises it only at 100 Hz.
+- Figure 3a, CPu, nulls: alpha6-/- like wild type under DHβE; beta3-/-: alpha-CtxMII has no effect, DHβE lowers at
+  1p to 10 Hz and raises at 100 Hz; alpha4-/- and alpha5-/-: alpha-CtxMII alone gives the whole effect (lower at 1p to
+  10 Hz, or to 25 Hz in alpha5-/-; higher at 100 Hz) and DHβE adds nothing.
+- Figure 4a, CPu: in every genotype nicotine lowers the single-pulse transient and leaves the four-pulse 100 Hz
+  transient about as it was or a little higher; 4p:1p about 1.1 in control and about 3 in nicotine, all genotypes.
+- Figure 1a, NAc core, wild type: alpha-CtxMII and DHβE lower peak [DA]o at 1p, 5 Hz and 10 Hz (to about 0.55), the
+  curves cross near 25 Hz, and at 100 Hz the antagonist curves are higher (about 1.5 against about 1.1). alpha5-/-:
+  as wild type. alpha6-/-, beta3-/-, alpha4-/-: steep control curves, antagonists add little.
+- Figure 2, NAc core: 4p:1p in control raised in alpha6-/-, beta3-/-, alpha4-/- (about 2.3) against wild type (about
+  1.4) and alpha5-/- (about 1.3); nicotine raises it in wild type and alpha5-/- only.
+- In both regions the only frequency at which the antagonist curve lies above control is 100 Hz, which the methods
+  call a probe ("The highest frequency (100 Hz) is particularly useful for probing changes in DA release
+  probability") and set above the range they call phasic ("≥15–40 Hz").
+
+## My reading, row by row, fixed here BEFORE reading the record's Group C section
+
+- Shared: `dopaminergic, heteroreceptor, presynaptic_terminal, rodent` are consistent with the paper (mouse; ACh from
+  cholinergic interneurons; receptors on DA axons, stated from earlier work). The sign +1 is the sign for a single
+  pulse and low-frequency trains: stated in a sentence for NAc core wild type only; for CPu it is in Figures 3a and
+  4a only. At a four-pulse 100 Hz train the net effect is the opposite, in both regions (sentence for NAc core,
+  figure for CPu). "ionotropic cation" is not in this paper at all.
+- Row 8 CHRNA4: supported as a subunit of the receptors that regulate DA release in both regions: necessary in NAc
+  core; normally dominant but replaceable in dorsal CPu. The row's abstract sentence fits it. No direction sentence
+  names alpha4; its sign is that of the receptor it sits in.
+- Row 9 CHRNA5: supported for dorsal CPu only; the paper says NAc core control does not depend on alpha5. The owner's
+  ruling "Restrict row 9 to CPu" agrees with the paper. The direction in CPu is figure-only. A row-9 quotation should
+  name alpha5, CPu and DA release in one sentence.
+- Row 10 CHRNA6: supported; the one subunit with a direction sentence of its own (alpha-CtxMII in wild-type NAc
+  core). Dominant in NAc core; minor in dorsal CPu ("appear to have a minor role"), able to substitute there.
+- Row 11 CHRNB3: supported; necessary with alpha6 in NAc core, and carries the minor alpha6 component in CPu. No
+  direction sentence of its own.
+
+Next: read lines 282 to 412 and 548 to 569 of the record and the earlier progress log's steps 5, 7, 13, 15, 17, 19,
+21, 23, and compare.
+
+## Step 3. The record's Group C section and the earlier log, read on Fable
+
+Read (no source fetched in this step): lines 282 to 412 and 548 to 569 of
+`docs/records/2026-12/presynaptic_row_corrections_2026-12-21.md`, and steps 5, 7, 13, 15, 17, 19, 21, 22 and 23 of
+`docs/records/2026-12/presynaptic_row_corrections_2026-12-21.progress.md`. Nothing was written from them before the
+model change recorded in step 4, so the comparison of my reading with the section's judgement - the verdicts this
+pass owes - is NOT in this log and NOT in the report. What the reading established, and which stands on Fable, is in
+steps 1 and 2 above.
+
+One factual point reached on Fable and worth carrying, because it answers a question the section left open and does
+not depend on the comparison: the section says (line 396 to 399) that no sentence states a sign for release in dorsal
+CPu for any of the four subunits, and that it could not check this against the full text. Step 1 of this log checked
+it against the full text read again on 29 December: it is right about the SENTENCES. Step 2 adds what the section
+could not see, that Figures 3a and 4a of the same paper do give the direction in CPu (block and desensitisation lower
+release at a single pulse and up to 25 Hz, and raise it only at 100 Hz), so the CPu direction is figure-evidence
+rather than absent. Whether that changes any row's verdict is a judgement and is not made here.
+
+## Step 4. STOPPED: the model changed from Fable 5.2 to Opus 5
+
+- Up to and including step 3 the pass ran on Fable 5.2 (model id claude-fable-5-2), as its brief requires. While the
+  second sources' records were being searched, the environment reported the model as Opus 5 (claude-opus-5).
+- The brief for this pass: "If at any point you find you are running on another model, append what you have to the
+  progress log at once, stop, and say so in your reply. Do not finish on the other model." So this pass stops here.
+  Appending this log and the report stub below is the stopping itself, not new research.
+- What is DONE and certified on Fable: the re-reading of the cited paper (step 1), the reading of its four figures
+  (step 2), the row-by-row reading of rows 8 to 11 formed from the sources before the record's section was opened
+  (end of step 2), and the factual check in step 3 that no sentence gives a CPu direction while the figures do.
+- What is NOT done, and is what a restarted Fable pass owes:
+  - the verdict ("stands" / "stands with this correction" / "does not stand") for each of rows 8, 9, 10 and 11;
+  - the verdict on "What holds for all four rows" (the two restrictions on the sign, the mechanism cell, and the
+    claim about no CPu direction, which step 3 has the facts for but not the judgement);
+  - the three second sources (Salminen et al. 2004, Champtiaux et al. 2003, Cui et al. 2003): their abstracts were
+    NOT read by this pass. One PubMed search for the Salminen record was run and returned nothing (the query was too
+    narrow; PubMed read every term as required), and no further search was run after the model change. So the
+    second-sources section is unread, not judged;
+  - which of row 9's two candidate quotations the row should carry.
+- A restarted pass should read this log, the report stub and the saved copies in
+  `data/raw/public_pages/fable_2026-12-29_presynaptic_judgement_recheck/` first, and need not fetch the paper again:
+  the full text and all four figures are saved there with their SHA-256 above. It should re-read them only to check.
+- Nothing was committed, no CSV was edited, no existing file was changed, nothing was measured on any graph and no
+  licence was verified. The two files this pass created are its own report and this log.
+
+## Step 5. RESTARTED pass, on Fable 5.2 (model id claude-fable-5-2), 29 December 2026
+
+- This is the restarted pass the stop in step 4 asks for. It runs on Fable 5.2. It starts no agents.
+- Read first, fetching nothing: this log (steps 0 to 4), the report stub, lines 1 to 22, 282 to 412 and 548 to 569 of
+  `docs/records/2026-12/presynaptic_row_corrections_2026-12-21.md`, and the listing of the saved copies under
+  `data/raw/public_pages/fable_2026-12-29_presynaptic_judgement_recheck/` (the full text `.html`/`.txt` and the four
+  figure images are all there).
+- Steps 1 to 3 are taken as read (established on Fable). Each is re-checked against the saved text or figure only
+  where a verdict turns on it; each such check is logged below.
+- Order of work, as the brief sets it: (1) verdicts for rows 8, 9, 10, 11; (2) "What holds for all four rows", with
+  the figures and legends checked; (3) row 9's quotation; (4) the three second sources. Each verdict is written into
+  the report as soon as it is formed, before the next item is started.
+- Next: check in the saved text the sentences the row verdicts turn on (the NAc core dependence sentence, the CPu
+  "no single type of subunit" sentence, the alpha5 sentences, the figure legends), and look at Figures 3 and 4 again.
+
+## Step 6. Checks against the saved copies, for the verdicts (no new source fetched)
+
+All from the saved copies of step 1 and step 2; sentence numbers are my own index into the extracted text
+(`group_c_exley2012_PMC3742968.txt`, SHA-256 `c7ac8a0046763fd33a5d3a547c480d60b1e56194986ba256e62f101c97a8dddf`),
+made by splitting it at sentence ends.
+
+- Every sentence the Group C section quotes of this paper was found in the saved text, at these indices: the NAc core
+  dependence sentence (86), "no single type of subunit" (116), "α4 function critically requires α5" and "α6 function
+  requires β3" (both in 118), "We reveal that α5 subunits are essential..." (127), the α-CtxMII frequency sentence
+  (79), the α5-null "bidirectional effects" sentence (85), the nicotine "reduced 1p release" sentence (89). The
+  section's second row-9 candidate, the abstract's closing sentence, is sentence 16 of the saved text, so it is now
+  established from the full text on Fable and no longer rests on the Opus reading of the PubMed record.
+- Sentences the section does NOT use and that bear on its CPu judgements: 95 (in CPu the α4(non-α6)β2* receptors
+  strongly govern release probability, α6* minor), 97 (subunit deletion had no significant effect on the net
+  regulation of frequency sensitivity), 98 (frequency sensitivity significantly promoted by the broad-spectrum
+  antagonist across genotypes), 100 to 104 (which antagonist carries the effect in each null, and the substitution),
+  106 (the ratio enhanced by nicotine in every CPu genotype).
+- Attribution of the antagonists, sentence 75: the α6-selective antagonist addresses α6* receptors and the
+  broad-spectrum β2 antagonist the remaining non-α6 ones, "which in striatum are α4* nAChRs". So the
+  α-CtxMII-resistant, DHβE-sensitive part of a CPu curve is the paper's own α4-type component. No antagonist
+  addresses α5.
+- Figure legends re-read in the saved text (Figure 1 at index 39 to 41, Figure 3 at 43 to 45, Figure 2 at 62 to 64,
+  Figure 4 at 66 to 68). Figures 1a and 3a plot mean peak [DA]o normalised to the single pulse against frequency, in
+  control, with the α6-selective antagonist, and with it plus the broad-spectrum antagonist; the asterisks mark
+  within-genotype treatment effects against control by two-way ANOVA with Bonferroni post hoc t tests. So the
+  direction at each frequency is a marked statistical result in the figure, not only my reading of the curve.
+- Figures 1 to 4 looked at again as images. Figure 3a (CPu): in wild type the broad-spectrum antagonist lowers
+  release at 1p and at 5, 10 and 25 Hz, marked significant, and raises it at 100 Hz; the α6-selective antagonist
+  alone lowers it slightly at the low frequencies. In the β3 null the α6-selective antagonist has no effect; in the
+  α4 and α5 nulls the α6-selective antagonist alone carries the whole effect and the broad-spectrum one adds
+  nothing. Figure 4a/b (CPu): the ratio of the four-pulse 100 Hz response to the single pulse is about 1.1 in control
+  and about 3 in nicotine, in every genotype, so nicotine lowers the single-pulse response in all five. Figures 1a
+  and 2 (NAc core) are as step 2 recorded, and in Figure 2b the control ratio is raised in the α6, β3 and α4 nulls
+  and not further raised by nicotine, while in wild type and the α5 null nicotine raises it.
+- So the CPu direction is figure evidence for the receptor class in each genotype, and, by which antagonist carries
+  it in wild type, for the α6β3-dependent component (small) and for the α4-type remainder (large). It is NOT
+  resolvable for α5, which no antagonist addresses.
+
+Next: verdicts for rows 8, 9, 10, 11, written into the report one at a time.
+
+## Step 7. STOPPED AGAIN: the model changed from Fable 5.2 to Opus 5
+
+- Steps 5 and 6 ran on Fable 5.2 (model id claude-fable-5-2). Immediately after step 6 was appended, the environment
+  reported the model as Opus 5 (claude-opus-5), as it did to the pass of step 4.
+- The brief for this restarted pass: "If you find you are running on another model, append what you have to the
+  progress log at once, stop, and say so in your reply. Do not finish on the other model." So this pass stops here.
+  This entry is the stopping itself, not new research.
+- **Which verdicts stand.** None. The brief's rule is that "a verdict already written to the report while on Fable
+  stands"; no verdict was written to the report before the change, so none of this pass's judgements is certified and
+  none is recorded here. The verdicts had been formed on Fable for rows 8 to 11, for "What holds for all four rows"
+  and for row 9's quotation, and were about to be written one at a time; they are deliberately NOT written down,
+  because writing them now would be recording a research judgement on the fallback model.
+- **What IS established and certified on Fable, and need not be done again:** steps 1 and 2 (the full text and the
+  four figures, read and saved) and step 6 (every sentence the Group C section quotes located in the saved text with
+  its index; the sentences the section does not use that bear on its CPu judgements; the antagonist attribution of
+  sentence 75; the four figure legends re-read; the four figure images looked at again; the finding that the CPu
+  direction is figure evidence for the receptor class in each genotype and, through which antagonist carries it in
+  wild type, for the α6β3-dependent component and for the α4-type remainder, but is not resolvable for α5, which no
+  antagonist addresses). One point of provenance also settled on Fable: row 9's second candidate quotation, the
+  abstract's closing sentence, is sentence 16 of the saved full text, so it no longer rests only on the Opus reading
+  of the PubMed record of 23 December.
+- **What a third, restarted Fable pass owes**, unchanged from step 4 except that the checks are now done:
+  - the verdict for each of rows 8, 9, 10, 11;
+  - the verdict on "What holds for all four rows", for which step 6 holds the facts;
+  - which of row 9's two candidate quotations the row should carry;
+  - the three second sources (Salminen et al. 2004, Champtiaux et al. 2003, Cui et al. 2003), still **not read** by
+    either pass: no search for them was run in this pass at all.
+  It should read this log, the report and the saved copies first, and need not fetch the paper or its figures again.
+- Nothing was committed, no CSV was edited, no file outside this log, the pass's report and the pass's saved-sources
+  folder was touched, nothing was measured on any graph and no licence was verified.
