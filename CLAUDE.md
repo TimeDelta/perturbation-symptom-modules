@@ -41,7 +41,15 @@ against them before it is acted on.
   method-dependent. A preparation is chosen the same way: a Hill coefficient or an EC50 comes from HEK cells rather
   than oocytes where the two differ, the oocyte values recorded beside the rows. The uniform choice is sometimes the
   less physiological one; the justification is that mixed methods put a false difference between two nodes, which is
-  itself a physiological error and not a numerical convenience.
+  itself a physiological error and not a numerical convenience. **Where the two rules point different ways, the closest
+  physiology wins** (the owner, 29 December 2026: "uniform method rule is less important than the closest physiology
+  rule", and, asked whether to record that for the clearance shares alone or as a standing rule, choosing "Standing
+  rule in CLAUDE.md"). So everything above states the default and not a precedence: where a uniform method and the
+  better-sourced value conflict, the better-sourced value is taken, both are recorded, and the method is marked on the
+  row so that a comparison across rows can be read as method-dependent. The first case is the share a clearing enzyme
+  takes (decision 9.207, and option O6 of `docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md`), where a
+  sourced fraction is used although the sourced fractions come in three kinds that are not comparable. The rows the
+  earlier ranking decided are reread against this one before they are built on or cited again, which 9.207 records.
 - **A measurement carries the graph it was taken on.** A number is reported with the graph version (release or build
   directory) and the date it was measured. A measurement taken on an earlier graph is reported as history and is not
   cited as evidence about the current graph or encoders: the owner rejected the slice-pilot comparisons with the

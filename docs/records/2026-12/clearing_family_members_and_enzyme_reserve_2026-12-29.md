@@ -386,3 +386,29 @@ today; that mismatch is a finding the owner may want fixed on its own. No option
 - Fractions metabolised and extraction ratios for the study's medications were not sourced. Second sources for
   pyridostigmine and phenelzine were not looked for. `origin/main` is not present locally, so `5666b56a` was not
   compared with the remote.
+
+## 7. Addition, 29 December 2026: option O6 was not read, and the owner's ranking
+
+Two things came to light after this record was filed, and are added here rather than written into the sections above.
+
+**Option O6 of the 8 December coverage record went unread by all three passes.** The owner asked why no pass had
+suggested shares set by the `role` column; the answer is that the brief for these passes pointed them at option O11,
+the family question, and named no other option, and the word "role" does not appear in sections 1 to 6 above. Option
+O6 of `docs/records/2026-12/clearing_enzyme_coverage_2026-12-08.md` had already put both of the candidates this record
+reaches for: O6 (b), "The role sets an ordinal weight by rule (`main` above `contributing` above `minor`), specified
+and not learned. The roles come from the label's wording for most rows, so the method is nearly uniform", and O6 (c),
+stated shares where they exist, against which that pass leaned because its 137 figures come in three kinds that are
+not comparable. So section 3's operator comparison is incomplete as written: a role-weighted share belongs in it, and
+the reason the 8 December pass gave against stated shares belongs beside option B4. A brief for a pass that continues
+this work names every lettered option of the predecessor record that touches the question, not only the one that
+raised it.
+
+**The ranking that decided it.** Told that the uniform-method rule argued against using the sourced fractions, the
+owner ruled: "uniform method rule is less important than the closest physiology rule", and chose to record that as a
+standing rule rather than for the clearance shares alone. That is decision 9.207, and it settles option O6 the other
+way from the 8 December lean: a sourced fraction is used where one exists, role weights stand where none does, and the
+kind of each figure is marked on its row. The counts the owner's balance rested on, taken from the thirteen proposal
+files on 29 December 2026: of the 94 medications naming two or more member genes, 3 state a share for every enzyme
+(agomelatine, almotriptan, tapentadol), 3 state one for some, and 88 state none, which is 276 member-gene edges; every
+one of those 88 rows carries a sourced role and 47 carry more than one, so for 41 an even split is what the source
+itself implies.
