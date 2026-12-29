@@ -194,3 +194,33 @@ Searches: PubMed (3), Consensus (4), Europe PMC full-text search (3), web search
   rest on its abstract.
 - Lorenzo 2014 full text: its qRT-PCR may report beta2 and gamma2 in DRG, and whether beta2 was tested at terminals.
 - Not searched, because the rule excludes them: beta2/gamma2 in GABAergic or glutamatergic neurons of other regions.
+
+---
+
+## Corteen 2015: every route this container has, tried and closed (29 December 2026)
+
+Corteen et al. 2015, *Brain Struct Funct* 220:2739, PMID 24973971, doi 10.1007/s00429-014-0824-7, is the one paper
+that would settle both row 27 and row 79: whether identified 5-HT neurons carry gamma2 at all, and whether the
+gamma2 enrichment on GABAergic neurons rests on more than the abstract's clause. **It was not read. The paper's
+content is not quoted or relied on anywhere above beyond its abstract.**
+
+The routes, so that no later session spends them again:
+
+| route | result |
+| --- | --- |
+| `link.springer.com/article/10.1007/s00429-014-0824-7` | robots file answered **HTTP 503** on six tries across several hours. Under the owner's ruling a 503 is not a refusal and is retried, which is why it was tried again; but the rules cannot be read, so the page is not fetched |
+| PubMed Central | **no copy exists**: Europe PMC's record gives `pmcid: none`, `isOpenAccess: N`, `inEPMC: N` |
+| Europe PMC `fullTextXML` | not held, for the same reason |
+| CORE repository PDF, `core.ac.uk/download/29587382.pdf` | **HTTP 403**, a refusal, respected |
+| `researchportal.port.ac.uk`, `discovery.dundee.ac.uk` | **HTTP 403** each, refusals, respected |
+| Consensus full-text tool | **not permitted**: Crossref holds a text-mining entry only, and the article carries no open licence |
+| Wiley's gateway | **wrong publisher.** This is Springer. Wiley reaches *J Comp Neurol*, which is Waldvogel 2010 and Paul 2012 |
+
+**For the owner to open**, if their library reaches it: `https://doi.org/10.1007/s00429-014-0824-7`. Two questions
+would close on it — whether 5-HT neurons carry gamma2 at any level, and whether any beta subunit was stained on
+either cell population, which no source read names for the raphe at all.
+
+**A caution about what a search engine returned.** A web search summarising this paper also described a related
+Corteen thesis as reporting alpha1 in non-principal putative interneurons and alpha2 and alpha3 in principal
+monoaminergic cells. That is a search engine's paraphrase of a work nobody here has opened, not a quotation from a
+source, and it is recorded only so that a later session recognises it as such rather than mistaking it for evidence.
