@@ -798,6 +798,12 @@
    "reason": "whether a protein whose own qualifying optimum rows disagree carries a pair: no pair, no pair and a Fable read of the 18, or the first row as built",
    "row_sha256": "a95a2a0756ef03182dc5a0024bc6b27a22391073b04bb47bc9aa0969d692159b",
    "checked": "2026-12-29"
+  },
+  "9.206": {
+   "class": "owner",
+   "reason": "the row's four open points: whether a class may rest on a mechanism branch at all, the prior over activation patterns, how many branches a class rule carries forward, and whether the merge is scored on the ordered arm contrast",
+   "row_sha256": "ddc156e1954dc9aba11e55d4a443b2c7c091e288b9d101e6118f52f4e7cf7515",
+   "checked": "2026-12-29"
   }
  }
 }
