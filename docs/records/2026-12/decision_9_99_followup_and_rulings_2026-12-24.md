@@ -938,3 +938,38 @@ check rather than a failing one. According to PubMed:
 family level and heterologous. Whether that one is entered, and what becomes of the eight, are the
 owner's, and they belong with the 30 unsourced rows rather than with the removal candidates, since
 these rows have never carried a citation to fail.
+
+## 23. P2RY6's Gq/11 rows sourced on the owner's ruling, 29 December 2026
+
+**His words, 29 December 2026: "Enter it at the weaker tier."** Asked whether the one candidate found
+for P2RY6 should go in on the terms section 22 sets out, family level and with the receptor
+transfected, he said to enter it.
+
+**What was written.** `configs/admitted_receptor_g_alpha_coupling.csv`, the four P2RY6 Gq/11 primary
+rows, GNAQ, GNA11, GNA14 and GNA15: `primary_pubmed_id` goes from the string `nan` to **15322238**
+(Filippov et al. 2004, Mol Pharmacol 66:468-77,
+[DOI](https://doi.org/10.1124/mol.66.3.)). Nothing else in the table changed, and the four rows were
+each checked to be holding `nan` before the write. The tests that read this table pass: 73 passed, 4
+skipped across `test_receptor_g_alpha_coupling_filter`, `test_measure_zero_coupling_receptors`,
+`test_cyclase_edges_9_97` and `test_expression_after_the_last_gene_stage`, with the three decision
+guards.
+
+**The tier these four take, for whoever writes the column.** `heterologous`. P2Y6 was coexpressed with
+the GIRK channels by intranuclear plasmid injection into cultured rat sympathetic neurons, so the
+receptor is transfected, which is the `heterologous` value of the tier the owner ruled on 24 December
+and not `native` or `endogenous_line`. It is not `transducer_supplied`: no G-alpha was purified,
+reconstituted or co-transfected, the intervention being RGS2 coexpression and pertussis toxin.
+
+**Why it is family level and what that means for the four genes.** The paper's evidence is that GIRK
+inhibition by P2Y6 "was insensitive to PTX and was significantly reduced after coexpression of RGS2
+protein, known to inhibit G(q)alpha signaling", concluding the inhibition "is mediated by G(q)alpha".
+RGS2 acts on Gq-alpha as a class, so the paper identifies the family and not which gene, and the row
+is entered on all four Gq/11 genes by the convention the table already uses for family-level support,
+which the owner's ruling of 24 December made sufficient. **The open question that touches this is not
+settled by it**: whether a gene must be plausibly expressed in the system a coupling was shown in,
+raised on 23 December and still unruled, would bear on GNA14 and GNA15 here as it does on the other
+family-expanded rows. Entering the citation does not decide that, and this record does not claim it.
+
+**What is still unsourced after this.** Eight of the twelve rows: MLNR's six, where no paper naming a
+G-alpha was found at all, and P2RY6's two G12/13 secondary rows. They belong with the 30 unsourced
+rather than with the removal candidates, because these cells have never held a citation to fail.
