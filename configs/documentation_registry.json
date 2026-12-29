@@ -8144,6 +8144,20 @@
       "append_only": true,
       "what": "what blocks the build of amendment item 37f, part by part, with the five gating counts and the four choices the gate measurement needs from the owner",
       "topic": "Models, pilots and results"
+    },
+    "docs/records/2026-12/clearing_family_members_and_enzyme_reserve_2026-12-29.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "three Fable passes' answers to the owner's two questions of 29 December 2026: whether a row whose source names only an enzyme family gives edges to every member of that family (option O11 of the 8 December coverage record), and whether the weight of a medication's clearing enzymes should be shared so that losing one enzyme does not slow clearance, which the owner put as enzyme reserve. It records what the tested model does today, the physiology of parallel routes, saturating kinetics and flow-limited clearance, and the lettered options. It recommends; the owner rules",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/clearing_family_members_and_enzyme_reserve_2026-12-29.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "the working log of docs/records/2026-12/clearing_family_members_and_enzyme_reserve_2026-12-29.md",
+      "topic": "Drugs: targets, exposure and entry"
     }
   }
 }
