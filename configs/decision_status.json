@@ -193,12 +193,6 @@
    "row_sha256": "4241c871c33c8a6e9f15ccaf17b6a5a7f3f6dcb367651afd98579b51b1a50d15",
    "checked": "2026-12-02"
   },
-  "9.56": {
-   "class": "record",
-   "reason": "marked nothing owed",
-   "row_sha256": "37b42d86ac48ebfd8e9ee8ec0c438c8507152bd1610de99176a62340539970c1",
-   "checked": "2026-12-02"
-  },
   "9.58": {
    "class": "session",
    "reason": "the literature cache rebuilt per construct; the amendment of the registered symptom list is registered as item 51 (23 December 2026)",
@@ -425,12 +419,6 @@
    "class": "owner",
    "reason": "the question of 9 November (tier-prior scaling, exchange pseudo-reactions)",
    "row_sha256": "8330943817da48a5537dfe4687b1fe15535c21439a7b3729d68fce4d209826e9",
-   "checked": "2026-12-02"
-  },
-  "9.120": {
-   "class": "record",
-   "reason": "Q1 to Q3 all ruled",
-   "row_sha256": "8cff9a867a9773a118a0c071f3eca854c2060ba238ecadf2b12a0b00323b5724",
    "checked": "2026-12-02"
   },
   "9.121": {
