@@ -448,3 +448,14 @@ The report says a guard would need a sharpness constant no measurement gives, wh
 needing justification under the project's first rule. **This is the first thing to settle, and it is the owner's.**
 
 Nothing here was applied, and no graph was measured.
+
+### A correction to check 2 above, made later the same day
+
+**Check 2 presented as a new blocker what the repository already held, and tested it in the wrong place.** Decision
+9.167, ruled 9 December 2026, puts the saturating map on each edge and not on a node's summed input, and decision
+9.168's analysis of the same day records the pole and that "the solver needs a domain test". So the form's argument
+is the source node's own state, and the question is whether every node's state stays at or above -1, which a signed
+sum of edge messages does not guarantee. The table above is right as arithmetic and wrong as a description of where
+the registered design applies the map. The form this pass recommends is also 9.81's note (2) under e = H / (H + 1),
+which the pass reached without reading it. What follows from all of this, and the ways around it, are in
+`docs/records/2026-12/floor_and_pole_ways_around_2026-12-29.md`.

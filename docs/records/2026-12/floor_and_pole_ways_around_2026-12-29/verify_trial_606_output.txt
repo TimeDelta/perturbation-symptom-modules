@@ -1,0 +1,5 @@
+ratio form:     lowest ratio 0.0, highest 33.9307
+deviation form: lowest state -1.0000000000001568, highest 6.2861; states below -1: 5
+  states below the floor at the end: [(9, -1.0), (13, -1.0), (21, -1.0), (38, -1.0), (51, -1.0)]
+is the deviation form's end state a steady state of the model on q >= 0?  it holds a negative ratio: True; residual if pushed through the ratio round anyway: 3.553e-15
+  largest differences by node: [(6, 33.9307, 32.9307, -1.0), (17, 5.8166, -0.654, 5.1627), (48, 4.5607, 3.5607, -1.0), (40, 3.6222, 2.6639, 6.2861)]

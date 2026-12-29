@@ -1,0 +1,4 @@
+settled trials: 1777
+  both forms end at the same state (within 1e-6): 1776; largest transient difference among those: 3.911e-06
+  the forms end at DIFFERENT states: 1; largest final difference 3.393e+01; deviation run not finite: 0
+    trial 606: final difference 3.393e+01; deviation run first below -1 at round 33 by -2.22e-16

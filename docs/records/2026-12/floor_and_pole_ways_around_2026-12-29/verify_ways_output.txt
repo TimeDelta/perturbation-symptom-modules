@@ -1,0 +1,33 @@
+V1. The inhibiting edge's own law, from the binding isotherm
+  S0/K=0.20: e_i=0.1667; identity error 9.7e-17; at x=-1: +0.2000 (= rho 0.2000); x->inf: -1.000000; pole at x=-6.000; rest slope -0.166667 vs -e_i -0.166667; d ln(activity)/d ln(inhibitor) at rest -0.166667
+  S0/K=1.00: e_i=0.5000; identity error 5.6e-17; at x=-1: +1.0000 (= rho 1.0000); x->inf: -1.000000; pole at x=-2.000; rest slope -0.500000 vs -e_i -0.500000; d ln(activity)/d ln(inhibitor) at rest -0.500000
+  S0/K=4.00: e_i=0.8000; identity error 8.9e-16; at x=-1: +4.0000 (= rho 4.0000); x->inf: -1.000000; pole at x=-1.250; rest slope -0.800000 vs -e_i -0.800000; d ln(activity)/d ln(inhibitor) at rest -0.800000
+
+V2. Note (2)'s formula with a minus sign is a different function, and breaks the floor
+  x=      0.0: -f_e(x) with e=K/(K+S0)=0.833 ->   -0.0000   own law with e_i=0.167 ->   -0.0000
+  x=      1.0: -f_e(x) with e=K/(K+S0)=0.833 ->   -0.7143   own law with e_i=0.167 ->   -0.1429
+  x=      4.0: -f_e(x) with e=K/(K+S0)=0.833 ->   -2.0000   own law with e_i=0.167 ->   -0.4000
+  x=     20.0: -f_e(x) with e=K/(K+S0)=0.833 ->   -3.8462   own law with e_i=0.167 ->   -0.7692
+  x=1000000.0: -f_e(x) with e=K/(K+S0)=0.833 ->   -5.0000   own law with e_i=0.167 ->   -1.0000
+  rest slopes: -0.8333 against -0.1667; the two agree only at S0 = K
+
+V3. Is the floor kept from rest? 2,000 random networks, 60 nodes, plain and damped rounds, seed entered as a factor
+  operator by type (product or share-weighted routes, inhibitor on its own law): lowest state over all rounds -1.000000079804
+  signed sum of the same edges, no divisor: 1986 of 2000 networks go below -1; lowest finite state -6.679e+06; 0 blow up past a pole
+
+V4. The inhibitor's own law is not enough by itself under a plain sum
+  1 inhibitor(s) each raised 1000-fold, e_i=0.5: plain sum -0.9980; product -0.998002
+  2 inhibitor(s) each raised 1000-fold, e_i=0.5: plain sum -1.9960; product -0.999996
+  5 inhibitor(s) each raised 1000-fold, e_i=0.5: plain sum -4.9900; product -1.000000
+
+V5. An unsourced inhibiting edge: the linear edge against the factor with the same rest slope
+  x=   0.1: linear    -0.080   factor with e_i = the gain -0.0741
+  x=   1.0: linear    -0.800   factor with e_i = the gain -0.4444
+  x=   4.0: linear    -3.200   factor with e_i = the gain -0.7619
+  x= 100.0: linear   -80.000   factor with e_i = the gain -0.9877
+
+V6. The accelerator can leave the domain where the plain round cannot
+  rounds from rest: +0.0000, -0.9500, -0.9969 (all >= -1)
+  one secant (Anderson memory 1) step from the first two: -0.9994
+  the plain round maps every state in [-0.999, 1.0] to a state >= -1: True
+  any damped step between two states >= -1 is >= -1 (a weighted mean): True

@@ -1,0 +1,105 @@
+edges 274506, nodes 49652
+negative-sign edges: 29375 (10.70% of edges)
+
+negative-sign edges by relation, with the kinds of node at each end:
+    17376  inhibits                               protein          -> protein
+     8068  regulates_transcription_of             protein          -> gene
+     1555  inhibits                               metabolite       -> protein
+      637  targets                                drug             -> protein
+      606  inhibits                               protein          -> gene
+      516  changes_ion_pool                       reaction         -> metabolite
+      153  changes_redox_pool                     reaction         -> metabolite
+      121  sequesters                             protein          -> drug
+       93  inhibits                               gene             -> protein
+       65  regulates_release                      protein_entity   -> reaction
+       49  inhibits                               protein_entity   -> reaction
+       45  g_alpha_regulates_effector             protein          -> protein
+       28  driving_force                          reaction         -> membrane_potential
+       23  clears                                 protein          -> drug
+       22  oxidatively_modifies                   metabolite       -> protein
+       10  inhibits                               metabolite       -> reaction
+        2  driving_force                          metabolite       -> membrane_potential
+        2  voltage_gates                          membrane_potential -> reaction
+        2  targets                                allele           -> protein
+        1  inhibits                               gene             -> gene
+        1  targets                                allele           -> gene
+
+nodes with at least one negative in-edge: 6716 (13.53% of nodes)
+  with two or more: 3834;  with five or more: 1672;  largest: 414
+  by kind of target node:
+      4115  protein
+      2445  gene
+        88  drug
+        54  reaction
+        13  metabolite
+         1  membrane_potential
+
+every (relation, source kind) pair, to see which relations read a reaction node:
+     1018  activates                              from gene
+      542  activates                              from metabolite
+    67560  activates                              from protein
+       91  activates                              from protein_entity
+        3  activates                              from reaction   <-- source is a reaction
+      109  binds                                  from gene
+      474  binds                                  from metabolite
+    30605  binds                                  from protein
+       22  catalyzed_by                           from gene
+    23555  catalyzed_by                           from protein
+      342  catalyzed_by                           from protein_entity
+        3  catalyzes_reverse_transport            from protein
+     1029  changes_ion_pool                       from reaction   <-- source is a reaction
+      321  changes_redox_pool                     from reaction   <-- source is a reaction
+       23  clears                                 from protein
+     2186  cofactor_of                            from metabolite
+      580  couples_primary                        from protein
+       86  couples_secondary                      from protein
+        3  driving_force                          from metabolite
+       58  driving_force                          from reaction   <-- source is a reaction
+    12745  encodes                                from gene
+       63  g_alpha_regulates_effector             from protein
+        5  g_beta_gamma_conditionally_stimulates_effector from protein
+       94  inhibits                               from gene
+     1565  inhibits                               from metabolite
+    17982  inhibits                               from protein
+       49  inhibits                               from protein_entity
+     6760  member_of                              from protein
+       34  oxidatively_modifies                   from metabolite
+       26  produces_oxidant                       from protein
+    28513  product_of                             from reaction   <-- source is a reaction
+       19  redox_capacity                         from metabolite
+       89  regulates_release                      from protein_entity
+    47622  regulates_transcription_of             from protein
+      121  sequesters                             from protein
+    27744  substrate_of                           from metabolite
+     1220  substrate_of                           from protein_entity
+        4  targets                                from allele
+     1232  targets                                from drug
+        9  voltage_gates                          from membrane_potential
+
+sign values present per relation:
+  activates                              [1.0]
+  binds                                  [0.0]
+  catalyzed_by                           [1.0]
+  catalyzes_reverse_transport            [1.0]
+  changes_ion_pool                       [-1.0, 1.0]
+  changes_redox_pool                     [-1.0, 1.0]
+  clears                                 [-1.0]
+  cofactor_of                            [1.0]
+  couples_primary                        [1.0]
+  couples_secondary                      [1.0]
+  driving_force                          [-1.0, 1.0]
+  encodes                                [1.0]
+  g_alpha_regulates_effector             [-1.0, 1.0]
+  g_beta_gamma_conditionally_stimulates_effector [1.0]
+  inhibits                               [-1.0]
+  member_of                              [1.0]
+  oxidatively_modifies                   [-1.0, 1.0]
+  produces_oxidant                       [1.0]
+  product_of                             [1.0]
+  redox_capacity                         [1.0]
+  regulates_release                      [-1.0, 1.0]
+  regulates_transcription_of             [-1.0, 1.0]
+  sequesters                             [-1.0]
+  substrate_of                           [1.0]
+  targets                                [-1.0, -0.5, 0.0, 0.5, 1.0]
+  voltage_gates                          [-1.0, 1.0]

@@ -1,0 +1,3 @@
+plain round settles (residual < 1e-10 after 400 rounds): 1777 of 2000; does not: 223
+settled trials:   largest difference between the two forms 4.581e+01; trials whose deviation run went below -1: 857; lowest -1.0000001313653593
+unsettled trials: largest difference between the two forms 2.089e+01; trials whose deviation run went below -1: 45

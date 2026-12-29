@@ -1,0 +1,8 @@
+ratio coordinates:     lowest ratio over all rounds 0.0; states below zero: 0
+deviation coordinates: lowest state over all rounds -1.0000001313653593 (the floor is -1.0)
+largest difference between the two runs of the same model: 4.581e+01
+one-step accelerated (Anderson memory 1) proposals: 113814; with a component below zero: 4618 (4.06%)
+where the deviation form loses the floor: 1 + (1 - e) x at x = -1 is computed as 1 - (1 - e), not as e
+  e=0.05: computed denominator 0.050000000000000044; f(-1) = -0.9999999999999992; slope of f at the floor 1/e = 20.0
+  e=0.1: computed denominator 0.09999999999999998; f(-1) = -1.0000000000000002; slope of f at the floor 1/e = 10.0
+  e=0.3: computed denominator 0.30000000000000004; f(-1) = -0.9999999999999998; slope of f at the floor 1/e = 3.3

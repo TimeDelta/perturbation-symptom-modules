@@ -8259,6 +8259,13 @@
       "append_only": true,
       "what": "the working log of docs/records/2026-12/derived_edge_prior_objections_2026-12-29.md: each source read, its address, saved copy and SHA-256, and what it showed",
       "topic": "Models, pilots and results"
+    },
+    "docs/records/2026-12/floor_and_pole_ways_around_2026-12-29.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "the ways around a state leaving a saturating edge's domain: the inhibiting edge's own law, the floor as a theorem under operators by type, the ratio form and a solver rule, with the counts of negative edges on v0.5 and the numerical checks",
+      "topic": "Models, pilots and results"
     }
   }
 }
