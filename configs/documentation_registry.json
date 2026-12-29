@@ -8193,6 +8193,18 @@
       "append_only": true,
       "what": "the owner's ruling taking GABRB2 off four rows of the curated presynaptic receptor table, the one-template finding across all twelve rows of the GABA-A grid, and what was and was not applied",
       "topic": "The physiology graph"
+    },
+    "docs/drafts/gabra1_three_rows_2026-12-29/report.md": {
+      "class": "draft",
+      "recorded": "2026-12-29",
+      "what": "the stopped Fable pass on whether any source names GABRA1 for the serotonergic, histaminergic and glutamatergic-terminal rows of the curated presynaptic receptor table",
+      "topic": "The physiology graph"
+    },
+    "docs/drafts/gabra1_three_rows_2026-12-29/report.progress.md": {
+      "class": "draft",
+      "recorded": "2026-12-29",
+      "what": "the working log of the stopped Fable pass on the three GABRA1 rows",
+      "topic": "The physiology graph"
     }
   }
 }

@@ -397,3 +397,12 @@ Bagdy's abstract reports **no tetrodotoxin control for muscimol**, so it does no
 [3H]GABA release is direct rather than network-mediated. The `role=autoreceptor` on rows 77 to 79 therefore rests on
 the natural reading of the experiment and not on a demonstrated one. Muscimol is also not subunit-selective, so that
 study names none of the three genes. This is the pass's finding and is recorded, not applied.
+
+---
+
+## Note on every row number above (29 December 2026, after the GABRB2 removal)
+
+**The row numbers throughout this draft are the numbering before decision 9.201 removed four rows, and most of them
+now point somewhere else.** This draft is left as written, as a record of what each pass examined, and is read
+against the mapping in `docs/records/2026-12/gabrb2_convention_2026-12-29.md`: in short, old 27 is now 26, 55 is 54,
+57 is 55, 71 is 69, 73 is 70, 77 is 74 and 79 is 75; old 26, 56, 72 and 78 are gone; old 25 is unchanged.

@@ -73,3 +73,34 @@ Rows 25, 55 and 71 are, as the message said, unexamined, and are owed a pass.
 - Whether row 27's GABRG2 stands, Corteen's enrichment clause arguing against it.
 - The `role=autoreceptor` on rows 77 and 79: the cited study reports no tetrodotoxin control for muscimol, so that
   role rests on the natural reading of the experiment and not a demonstrated one.
+
+## Correction: removing the four rows renumbered the table (29 December 2026, later the same day)
+
+**Every row number this record and row 9.201 used above, except 25, now points somewhere else.** Removing rows 26,
+56, 72 and 78 shifts every row after them up, and nothing in this session's own text accounted for that. The
+mapping, from the numbering before the removal to the numbering on `main` now:
+
+| before | now | what it is |
+| --- | --- | --- |
+| 25 | **25** | GABRA1 on serotonergic |
+| 26 | removed | was GABRB2 on serotonergic |
+| 27 | **26** | GABRG2 on serotonergic |
+| 55 | **54** | GABRA1 on histaminergic |
+| 56 | removed | was GABRB2 on histaminergic |
+| 57 | **55** | GABRG2 on histaminergic |
+| 71 | **69** | GABRA1 on glutamatergic |
+| 72 | removed | was GABRB2 on glutamatergic |
+| 73 | **70** | GABRG2 on glutamatergic |
+| 77 | **74** | GABRA1 on raphe GABAergic |
+| 78 | removed | was GABRB2 on raphe GABAergic |
+| 79 | **75** | GABRG2 on raphe GABAergic |
+
+So, in the current numbering: the three GABRA1 rows owed a pass of their own are **25, 54 and 69**; the row Corteen's
+full text supports on compartment is **74** (GABRA1) with **75** (GABRG2); and the row Corteen's enrichment clause
+argues against is **26** (GABRG2 on serotonergic).
+
+**The lesson, worth more than the mapping.** A row index into a table that rows get removed from is not a stable
+reference, and this session used one in a decision row, a record, a draft and a decision-status reason within the
+same hour. Later text in this record and in row 9.201 names rows by gene and population, with the index given only
+as of a stated date. Earlier text above is left as it was written, since this record is append-only, and is read
+against the table above.

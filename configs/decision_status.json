@@ -771,8 +771,8 @@
   },
   "9.201": {
    "class": "session",
-   "reason": "the next step is a pass of its own on rows 25, 55 and 71, which have had none, and on row 27 against Corteen's enrichment clause; only once a pass names a sourced gene, or none, does the owner have the replacement question to rule on",
-   "row_sha256": "0e415c99423a6c451a61af8519429ee1273269c895533a8115a4ed52da6c4d92",
+   "reason": "the next step is a pass of its own on the three GABRA1 rows for serotonergic, histaminergic and glutamatergic (25, 54 and 69 after the removal) and on GABRG2 for serotonergic (26); only once a pass names a sourced gene, or none, does the owner have the replacement question to rule on",
+   "row_sha256": "dae489388cf7945d7caf0fe3401079296b39970114222b0f4aa670bc0ab0dcbd",
    "checked": "2026-12-29"
   },
   "9.202": {
