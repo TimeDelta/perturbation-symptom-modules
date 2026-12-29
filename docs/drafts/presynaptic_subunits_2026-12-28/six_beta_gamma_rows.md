@@ -220,6 +220,8 @@ The routes, so that no later session spends them again:
 would close on it — whether 5-HT neurons carry gamma2 at any level, and whether any beta subunit was stained on
 either cell population, which no source read names for the raphe at all.
 
+**Added 29 December 2026: the 503 is Springer's, not this container's.** The owner reports the same 503 from their own network, last night and this morning, so a later session should not spend time on this container's networking or its proxy. **And a second full-text link exists, which the owner believed did not**: the CORE repository copy at `core.ac.uk/download/29587382.pdf`. It refused this reader with HTTP 403, which was respected as a refusal and must be. But a 403 to an automated reader is frequently a check for a human rather than a licence boundary, so a browser may be served where this reader was not, and the same holds for the two institutional portals. Worth one try before the paper is called unreachable.
+
 **A caution about what a search engine returned.** A web search summarising this paper also described a related
 Corteen thesis as reporting alpha1 in non-principal putative interneurons and alpha2 and alpha3 in principal
 monoaminergic cells. That is a search engine's paraphrase of a work nobody here has opened, not a quotation from a
