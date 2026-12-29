@@ -8092,6 +8092,18 @@
       "append_only": true,
       "what": "the prior tier of the 666 receptor-to-G-alpha coupling edges, derived from the pinned OmniPath download and the v0.5 release rather than read from the built edge evidence table, which is on no reachable machine: 536 curated, 130 unreferenced, none text-mined",
       "topic": "The physiology graph"
+    },
+    "docs/drafts/presynaptic_subunits_2026-12-28/report.md": {
+      "class": "draft",
+      "written": "2026-12-28",
+      "what": "a Fable pass on the thirteen unresolved-subunit rows of docs/curated_presynaptic_receptors.csv that stopped on a model fallback with eight rows unverdicted; nothing is applied and no row is edited",
+      "topic": "The physiology graph"
+    },
+    "docs/drafts/presynaptic_subunits_2026-12-28/report.progress.md": {
+      "class": "draft",
+      "written": "2026-12-28",
+      "what": "the progress log of that stopped pass, kept so its work survives it",
+      "topic": "The physiology graph"
     }
   }
 }

@@ -1,0 +1,5 @@
+file	address	fetched	sha256
+1de8ea99d850c6ce.txt	https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4186306/fullTextXML	2026-12-28T23:55:29Z	1de8ea99d850c6ce91ac4c7226af7ab896ec2ec90b99c2615f64bc0ca7530615
+PMC4186306.plain.txt	(not recorded)		4208a7a19cb5c608030d7032c3e20b46bde1f63365f54299dadaaf413053fab6
+PMC4605127.plain.txt	(not recorded)		c77bed4aa298ee58be78d4f518a02eec827f949bc67afe56fe7008edb51ebade
+da59c8508e29f29d.txt	https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4605127/fullTextXML	2026-12-28T23:56:17Z	da59c8508e29f29d475df2dde62a0bd157257918480dc058d42e37964f2d226e
