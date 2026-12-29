@@ -789,8 +789,8 @@
   },
   "9.204": {
    "class": "owner",
-   "reason": "whether the edge tier probabilities are derived, by what method, and whether the record count enters it",
-   "row_sha256": "b5326513dccc8e65c2556556df2b03baee4fe3c7b411fff0255b92e202be0eed",
+   "reason": "the estimator for the edge tier probabilities (fitted, measured or anchored on published rates) and the scope (every gated edge or the hand-curated tables)",
+   "row_sha256": "09cda8beeb2ec9a2f05a996161d5ec32942718cc07e65c615a9a190376532361",
    "checked": "2026-12-29"
   },
   "9.205": {
