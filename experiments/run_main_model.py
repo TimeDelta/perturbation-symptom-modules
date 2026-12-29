@@ -787,12 +787,36 @@ def file_sha256(path) -> str | None:
     return digest.hexdigest()
 
 
-def compartment_ph_encoder_inputs(data) -> dict:
+def enzyme_ph_tables(arguments, data) -> tuple:
+    """The node table and the curated optima a reaction's ionisation constants are set from, or (None, None).
+
+    Both are needed or neither: without them the encoder weighs every node by the per-compartment Gaussian. The
+    optima table is left out when its path does not exist, which is how a run reproduces the behaviour of every run
+    before 29 December 2026; the node table comes from the graph directory and must be in the loaded node order,
+    which compartment_ph_inputs checks."""
+    optima_path = Path(getattr(arguments, "enzyme_ph_optima", "") or "")
+    if not optima_path.is_file():
+        return (None, None)
+    return (pd.read_parquet(Path(arguments.graph_dir) / "nodes.parquet"), pd.read_csv(optima_path))
+
+
+def compartment_ph_encoder_inputs(data, node_table=None, optima_table=None) -> dict:
     """compartment_ph_inputs as the linear-response encoder takes them, the index arrays as tensors. Until 16 October
     2026 the numpy arrays went to the encoder as they were, and its constructor failed (".long()" on an array) on every
     graph that names a proton node in a compartment, so the registered model, which turns compartment pH on, could not
-    be built on the real graph; the test graphs have no compartments and passed."""
-    return {name: torch.as_tensor(value, dtype=torch.long) if isinstance(value, np.ndarray) else value for name, value in compartment_ph_inputs(data).items()}
+    be built on the real graph; the test graphs have no compartments and passed.
+
+    With the node and curated-optima tables it also carries each node's two ionisation constants and each
+    compartment's resting pH (decision 9.200), which are floating-point and not indices, and it drops the counts
+    compartment_ph_inputs returns for the run record, which are not an encoder keyword."""
+    inputs = compartment_ph_inputs(data, node_table=node_table, optima_table=optima_table)
+    counts = inputs.pop("ph_ionisation_constant_counts", None)
+    if counts is not None:
+        inputs = dict(inputs)
+    floating = {"ph_node_ionisation_constants", "ph_compartment_resting_ph"}
+    return {name: (torch.as_tensor(value, dtype=torch.float32) if name in floating
+                   else torch.as_tensor(value, dtype=torch.long) if isinstance(value, np.ndarray) else value)
+            for name, value in inputs.items()}
 
 
 def calcium_store_encoder_inputs(data) -> dict:
@@ -845,7 +869,7 @@ def build_models(data, arguments, device, support_reach_rows: np.ndarray | None 
                                         max_relaxation_steps=arguments.max_relaxation_steps,
                                         solve_dtype=None if arguments.solve_dtype == "parameters" else getattr(torch, arguments.solve_dtype),
                                 class_weight_rule=arguments.class_weight_rule, input_weights=arguments.input_weights,
-                                        **(compartment_ph_encoder_inputs(data) if arguments.compartment_ph else {}),
+                                        **(compartment_ph_encoder_inputs(data, *enzyme_ph_tables(arguments, data)) if arguments.compartment_ph else {}),
                                         **(calcium_store_encoder_inputs(data) if arguments.calcium_stores else {}),
                                         propagation_channels=arguments.propagation_channels, response_scale=arguments.response_scale, damping=arguments.propagation_damping,
                                         normalisation=arguments.normalisation, cross_relation_aggregator=arguments.cross_relation_aggregator,
@@ -2209,6 +2233,11 @@ def build_argument_parser() -> argparse.ArgumentParser:
                         help="linear-response encoder: the settled proton deviation of each compartment becomes a throughput ceiling on its "
                              "nodes (graph/compartment_ph.py). Left out, on for the linear-response encoder wherever the graph names a proton "
                              "node in a single compartment (registered)")
+    parser.add_argument("--enzyme-ph-optima", type=Path, default=Path("configs/curated_enzyme_ph_optima_draft.csv"),
+                        help="linear-response encoder, with --compartment-ph: the curated per-protein pH optima a reaction's two ionisation "
+                             "constants are set from (decision 9.200, graph/enzyme_ph_optima.py). Pass a path that does not exist to weigh "
+                             "every node by the per-compartment Gaussian alone, which is ruling S3a's fallback and what every run before 29 "
+                             "December 2026 did everywhere")
     parser.add_argument("--scale-intellectual-disability-loss", action=argparse.BooleanOptionalAction, default=True,
                         help="amendment item 54 (decision 9.61): multiply the loss weight of intellectual disability's labelled positives by w = the median kept-positive count over the other scored constructs divided by its own, computed on the table the run trains on and written into the run record under the positive-unlabelled summary's intellectual_disability_loss_weight. Registered, so on by default; --no-scale-intellectual-disability-loss reproduces a run made before 26 December 2026")
     parser.add_argument("--calcium-stores", action=argparse.BooleanOptionalAction, default=False,

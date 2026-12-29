@@ -37,15 +37,15 @@
   },
   "05_encoder_as_built": {
     "widget": "081c3c6e-6907",
-    "source_sha256": "38f6ec65827283b72f814d229e16aaba4e9678c0fdfa82521be224442ccd331d",
-    "png_sha256": "0b67ee373b0665de85a285be0e1070b720131b63bbdb21b1e1e994f35ec31218",
-    "rendered": "2026-12-08"
+    "source_sha256": "90c8e98c5a934c7bea19c0d8a9d30cf6ef9db362a5843c127ef357afab7269ef",
+    "png_sha256": "37d0c917689c0590537f598e07f5261c3d2aaee5449a4d982d9a9f6d3c6f0db5",
+    "rendered": "2026-12-29"
   },
   "05b_encoder_as_decided": {
     "widget": "20cf5467-e80b",
-    "source_sha256": "ac812e2a08370a27fe2f002c084a4b1d325e433777f5a08f27721f9b8516f9ab",
-    "png_sha256": "432a6575a461232398e9caef1fdd3428b38d7dbbfba47993e87f466eea75f8c9",
-    "rendered": "2026-12-09"
+    "source_sha256": "6440d86314b98a2935d11e8f596fbb3ee7bfe0ffd026bd8c31fe0ad7f7e5798b",
+    "png_sha256": "44022c21ef9ae4caebf5de2fca5ba3e581d0e720cc4eb0448e8a9d65daab6bb1",
+    "rendered": "2026-12-29"
   },
   "06_noisy_or_head": {
     "widget": "15dbd45a-f218",
@@ -67,9 +67,9 @@
   },
   "08_propagation": {
     "widget": "14499161-f021",
-    "source_sha256": "4706c705d15ea67c2612e97e9b80fb0dd0b448fd853eafb094eccdac72a7ced4",
-    "png_sha256": "0122069d1391dabbafbadf9f16eb2f16d1deea47eb2ffb633f88614b2857a68e",
-    "rendered": "2026-12-09"
+    "source_sha256": "cf6010cb7c2d0021f0a05cae9371a5e02b6c0a2756a6890a019b664d91b69904",
+    "png_sha256": "007b5ce0fc1e218c99b19b51ace17958a8b3b7bfa8e48d6efa8e10073ac2ac7e",
+    "rendered": "2026-12-29"
   },
   "09_modules": {
     "widget": "012dc8f5-8ee9",
@@ -115,9 +115,9 @@
   },
   "12a_parameter_count_as_decided": {
     "widget": "a93e9443-3774",
-    "source_sha256": "6feba10bddcb0e8e285806274ca2aa6131c1fafd4f4a3b3f4ad2398465e7950f",
-    "png_sha256": "4bafb94b8700a327a4b99235e4259c3a04322ca6dae4b03015b28c80c8d053d5",
-    "rendered": "2026-12-25"
+    "source_sha256": "1fa0196c1bd825d66517839088734a9925009280d2e2572fa2d806249abfed6b",
+    "png_sha256": "5840912dc57b0f4fc3f5752a2c80cf851890ddf1fe88856591fd0dba8acb2c33",
+    "rendered": "2026-12-29"
   },
   "12b_effective_parameters": {
     "widget": "682dd4a6-8d52",

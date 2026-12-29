@@ -66,6 +66,12 @@ from __future__ import annotations
 
 import numpy as np
 
+from mechanistic_pathway_learning.graph.compartment_resting_ph import resting_ph
+from mechanistic_pathway_learning.graph.enzyme_ph_optima import (
+    centres_passing_the_bar,
+    ionisation_constants_per_node,
+)
+
 # the pool to prefer where a compartment has more than one proton node, as on a graph built before the hydron merge
 # reached main on 6 December 2026 (amendment item 37o, Q4): the one that the reactions actually use
 PROTON_DISPLAY_NAME = "H+"
@@ -100,8 +106,15 @@ def compartment_index_per_node(node_compartments, compartments_in_order) -> np.n
     return np.asarray([position.get(str(compartment), -1) for compartment in node_compartments], dtype=np.int64)
 
 
-def compartment_ph_inputs(data) -> dict:
-    """The encoder keywords for the pH weight, or {} when the graph names no proton node in any single compartment."""
+def compartment_ph_inputs(data, node_table=None, optima_table=None) -> dict:
+    """The encoder keywords for the pH weight, or {} when the graph names no proton node in any single compartment.
+
+    With `node_table` (the graph's nodes.parquet) and `optima_table` (configs/curated_enzyme_ph_optima_draft.csv) it
+    also returns the two ionisation constants of every node and each compartment's resting pH, which is what decision
+    9.200 asks the encoder to weigh an enzyme by (graph/enzyme_ph_optima.py says how a pair is got and which proteins
+    qualify). Without them the encoder gets the per-compartment Gaussian alone, which is ruling S3a's fallback and
+    what every run before 29 December 2026 did everywhere.
+    """
     if getattr(data, "node_compartment", None) is None:
         return {}
     degrees = getattr(data, "node_degree", None)
@@ -109,6 +122,17 @@ def compartment_ph_inputs(data) -> dict:
     if not governing:
         return {}
     compartments = sorted(governing)
-    return {"ph_compartment_names": compartments,
-            "ph_proton_node_index": np.asarray([governing[compartment] for compartment in compartments], dtype=np.int64),
-            "ph_compartment_of_node": compartment_index_per_node(data.node_compartment, compartments)}
+    inputs = {"ph_compartment_names": compartments,
+              "ph_proton_node_index": np.asarray([governing[compartment] for compartment in compartments], dtype=np.int64),
+              "ph_compartment_of_node": compartment_index_per_node(data.node_compartment, compartments)}
+    if node_table is None or optima_table is None:
+        return inputs
+    if list(node_table.node_id) != list(data.node_ids):
+        raise ValueError("node_table must hold the graph's nodes in the order data.node_ids gives them")
+    centres = centres_passing_the_bar(optima_table)
+    constants, counts = ionisation_constants_per_node(node_table, centres)
+    inputs["ph_node_ionisation_constants"] = constants
+    inputs["ph_compartment_resting_ph"] = np.asarray(
+        [resting_ph(compartment) for compartment in compartments], dtype=np.float64)
+    inputs["ph_ionisation_constant_counts"] = counts  # for the run record, not an encoder keyword
+    return inputs

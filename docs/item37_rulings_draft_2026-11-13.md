@@ -1870,8 +1870,14 @@ ninetieth range), **and S3b**, whether the centring error, an optimum fixed at e
 - **"Last action read wins" is replaced by flagging for curation.** The owner: "yes, always flag for curation
   instead". A drug-target pair with conflicting ChEMBL action types is withheld and listed until a curated resolution
   row settles it (being built).
-- **S3a: the learned pH width is the fallback for enzymes with no sourced curve**, seeded at 1.5 and held between 0.7 and 2.8 (the tenth to ninetieth percentile of 71 BRENDA rows over 25 EC numbers). The owner: "S3a accepted as fallback". Once S3b is built, an enzyme with a sourced curve uses its own optimum and width.
-- **S3b is a decision of its own** (enzyme pH optima centred on the compartment's resting pH).
+- **S3a: the learned pH width is the fallback for enzymes with no sourced curve**, seeded at 1.5 and held between 0.7 and 2.8 (the tenth to ninetieth percentile of 71 BRENDA rows over 25 EC numbers). The owner: "S3a accepted as fallback". Since 29 December 2026 an enzyme with a sourced curve carries two ionisation constants instead of an optimum and a width (decision 9.200, the bullet below), and this width is what every node without such a pair still takes.
+- **S3b is a decision of its own** (enzyme pH optima centred on the compartment's resting pH). **Settled and
+  built, 29 December 2026** (decisions 9.135 and 9.200): an enzyme whose optimum is sourced and well enough
+  derived carries two ionisation constants around it, neither learned, read against the compartment's absolute
+  pH, so its curve no longer peaks at the compartment's resting value; S3a's learned width stays the fallback
+  for every node without such a pair, which is what it was accepted as. The form, the bar on a centre and the
+  reach are in the amendment to item 22 in `docs/preregistration.md`, with the code in
+  `graph/enzyme_ph_optima.py` and `models/linear_response_encoder.py`.
 - **P3 is a no-op.** The owner: "P3 then no-op". Pitolisant has no direct HRH3 edge on its compound node, and lithium's two IMPA1 edges leave from different nodes, the drug node and the Li+ compound node, so a lithium perturbation, which enters only at the drug node, reaches IMPA1 once; removing either edge changes no result.
 - **Conflicting ChEMBL actions, as built**: on v5 one drug is affected. Varenicline's two edges (CHRNA4, CHRNB2) are withheld until a curated row resolves AGONIST on one molecule against PARTIAL AGONIST on its parent; they are its only edges, so its 116 reports leave the build until then. Eight drugs conflict in all.
 - **Varenicline's conflict is resolved as PARTIAL AGONIST**, on both CHRNA4 and CHRNB2; the owner: "accept". A Fable

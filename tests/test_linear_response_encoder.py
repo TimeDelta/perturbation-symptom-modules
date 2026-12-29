@@ -1,4 +1,6 @@
 """Tests for the linear-response encoder: stoichiometric signs, linearity, reach per step and convergence."""
+import math
+
 import pytest
 import torch
 
@@ -9,6 +11,7 @@ from mechanistic_pathway_learning.models.linear_response_encoder import (
     CrossRelationAggregator,
     LinearResponseEncoder,
     project_onto_simplex,
+    two_ionisation_ph_weight,
 )
 
 # gene 0 catalyses reaction 1, which turns substrate 2 into product 3; product 3 is the substrate of reaction 4,
@@ -961,9 +964,13 @@ def test_the_input_weights_are_positive_and_start_equal_so_the_pool_does_not_can
 
 
 # compartment pH as a throughput ceiling (the owner, 13 October 2026: "perfect solution. implement it")
-def build_ph_encoder(num_nodes=6, class_weights=None, sensitivity=None):
+def build_ph_encoder(num_nodes=6, class_weights=None, sensitivity=None, ionisation_constants=None, resting_ph=None):
     """A chain 0 -> 1 -> 2 -> 3 -> 4 with node 5 the proton of compartment "c"; nodes 1 and 2 are in "c", the rest in
-    no compartment, so only they take a pH weight."""
+    no compartment, so only they take a pH weight.
+
+    `ionisation_constants` is the [N, 2] pair per node of decision 9.200, not-a-number where none is sourced, and
+    `resting_ph` the compartment's resting value the bell needs to read an absolute pH; both default to none, which is
+    the per-compartment Gaussian alone."""
     torch.manual_seed(0)
     encoder = LinearResponseEncoder(
         num_nodes, ["activates"], edge_source=torch.tensor([0, 1, 2, 3, 1]), edge_target=torch.tensor([1, 2, 3, 4, 5]),
@@ -971,7 +978,8 @@ def build_ph_encoder(num_nodes=6, class_weights=None, sensitivity=None):
         node_features=torch.eye(num_nodes), node_state_dim=4,
         cell_class_weights=torch.ones(num_nodes, 1) if class_weights is None else class_weights,
         ph_proton_node_index=torch.tensor([5]), ph_compartment_of_node=torch.tensor([-1, 0, 0, -1, -1, -1]),
-        ph_compartment_names=["c"])
+        ph_compartment_names=["c"], ph_node_ionisation_constants=ionisation_constants,
+        ph_compartment_resting_ph=resting_ph)
     if sensitivity is not None:
         with torch.no_grad():
             encoder.log_ph_sensitivity.fill_(float(torch.log(torch.tensor(sensitivity))))
@@ -1040,6 +1048,95 @@ def test_the_weight_is_centred_on_rest_and_the_resting_ph_docstring_does_not_cal
     docstring = " ".join(compartment_resting_ph_module.__doc__.split())
     assert "optima centred on a compartment's resting pH (ruling S3b of item 37, not built)" not in docstring
     assert "per-enzyme pH optima from sourced values" in docstring and "decision 9.135" in docstring
+
+
+def two_constant_weight_as_written(ph, acid_constant, alkaline_constant):
+    """The form of decision 9.200 evaluated as it is written in the record, in float64, to check the encoder's
+    logaddexp arithmetic against it: activity proportional to 1 / (1 + 10 ** (pKa1 - pH) + 10 ** (pH - pKa2)), scaled
+    to 1 at the optimum (pKa1 + pKa2) / 2."""
+    denominator = 1.0 + 10.0 ** (acid_constant - ph) + 10.0 ** (ph - alkaline_constant)
+    at_the_optimum = 1.0 + 2.0 * 10.0 ** ((acid_constant - alkaline_constant) / 2.0)
+    return at_the_optimum / denominator
+
+
+def test_the_two_ionisation_weight_is_one_at_its_optimum_falls_either_side_and_matches_the_written_form():
+    """Decision 9.200, ruled 29 December 2026. The weight is the fraction of enzyme in the singly-protonated state,
+    so it peaks midway between the constants, falls on both sides, and never exceeds 1, which is what keeps it from
+    raising a norm."""
+    acid, alkaline = torch.tensor(6.0), torch.tensor(8.5)
+    optimum = (acid + alkaline) / 2
+    assert float(two_ionisation_ph_weight(optimum, acid, alkaline)) == pytest.approx(1.0, rel=1e-6)
+    ph = torch.linspace(0.0, 14.0, 141)
+    weight = two_ionisation_ph_weight(ph, acid.expand_as(ph), alkaline.expand_as(ph))
+    assert bool((weight > 0).all()) and bool((weight <= 1.0 + 1e-6).all())
+    rising, falling = ph < float(optimum), ph > float(optimum)
+    assert bool((weight[rising].diff() > 0).all()) and bool((weight[falling].diff() < 0).all())
+    written = two_constant_weight_as_written(ph.double(), acid.double(), alkaline.double())
+    assert torch.allclose(weight.double(), written, rtol=1e-5, atol=1e-6)
+    # far from the window the written form overflows float32 as 10 ** (pKa1 - pH); the logaddexp form stays finite
+    far = two_ionisation_ph_weight(torch.tensor(-40.0), acid, alkaline)
+    assert float(far) >= 0.0 and math.isfinite(float(far))
+    # a wider separation is a flatter curve: at a fixed distance from the optimum it keeps more activity
+    narrow = two_ionisation_ph_weight(optimum + 1.0, torch.tensor(7.0), torch.tensor(7.5))
+    wide = two_ionisation_ph_weight(optimum + 1.0, torch.tensor(5.0), torch.tensor(9.5))
+    assert float(wide) > float(narrow)
+
+
+def test_a_node_with_sourced_constants_takes_the_bell_and_a_node_without_keeps_the_gaussian():
+    """The defect decision 9.135 ruled on 6 December 2026 is that every enzyme peaks at its compartment's resting pH.
+    With constants sourced for node 1 and an optimum away from rest, node 1 is below its maximum at rest, while node 2,
+    which has none, keeps S3a's Gaussian and so still reads exactly 1 there."""
+    constants = torch.full((6, 2), float("nan"))
+    constants[1] = torch.tensor([5.0, 6.0])  # optimum 5.5, well below the compartment's resting 7.2
+    resting = torch.tensor([7.2])
+    encoder = build_ph_encoder(sensitivity=1.0, ionisation_constants=constants, resting_ph=resting)
+    with torch.no_grad():
+        at_rest = encoder.compartment_ph_weight(torch.zeros(6, 1, 1))  # every deviation 0, so pH is the resting value
+    expected = two_constant_weight_as_written(torch.tensor(7.2).double(), torch.tensor(5.0).double(), torch.tensor(6.0).double())
+    assert float(at_rest[1]) == pytest.approx(float(expected), rel=1e-5)
+    assert float(at_rest[1]) < 0.1  # 1.7 pH units above the optimum of a narrow curve
+    assert float(at_rest[2]) == pytest.approx(1.0, rel=1e-6)  # no constants, so centred on rest as before
+    assert torch.allclose(at_rest[[0, 3, 4, 5]], torch.ones(4, 1, 1))  # no compartment, no weight
+    # an enzyme whose optimum is the resting pH reads 1 at rest, so the bell does not cost a node that is already right
+    centred = torch.full((6, 2), float("nan"))
+    centred[1] = torch.tensor([7.2 - 1.14, 7.2 + 1.14])
+    matched = build_ph_encoder(sensitivity=1.0, ionisation_constants=centred, resting_ph=resting)
+    with torch.no_grad():
+        assert float(matched.compartment_ph_weight(torch.zeros(6, 1, 1))[1]) == pytest.approx(1.0, rel=1e-6)
+
+
+def test_the_bell_leaves_no_not_a_number_in_the_gradient_of_a_node_without_constants():
+    """`torch.where` carries the gradient of the branch it does not choose, so the unsourced pairs are replaced by a
+    placeholder before the arithmetic rather than left as not-a-number."""
+    constants = torch.full((6, 2), float("nan"))
+    constants[1] = torch.tensor([6.4, 8.0])
+    encoder = build_ph_encoder(sensitivity=1.0, ionisation_constants=constants, resting_ph=torch.tensor([7.2]))
+    state = torch.zeros(6, 1, 1)
+    state[5] = 0.3  # a proton deviation to differentiate through
+    state.requires_grad_(True)
+    encoder.compartment_ph_weight(state).sum().backward()
+    assert not bool(torch.isnan(state.grad).any())
+    assert not bool(torch.isnan(encoder.log_ph_sensitivity.grad).any())
+    assert not bool(torch.isnan(encoder.ph_activity_width_logit.grad).any())
+
+
+def test_the_ionisation_constants_are_checked_against_the_rest_of_the_pH_inputs():
+    constants = torch.full((6, 2), float("nan"))
+    constants[1] = torch.tensor([6.0, 8.0])
+    with pytest.raises(ValueError, match="one pair of constants per graph node"):
+        build_ph_encoder(ionisation_constants=torch.full((5, 2), float("nan")), resting_ph=torch.tensor([7.2]))
+    with pytest.raises(ValueError, match="ph_compartment_resting_ph"):
+        build_ph_encoder(ionisation_constants=constants)
+    with pytest.raises(ValueError, match="one resting pH per proton node"):
+        build_ph_encoder(ionisation_constants=constants, resting_ph=torch.tensor([7.2, 5.0]))
+    half = torch.full((6, 2), float("nan"))
+    half[1, 0] = 6.0
+    with pytest.raises(ValueError, match="both ionisation constants or neither"):
+        build_ph_encoder(ionisation_constants=half, resting_ph=torch.tensor([7.2]))
+    inverted = torch.full((6, 2), float("nan"))
+    inverted[1] = torch.tensor([8.0, 6.0])
+    with pytest.raises(ValueError, match="acid constant"):
+        build_ph_encoder(ionisation_constants=inverted, resting_ph=torch.tensor([7.2]))
 
 
 def test_the_ph_weight_breaks_positive_homogeneity_which_is_the_registered_cost():
@@ -1172,6 +1269,51 @@ def test_the_trainers_compartment_ph_inputs_build_the_encoder_on_a_graph_with_pr
     encoder = LinearResponseEncoder(5, relations, torch.tensor([2, 1, 1]), torch.tensor([1, 0, 3]), torch.tensor([0, 1, 1]), torch.ones(3), torch.eye(5), 4,
                                     num_propagation_steps=6, fixed_point_tolerance=None, **inputs)
     assert encoder.ph_proton_node_index.tolist() == [0, 4] and torch.isfinite(encoder.response(*perturb(2, -1.0))).all()
+    assert "ph_node_ionisation_constants" not in inputs, "without the tables the encoder gets the Gaussian alone"
+
+
+def test_the_trainers_inputs_carry_the_ionisation_constants_when_the_tables_are_given():
+    """Decision 9.200: with the node table and the curated optima, the trainer's inputs give each reaction its pair
+    and each compartment its resting pH, as floating-point and not as indices."""
+    from types import SimpleNamespace
+
+    import numpy as np
+    import pandas as pd
+
+    from experiments.run_main_model import compartment_ph_encoder_inputs
+
+    node_ids = ["MAM02039c", "R1", "MAM00001c", "MAM00002m", "MAM02039m", "PROTEIN:AAA", "GENE:AAA"]
+    data = SimpleNamespace(node_ids=node_ids, node_display_name=["H+", "R1", "A", "B", "H+", "AAA", "AAA"],
+                           node_compartment=np.array(["c", "c", "c", "m", "m", "", ""]),
+                           node_degree=np.array([1.0, 3.0, 1.0, 1.0, 0.0, 1.0, 1.0]))
+    node_table = pd.DataFrame([
+        {"node_id": "MAM02039c", "node_type": "metabolite", "gene_symbol": None, "ensembl_gene_id": None, "uniprot_entry": None, "compartment": "c", "gene_reaction_rule": None},
+        {"node_id": "R1", "node_type": "reaction", "gene_symbol": None, "ensembl_gene_id": None, "uniprot_entry": None, "compartment": "c", "gene_reaction_rule": "ENSG00000000001"},
+        {"node_id": "MAM00001c", "node_type": "metabolite", "gene_symbol": None, "ensembl_gene_id": None, "uniprot_entry": None, "compartment": "c", "gene_reaction_rule": None},
+        {"node_id": "MAM00002m", "node_type": "metabolite", "gene_symbol": None, "ensembl_gene_id": None, "uniprot_entry": None, "compartment": "m", "gene_reaction_rule": None},
+        {"node_id": "MAM02039m", "node_type": "metabolite", "gene_symbol": None, "ensembl_gene_id": None, "uniprot_entry": None, "compartment": "m", "gene_reaction_rule": None},
+        {"node_id": "PROTEIN:AAA", "node_type": "protein", "gene_symbol": "AAA", "ensembl_gene_id": "ENSG00000000001", "uniprot_entry": "P00001", "compartment": None, "gene_reaction_rule": None},
+        {"node_id": "GENE:AAA", "node_type": "gene", "gene_symbol": "AAA", "ensembl_gene_id": "ENSG00000000001", "uniprot_entry": None, "compartment": None, "gene_reaction_rule": None},
+    ])
+    optima = pd.DataFrame([{"uniprot_accession": "P00001", "gene_symbol": "AAA", "value_ph": 6.5, "value_kind": "optimum",
+                            "range_low": 6.5, "range_high": 6.5, "organism_is_human": True,
+                            "source_route": "uniprot_comment", "verdict": "single_source"}])
+    inputs = compartment_ph_encoder_inputs(data, node_table, optima)
+    constants = inputs["ph_node_ionisation_constants"]
+    assert constants.dtype == torch.float32 and constants.shape == (7, 2)
+    assert constants[1].tolist() == pytest.approx([6.5 - 1.14, 6.5 + 1.14])  # the reaction its gene catalyses
+    assert bool(torch.isnan(constants[[0, 2, 3, 4, 5, 6]]).all()), "every other node keeps the Gaussian"
+    assert inputs["ph_compartment_resting_ph"].tolist() == pytest.approx([7.2, 8.0])  # the sourced resting values of c and m
+    assert "ph_ionisation_constant_counts" not in inputs, "the counts are for the run record, not the encoder"
+    relations = ["substrate_of", "product_of"]
+    encoder = LinearResponseEncoder(7, relations, torch.tensor([2, 1, 1]), torch.tensor([1, 0, 3]), torch.tensor([0, 1, 1]),
+                                    torch.ones(3), torch.eye(7), 4, num_propagation_steps=6, fixed_point_tolerance=None, **inputs)
+    with torch.no_grad():
+        weight = encoder.compartment_ph_weight(torch.zeros(7, 1, 1))  # every deviation 0, so each node sits at rest
+    # optimum 6.5, so the pair is 5.36 and 7.64, and at the cytosol's resting 7.2 the bell reads
+    # (1 + 2 * 10 ** -1.14) / (1 + 10 ** -1.84 + 10 ** -0.44) = 0.831: 0.7 pH units off the optimum costs about a sixth
+    assert float(weight[1]) == pytest.approx(0.831, abs=5e-4)
+    assert float(weight[2]) == pytest.approx(1.0), "a node with no pair still peaks at its compartment's resting pH"
 
 
 

@@ -462,9 +462,14 @@ STORE_SENSITIVITY_TARGET_ARGUMENT = 0.5
 # curated_enzyme_ph_optima_2026-12-28.md and ph_plateau_question_2026-12-28.md): a centre is sourced for 308 proteins
 # of 2,863 and a width readable for 108, and the same BRENDA field that gave the three numbers above now gives a median
 # w of 1.60 over 1,386 rows and 475 EC numbers, with tenth and ninetieth percentiles 0.97 and 2.70, against the 1.47
-# and 0.7 to 2.8 of the 71 rows behind S3a. Whether those registered numbers move, and whether a protein carries two
-# ionisation constants in place of a centre and a width (the recommendation of the second record), is the owner's to
-# rule; nothing here is built from either.
+# and 0.7 to 2.8 of the 71 rows behind S3a. Whether those registered numbers move is still the owner's to rule, and
+# nothing here is built from the 1.60. **Two ionisation constants in place of a centre and a width were ruled in on 29
+# December 2026** (decision 9.200, the owner: "Rule it in, check profiles beside it"): a node whose pair is sourced
+# takes `two_ionisation_ph_weight` on its compartment's absolute pH, and the width below is the fallback for every
+# node without a pair, which is what S3a registers it as. Where the pair itself comes from, the edges of the stated
+# range or a common separation around the sourced optimum, is the one question left open on that row: the profile
+# check of 29 December could not separate the two (8 of 14 limbs to the edges, 6 of 12 on tier 3 alone,
+# docs/records/2026-12/ph_profile_check_2026-12-29.md), so the data layer, not this file, decides it.
 DEFAULT_PH_ACTIVITY_WIDTH = 1.5  # pH units, the seed; see the comment above
 PH_ACTIVITY_WIDTH_BOUNDS = (0.7, 2.8)  # pH units, the tenth and ninetieth percentiles of the sourced widths
 SMALLEST_PROTON_FRACTION = -0.999999
@@ -515,6 +520,37 @@ CONE_NORMALISATIONS = ("forward_cone", "forward_cone_union")
 NORMALISATIONS = ("in_degree", "spectral", "total_in_degree", *CONE_NORMALISATIONS)
 CARRIER_INITIAL_GAIN_LOGIT_OFFSET = -3.0
 INITIAL_LOG_RESPONSE_SCALE = -9.2  # log(1e-4)
+
+
+def two_ionisation_ph_weight(ph: Tensor, acid_constant: Tensor, alkaline_constant: Tensor) -> Tensor:
+    """The pH-activity weight of an enzyme with two ionisable groups, scaled to 1 at its own optimum.
+
+    The form (decision 9.200, ruled by the owner on 29 December 2026, "Rule it in, check profiles beside it"):
+
+        activity proportional to 1 / (1 + 10 ** (pKa1 - pH) + 10 ** (pH - pKa2))
+
+    which is the fraction of enzyme in the singly-protonated state when one group must be deprotonated and the other
+    protonated for catalysis, so the two constants are a mechanism and not a curve fitted to a shape. It is largest at
+    (pKa1 + pKa2) / 2, where the denominator is 1 + 2 * 10 ** ((pKa1 - pKa2) / 2); dividing by that puts the weight in
+    (0, 1] with 1 at the optimum, which is what keeps the weight from raising a norm, as the per-compartment Gaussian
+    it replaces does (see DEFAULT_PH_ACTIVITY_WIDTH and `compartment_ph_weight`).
+
+    Computed through logaddexp in natural logarithms rather than as written, because 10 ** (pKa1 - pH) overflows
+    float32 once a compartment sits about 38 pH units from a constant, which a clamped proton deviation can reach.
+
+    The profile check the owner ruled beside the build (docs/records/2026-12/ph_profile_check_2026-12-29.md) found
+    that this form and a Gaussian fit the five digitised profiles about equally, so what is claimed here is the
+    mechanism, not a better fit; and that a profile shows only one limb within the pH tested in 5 of 11 proteins, so a
+    constant on the limb a paper did not reach is an extrapolation of the model and not a reading.
+    """
+    natural_log_of_ten = math.log(10.0)
+    rising = (acid_constant - ph) * natural_log_of_ten
+    falling = (ph - alkaline_constant) * natural_log_of_ten
+    log_denominator = torch.logaddexp(torch.logaddexp(torch.zeros_like(rising), rising), falling)
+    half_separation = 0.5 * (acid_constant - alkaline_constant) * natural_log_of_ten
+    log_denominator_at_the_optimum = torch.logaddexp(torch.zeros_like(half_separation),
+                                                     half_separation + math.log(2.0))
+    return torch.exp(log_denominator_at_the_optimum - log_denominator)
 
 
 def project_onto_simplex(logit: Tensor, dim: int) -> Tensor:
@@ -777,6 +813,8 @@ class LinearResponseEncoder(nn.Module):
         ph_proton_node_index: Tensor | None = None,
         ph_compartment_of_node: Tensor | None = None,
         ph_compartment_names: list[str] | None = None,
+        ph_node_ionisation_constants: Tensor | None = None,
+        ph_compartment_resting_ph: Tensor | None = None,
         store_pool_node_index: Tensor | None = None,
         store_of_node: Tensor | None = None,
         store_names: list[str] | None = None,
@@ -950,6 +988,7 @@ class LinearResponseEncoder(nn.Module):
             raise ValueError("ph_proton_node_index and ph_compartment_of_node are given together or not at all")
         if ph_proton_node_index is None:
             self.ph_proton_node_index = self.ph_compartment_of_node = self.log_ph_sensitivity = self.ph_activity_width_logit = None
+            self.ph_node_ionisation_constants = self.ph_compartment_resting_ph = None
         else:
             if ph_compartment_of_node.shape[0] != num_graph_nodes:
                 raise ValueError("ph_compartment_of_node needs one entry per graph node")
@@ -969,6 +1008,34 @@ class LinearResponseEncoder(nn.Module):
                 (ph_proton_node_index.shape[0],), math.log((DEFAULT_PH_ACTIVITY_WIDTH - low) / (high - DEFAULT_PH_ACTIVITY_WIDTH))))
             self.ph_sensitivity_calibrated = False
             self.compartment_ph_sensitivity_report: dict[str, float] | None = None
+            # The two ionisation constants a node carries, [N, 2], not-a-number on both entries where none is sourced
+            # for it (decision 9.200, ruled 29 December 2026). They are set from the sourced range by the data layer
+            # and never learned, so they are buffers and not parameters; a node that has them takes the bell of
+            # `two_ionisation_ph_weight` on its compartment's absolute pH in place of the per-compartment Gaussian,
+            # and a node without them keeps that Gaussian, which stays S3a's registered fallback. Absolute pH is why
+            # the resting values are needed here: the Gaussian is a function of the shift alone and cancels them, the
+            # bell is not (graph/compartment_resting_ph.py holds the values and their provenance).
+            if ph_node_ionisation_constants is None:
+                self.ph_node_ionisation_constants = None
+            else:
+                if tuple(ph_node_ionisation_constants.shape) != (num_graph_nodes, 2):
+                    raise ValueError("ph_node_ionisation_constants needs one pair of constants per graph node")
+                if ph_compartment_resting_ph is None:
+                    raise ValueError("ph_node_ionisation_constants needs ph_compartment_resting_ph, since the bell is a "
+                                     "function of absolute pH and not of the shift alone")
+                sourced = ~torch.isnan(ph_node_ionisation_constants)
+                if not bool((sourced[:, 0] == sourced[:, 1]).all()):
+                    raise ValueError("a node takes both ionisation constants or neither")
+                both = ph_node_ionisation_constants[sourced[:, 0]]
+                if both.numel() and not bool((both[:, 0] < both[:, 1]).all()):
+                    raise ValueError("the acid constant of a node must be below its alkaline constant")
+                self.register_buffer("ph_node_ionisation_constants", ph_node_ionisation_constants.float(), persistent=False)
+            if ph_compartment_resting_ph is None:
+                self.ph_compartment_resting_ph = None
+            else:
+                if ph_compartment_resting_ph.shape[0] != ph_proton_node_index.shape[0]:
+                    raise ValueError("ph_compartment_resting_ph needs one resting pH per proton node")
+                self.register_buffer("ph_compartment_resting_ph", ph_compartment_resting_ph.float(), persistent=False)
         # the calcium stores (see STORE_SENSITIVITY_TARGET_ARGUMENT). Both tensors or neither; a node whose store index
         # is -1 (every node but the release reactions of a store) takes no store weight.
         self.store_names = list(store_names or [])
@@ -1491,6 +1558,11 @@ class LinearResponseEncoder(nn.Module):
         earlier draft listed as a property of the even form was withdrawn on 13 October 2026. So a gain and a loss now
         take different weights at a node whose compartment the perturbation moves, and the two stop being exact
         negatives there. Positive homogeneity was already broken by the linear form.
+
+        A node whose two ionisation constants are sourced takes the bell of `two_ionisation_ph_weight` on its
+        compartment's absolute pH instead of that Gaussian (decision 9.200, ruled 29 December 2026). The Gaussian
+        stays for every node without them, which is S3a's registered fallback, so the two forms live side by side and
+        which a node takes is a question about its evidence and not about the model.
         """
         deviation = state[self.ph_proton_node_index]  # [compartments, B, C]
         fraction = torch.exp(self.log_ph_sensitivity)[:, None, None] * deviation  # the fractional change in [H+]
@@ -1499,7 +1571,22 @@ class LinearResponseEncoder(nn.Module):
         ones = torch.ones_like(per_compartment[:1])
         with_none = torch.cat([per_compartment, ones], dim=0)  # the last row is the weight of a node in no compartment
         has_none = torch.full_like(self.ph_compartment_of_node, per_compartment.shape[0])
-        return with_none[torch.where(self.ph_compartment_of_node >= 0, self.ph_compartment_of_node, has_none)]
+        index_of_node = torch.where(self.ph_compartment_of_node >= 0, self.ph_compartment_of_node, has_none)
+        gaussian_per_node = with_none[index_of_node]
+        if self.ph_node_ionisation_constants is None:
+            return gaussian_per_node
+        absolute_ph = self.ph_compartment_resting_ph[:, None, None] + change_in_ph  # [compartments, B, C]
+        # a node in no compartment reads the padding row, whose value is never used, so any finite pH will do there
+        padded_ph = torch.cat([absolute_ph, torch.zeros_like(absolute_ph[:1])], dim=0)
+        ph_per_node = padded_ph[index_of_node]
+        constants = self.ph_node_ionisation_constants
+        sourced = ~torch.isnan(constants[:, 0]) & (self.ph_compartment_of_node >= 0)
+        # the placeholder pair keeps the unsourced nodes out of the arithmetic: a not-a-number there would come back
+        # through the gradient of `torch.where` even on the branch it does not choose
+        placeholder = torch.tensor([-1.0, 1.0], dtype=constants.dtype, device=constants.device)
+        safe = torch.where(torch.isnan(constants), placeholder.expand_as(constants), constants)
+        bell_per_node = two_ionisation_ph_weight(ph_per_node, safe[:, 0][:, None, None], safe[:, 1][:, None, None])
+        return torch.where(sourced[:, None, None], bell_per_node, gaussian_per_node)
 
     def calibrate_ph_sensitivity(self, state: Tensor) -> dict[str, float]:
         """Set each compartment's sensitivity so that the root mean square of (sensitivity * deviation) on this settled
