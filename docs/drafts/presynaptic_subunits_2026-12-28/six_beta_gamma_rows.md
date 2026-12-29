@@ -226,3 +226,48 @@ either cell population, which no source read names for the raphe at all.
 Corteen thesis as reporting alpha1 in non-principal putative interneurons and alpha2 and alpha3 in principal
 monoaminergic cells. That is a search engine's paraphrase of a work nobody here has opened, not a quotation from a
 source, and it is recorded only so that a later session recognises it as such rather than mistaking it for evidence.
+
+---
+
+## A correction to this draft, and two findings upstream of it (29 December 2026)
+
+A fourth Fable pass was asked to adjudicate a drafted ruling on the GABRB2 rows. **It fell back from Fable and
+stopped, as the first two did**, so it adjudicated nothing. What it found first stands on its own, and one item
+corrects this draft.
+
+### 1. The beta3 re-sourcing for row 72 does not hold as this draft states it
+
+**This draft says row 72's GABRB2 should be re-sourced to GABRB3, naming Lorenzo 2014 and Chen 2014. The afferent
+class does not match, and this draft did not notice.** Row 72's own cited study is Betelli, MacDermott and Bardoni
+2015, titled, verbatim from its saved copy, "Transient, activity dependent inhibition of transmitter release from
+**low threshold** afferents mediated by GABAA receptors in spinal cord lamina III/IV". Its subject is A-fibre
+low-threshold afferents. Both beta3 sources are about **nociceptive, small-diameter** terminals: Lorenzo's are CGRP+
+and IB4+, and Chen's knockout is driven by the nociceptor-specific Nav1.8 promoter, as its own text says —
+"conditional nociceptor-specific beta3-GABA_A_R knockout mice (sns-beta3-/-) by crossing mice carrying the floxed
+Gabrb3 allele (Gabrb3 fl/fl) to a mouse line expressing Cre recombinase under the control of the
+nociceptor-specific sodium channel Na_v_1.8 promotor".
+
+So **beta3 is named for a different afferent class than row 72's step**, and proposing it there is the same move the
+rule bars, one step further out. Row 72 takes no gene on this evidence, and the beta3 proposal for it is withdrawn
+from this draft. Row 56's beta3 is untouched by this: its sources are about the histaminergic neurons the row names.
+
+### 2. The rows may not be presynaptic at all, which is upstream of every subunit question
+
+The table is of presynaptic receptors. Bagdy, Kiraly and Harsing 2000, the cited study for rows 25-27 and 77-79,
+concludes verbatim: "These findings indicate the presence of **postsynaptic** GABA(A) and GABA(B) receptors located
+on serotonergic neurons." And Sun et al. 2016, the cited study for rows 55-57, records sIPSCs and mIPSCs **in**
+histaminergic neurons, where the receptor measured is on the recorded cell. If that holds, the subunit question is
+being asked of rows whose own sources may not place the receptor presynaptically, and no choice of subunit fixes
+that. This is **not settled here** and is the owner's to weigh; it extends the autoreceptor defect recorded earlier
+from rows 77-79 to a wider set.
+
+### 3. Two quotations this draft relies on: checked, and verified
+
+The pass could not reach Uygun 2016 or Chen 2014 today, Europe PMC answering 500, and marked both quotations
+unverified. **Checked against the pages earlier passes saved, both are verbatim**: Uygun's "Histaminergic neurons
+principally express alpha1beta3gamma2 and alpha2beta3gamma2 GABA_A_ receptors" and Chen's three sentences, in
+PMC4220496. They are verified by an earlier reading, not unsupported.
+
+A fault of this session's own, recorded because it nearly produced a false correction: the first check of Chen's
+sentences reported them absent, because the comparison collapsed whitespace but did not strip XML tags from the
+saved page. With the markup stripped, all three are present. The check was wrong, not the quotation.
