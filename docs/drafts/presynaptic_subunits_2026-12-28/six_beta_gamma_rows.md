@@ -271,3 +271,34 @@ PMC4220496. They are verified by an earlier reading, not unsupported.
 A fault of this session's own, recorded because it nearly produced a false correction: the first check of Chen's
 sentences reported them absent, because the comparison collapsed whitespace but did not strip XML tags from the
 saved page. With the markup stripped, all three are present. The check was wrong, not the quotation.
+
+### Correction to section 2 above, made the same day
+
+**Section 2 overstated the finding, and this session passed it on without the check that deflates it.** The claim
+was that these rows "may not be presynaptic at all", resting on the file being named
+`curated_presynaptic_receptors.csv` while its cited studies describe postsynaptic or somatodendritic receptors.
+
+**The file has a `site` column, and it already draws that distinction.** Across its 95 rows: 66 are
+`presynaptic_terminal` and 29 are `somatodendritic`. And **every row citing the two studies in question is already
+marked `somatodendritic`** — rows 23 to 27 and 84 for the serotonergic and GABAergic raphe, 55 to 57 for the
+histaminergic, 77 to 79 for the GABAergic autoreceptor.
+
+So the two quotations do not contradict the rows. A somatodendritic receptor on a serotonergic neuron **is**
+postsynaptic in the classical sense, which is what Bagdy's "postsynaptic GABA(A) and GABA(B) receptors located on
+serotonergic neurons" says; and a receptor carrying sIPSCs recorded **in** a histaminergic neuron is a receptor on
+that neuron's soma or dendrites, which is what `somatodendritic` records. The conflict was with the file's name,
+not with its data.
+
+**What survives the correction, and it is narrower:**
+
+- **The file's name is misleading**, since it holds 29 somatodendritic rows. That is a naming matter for the owner,
+  not a defect in a row.
+- **The autoreceptor question on rows 77 to 79 stands**, unchanged by this. Bagdy places receptors on
+  *serotonergic* neurons; those rows assert a GABA-A **autoreceptor on GABAergic** neurons. That is a question of
+  which cell carries the receptor, not of pre- against postsynaptic, and the correction here does not touch it.
+- **Rows 72 and 73 are untouched**: they are `presynaptic_terminal`, and Betelli is about presynaptic inhibition of
+  transmitter release, so they sit correctly on this axis.
+
+Recorded as a fault of this session's reporting: an alarm was relayed from a stopped pass and written into this
+draft before the file's own `site` column was read, which took one command and would have scoped it correctly the
+first time.
