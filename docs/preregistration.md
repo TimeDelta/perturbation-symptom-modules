@@ -1818,18 +1818,23 @@ The constants are set from the curated optima and **neither is learned** (decisi
 `pKa2` are the sourced optimum less and plus half of 2.28, the separation whose full width at half maximum matches
 ruling S3a's seed of w = 1.5 (`graph/enzyme_ph_optima.py`). **A centre qualifies** when it is a single stated value or
 the midpoint of a stated range up to 1.0 pH units wide, which the owner ruled the same day on the question which
-centres are well enough derived: 284 of the 324 proteins with a usable optimum claim, human rows only. (The first
+centres are well enough derived: 282 of the 322 proteins with a usable optimum claim, human rows only. (The first
 build counted 286 of 326, because four rows that the primary reads of 28 December had contradicted still passed;
 they are corrected, section 15 of `docs/records/2026-12/curated_enzyme_ph_optima_2026-12-28.md`.) **A protein whose
 own rows disagree carries no pair** (decision 9.205, the owner, 29 December 2026, choosing "No pair, then read the 18
 on Fable"): where another row of the route its centre is taken from passes the same bar and states a value more than
 0.1 pH units away, the protein keeps the Gaussian until a Fable pass has read which reaction each row was measured
-on. That holds back 17 of the 284, so 267 carry a centre. (The card counted 18; the eighteenth, SLC7A2, has a second
+on. That held back 17 of 284 when it was built. (The card counted 18; the eighteenth, SLC7A2, has a second
 row that is a range wider than the bar and contains its stated value, so it does not disagree with itself, section 16
-of the same record.) The pair reaches a reaction whose gene rule names exactly one such protein, or several that
-agree to within 0.1 pH units; on release v0.5 that is 1,768 reactions of the 7,739 that carry a rule (2,053 before
-decision 9.205). **Only 1,028 of them are weighed**: the encoder reads a pair on a node in one governed compartment,
-and the other 740 span compartments, 690 of them between cytosol and extracellular space, and take a weight of 1. 413
+of the same record.) The read was made the same day (`docs/records/2026-12/ph_own_rows_read_2026-12-29.md`) and
+marked eight rows that are wrong on their face: FMO1 and SRD5A2 carried rows of other isoenzymes and carry a centre
+again, one of PON1's rows is a bacterial enzyme's, and MDH1's and MDH2's rows are the ends of an assayed range on
+the pig enzymes, so those two have no qualifying row. **13 of the 282 are held back now and 269 carry a centre**;
+what the 13 need is a ruling on each cause, not a corrected row. The pair reaches a reaction whose gene rule names exactly one such protein, or several that
+agree to within 0.1 pH units; on release v0.5 that is 1,770 reactions of the 7,739 that carry a rule (2,053 before
+decision 9.205, 1,768 before its read). **Only 1,030 of them are weighed**: the encoder reads a pair on a node in one
+governed compartment, and the other 740 span compartments, 690 of them between cytosol and extracellular space, and
+take a weight of 1. 416
 reactions whose sourced catalysts disagree keep the Gaussian rather than take an invented pair.
 
 **The Gaussian stays as ruling S3a's fallback** for every node with no sourced pair, with its width learned per

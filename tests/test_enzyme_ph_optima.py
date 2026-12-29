@@ -164,10 +164,13 @@ def test_an_accession_reaches_its_ensembl_id_through_its_gene_symbol():
 
 def test_the_curated_table_and_the_release_give_the_counts_the_records_state():
     """The numbers decision 9.200's row and the records carry, on the table as committed and release v0.5's nodes:
-    267 proteins carry a centre, and 1,768 reactions carry a pair (1,635 with one sourced catalyst, 133 whose
-    catalysts agree), while 413 have catalysts that disagree. 284 pass the range bar and decision 9.205 holds back the
-    17 of them whose own rows disagree; before it the counts were 284, 2,053, 1,920 and 423, and until four rows were
-    corrected against their primary reads on 29 December 2026 the first and the last of those were 286 and 425."""
+    269 proteins carry a centre, and 1,770 reactions carry a pair (1,637 with one sourced catalyst, 133 whose
+    catalysts agree), while 416 have catalysts that disagree. 282 pass the range bar and decision 9.205 holds back the
+    13 of them whose own rows disagree. History, all of 29 December 2026: the first build counted 286 centres and 425
+    disagreeing reactions; four rows corrected against their primary reads made that 284, 2,053 pairs, 1,920 with one
+    sourced catalyst and 423; decision 9.205 made it 267, 1,768, 1,635 and 413 with 17 held back; and the read it owed
+    (docs/records/2026-12/ph_own_rows_read_2026-12-29.md) marked eight rows that were another enzyme's or the ends of
+    an assayed range, which gave FMO1 and SRD5A2 their centres back and left MDH1 and MDH2 with no qualifying row."""
     from pathlib import Path
 
     nodes_path = Path("data/releases/v0.5/graph_full/nodes.parquet")
@@ -175,11 +178,13 @@ def test_the_curated_table_and_the_release_give_the_counts_the_records_state():
         pytest.skip("release v0.5 is not in this checkout")
     optima = pd.read_csv("configs/curated_enzyme_ph_optima_draft.csv")
     centres = centres_passing_the_bar(optima)
-    assert len(centres) == 267
-    assert len(proteins_whose_own_rows_disagree(optima)) == 17
+    assert len(centres) == 269
+    assert len(proteins_whose_own_rows_disagree(optima)) == 13
+    assert centres["Q01740"] == 8.5 and centres["P31213"] == 5.25                     # FMO1 and SRD5A2, their own rows
+    assert "P40925" not in centres and "P40926" not in centres and "P27169" not in centres  # MDH1, MDH2, PON1
     constants, counts = ionisation_constants_per_node(pd.read_parquet(nodes_path), centres)
-    assert counts["proteins_with_a_centre_in_the_graph"] == 267
-    assert counts["reactions_with_one_sourced_catalyst"] == 1635
+    assert counts["proteins_with_a_centre_in_the_graph"] == 269
+    assert counts["reactions_with_one_sourced_catalyst"] == 1637
     assert counts["reactions_whose_catalysts_agree"] == 133
-    assert counts["reactions_whose_catalysts_disagree"] == 413
-    assert int((~np.isnan(constants[:, 0])).sum()) == 1768
+    assert counts["reactions_whose_catalysts_disagree"] == 416
+    assert int((~np.isnan(constants[:, 0])).sum()) == 1770

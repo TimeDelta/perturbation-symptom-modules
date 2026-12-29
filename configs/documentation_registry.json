@@ -8273,6 +8273,20 @@
       "append_only": true,
       "what": "the owner's ruling that a lamina X source does not name the gene for a lamina II row, the removal of the three ADRA1A rows of the curated presynaptic receptor table, which source failed on which ground and what leaves the graph",
       "topic": "The physiology graph"
+    },
+    "docs/records/2026-12/ph_own_rows_read_2026-12-29.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "the Fable read decision 9.205 owed, of why the qualifying pH optimum rows of 17 human proteins differ and which reaction of release v0.5 each value was measured on: the PubMed record of the 25 papers behind the rows, the full text of 7 and four UniProt entries, a verdict for each protein (five carry a row of another enzyme or the ends of an assayed range, three have one optimum per activity, two are splice variants, four are one reaction measured two ways, three do not really disagree), the four questions that need a ruling, and the 14 papers that could not be read with the routes tried",
+      "topic": "The physiology graph"
+    },
+    "docs/records/2026-12/ph_own_rows_read_2026-12-29.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "the working log of the Fable pass that wrote docs/records/2026-12/ph_own_rows_read_2026-12-29.md",
+      "topic": "The physiology graph"
     }
   }
 }

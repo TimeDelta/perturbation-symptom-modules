@@ -13,9 +13,10 @@ separation)"), because the check could not separate the two readings - the edges
 docs/records/2026-12/ph_profile_check_2026-12-29.md).
 
 **Which centres qualify**, ruled the same day on the question "Which centres are well enough derived to carry a bell?":
-a single stated value, or the midpoint of a stated range up to 1.0 pH units wide. That is 284 of the 324 proteins with
+a single stated value, or the midpoint of a stated range up to 1.0 pH units wide. That is 282 of the 322 proteins with
 a usable optimum claim; the 40 whose centre is the midpoint of a wider range keep the Gaussian, as does every protein
-with no sourced optimum at all. Of the 284, 267 carry a centre: 17 are held back by decision 9.205 (below). The
+with no sourced optimum at all. Of the 282, 269 carry a centre: 13 are held back by decision 9.205 (below). (The
+counts were 284 of 324 until the read of 29 December 2026 below marked MDH1's and MDH2's rows.) The
 audit behind the bar is section 14 of
 docs/records/2026-12/curated_enzyme_ph_optima_2026-12-28.md: of the 326 it counted, 117 are confirmed against the
 paper behind them, 111 are midpoints rather than measured maxima, and 119 rest on a database sentence not checked
@@ -30,11 +31,21 @@ enzyme's value) and PPT1 (one of two pH values compared) have no human optimum a
 owner, 29 December 2026, choosing "No pair, then read the 18 on Fable"). The centre is the first row of the protein's
 best route. Where other rows of that route pass the same bar and one of them states a value more than 0.1 pH units
 away, the protein carries no pair and keeps the Gaussian, as a reaction whose catalysts disagree does (below), until a
-Fable pass has read which reaction each row was measured on. On the corrected table 19 of the 284 have more than one
-such row and 17 of them disagree, 13 by more than 0.5 pH units and 9 by more than 1.0 (MDH1, MDH2, PON1, MPST,
-SRD5A2, TPP1, BLVRA, ACSL5, CTSD). The card put to the owner counted 18 of 20: that count took in rows whose own
+Fable pass has read which reaction each row was measured on. When the rule was built, 19 of 284 had more than one
+such row and 17 of them disagreed. The card put to the owner counted 18 of 20: that count took in rows whose own
 range is wider than the bar, which added SLC7A2, whose second row is a range of 7.0 to 8.5 from the same paper that
 contains its stated 7.5. SLC7A2 does not disagree with itself and keeps its centre.
+
+**The read was made the same day** (docs/records/2026-12/ph_own_rows_read_2026-12-29.md) and found eight rows wrong
+on their face, which are marked `contradicted`: FMO1's 9.5 is FMO2's and SRD5A2's 6.9 and 6.0-8.5 are SRD5A3's and
+SRD5A1's (rows of other isoenzymes filed under a shared EC number), one of PON1's 10.5 rows is a bacterial enzyme's,
+and MDH1's and MDH2's 6.5 and 9.0 are the two ends of the range a paper assayed, on the pig enzymes. So FMO1 (8.5)
+and SRD5A2 (5.25) agree with themselves and carry a centre again, and MDH1 and MDH2 have no qualifying row. Of the
+282 proteins that pass the bar, 16 have more than one such row and 13 still disagree, 9 by more than 0.5 pH units and
+6 by more than 1.0 (PON1, MPST, TPP1, BLVRA, CTSD, ACSL5). The read sorts the 13 by cause, and none of them can be
+settled by correcting a row: CHSY3, BLVRA and TPP1 have one optimum per activity, ACSL5 and ACOX1 per splice variant,
+MPST, CP, GMPR2 and ALDH2 are one reaction measured two ways or not yet read, CTSD and PON1 hold a value for a
+reaction the graph does not have, and ARG1 and LRAT fail only the tolerance. Each waits for the owner's ruling.
 
 **Why the pair lands on reaction nodes and not on protein nodes.** The pH weight multiplies a node's throughput, and
 it reaches only nodes that sit in one compartment (graph/compartment_ph.py). Protein nodes carry no compartment in
@@ -46,14 +57,16 @@ which is also where the physiology puts them: the curve is a property of catalys
 sources state values in. Isozymes in parallel would physiologically be governed by the most tolerant of them and
 subunits of a complex by the least, but neither combination is itself a curve of this form, and inventing a pair from
 two disagreeing ones would be a number no source states. On release v0.5's 7,739 reactions that carry a gene rule,
-1,635 have exactly one sourced catalyst and 133 have several that agree, so 1,768 carry a pair; 413 have catalysts
+1,637 have exactly one sourced catalyst and 133 have several that agree, so 1,770 carry a pair; 416 have catalysts
 that disagree and keep the Gaussian with their disagreement counted. (Before decision 9.205 took the centre from 17
 proteins the three counts were 1,920, 2,053 and 423; 295 reactions lost a pair with it and 10 gained one, their
-remaining sourced catalysts no longer being contradicted.) "One sourced catalyst" counts the sourced genes
+remaining sourced catalysts no longer being contradicted. With the centre back on FMO1 and SRD5A2 five reactions
+gained a pair and three lost one, the three that FMO1 shares with FMO2, whose 9.5 disagrees with its 8.5; the counts
+before that were 1,635, 1,768 and 413.) "One sourced catalyst" counts the sourced genes
 of the rule and not the genes: a rule naming five isozymes of which one has a curated optimum takes that one's pair.
 
 **Carrying a pair is not being weighed.** The encoder reads a pair only on a node in a single governed compartment,
-so 1,028 of the 1,768 are weighed; the other 740 span compartments (690 of them cytosol and extracellular space, the
+so 1,030 of the 1,770 are weighed; the other 740 span compartments (690 of them cytosol and extracellular space, the
 transport reactions) and take a weight of 1, as they did before.
 """
 from __future__ import annotations

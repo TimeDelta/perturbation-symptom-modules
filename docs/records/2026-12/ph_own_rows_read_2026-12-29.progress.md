@@ -1,0 +1,204 @@
+# Progress log: the read decision 9.205 owes (17 proteins whose own pH optimum rows disagree)
+
+Started 29 December 2026 by the session, on Fable (claude-fable-5-2), after the owner chose "No pair, then read the 18
+on Fable". The question for each protein: why do its qualifying rows differ, and which reaction of the graph was each
+value measured on? Inputs on disk: `configs/curated_enzyme_ph_optima_draft.csv` (the rows and the databases' own
+commentary, tabulated in section 16 of `docs/records/2026-12/curated_enzyme_ph_optima_2026-12-28.md`). Saved pages go
+to `/home/user/ph_own_rows_pages/` on the container's disk, outside git.
+
+## Log
+
+- Step 0. The 25 PMIDs behind the rows: PON1 15098021, 26932546, 27838376; MDH1 25606689; MDH2 25606688; MPST
+  23698001, 25336638; TPP1 29378960, 11054422; BLVRA 20934804; SRD5A2 19686747; CTSD 37826948, 33713388; ACSL5
+  17681178; ALDH2 18621017; FMO1 18948378, 32156684; CP 5925868; GMPR2 12009299; ACOX1 17603022; CHSY3 12907687; ARG1
+  21945700, 18957279; LRAT 15147196, 24613493. Next: their PubMed records through the PubMed connector.
+- Step 1 (PubMed records, read through the PubMed connector 29 December 2026; the records are not saved to disk, the
+  connector returns them in the session). What each record's title, abstract and MeSH terms show:
+  - 15098021 (PON1 8.0), doi 10.1038/nsmb767: Harel et al. 2004, crystal structure of a PON1 variant from directed
+    evolution. Abstract gives no pH optimum. No PMC copy listed.
+  - 26932546 (PON1 10.5), doi 10.1007/s00253-016-7407-x: Lyagin et al. 2016, "hexahistidine-tagged organophosphorus
+    hydrolase (His6-OPH)"; MeSH "Alphaproteobacteria", "Bacterial Proteins", no "Humans". A bacterial enzyme of the same
+    EC number, not human PON1. LEAD: this row is not PON1's.
+  - 27838376 (PON1 10.5), doi 10.1016/j.pep.2016.11.003: Yun et al. 2017, recombinant human PON1-hFc from Drosophila
+    S2 cells, paraoxon and DFP hydrolysis. Abstract gives no pH optimum. No PMC copy listed.
+  - 25606689 (MDH1), doi 10.1016/j.bpj.2014.11.3466, PMC4302200: Dasika et al. 2015, cardiac cytosolic MDH; MeSH
+    "Swine", no "Humans". Abstract: "varying pH between 6.5 and 9.0". LEAD: 6.5 and 9.0 are the two ends of the range
+    assayed, and the enzyme is pig's.
+  - 25606688 (MDH2), doi 10.1016/j.bpj.2014.11.3467, PMC4302198: same authors, mitochondrial MDH; MeSH "Swine".
+    Abstract: "pH ranging between 6.5 and 9.0". Same lead.
+  - 23698001 (MPST 8.2), doi 10.1074/jbc.M113.466177, PMC3707699: Yadav et al. 2013, human MST; abstract: "many
+    studies on MST have been conducted at high pH", kinetics "studied at pH 7.4".
+  - 25336638 (MPST 10.5), doi 10.1074/jbc.M114.605733, PMC4263862: Fräsdorf et al. 2014, two human TUM1 isoforms,
+    "comparable pH and temperature dependence".
+  - 29378960 (TPP1 3.0 and 5.0), doi 10.1073/pnas.1719808115, PMC5816203: Solé-Domènech et al. 2018, TPP1 endoproteolysis
+    of fibrillar amyloid beta.
+  - 11054422 (TPP1 4.75), doi 10.1074/jbc.M008562200: Lin et al. 2001, human CLN2p/TPP1. No PMC copy listed.
+  - 20934804 (BLVRA 6.7 and 8.7), doi 10.1016/j.canlet.2010.09.003: Florczyk et al. 2011; MeSH "Mice", "NIH 3T3 Cells",
+    no "Humans". A cell study of overexpression, not an enzymology paper. LEAD: the two values are likely the assay
+    pHs for the two cofactors, cited from earlier work.
+  - 19686747 (SRD5A2), doi 10.1016/j.ygcen.2009.08.004: Langlois et al. 2010, a review of the SRD5alpha family.
+  - 37826948 (CTSD 3.5), doi 10.1016/j.bbrc.2023.10.006: Zhang et al. 2023, abstract: "NAs were efficiently digested
+    between pH 3.0 and 5.0, and the optimum pH was 3.5". MeSH "Humans", "Animals", "Cattle": the source of the enzyme is
+    not clear from the record.
+  - 33713388 (CTSD 5.0), doi 10.1111/febs.15813, PMC8518856: Čaval et al. 2021, cathepsins D and L as tools to cut
+    antibodies for mass spectrometry. LEAD: 5.0 is likely a digestion condition, not a measured optimum.
+  Next: the other 12 records, then the curated rows themselves (organism column), then the PMC full texts.
+- Step 1b (the other 12 PubMed records, same route and date):
+  - 17681178 (ACSL5 8.0 from "7.5-8.5", and 9.5), doi 10.1053/j.gastro.2007.06.005: Gassler et al. 2007. Abstract: "In
+    contrast with the splice variant ACSL5-Delta 20, recombinant and purified ACSL5-fl protein is active at a highly
+    alkaline pH." LEAD: the two values are two splice variants of one gene. No PMC copy listed.
+  - 18621017 (ALDH2 8.5 and 9.5), doi 10.1016/j.abb.2008.06.020: Glatt et al. 2008, human ALDH2 and ALDH3A1 expressed in
+    bacteria. LEAD: one value may be ALDH3A1's, filed under the shared EC number. No PMC copy listed.
+  - 18948378 (FMO1 8.5 and "FMO2.1" 9.5), doi 10.1124/dmd.108.024158, PMC2683658: Francois et al. 2009, human FMO1,
+    FMO2.1 and FMO3 on thiacetazone.
+  - 32156684 (FMO1 8.5), doi 10.1124/dmd.119.089995: Veeravalli et al. 2020, human FMO1 converts hypotaurine to taurine.
+  - 5925868 (CP 5.7 and 6.5): Osaki 1966, J Biol Chem 241(21):5053-9, human ceruloplasmin, ferrous ion oxidation. No
+    abstract, no DOI in the record.
+  - 12009299 (GMPR2 7.1 and 7.8), doi 10.1016/s1357-2725(02)00024-9: Deng et al. 2002, human GMPR2. Abstract does not
+    mention pH; it does mention "the bimodal saturation curve noted with the purified human erythrocyte GMP reductase".
+  - 17603022 (ACOX1 8.0 and 8.5), doi 10.1016/j.bbrc.2007.06.059, PMC2732019: Oaxaca-Castillo et al. 2007, human ACOX1a
+    and ACOX1b. LEAD: two isoforms of one gene.
+  - 12907687 (CHSY3 5.8 and 6.2), doi 10.1074/jbc.M304421200: Yada et al. 2003, CSS3, "both glucuronyltransferase and
+    N-acetylgalactosaminyltransferase activities". Two activities of one protein.
+  - 21945700 (ARG1 9.25 from 9.0-9.5), doi 10.1016/j.pep.2011.09.001: Zakalskiy et al. 2012, His-tagged human arginase I
+    from yeast. No PMC copy listed.
+  - 18957279 (ARG1 9.5), doi 10.1016/j.abb.2008.10.015: García et al. 2009. Abstract: "kinetically indistinguishable
+    from the wild-type enzyme at the optimum pH of 9.5. At the more physiological, pH 7.5, hyperbolic kinetics".
+  - 15147196 (LRAT about 9.0), doi 10.1021/bi049556f: Xue and Rando 2004. Abstract: "the two pK(a) values of 8.22 and
+    9.95 observed in the pH vs rate profile". The midpoint of the two is 9.085.
+  - 24613493 (LRAT 9.2), doi 10.1016/j.bbapap.2014.02.022, PMC4469483: Horchani et al. 2014, truncated LRAT.
+  Next: print the 17 proteins' curated rows with organism and commentary, then the nine PMC full texts.
+- Step 2 (the curated rows printed from `configs/curated_enzyme_ph_optima_draft.csv`). All the bar-passing rows are
+  from `brenda_2026.1_ph_optimum_page` except ACSL5's and ACOX1's, which are UniProt comments. Every BRENDA row says
+  "Organism: Homo sapiens", including MDH1's and MDH2's (papers on pig enzyme by MeSH) and PON1's 26932546 row (a
+  bacterial enzyme by MeSH). SRD5A2's accession also carries a third row, 6.0-8.5 "SRD5alpha1 has a broad pH range",
+  which fails the 1.0 bar. So one review's three sentences on three isoenzymes are all filed on SRD5A2.
+- Step 3 (full texts). PubMed connector full-text tool, 29 December 2026: PMC sent no full text for PMC4302200,
+  PMC4302198, PMC3707699, PMC4263862, PMC5816203, PMC2683658, PMC2732019, PMC4469483 ("Some publishers do not let PMC
+  give out their full text as XML"). It sent PMC8518856 (CTSD, 33713388), saved as
+  `/home/user/ph_own_rows_pages/pubmed_connector_PMC8518856.txt`, SHA-256
+  6513ab448c74afe31d0b9476c92b836db9b87faed2e1234c392d57a4c0aa8bf8.
+  Europe PMC `fullTextXML` through `experiments/read_public_page.py`: HTTP 500 for PMC4302200, PMC4302198 and
+  PMC3707699 at 19:54 UTC and again for the first two at 19:55-19:56 UTC. Transient by the 429/500/503 rule; to be
+  requested again.
+- Finding, CTSD 5.0 (33713388, full text): "It was determined that the optimal pH efficiency for Cathepsin L was pH 3
+  and for Cathepsin D at pH 5 (Fig. 4)". The enzymes "were purchased from Sigma-Aldrich"; the substrate is a
+  therapeutic antibody and the read-out is how completely it is cut for mass spectrometry. So 5.0 is a measured
+  optimum, of proteolysis of an intact folded IgG, by a commercial cathepsin D whose species the sentence does not
+  give. It is a protein substrate, which is CTSD's own reaction class; 3.5 (37826948) is for nucleic acids, a
+  reaction the graph does not hold for CTSD.
+- Step 4 (routes). Europe PMC core search (saved `fc3b2a31cc09b2b3.txt`): all eight unread PMC copies are
+  `isOpenAccess` "N" (so `fullTextXML` will not serve them); PMC3707699 and PMC4263862 carry licence "cc by".
+  `https://europepmc.org/articles/PMC4302200?pdf=render`: the reader refused, "the site's robots file disallows this
+  address". Respected.
+  Crossref licence entries (read through the reader into `/home/user/ph_own_rows_pages/crossref/`, 29 December 2026;
+  read on Fable in the course of this pass, to see which papers the Consensus route is open for):
+  10.1074/jbc.M113.466177 vor CC BY 4.0 from 2020-09-07; 10.1074/jbc.M114.605733 vor CC BY 4.0 from 2020-10-10;
+  10.1074/jbc.M008562200 vor CC BY 4.0 from 2020-10-14; 10.1074/jbc.M304421200 vor CC BY 4.0 from 2020-09-27.
+  10.1016/j.bpj.2014.11.3466 and .3467: vor `elsevier.com/open-access/userlicense/1.0/` from 2016-01-20, which is
+  not a licence that lets any host serve the text, so the Consensus route stays closed for them. tdm entries only:
+  10.1124/dmd.108.024158, 10.1016/j.bbrc.2007.06.059, 10.1053/j.gastro.2007.06.005, 10.1016/s1357-2725(02)00024-9.
+  Still answering 429: 10.1073/pnas.1719808115, 10.1016/j.bbapap.2014.02.022, 10.1016/j.abb.2008.06.020.
+- Step 5 (Consensus full-text tool, passages by query, 29 December 2026; these are Consensus texts, not the version of
+  record, and each quotation below is to be checked against a second rendering).
+  - MPST 8.2, 10.1074/jbc.M113.466177 (Yadav 2013), Results: "The effect of pH on human MST activity was therefore
+    determined in the lead sulfide assay in the presence of 2-mercaptoethanol as reductant and over a pH range of
+    4.5-10.5. MST exhibits a bell-shaped dependence on pH with a maximum at 8.21 ± 0.03 and inflection points at 7.2
+    and 9.2, respectively (Fig. 2 c )." Methods: three buffers, "fitted using a Gaussian function". The same passage:
+    "MST activity has often been measured at high pH (21, 39), making it difficult to evaluate the physiological
+    significance of the reported kinetic data."
+  - MPST 10.5, 10.1074/jbc.M114.605733 (Fräsdorf 2014): "the pH dependence of the activity of TUM1-Iso1 and TUM1-Iso2
+    was determined in a pH range of 7.0 to 11.0 with 3-MP as substrate. The results in Fig. 3 show a bell-shaped curve
+    with a pH maximal of 10.5 for both TUM1 isoforms." Fig. 3 legend: "the amount of produced sulfide per min at
+    varying pH values in overlapping buffer systems" (HEPES, Tris-HCl, CHES, CAPS).
+    VERDICT MPST: both rows are real measurements on human MPST and on the same reaction (sulfide from
+    3-mercaptopyruvate). They differ by method (continuous lead sulfide assay with 2-mercaptoethanol against an
+    end-point sulfide assay), not by reaction. No assignment to reactions can separate them. Method-dependent; the
+    protein stays without a centre unless the owner picks a method.
+  - TPP1 4.5-5.0, 10.1074/jbc.M008562200 (Lin 2001): "The rate of TPP-I/CLN2p inactivation by DFP was most rapid at
+    pH ~ 4.5 (Fig. 4, top panel ). This pH dependence was similar to that of enzymatic activity assayed using the
+    AAFAMC TPP-I substrate (Fig. 4, bottom panel )." The text gives no number for the activity optimum itself; BRENDA's
+    4.5-5 is a reading of Fig. 4. This is the tripeptidyl exopeptidase activity on a synthetic tripeptide.
+  - CHSY3, 10.1074/jbc.M304421200 (Yada 2003): "CSS3 exhibited optimum activity at pH 5.8 and 6.2 in MES buffer with
+    GlcUAT-II and GalNAcT-II, respectively (Fig. 3, A and C)."
+    VERDICT CHSY3: one paper, one protein, two transferase activities, one optimum each. 5.8 belongs to the
+    glucuronic acid transfer and 6.2 to the N-acetylgalactosamine transfer. Reaction-specific.
+  Next: PMC pages of the six closed PMC copies through the reader; then which graph reactions each protein catalyses.
+- Step 6 (PMC pages through the reader, 29 December 2026).
+  - `https://pmc.ncbi.nlm.nih.gov/articles/PMC5816203/` (TPP1, 29378960): "the site answered with a refusal or a check
+    that the visitor is human (HTTP 200)". A refusal; not requested again. PNAS's licence is not an open one, so the
+    Consensus route is closed too. CLOSED so far: the paper behind TPP1's 3.0 and 5.0.
+  - `https://pmc.ncbi.nlm.nih.gov/articles/PMC4302200/` (MDH1, 25606689): read, saved
+    `/home/user/ph_own_rows_pages/f62ced1a2a2f2993.html`, SHA-256
+    f62ced1a2a2f2993c4054bc6b1db1e3771c81a59dabcb9e4e0b512e85e6c702a (text extract `PMC4302200_text.txt`).
+    Materials: "cMDH enzyme from porcine heart in ammonium sulfate suspension, were purchased from Sigma". The word
+    "optimum" does not occur in the text. The one sentence on a pH maximum: "the cMDH activity exhibits a peak at pH 8
+    while the mMDH activity increases with pH for all concentrations of NAD and MAL", for the forward direction (NAD
+    and malate), from simulations of the fitted model "with pH values varying from 6.5 to 9.0".
+    VERDICT MDH1: both rows fail. The enzyme is pig's, not human (BRENDA's "Homo sapiens" is wrong for this
+    reference), and 6.5 and 9.0 are the two ends of the range assayed, not optima. What the paper does give is a
+    peak at pH 8 for malate oxidation by the pig enzyme at high substrate, in a model. MDH1 has no human optimum here.
+  - PMC pages requested 20:00-20:01 UTC: PMC4302198 (MDH2), PMC2732019 (ACOX1) and PMC4469483 (LRAT) each answered a
+    check that the visitor is human. Refusals; PMC is not requested again in this pass.
+  - `https://pmc.ncbi.nlm.nih.gov/articles/PMC2683658/` (FMO, 18948378): read, saved
+    `/home/user/ph_own_rows_pages/4184860a03358a17.html`, SHA-256
+    4184860a03358a179a2ba2dc2758f0bb080ff72fd15aa099181685b53adf61c3 (text extract `PMC2683658_text.txt`). Results:
+    "The pH optimum for the oxidation of TAZ at a concentration of 10 μM was 8.5 for human FMO1 and FMO3 and 9.5 for
+    human FMO2.1 and EtaA ( Fig. 7 )."
+    VERDICT FMO1: the 9.5 row is FMO2's, filed on FMO1's accession because the three enzymes share EC 1.14.13.8.
+    FMO1's own optimum in this paper is 8.5 (thiacetazone), and BRENDA's row from 32156684 gives 8.5 again for
+    hypotaurine with NADPH (that paper's text not read; its abstract gives no pH). With the 9.5 row moved to FMO2
+    (and 8.5 also true of FMO3), FMO1's rows agree at 8.5.
+- Step 7 (UniProt entries through the reader, `https://rest.uniprot.org/uniprotkb/<accession>.txt`, 29 December 2026;
+  saved in `/home/user/ph_own_rows_pages/`: Q9ULC5 `e173920c2e6f7ac5.txt` SHA-256
+  e173920c2e6f7ac54137aa37ed8fe364e891b6f195a73dddf5b96933f749da70; Q15067 `1b69fa1ceaaec707.txt` SHA-256
+  1b69fa1ceaaec707ceac00488b3f7b86b1a8e3ac660669b28666a5836d992be7; P31213 `fd82940800128e02.txt`; P27169
+  `68224e9a436259cf.txt`).
+  - ACSL5 (Q9ULC5): "BIOPHYSICOCHEMICAL PROPERTIES: [Isoform 1]: ... Optimum pH is 9.5." and "[Isoform 3]: ... Optimum
+    pH is 7.5-8.5.", both citing PubMed 17681178. Isoform 1 is "ACSL5b, ACSL5-fl", the displayed sequence; isoform 3
+    is "ACSL5delta20". The paper's abstract agrees: "In contrast with the splice variant ACSL5-Delta 20, recombinant
+    and purified ACSL5-fl protein is active at a highly alkaline pH."
+    VERDICT ACSL5: the two rows are two splice variants of one gene, same reaction. The curated table dropped the
+    isoform label. 9.5 is the full-length (displayed) isoform's, 7.5-8.5 the exon-20-lacking variant's. Which the
+    node stands for is a choice for the owner; the paper's text is not read (no free copy).
+  - ACOX1 (Q15067): "[Isoform 1]: ... Optimum pH is 8.5." and "[Isoform 2]: ... Optimum pH is 7.5-8.5.", both citing
+    PubMed 17603022. Isoform 1 is "ACOX1a", isoform 2 "ACOX1b".
+    VERDICT ACOX1: two isoforms, same reaction, and no real disagreement: isoform 1's 8.5 lies inside isoform 2's
+    range. The rows fail the 0.1 tolerance only because a range is compared by its midpoint (8.0).
+  - SRD5A2 (P31213): UniProt has no number, "Optimally active at acidic pHs.", which agrees in direction with BRENDA's
+    5.0-5.5 for "SRD5alpha2" and not with the 6.9 row labelled "SRD5alpha3".
+    VERDICT SRD5A2: BRENDA filed one review's sentences on three isoenzymes on this accession. By the rows' own
+    commentary 5.0-5.5 is SRD5A2's, 6.9 is SRD5A3's (Q9H8P0), 6.0-8.5 is SRD5A1's (P18405, too wide for a centre).
+    The review itself (19686747) is not read; a review is a secondary source for all three.
+  - PON1 (P27169): UniProt holds no pH comment.
+- The curated table already holds FMO2 (Q99518) at 9.5 from another paper (19420133), so moving FMO1's 9.5 row to FMO2
+  agrees with FMO2's own row. ALDH3A1 (P30838) holds an 8.5 row from the same paper as ALDH2's two (18621017).
+- Step 8 (which reactions of release v0.5 each protein catalyses; `data/releases/v0.5/graph_full/nodes.parquet`,
+  29 December 2026, run `run_y1xwcbqph0m9jgsgkt4azkjfsj`, by the Ensembl id in `gene_reaction_rule`):
+  MDH1 3 (c; MAR04139 malate:NAD+ oxidoreductase, reversible); MDH2 3 (m; MAR04141, sole catalyst of all 3);
+  PON1 1 (MAR03920 "arylesterase (homocysteine-thiolactone)", c, 3 genes in the rule): the graph holds no paraoxon
+  reaction; MPST 3 (MAR06515, MAR06518 in c, MAR06520 in m); TPP1 18 (MAR03044 "Tripeptidyl-Peptidase I", l, sole
+  catalyst; 15 "Protein degradation" reactions shared by 17 genes); BLVRA 2: MAR04764 "Bilirubin:NAD+
+  oxidoreductase" and MAR08634 "Bilirubin:NADP+ oxidoreductase", so the two cofactors are two reactions of the graph;
+  SRD5A2 4 (3 genes in each rule); CTSD 15 (all "Protein degradation", l, 17 genes in each rule; no nucleic acid
+  reaction); ACSL5 146; ALDH2 32; FMO1 4 (MAR13083 hypotaurine, sole catalyst; MAR04009, MAR07138, MAR09514 with 5
+  genes); CP 3 (MAR03991 "Fe(II):oxygen oxidoreductase", e; two bilirubin transports that span compartments); GMPR2 1
+  (MAR04419); ACOX1 114; CHSY3 8 (g; N-acetylgalactosaminyltransferase reactions such as MAR07493 and
+  glucuronosyltransferase reactions such as MAR07494, so its two activities are separate reactions of the graph);
+  ARG1 1 (MAR03816, sole catalyst); LRAT 4.
+- Step 9 (the rest of Crossref, and ceruloplasmin). Crossref entries read 20:06-20:12 UTC: tdm entries only for
+  10.1016/j.abb.2008.06.020 (ALDH2), 10.1016/j.canlet.2010.09.003 (BLVRA), 10.1124/dmd.119.089995 (FMO1 hypotaurine),
+  10.1016/j.pep.2011.09.001 and 10.1016/j.abb.2008.10.015 (ARG1); 10.1038/nsmb767 (PON1) vor and tdm both
+  `springer.com/tdm`; 10.1016/j.bbrc.2023.10.006 (CTSD) no version-of-record entry. None opens the Consensus route.
+  Still 429 after two rounds: 10.1073/pnas.1719808115, 10.1016/j.bbapap.2014.02.022, 10.1016/j.pep.2016.11.003,
+  10.1016/j.ygcen.2009.08.004, 10.1021/bi049556f.
+  10.1016/S0021-9258(18)99669-9 (Osaki 1966, CP; saved `crossref/b5fce9284ad92dc2.txt`): vor CC BY 4.0 from
+  2020-10-24, so the Consensus route is open. The Consensus full-text tool answered "no matching passages: no text
+  found for this query" twice (by DOI and by its paper id): it holds no text of the paper. Its search record for the
+  paper shows an abstract: "Two Km values with respect to Fe(II) ... were obtained at pH 6.5, at which ferroxidase
+  gave the maximum activity of 550 Fe(II) per ferroxidase per min in an acetate buffer." Consensus attaches that
+  record to "Osaki and Walaas, 1967-06" and DOI 10.1016/s0021-9258(18)99620-1 while answering to the 1966 DOI with
+  the same paper id, so which of the two papers the abstract belongs to is not settled by this route; PubMed holds
+  no abstract for 5925868.
+- This log moved from `docs/drafts/ph_own_rows_2026-12-29/report.progress.md` to this path when the report was
+  written. Next: the report, `docs/records/2026-12/ph_own_rows_read_2026-12-29.md`.

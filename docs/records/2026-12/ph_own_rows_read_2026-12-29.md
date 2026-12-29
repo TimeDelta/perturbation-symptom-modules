@@ -1,0 +1,222 @@
+# Why the pH optimum rows of 17 proteins disagree with themselves, and which reaction each value was measured on
+
+Recorded 29 December 2026. Research, read on Fable (`claude-fable-5-2`) by the session, for decision 9.205, which the
+owner ruled the same day by choosing "No pair, then read the 18 on Fable" (the count is 17: section 16 of
+`docs/records/2026-12/curated_enzyme_ph_optima_2026-12-28.md`). The working log is
+`docs/records/2026-12/ph_own_rows_read_2026-12-29.progress.md`; it holds every address, saved copy and SHA-256.
+
+## 1. What was asked and what was read
+
+Seventeen human proteins carry, in `configs/curated_enzyme_ph_optima_draft.csv`, two or more qualifying pH optimum
+rows that differ by more than 0.1 pH units. Since commit `89475709` none of them carries an ionisation pair. The
+question for each: why do the rows differ, and which reaction of the graph was each value measured on?
+
+The rows cite 25 papers. What was read:
+
+- **The PubMed record of all 25** (title, abstract, MeSH terms), through the PubMed connector.
+- **Full text of 7 papers**: 25606689 (MDH1) and 18948378 (FMO) as PubMed Central pages through
+  `experiments/read_public_page.py`; 33713388 (CTSD) through the PubMed connector's full-text tool; 23698001 and
+  25336638 (MPST), 11054422 (TPP1) and 12907687 (CHSY3) as passages from the Consensus full-text tool, each after its
+  Crossref version-of-record entry showed CC BY 4.0. **The Consensus passages are not the version of record and no
+  quotation from them has been checked against a second rendering yet**; that check is owed (an Opus step).
+- **Four UniProt entries** (Q9ULC5, Q15067, P31213, P27169) through the reader.
+- **Not read, with the routes tried**: section 5.
+
+Which reactions each protein catalyses was read from release v0.5 (`data/releases/v0.5/graph_full/nodes.parquet`,
+29 December 2026, run `run_y1xwcbqph0m9jgsgkt4azkjfsj`).
+
+## 2. The finding in one paragraph
+
+The 17 do not share one cause. **Five carry a row that is not theirs or is not an optimum** (a row of another
+isoenzyme filed under the shared EC number, a bacterial enzyme, or the two ends of the range a paper assayed). **Three
+have two real optima because the protein has two activities**, and for two of those the graph already holds the two
+activities as separate reactions. **Two are splice variants of one gene.** **Four are the same reaction measured two
+ways**, which no assignment to reactions can separate. **Three do not disagree at all**: a stated value lies inside
+the other row's range, or two laboratories are 0.2 apart on a value one of them calls "about". Only the first group
+can be settled by correcting rows; the others need a rule from the owner (section 4).
+
+## 3. The 17, one by one
+
+Each entry gives the rows, what was read, the verdict, and how sure it is. "Graph" names reactions of release v0.5.
+
+### Rows that are not the protein's own, or are not optima
+
+**FMO1** (Q01740; rows 8.5 "FMO1 and FMO3", 8.5 "with NADPH", 9.5 "FMO2.1"). Francois et al. 2009 (PMID 18948378,
+full text): "The pH optimum for the oxidation of TAZ at a concentration of 10 μM was 8.5 for human FMO1 and FMO3 and
+9.5 for human FMO2.1 and EtaA ( Fig. 7 )." **The 9.5 row is FMO2's**, filed on FMO1 because the enzymes share EC
+1.14.13.8. FMO1's own rows then agree at 8.5. The table already holds FMO2 (Q99518) at 9.5 from another paper (PMID
+19420133). The second 8.5 row (PMID 32156684, hypotaurine) is for the one reaction FMO1 catalyses alone in the graph,
+MAR13083; that paper's text was not read. Sure.
+
+**SRD5A2** (P31213; rows 5.0-5.5 "SRD5alpha2 has a sharp pH-optimum", 6.9 "SRD5alpha3", and 6.0-8.5 "SRD5alpha1 has
+a broad pH range", which fails the range bar). All three are from one review (Langlois et al. 2010, PMID 19686747),
+and BRENDA filed its sentences on three isoenzymes on this one accession. **By the rows' own commentary 6.9 is
+SRD5A3's** and 5.0-5.5 is SRD5A2's. UniProt agrees in direction for P31213: "Optimally active at acidic pHs." The
+review was not read, and a review is a secondary source for every one of the three. Fairly sure of the assignment;
+the value itself rests on one secondary source.
+
+**PON1** (P27169; rows 8.0 uncommented, 10.5 "methylphosphonic acid hydrolysis", 10.5 "paraoxonase activity of
+recombinant PON1-hFc or PON1"). The methylphosphonic acid row cites Lyagin et al. 2016 (PMID 26932546), whose title
+and abstract are about "hexahistidine-tagged organophosphorus hydrolase (His6-OPH)" and whose MeSH terms are
+"Alphaproteobacteria" and "Bacterial Proteins" with no "Humans". **That row is a bacterial enzyme's.** The other two
+remain and still differ: 8.0 from the crystal structure paper (PMID 15098021, not read, so whether 8.0 is an optimum
+or an assay pH is not known) and 10.5 for paraoxon (PMID 27838376, not read). The graph holds one PON1 reaction,
+MAR03920 "arylesterase (homocysteine-thiolactone)", and no paraoxon reaction, so the 10.5 row is not for a reaction
+of the graph. Sure of the bacterial row; the rest is open.
+
+**MDH1** (P40925; rows 6.5 "NAD+ reduction" and 9.0 "NADH oxidation"). Dasika et al. 2015 (PMID 25606689, full
+text): the enzyme is "cMDH enzyme from porcine heart", bought from Sigma; the word "optimum" does not occur; pH was
+varied "between 6.5 and 9.0". The paper's one statement of a maximum is from its fitted model: "the cMDH activity
+exhibits a peak at pH 8 while the mMDH activity increases with pH for all concentrations of NAD and MAL". **Both rows
+fail twice: the enzyme is pig's, and 6.5 and 9.0 are the ends of the range assayed.** MDH1 has no human optimum
+here. Sure.
+
+**MDH2** (P40926; the same two values, PMID 25606688, same authors). The abstract gives "pH ranging between 6.5 and
+9.0" and the MeSH terms give "Swine" and no "Humans"; the companion paper above, read in full, says the mitochondrial
+enzyme's activity "increases with pH" across the range. **The same verdict as MDH1**, from the record and the
+companion paper; the full text was refused (section 5). Fairly sure.
+
+### Two activities of one protein, each with its own optimum
+
+**CHSY3** (Q70JA7; 5.8 with UDP-glucuronic acid, 6.2 with UDP-GalNAc). Yada et al. 2003 (PMID 12907687, Consensus
+text): "CSS3 exhibited optimum activity at pH 5.8 and 6.2 in MES buffer with GlcUAT-II and GalNAcT-II, respectively
+(Fig. 3, A and C)." **5.8 belongs to the glucuronic acid transfer and 6.2 to the N-acetylgalactosamine transfer.**
+The graph holds both kinds for CHSY3 (for example MAR07494 and MAR07493), all in the Golgi. Sure, subject to the
+quotation check.
+
+**BLVRA** (P53004; 6.7 with NADH, 8.7 with NADPH). The cited paper (Florczyk et al. 2011, PMID 20934804) is a study
+of mouse fibroblasts that overexpress the enzyme (MeSH "Mice", "NIH 3T3 Cells", no "Humans"), not an enzymology
+paper, and was not read. **The two values are one per cofactor, and the graph holds the two cofactors as two
+reactions**: MAR04764 "Bilirubin:NAD+ oxidoreductase" and MAR08634 "Bilirubin:NADP+ oxidoreductase". The assignment
+is clear from the rows' commentary; what is missing is a primary measurement on the human enzyme. The session
+recalls, without having read it for this pass, that the two pH optima with two cofactors are a long-reported
+property of biliverdin reductase; that is a lead for a source, not evidence.
+
+**TPP1** (O14773; 3.0 "endopeptidase", 5.0 "N-terminal tripeptidyl exopeptidase", both PMID 29378960; 4.5-5.0 on
+Ala-Ala-Phe-AMC, PMID 11054422). Lin et al. 2001 (Consensus text): "The rate of TPP-I/CLN2p inactivation by DFP was
+most rapid at pH ~ 4.5 (Fig. 4, top panel ). This pH dependence was similar to that of enzymatic activity assayed
+using the AAFAMC TPP-I substrate (Fig. 4, bottom panel )." So the text gives no number for the activity optimum, and
+BRENDA's 4.5-5 is a reading of a figure. The 2018 paper behind 3.0 and 5.0 could not be read. **By BRENDA's
+commentary the two exopeptidase rows (4.5-5.0 and 5.0) agree, and 3.0 is a second activity, cutting inside a
+protein.** In the graph TPP1 alone catalyses MAR03044 "Tripeptidyl-Peptidase I" and is one of 17 genes in the rule of each of 15 "Protein
+degradation" reactions; which of those the endopeptidase value would belong to is a modelling choice. Fairly
+sure for the exopeptidase pair; open for 3.0.
+
+**CTSD** (P07339; 3.5 "nucleic acid substrates", 5.0 uncommented). Zhang et al. 2023 (PMID 37826948, abstract):
+"NAs were efficiently digested between pH 3.0 and 5.0, and the optimum pH was 3.5". The graph holds no nucleic acid
+reaction for CTSD; all 15 of its reactions are "Protein degradation" in the lysosome. Čaval et al. 2021 (PMID
+33713388, full text): "It was determined that the optimal pH efficiency for Cathepsin L was pH 3 and for Cathepsin D
+at pH 5 (Fig. 4)"; the enzymes "were purchased from Sigma-Aldrich", the substrate is a therapeutic antibody and the
+measure is how completely it is cut for mass spectrometry. **3.5 is for a reaction the graph does not hold. 5.0 is on
+a protein, but it is the yield of a digestion protocol on one folded antibody, with an enzyme whose species the
+paper's sentence does not give.** Neither is a clean optimum for CTSD's reactions in the graph. Sure of what each
+row is; what to do with them is the owner's.
+
+### Splice variants of one gene
+
+**ACSL5** (Q9ULC5; 7.5-8.5 and 9.5, PMID 17681178). UniProt: "[Isoform 1]: ... Optimum pH is 9.5." and "[Isoform 3]:
+... Optimum pH is 7.5-8.5."; isoform 1 is "ACSL5b, ACSL5-fl", the displayed sequence, and isoform 3 is
+"ACSL5delta20". The paper's abstract: "In contrast with the splice variant ACSL5-Delta 20, recombinant and purified
+ACSL5-fl protein is active at a highly alkaline pH." **Two splice variants, one reaction; the curated table dropped
+the isoform label.** The abstract also says the two are expressed in different proportions along the crypt-villus
+axis of the intestine, so neither is simply "the" enzyme. Sure of the cause.
+
+**ACOX1** (Q15067; 7.5-8.5 and 8.5, PMID 17603022). UniProt: "[Isoform 1]: ... Optimum pH is 8.5." and "[Isoform
+2]: ... Optimum pH is 7.5-8.5." **Two isoforms, and no real disagreement**: isoform 1's 8.5 lies inside isoform 2's
+range. The rows fail the tolerance only because a range is compared by its midpoint, 8.0. Sure.
+
+### One reaction measured two ways
+
+**MPST** (P25325; 8.2 and 10.5). Yadav et al. 2013 (PMID 23698001, Consensus text): "MST exhibits a bell-shaped
+dependence on pH with a maximum at 8.21 ± 0.03 and inflection points at 7.2 and 9.2", in a continuous lead sulfide
+assay with 2-mercaptoethanol over pH 4.5 to 10.5; the same passage says "MST activity has often been measured at
+high pH (21, 39), making it difficult to evaluate the physiological significance of the reported kinetic data."
+Fräsdorf et al. 2014 (PMID 25336638, Consensus text): "a bell-shaped curve with a pH maximal of 10.5 for both TUM1
+isoforms", over pH 7.0 to 11.0, as "the amount of produced sulfide per min". **Both are real measurements on human
+MPST of the same reaction; they differ by assay.** Under the uniform-method rule of CLAUDE.md the difference is
+method-dependent and is not read as physiology. Sure. An inference of the session, not from either paper: the
+acceptor thiol's own ionisation may move the apparent optimum, since both assays need a thiol to release sulfide.
+
+**CP** (P00450; 5.7 in phosphate buffer, 6.5 in acetate buffer, both PMID 5925868, Osaki 1966). The paper could not
+be read: PubMed holds no abstract and the Consensus tool holds no text. A Consensus search record shows an abstract
+with "at pH 6.5, at which ferroxidase gave the maximum activity ... in an acetate buffer", but attaches it to a 1967
+paper's DOI, so it is not relied on. **By the rows' commentary: one reaction (MAR03991, extracellular), one paper,
+two buffers.** Method-dependent. Not sure beyond the commentary.
+
+**GMPR2** (Q9P2T1; 7.1 and 7.8, "enzyme shows 2 maxima", PMID 12009299). Not read; the abstract does not mention
+pH. **By the commentary, one pH profile with two peaks, on the one reaction GMPR2 has in the graph (MAR04419).**
+There is nothing to assign. Not sure beyond the commentary.
+
+**ALDH2** (P05091; 8.5 and 9.5, both uncommented, PMID 18621017). Glatt et al. 2008 studied "two human aldehyde
+dehydrogenases (ALDH2 and 3A1)" on several pyrene aldehydes; the abstract gives no pH. The table holds an 8.5 row for
+ALDH3A1 from the same paper. **Cause not determined**: the two values may be two substrates, or one may be
+ALDH3A1's. The paper has to be read.
+
+### Rows that do not really disagree
+
+**ARG1** (P05089; 9.0-9.5 and 9.5). García et al. 2009 (PMID 18957279, abstract): "kinetically indistinguishable
+from the wild-type enzyme at the optimum pH of 9.5". **The stated 9.5 lies inside the other row's range**; the rows
+fail only because the range is taken at its midpoint, 9.25. One reaction, which ARG1 alone catalyses (MAR03816).
+Sure.
+
+**LRAT** (O95237; "about" 9.0 and 9.2). Xue and Rando 2004 (PMID 15147196, abstract): "the two pK(a) values of 8.22
+and 9.95 observed in the pH vs rate profile", whose midpoint is 9.085. Horchani et al. 2014 (PMID 24613493) was
+refused. **Two laboratories, one reaction, 0.2 apart, one value given as approximate.** The rows fail a tolerance
+tighter than the measurements. Sure of the cause. LRAT is also a protein whose own two ionisation constants are
+measured (a separation of 1.73, against the common 2.28 of decision 9.200).
+
+## 4. What follows, and what is the owner's to rule
+
+**Corrections of rows (no rule needed).** Five rows are wrong on their face and one protein's two rows fail twice:
+FMO1's 9.5 (FMO2's), SRD5A2's 6.9 (SRD5A3's), PON1's bacterial 10.5, MDH1's two and MDH2's two. With them marked,
+FMO1 agrees with itself at 8.5 and SRD5A2 at 5.0-5.5; MDH1 and MDH2 have no qualifying row; PON1 still disagrees.
+
+**Questions that need a ruling, each on its own case** (CLAUDE.md, "Related decisions are decided one by one"):
+
+1. **A centre per reaction.** CHSY3 and BLVRA have one optimum per activity and the graph holds the activities as
+   separate reactions. Today a protein has one centre. Giving a reaction the optimum measured for it is the more
+   physiological version; it needs the table to name a reaction class per row and the code to key a centre by
+   protein and reaction. TPP1's endopeptidase value and CTSD's two rows are the harder cases of the same question.
+2. **A stated value inside another row's range.** ARG1, ACOX1 and TPP1's exopeptidase rows fail only on the
+   midpoint. Reading "9.0-9.5" and "9.5" as agreement would restore them. LRAT (0.2 apart, "about") is next to this
+   but is a question about the tolerance, not about ranges.
+3. **Splice variants.** ACSL5's node stands for the gene. Whether it takes the displayed isoform's 9.5, or nothing.
+4. **One reaction, two methods.** MPST, CP and GMPR2 stay without a centre under the uniform-method rule unless the
+   owner picks a method for a case. For MPST the 8.21 profile is the one measured over the wider range and with a
+   fit, and its authors argue that high-pH values are hard to interpret physiologically; that is their argument and
+   the session's reading of it, not a ruling.
+
+## 5. What could not be read, and the routes tried
+
+| Paper | Protein | Routes tried on 29 December 2026 |
+|---|---|---|
+| PMID 29378960, doi 10.1073/pnas.1719808115 | TPP1 (3.0, 5.0) | PubMed connector: no full text from PMC; PMC page: a check that the visitor is human; Crossref: 429 three times; PNAS's licence is not open, so no Consensus route |
+| PMID 25606688, doi 10.1016/j.bpj.2014.11.3467 | MDH2 | connector: no full text; PMC page: human check; Europe PMC `fullTextXML`: 500; Crossref vor entry is Elsevier's user licence, not open |
+| PMID 24613493, doi 10.1016/j.bbapap.2014.02.022 | LRAT (9.2) | connector: no full text; PMC page: human check; Crossref: 429 |
+| PMID 17603022, doi 10.1016/j.bbrc.2007.06.059 | ACOX1 | connector: no full text; PMC page: human check; Crossref: tdm entry only. UniProt's entry was read instead |
+| PMID 5925868, doi 10.1016/S0021-9258(18)99669-9 | CP | no PMC copy; Crossref vor CC BY 4.0; Consensus holds no text |
+| PMID 18621017, doi 10.1016/j.abb.2008.06.020 | ALDH2 | no PMC copy; Crossref: tdm entry only |
+| PMID 12009299, doi 10.1016/s1357-2725(02)00024-9 | GMPR2 | no PMC copy; Crossref: tdm entry only |
+| PMID 15098021, doi 10.1038/nsmb767 | PON1 (8.0) | no PMC copy; Crossref: publisher's tdm terms |
+| PMID 27838376, doi 10.1016/j.pep.2016.11.003 | PON1 (10.5) | no PMC copy; Crossref: 429 |
+| PMID 20934804, doi 10.1016/j.canlet.2010.09.003 | BLVRA | no PMC copy; Crossref: tdm entry only |
+| PMID 19686747, doi 10.1016/j.ygcen.2009.08.004 | SRD5A2 | no PMC copy; Crossref: 429 |
+| PMID 17681178, doi 10.1053/j.gastro.2007.06.005 | ACSL5 | no PMC copy; Crossref: tdm entry only. UniProt's entry was read instead |
+| PMID 32156684, doi 10.1124/dmd.119.089995 | FMO1 (hypotaurine) | no PMC copy; Crossref: tdm entries only |
+| PMID 37826948, doi 10.1016/j.bbrc.2023.10.006 | CTSD (3.5) | abstract read; Crossref: no version-of-record entry |
+
+The publishers' own pages were not requested: for these publishers the reader has met a check that the visitor is
+human on every earlier pass. The papers that would change a verdict if read are the first three and the two of
+ALDH2 and GMPR2; the owner may be able to supply them (`data/raw/owner_supplied/`).
+
+## 6. What is and is not checked
+
+- Quotations from the two PubMed Central pages, the connector's full text and the UniProt entries were copied from
+  the saved files named in the working log.
+- Quotations from the four Consensus texts were copied from the tool's answer in the session; the passages were not
+  saved to disk as files and have not been checked against a second rendering.
+- Abstract quotations are from the PubMed records as the connector returned them.
+- The Crossref licence entries were read on Fable in the course of this pass, to see which papers the Consensus route
+  is open for; CLAUDE.md puts licence verification on Opus, so they are recorded here as read, not as verified.
+- No `docs/references.bib` entry has been built for any of the 25 works (an Opus step).
+- Nothing in this record has been rechecked by a second pass.

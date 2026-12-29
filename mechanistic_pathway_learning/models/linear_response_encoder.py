@@ -1605,7 +1605,7 @@ class LinearResponseEncoder(nn.Module):
         to 1 at rest", closing the question decision 9.135 had left open). So it too is exactly 1 while pH is unmoved,
         it rises above 1 when the shift moves the compartment towards the enzyme's optimum, and it falls below 1 when
         the shift moves it away. Only a node in a single governed compartment is weighed: a pair on a reaction that
-        spans compartments, as a transport reaction does, is never read and that node takes 1 (740 of the 1,768
+        spans compartments, as a transport reaction does, is never read and that node takes 1 (740 of the 1,770
         reactions that carry a pair on release v0.5, 690 of them between cytosol and extracellular space). The
         Gaussian stays for every node without constants, which is S3a's registered fallback, so the two forms live
         side by side and which a node takes is a question about its evidence and not about the model.
