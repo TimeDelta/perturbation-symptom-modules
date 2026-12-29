@@ -8308,6 +8308,27 @@
       "append_only": true,
       "what": "the working log of the lamina check: every source read, where its saved copy is and what it showed",
       "topic": "The physiology graph"
+    },
+    "docs/records/2026-12/owner_supplied_papers_2026-12-29.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "the sixteen papers the owner supplied on 29 December 2026 for the clearing-enzyme work: what each is, its PubMed id and DOI, the SHA-256 of the staged copy in data/raw/owner_supplied/2026-12-29/ (out of git), what is still owed, the two identifiers of the session's list that were artefacts of its extraction, and the corrected account of which documents were closed and which only refused the automated reader",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/agnp_guideline_enzymes_2026-12-29.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "a Fable pass's reading of the AGNP 2026 consensus guideline, which the owner supplied, against the 47 medications of section 9.2 of the 8 December coverage record that no source had answered: the guideline names 18 of them, Table 1 gives a member gene for 11 and a closed family for 2, and no fraction of any kind, so five rows are firm and the rest wait on the primary work each cell cites. It recommends; the owner rules",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/agnp_guideline_enzymes_2026-12-29.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "the working log of docs/records/2026-12/agnp_guideline_enzymes_2026-12-29.md",
+      "topic": "Drugs: targets, exposure and entry"
     }
   }
 }
