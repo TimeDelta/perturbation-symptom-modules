@@ -973,3 +973,38 @@ family-expanded rows. Entering the citation does not decide that, and this recor
 **What is still unsourced after this.** Eight of the twelve rows: MLNR's six, where no paper naming a
 G-alpha was found at all, and P2RY6's two G12/13 secondary rows. They belong with the 30 unsourced
 rather than with the removal candidates, because these cells have never held a citation to fail.
+
+## 24. The signalling kind came back, and it is two kinds, 29 December 2026
+
+The owner told his code session to derive the split on 28 December, and it filed
+`docs/records/2026-12/coupling_edge_tiers_derived_2026-12-28.md` on main. **The answer corrects the
+premise of the question sections 17 and 18 asked.** Both assumed the coupling edges take one row of
+`configs/edge_prior_tiers.csv`. They take two:
+
+| family, kind | prior | edges | `couples_primary` | `couples_secondary` |
+| --- | --- | --- | --- | --- |
+| `signalling,curated` | 0.9 | 536 | 470 | 66 |
+| `signalling,text_mined_only` | 0.6 | 0 | 0 | 0 |
+| `signalling,unreferenced` | 0.7 | 130 | 110 | 20 |
+
+Every one of the 666 joined to an OmniPath row and none was unmatched. That session checked the zero
+rather than assuming it, by listing the reference prefixes on the matching rows: 677 rows carry
+references and every prefix is a curated resource, SIGNOR 667 and HINT 439 the largest, with no prefix
+containing "prot", "mapper", "reach" or "sparser" anywhere, so the 0.6 tier is genuinely unused here.
+
+**What this changes for the amendment.** It cannot say "the tier splits a row sitting at 0.9", which is
+how sections 17 and 18 framed it. 536 of the coupling edges sit at 0.9 and 130 at 0.7, so an
+`evidence_system` value joined onto an edge meets a different starting prior depending on which, and
+the amendment has to say what happens in both cases. With the asymmetry of section 18 beside it, the
+shape is now: 1,972 marked rows, 666 edges over 184 of 253 receptors, and those 666 starting from two
+priors rather than one.
+
+**Its own limits, which that record states and this one repeats rather than quietly inherits.** It is
+derived from the pinned OmniPath download and the release's edge list, not read off the built edge
+evidence table, because no machine either session can reach holds that build. The join is on gene
+symbols, so a build joining on UniProt accessions could move edges between kinds; references were
+unioned per pair, and classifying per row would give a different split; and the OmniPath file is the
+download of 28 December while the release was built on 15 December. That record says in its own words
+that it "settles no decision, registers nothing, and is not the measurement 9.99's amendment should
+finally rest on if a rebuild can be run". **So the amendment should carry these numbers as derived and
+name the rebuild as what would replace them.**
