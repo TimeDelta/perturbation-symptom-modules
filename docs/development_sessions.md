@@ -962,3 +962,46 @@ transcript address, then the dates of the session, then its summary.
   `experiments/extract_study_sheet_reads.py` cannot run in a project thread, which has no session transcripts on disk,
   so the view and the export were taken from the saved tool-result files instead. **Still owed**: nothing from this
   thread. The session ran on Opus 5.5, and on Opus 5 for this entry.
+- https://claude.ai/code/project/thread/cshk_01JCWEKHWEJbDugpBbF1b1mMHzs2bRaZnXkz924Wawe6SU — 28 and 29 December
+  2026. A thread of the owner's project workspace, started by its coordinator to record one ruling of the owner's and
+  then to correct it. **Decision 9.199, recorded 28 December 2026** (`35c42b72`, with the regenerated pages at
+  `a0e0109e` and `4f5601e5`; suite 3,851 passed and 58 skipped). The owner, that day, after ruling in the FAERS
+  indication-pair curation that a precipitated-withdrawal label needs the dependence-producing compound co-seeded:
+  "i think it should be that the precipitated withdrawal symptoms first advance the physio graph to the steady state
+  (fixed point) under the drug (i.e. benzo) then turn off that seed and on the seed for the competitive antagonist
+  (i.e. flumazenil) in the same step and follow to the next steady state". Nothing was built or registered: the
+  architecture the reading needs is 9.118's, whose direction was ruled on 24 December 2026 and whose build waits until
+  after 21 January 2027. The row records why the tested encoder as built carries nothing across the swap, that the two
+  carriers the project holds are a slow node clamped at its adapted value (design C's lowered family of the
+  chronic-exposure record, with the antagonist's own seed in place of the stepped-down exposure) and a fold under
+  amendment item 37f, that the ruling chooses neither, that either way the reading asks for a state only another
+  history reaches, which registered item 40 (5) names as a limitation, and that the sign is open for the pair the
+  owner named, the best-sourced adaptation at the benzodiazepine site being uncoupling rather than a change of
+  receptor number. The grounds are in `docs/records/2026-12/precipitated_withdrawal_reading_2026-12-28.md`, and the
+  row's class was set to "session" in `configs/decision_status.json`. No diagram or passage of the study sheet
+  depicts the row and 9.118's row was untouched, so the sheet needed no change. **The correction, 29 December 2026**
+  (`77c036cf`, pages at `294cdd52`; suite 3,853 passed and 58 skipped). The row and the record had cited row 9.83's
+  sentence that "the update is bounded to a contraction, so the fixed point does not depend on the starting state".
+  That row is about the message-passing encoder, which decision 9.77 moved out of the tested family as a robustness
+  reading, so the sentence does not carry the point. The point holds for the encoder that is tested and now cites it:
+  9.157's "the map as built is a contraction with one fixed point (gains bounded by 0.9 in absolute value)" and
+  `mechanistic_pathway_learning/models/linear_response_encoder.py`, whose own words are "gains are bounded by
+  contraction < 1, so the transition is a contraction in the max norm, the fixed point is unique". Both texts now also
+  say that this holds only as built, since item 37f puts saturation in the loop, where a fixed point need not be
+  unique, and its build is ruled and not made (9.157 puts the root-finder first; the clamp and divisor go with the
+  saturation in the v5 build change of 9.171 ruling 1), so neither carrier can be measured on the encoder as it
+  stands. The correction was relayed from the FAERS curation thread and not given by the owner; the thread's wider
+  claim that uniqueness is already gone was narrowed against the code, which still bounds gains by 0.9. **What was
+  checked and what was not**: every quotation in the row, the record and this entry comes from `docs/open_decisions.md`,
+  the two design records of 5 December 2026, `docs/preregistration.md` or the encoder's own source, and each was
+  checked word for word in the session; no source outside the repository was read, and what the papers behind those
+  records say was not rechecked. **Process notes**: the row and its record were written on Opus 5 after the session's
+  model fell back from Fable, which both texts state; the container held no repository dependencies, so the suite
+  could not run until `pip install -e ".[dev,experiments]"` and pyarrow, networkx and cobra were installed, and the
+  clone was shallow, so `experiments/generate_status.py` refused to write until it was deepened; two pushes were
+  refused because other threads had moved `main`, and the regenerated pages were dropped and written again on the
+  rebased history each time, the file index having counted two files mid-rebase that the rebased history does not
+  hold (`4f5601e5`). **Still owed**: a Fable pass to recheck the row's reading of the two design records before
+  anything is built or claimed from it, the carrier chosen, and the label-free sign check of questions R4 and R5 of
+  the receptor-plasticity record, all of which travel with 9.118's build after the exam. The session ran on Opus 5.5
+  and then on Opus 5, which wrote this entry.
