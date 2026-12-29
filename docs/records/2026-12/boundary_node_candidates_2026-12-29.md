@@ -196,3 +196,152 @@ that touch one of the 256 currency metabolites, the route rule of 9.173.
   beside these rates at the same size.
 - **None of this is about grown modules.** Growth follows profile similarity, and whether similarity runs toward
   or away from boundary nodes is what stage 2 measures.
+
+## 8. Dated addition, 29 December 2026: a definition by output state and an enforcement inside growth, proposed and not ruled
+
+The owner, 29 December 2026 (15:19Z), after stage 1: "any suggestions for better definitions or enforcement?" What
+follows is the session's answer (Fable 5.2). Nothing in it is ruled, and no part of it that concerns a grown module
+is measured.
+
+**Graph and inputs.** Release v0.5, `data/releases/v0.5/graph_full` and
+`data/releases/v0.5/evidence_full/evidence_records.parquet`, measured 29 December 2026 by
+`route_costs_and_output_states.py` in this record's folder, output `route_costs_and_output_states.json` with the
+SHA-256 of the three inputs. The candidates and the random connected groups are those of section 7, drawn with the
+same seed, so the group columns of the five earlier definitions repeat section 7's.
+
+### 8.1 What a route costs to describe
+
+A route follows the edges' direction and avoids every edge that touches a currency metabolite (9.173). At each node
+it leaves it pays log2 of the number of distinct nodes that node points to, the bits that say which edge is taken.
+Naming a candidate outright costs log2 38,900 = 15.25 bits, the cost 9.158 (10)'s floor sets a link's saving
+against. The price is the session's construction and no row rules it.
+
+| definition | nodes marked | candidates with a route | route bits, quartiles | cheaper than naming | group of 5 | of 20 | of 100 | of 500 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| any compartment transition | 5,109 | 78.12% | 1.0 / 3.9 / 8.1 | 78.06% | 99.5% | 100% | 100% | 100% |
+| plasma-membrane crossing | 3,333 | 75.81% | 2.0 / 5.5 / 9.0 | 75.74% | 98.75% | 100% | 100% | 100% |
+| narrow relation types | 518 | 67.43% | 7.8 / 10.6 / 12.4 | 63.32% | 94.25% | 99.75% | 100% | 100% |
+| ligand crossing, any protein | 1,074 | 67.69% | 6.5 / 9.4 / 11.5 | 65.56% | 95.25% | 99.75% | 100% | 100% |
+| ligand crossing, typed receptor | 807 | 67.63% | 6.9 / 9.9 / 11.9 | 64.45% | 94.75% | 99.75% | 100% | 100% |
+| output states, typed receptor | 56 | 67.45% | 8.9 / 11.2 / 13.1 | 61.33% | 94.25% | 99.5% | 100% | 100% |
+| output states, any protein | 107 | 67.47% | 7.1 / 10.0 / 12.3 | 64.83% | 94.75% | 99.75% | 100% | 100% |
+
+"Cheaper than naming" is the share of single candidates whose cheapest route costs under 15.25 bits. The group
+columns are the share of random connected groups of that size with at least one member whose route does. The shares
+are written to the two decimals the output holds, so that none is rounded twice.
+
+**Reading.** The second of section 4's ways, a price on the route, does not discriminate either. With 56 boundary
+nodes, 99.5% of random connected groups of 20 candidates have a member whose route is cheaper than naming a node,
+and the cheapest member's route has a median of 6.5 bits at 20 nodes and 3.0 at 100. Adjacency (section 7), reach
+(section 7) and route price all pass a module by its size and not by what it does: the graph is small-world, so
+any test on the wiring alone measures how many nodes a module has. The session's conclusion is that the requirement
+has to be put on what a module and a boundary node do across perturbations, and not on the wiring between them.
+
+### 8.2 The definition proposed: an output state
+
+A boundary node is a state another cell can read: the membrane potential, and the extracellular pool of a
+signalling species. The earlier definitions mark the reaction that fills or empties the pool; this one marks the
+pool.
+
+Typed from the graph's own edges, as the pools with a `binds`, `activates` or `inhibits` edge into a protein the
+relations type as a receptor, it is `VM_c` and 55 extracellular metabolites, 56 nodes (107 when any protein
+counts), of which 48 are growth candidates.
+
+| | candidates marked | group of 5 | of 20 | of 100 | of 500 |
+| --- | --- | --- | --- | --- | --- |
+| output states, typed receptor | 0.12% | 1.75% | 1.75% | 6.75% | 31.75% |
+| output states, any protein | 0.23% | 2.5% | 3.25% | 10.25% | 41.5% |
+
+The columns are those of section 7's table: the share of random connected groups holding at least one marked node.
+
+What it gains over the definitions of section 1:
+
+- **No direction to choose.** Release, reuptake and degradation all act on the pool, so the question of which
+  crossings count (section 2) does not arise.
+- **Generic transport is out, and ion flux is carried by the membrane potential.** Of the 509 ion-flux reactions the
+  narrow definition marks, 58 have a `driving_force` edge into `VM_c` and 454 have a `changes_ion_pool` edge into a
+  neuronal Na+, K+ or Cl- pool that has one, 508 of the 509 in all, four having both. The one left transports Ca2+
+  from the cytosol to the extracellular compartment.
+- **It is not confined to the eight transmitters with a release reaction.** All eight pools are among the 55, beside
+  adenosine, the purines, the endocannabinoids, the prostaglandins and others.
+- **Containing one by chance is rare in a small group**: 1.75% at 20 nodes against 7% to 42% for the earlier
+  definitions, and 32% at 500 against 54% to 93%. What size a grown module has on this graph is not known.
+
+What is wrong with it as typed from the graph, each a reason the list would be sourced and not typed:
+
+- **The typing takes any ligand edge.** The 55 hold paclitaxel, a medication and not an endogenous signal, and
+  species such as tryptophan, putrescine and methylglyoxal, whose standing as signals between cells a source would
+  have to settle. The session has not checked any of them.
+- **Peptide signals have no pool.** Of the 184 receptors that are the source of a G protein coupling edge, 80 have
+  an extracellular metabolite ligand and 104 do not, the orexin, opioid, CRH, neuropeptide Y, melanocortin,
+  cholecystokinin, galanin and chemokine receptors among them; 101 of the 104 have a ligand edge from a protein
+  node. A protein node carries no compartment (9.179, open), so a secreted peptide has no extracellular state to
+  mark. **This is where reason 3 of section 3 bites**: a module acting through a peptide system cannot pass under
+  this definition, for a gap in the graph and not for anything about the module.
+- **Nuclear-receptor ligands are missed** where the receptor is not typed, cortisol among them (section 1).
+- **Five of the pools are currency metabolites** (extracellular ATP, ADP, AMP, UTP and UDP), so a route under 9.173
+  cannot end at them, and 8.3's rule as written would never admit a purinergic pool.
+- **A pool is input and output at once** while the graph holds one generic neuron. Which cell writes a pool and
+  which reads it needs the cell classes and 37n's projections, which are not built.
+
+**Sourcing.** GtoPdb's REST service returns the natural ligands of a target: `services/targets/215/naturalLigands`
+answered dopamine (ligand 940, type Metabolite) for the D2 receptor and `services/targets/323/naturalLigands`
+answered ADP and ATP for the P2Y1 receptor, both read 29 December 2026 over the keyed route CLAUDE.md permits. A
+list built from it is manual curation and takes a second independent source for each row, which a Fable pass would
+choose and read; none has been read. Peptide ligands would come from the same service, and marking them needs a
+node to mark, which is 9.179's question and is decided on its own.
+
+**Observed beside this, not diagnosed.** The three files `scripts/fetch_raw_sources.sh` fetches from GtoPdb
+(`/DATA/interactions.csv`, `/DATA/ligands.csv`, `/DATA/ligand_id_mapping.csv`) each answered HTTP 404 from this
+container on 29 December 2026, twice some minutes apart, while the REST service answered 200. Whether the provider
+moved the files or the container's route to that path differs is not known; the page that lists the downloads
+answers 302 to the login, which is a refusal.
+
+### 8.3 The enforcement proposed: growth admits a boundary node across a route
+
+Growth as 9.158 rules it, with one extension. (9) takes "the most similar connected node". For a boundary node
+alone, connected is widened: a boundary node is a candidate for a module when any member has a directed,
+currency-free route to it, and it joins on the same test as any other candidate, the floor of (10) against the
+module's centroid, with (8)'s absolute similarity. A module contains a boundary node exactly when growth admitted
+one. A module that admitted none reads zero, as (3) makes a module reached at no member read zero, or is reported
+and left to read, which is the milder form and the owner's to choose.
+
+Against the owner's leanings and the ruled items:
+
+- **"Contain" stays strict**, and a boundary node in another module still counts, since (9) allows overlap.
+- **The floor of (10) is not broken**, which the fourth way of section 4 did. Naming one boundary node among 56
+  would cost 5.8 bits and not 15.25, which would put its floor at |s| >= 0.418 where a member's is 0.629 (n = 42);
+  the proposal keeps the member's floor, the stricter of the two.
+- **No learned parameter and no new number.**
+- **No gradient is needed**, because it runs inside growth. This is the session's answer to reason 1 of section 3.
+- **It changes (9)** for the boundary nodes, whose word is "connected", and so it changes what the random connected
+  groups of (21)'s null have to draw.
+- **Zeroing a module is a pruning step**, and 9.161 (h) dropped pruning after it "cost test AUROC" and "lost planted
+  modules". That finding is about another filter; the cost of this one is stage 3's to measure.
+- **The route condition filters little.** About two thirds of single candidates have a route (8.1), so nearly every
+  module has nearly every boundary node as a candidate and the test rests on the floor. The route is kept because
+  co-response with no path from the module to the boundary node cannot be the module acting on it.
+- **Once admitted, a boundary node's neighbours become candidates.** The module can then grow around the pool. Whether
+  that is the release machinery joining its mechanism or a hub pulling modules together is not known.
+
+**Its weakness.** It is correlational. A module and a pool can respond together because one perturbation reaches
+both. 9.161 (g) removes principal components of the profiles while their columns are correlated, which takes out
+a factor shared by many nodes and does not take out one shared by a module and a pool alone.
+
+**The version closer to physiology.** Drive the module's own signed pattern through the encoder and read what
+arrives at the boundary nodes: one solve per module per epoch. That is the causal statement inside the model, and it
+does not depend on which perturbations the labels happen to cover. It needs a threshold for how much arrival
+counts. A threshold can be calibrated as (21) calibrates the stopping rule, against the arrival from random
+connected groups of the same size, which leaves a margin to set as (21) left one.
+
+**Which of the two, and the justification CLAUDE.md asks for.** "The version closest to physiology is used", so the
+driven version is the rule unless a reason against it is stated. The reasons for the co-response rule are that it
+reuses a ruled floor where the driven version needs a margin, and that it costs no solve. Both are reasons of
+number and compute. The session's first reply to the owner that day said the driven version "needs a threshold
+nobody has a source for" and proposed it as a check on the simple rule; that understated it, since the null
+removes most of the objection. The choice is the owner's.
+
+**Not measured.** Whether either version discriminates. Both need response profiles or the encoder on the graph,
+and the count on grown modules is stage 2. One thing can be measured without profiles or labels: the arrival at the
+boundary nodes from random connected groups, driven through the encoder on release v0.5. If it barely varies
+between groups of one size, the driven version is as empty as reach is.
