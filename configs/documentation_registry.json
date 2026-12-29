@@ -7363,7 +7363,7 @@
       "class": "record",
       "recorded": "2026-12-29",
       "append_only": true,
-      "what": "the Fable recheck owed on the Group C sections of docs/records/2026-12/presynaptic_row_corrections_2026-12-21.md (rows 8 to 11, the nicotinic subunits, and their second sources), neither of which is certified as written on Fable: two passes of 29 December 2026 re-read the cited paper and its four figures and established the sentences each judgement turns on, including that the paper gives a direction of release in prose for nucleus accumbens core only while its figures 3a and 4a bear on dorsal caudate-putamen, and both stopped before a verdict when their model fell back from Fable to Opus, so every row verdict, the verdict on what holds for all four rows, row 9's choice of quotation and the three second sources are still owed",
+      "what": "the Fable recheck owed on the Group C sections of docs/records/2026-12/presynaptic_row_corrections_2026-12-21.md (rows 8 to 11, the nicotinic subunits, and their second sources), neither of which is certified as written on Fable: two passes of 29 December 2026 re-read the cited paper and its four figures and established the sentences each judgement turns on, including that the paper gives a direction of release in prose for nucleus accumbens core only while its figures 3a and 4a bear on dorsal caudate-putamen, and both stopped before a verdict when their model fell back from Fable to Opus; later passes of the same day carried every judgement, so the record now holds seven verdicts of \"stands with this correction\" (what holds for all four rows, row 9's quotation, rows 8, 11 and 10, the three second sources read at abstract level) and a mechanical quotation check by the session on Opus, which found that one sentence quoted in section 3 is not word for word in the paper",
       "topic": "The physiology graph"
     },
     "docs/records/2026-12/presynaptic_row_corrections_recheck_group_c_2026-12-29.progress.md": {
@@ -7385,6 +7385,13 @@
       "recorded": "2026-12-29",
       "append_only": true,
       "what": "the working log of docs/records/2026-12/presynaptic_row_corrections_recheck_group_d_2026-12-29.md, whose last steps record the two fall-backs, the safety-classifier stop and what a continuing Fable pass picks up",
+      "topic": "The physiology graph"
+    },
+    "docs/records/2026-12/presynaptic_corrections_applied_2026-12-29.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "what was written into docs/curated_presynaptic_receptors.csv on 29 December 2026 for condition (1) of decision 9.122, and what was not: the three rows whose correction the 21 December record specifies field by field (row 18 HTR1A on serotonergic, and rows 26 and 83, HRH3 on serotonergic and on GABAergic terminals, the 21 December record's rows 28 and 89) were transcribed by the session on Opus with their replacement quotations checked word for word against the PubMed records, while the nicotinic rows 8 to 11, whose correction is specified in prose, and the GABA-A rows waiting on the owner were left as they are, the ADRA1A rows having been removed by decision 9.208 the same day",
       "topic": "The physiology graph"
     },
     "docs/records/2026-12/brenda_activator_w18_w19_v5_recheck_2026-12-21.md": {

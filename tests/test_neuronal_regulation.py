@@ -32,7 +32,7 @@ def base_graph() -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
 def receptor_table() -> pd.DataFrame:
     return pd.DataFrame([
         {"receptor_gene": "DRD2", "endogenous_ligand": "dopamine", "population": "dopaminergic", "role": "autoreceptor", "site": "presynaptic_terminal", "effect_on_release": -1, "pmid": 29030431},
-        {"receptor_gene": "HTR1A", "endogenous_ligand": "serotonin", "population": "serotonergic", "role": "autoreceptor", "site": "somatodendritic", "effect_on_release": -1, "pmid": 11821026},
+        {"receptor_gene": "HTR1A", "endogenous_ligand": "serotonin", "population": "serotonergic", "role": "autoreceptor", "site": "somatodendritic", "effect_on_release": -1, "pmid": 15009637},
         {"receptor_gene": "DRD2", "endogenous_ligand": "dopamine", "population": "serotonergic", "role": "heteroreceptor", "site": "presynaptic_terminal", "effect_on_release": -1, "pmid": 18064418},
         {"receptor_gene": "HTR1A", "endogenous_ligand": "serotonin", "population": "histaminergic", "role": "heteroreceptor", "site": "somatodendritic", "effect_on_release": -1, "pmid": 11111111},
     ])
