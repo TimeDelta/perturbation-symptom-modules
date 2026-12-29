@@ -181,3 +181,104 @@ and this pass fixes what each should say.
   pattern.
 
 Verdict: **stands with this correction.**
+
+## 2. Row 9's quotation (record, lines 338 to 350): stands with this correction
+
+Judged on Fable 5.2 (model id claude-fable-5-2), 29 December 2026, by a pass whose whole brief was this one item.
+The owner's ruling "Restrict row 9 to CPu" is taken as given. Both candidates were found again, once each, in the
+saved text `group_c_exley2012_PMC3742968.txt` (the abstract's closing sentence and the discussion's "We reveal"
+sentence, indices 16 and 127 of step 6).
+
+**The row should carry the abstract's closing sentence**, word for word as the saved text has it:
+
+> Furthermore, they indicate that α5 subunits are critical to the regulation of DA transmission by α4β2* nAChRs in
+> regions of striatum associated with habitual and instrumental responses (dorsal CPu) rather than pavlovian
+> associations (NAc).
+
+Why this one and not "We reveal that α5 subunits are essential to α4* nAChR function in CPu but not in NAc core, ...":
+
+- **Gene, region and transmission together.** The table's row is acetylcholine acting on dopaminergic terminals, so
+  its quotation has to tie the gene to dopamine release. The abstract sentence names α5, "dorsal CPu" and "the
+  regulation of DA transmission" in one sentence. The discussion sentence names α5 and CPu, but its object is
+  "α4* nAChR function": it never mentions dopamine or release, and read alone it is a statement about one subunit
+  needing another, which is exactly the limit the record already notes at line 351.
+- **Region stated as measured.** The recordings were in "the dorsal quartile of CPu" (step 1). The abstract sentence
+  says "dorsal CPu"; the discussion sentence says "CPu" unqualified. The owner's restriction is to the region the
+  paper measured, and the abstract sentence is the one that words it so.
+- **Summary claim against aside.** The abstract sentence is the paper's own closing statement of what its data
+  indicate for α5. The discussion sentence is also a summary line, not an aside, so this point alone does not
+  separate them; it only confirms the abstract sentence is not a weaker place to quote from.
+- **Neither overstates for α5, and the abstract sentence is the better scoped.** No antagonist in the paper addresses
+  α5 (step 6, sentence 75), and the third pass's verdict (section 1 above) found the CPu direction resolvable to the
+  receptor class and to the α4-type remainder, not to α5. The abstract sentence stays inside that: its verb is
+  "indicate", and what it calls critical is regulation "by α4β2* nAChRs", i.e. the α4-type component, which is what
+  the α5 null removes (Figure 3a: in the α5 null the α6-selective antagonist carries the whole effect and the
+  broad-spectrum one adds nothing). It does not say that regulation of DA release in CPu is lost without α5, which
+  would be false, since net regulation of frequency sensitivity survives deletion by α6* substitution (step 6,
+  sentences 97 and 100 to 104). The discussion sentence's "essential" is equally within the data but, as above,
+  says nothing of release.
+
+Two things the chosen sentence does not do, to be kept beside the row and not read into it:
+
+- It gives **no direction of release**. Row 9's `effect_on_release` of 1 rests on the figure evidence for the
+  receptor class in dorsal CPu (section 1 above), carried to α5 only through the α4α5β2 composition the paper
+  itself calls presumed ("presumably through the α4α5β2 nAChRs"). The record's limit at lines 351 onward stands
+  unchanged by the choice of sentence.
+- Its excluded side reads "(NAc)" where the paper recorded NAc core only. That imprecision is on the side the
+  restriction removes, so it does not widen the row; the record should keep saying "NAc core".
+
+Against what the record proposes (the row carries a CPu sentence in place of the shared one; the "We reveal"
+sentence stands in the meantime; the choice waits on a Fable pass): the proposal that the row carry a CPu sentence
+stands, and the interim sentence is replaced by the abstract's closing sentence above. Not checked here, and not
+this pass's to check: the word-for-word comparison of the quotation for the CSV (an Opus step), and any licence.
+
+**Verdict: stands with this correction.**
+
+# Verdicts of the fifth Fable pass, 29 December 2026: rows 8, 10, 11, 9
+
+Appended by a pass on Fable 5.2 (model id claude-fable-5-2) whose brief was these four row verdicts alone. It
+fetched nothing and started no agents: the saved full text and the four figure images named above, and the checks of
+steps 1, 2 and 6 of the progress log, are what every verdict rests on. Nothing above this heading is changed.
+Section 1 ("What holds for all four rows") and section 2 (row 9's quotation) are taken as settled and are not
+re-judged; both are carried into the verdicts below.
+
+## 3. Row 8, CHRNA4 (record, lines 310 to 322): stands with this correction
+
+**What the cited paper supports.** Correct for accumbens core, and understated for caudate-putamen. The accumbens
+dependence sentence the section quotes is in the saved text, and so is the caudate-putamen "no single type of
+subunit ... is necessary" sentence it sets against it. The correction is to the section's reading of what the
+caudate-putamen half then leaves: the section takes alpha4's caudate-putamen support to be only the necessity
+relation "α4 function critically requires α5". The paper says more than that for alpha4 in caudate-putamen, in two
+places this pass checked in the saved text:
+
+- The paper states that in caudate-putamen, unlike in accumbens, the alpha4(non-alpha6)beta2* receptors "strongly
+  govern DA release probability", with alpha6* in a minor role. That is a statement about this gene's own receptor
+  governing release in the region, not about one subunit needing another.
+- The paper's attribution of its antagonists (step 6, sentence 75) makes the alpha6-resistant, broad-spectrum-
+  sensitive part of a curve its own alpha4-type component. In wild-type caudate-putamen that component is the large
+  one (Figure 3a: the alpha6-selective antagonist alone gives only a small change, the broad-spectrum antagonist the
+  rest), and its direction is marked within genotype: lowered at the single pulse and at 5, 10 and 25 Hz, raised at
+  100 Hz. In the alpha4 null that same panel shows the remaining control carried entirely by the alpha6-selective
+  antagonist, which is the substitution the paper describes.
+
+So alpha4 in caudate-putamen has both a stated dominance over release probability and a figure direction for the
+component the paper itself calls alpha4-type. What it lacks there is *necessity*, which is a different claim from
+the row's, since `effect_on_release` is a sign for a receptor that is present, not a claim that deleting its gene
+abolishes the regulation.
+
+**Proposed correction.** Stands. Keep the row; replace the shared alpha5 quote with the accumbens core dependence
+sentence, which is the sentence that names this gene with a direction of dependence. The sign `1` carries the
+subregion and frequency restrictions of section 1, in the corrected form there (lowered at single-pulse and
+tonic-to-low-phasic rates including 25 Hz, raised at the 100 Hz probe).
+
+**Limits.** Corrected. "One source" stands. "Supported for NAc core and not shown for CPu" does **not** stand: it is
+supported in both regions, by a sentence in accumbens core and, in caudate-putamen, by the dominance statement plus
+the figure direction of the alpha4-type component. The limit that should replace it is narrower and of a different
+kind: in caudate-putamen alpha4 is dominant but **not necessary**, since after its deletion the alpha6-type receptors
+substitute, so a row read as "this subunit is required for the effect" would overstate the paper for caudate-putamen,
+while a row read as the sign of the receptor the subunit sits in does not. The quoted accumbens sentence is a
+dependence statement, not a direction statement; the direction for both regions comes from the accumbens
+sentence of section 1 and from Figures 3a and 4a, so if the row's evidence cell is to carry the direction it must
+cite those, not the dependence sentence alone.
+
+**Verdict: stands with this correction.**

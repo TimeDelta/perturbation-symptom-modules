@@ -326,3 +326,56 @@ What a successor needs: this step plus steps 5 to 7; the verdicts for rows 21, 8
   and 10383619 are class-level (phenylephrine, cirazoline, prazosin) and PMID 11543763 is the voltammetry study in
   which phenylephrine decreased release in both the dorsal and the median raphe, that is the class-level source
   disagreeing on the sign.
+
+## Step 12 (fifth pass of 29 December 2026: row 95 judged and written, on Fable)
+
+- Model read at the start of this pass and as the verdict was written: Fable 5.2 (`claude-fable-5-2`). **The row 95
+  verdict was formed and written while on Fable.**
+- Read, nothing fetched: steps 0 to 11 above; the report beside them, including the row 86 verdict of step 9; the
+  saved Europe PMC abstracts of PMID 10691235, 10691236, 30981866, 34980215 and 33726812 in `1029fd001def73d2.txt`;
+  the 2022 paper's full text `1210810a1b66039d.txt` (word contexts for "terminal", "presynaptic",
+  "somatodendritic", "glycin", "miniature" and the conclusion sentence re-checked: "glycin" 0, "miniature" 0, the
+  one "terminal" and both "presynaptic" mentions about alpha-2 on primary afferents, the one "somatodendritic" in
+  reference 4); Additional file 1's methods in `group_d_uchiyama2022_supplementary_unzipped/` (Vgat-Ires-Cre x
+  Adra1a flox, RNAscope probes `Mm-Adra1a` and `Mm-Slc32a1-C3` only); the 2021 companion's body text; and lines 437
+  to 546 of the 21 December record.
+- Row 95 verdict written to the report: **stands with this correction** - the reading of what is and is not named
+  is right and the two options are the right two, but the section's framing of row 95 as the weaker of the pair does
+  not hold, since the 2022 paper names the gene for a somatodendritic step, so rows 86 and 95 rest on the same
+  lamina X source and the owner's question is one question covering both. Recorded in addition: part 2 of the cited
+  paper is somatodendritic and in the right lamina, so "no gene" costs the two rows differently.
+- Still owed after this pass: the verdict for row 21 only (its fifth search is done, step 8; its material is
+  complete and needs no fetching).
+
+## Step 13 (the model changed from Fable to Opus, with row 95 done)
+
+- Immediately after the row 95 verdict and step 12 were written, the environment reported the model as Opus 5
+  (`claude-opus-5`), where it had reported Fable 5.2 (`claude-fable-5-2`) at the start of this pass and as that
+  verdict was formed and written. This is the tenth such fall-back in this line of passes (steps 6, 8, 12, 14, 16
+  and 20 of `presynaptic_row_corrections_2026-12-21.progress.md`, and steps 3, 6, 10 and 11 above).
+- Under CLAUDE.md "Models" and the brief, the pass stops here and nothing further is judged on the fall-back model.
+  **What stands, written on Fable:** the row 95 section appended to the report in this pass (verdict: stands with
+  this correction) and step 12's record of what was read.
+- **Still owed:** the verdict for row 21 alone. Its material is complete and on disk (step 8's five searches, the
+  eighteen abstracts in `1029fd001def73d2.txt` and `056193c0d6750396.txt`); a successor needs no fetching.
+
+## Step 14 (sixth pass of 29 December 2026: row 21 judged and written, on Fable)
+
+- Model read at the start of this pass and as the verdict was written: Fable 5.2 (`claude-fable-5-2`). **The row 21
+  verdict was formed and written while on Fable.**
+- Read, nothing fetched and nothing searched: steps 0 to 13 above; the report beside them (the row 86 and row 95
+  verdicts stand as written); lines 446 to 490 of the 21 December record; lines 176 to 190 and 312 to 325 of the 21
+  December progress log; the saved Europe PMC abstracts of PMID 25547714 (`1029fd001def73d2.txt`) and of PMID
+  29108742, 28993250, 16256247, 15174080, 12872296, 12814371, 12629522, 11543763, 10383619, 9303423, 9285356 and
+  2582271 (`056193c0d6750396.txt`), each read whole.
+- Row 21 verdict appended to the report: **stands with this correction.** ADRA1A comes off the row (stands). The
+  correction: the section's ground for closing ADRA1B, that only expression names it, leaves out PMID 29108742,
+  whose abstract names alpha-1b for this step in words (the 21 December log held the clause at its lines 184 and
+  319; the section omitted it); so ADRA1B is an open option for the owner, not one the no-analogy rule closes,
+  though no source on disk measures the subtype. Also recorded: the cited paper is a control observation and the
+  row's citation should be a paper that measures the excitation (PMID 2582271, 16256247) if the effect is kept; the
+  searches support "none found" at abstract level, with three full texts unread (Weber 2015, Day 2004, Savy 2018);
+  the dissenting voltammetry source (PMID 11543763) does not move the sign of +1, which holds at the class level by
+  firing and by microdialysis in both nuclei, and is to be recorded beside the row as a difference of method.
+- With this, all three Group D verdicts are written on Fable (steps 9, 12 and 14). Nothing is owed in Group D by a
+  pass. No CSV, no other file and no git state was touched.
