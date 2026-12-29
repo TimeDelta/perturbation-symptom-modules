@@ -1285,3 +1285,13 @@ needs no further reading: the 6 tested-and-failed rows, the 8 on the batch conve
 source at any resolution, MLNR's six and P2RY6's two G12/13 rows, the ligand-naming convention, and the
 removal question, which now covers 241 rows whose every citation was read and failed and 72 that rest
 only on reviews.
+
+**A distinction this record should not blur, added the same day.** "Derived" above describes the edge
+*counts*, 536 and 130, which were counted from the pinned OmniPath download. It does not describe the
+*prior values* those edges would take. Row 9.204, ruled by the owner on 29 December 2026, establishes
+that every row of `configs/edge_prior_tiers.csv` ends in "provisional" and that 0.9, 0.85, 0.7, 0.6,
+0.55, 0.5 and 0.3 are hand-set, with nothing in the repository deriving them; his words there were "The
+prior is going to be derived though. Those new numbers don't seem derived". So the amendment was short
+of two separate things, not one: a measured count, which the rebuild would give, and a derived prior,
+which 9.204 now owns. **That makes his ruling to wait the safer of the two options on a second ground
+the recommendation had not weighed.**
