@@ -1005,3 +1005,57 @@ transcript address, then the dates of the session, then its summary.
   anything is built or claimed from it, the carrier chosen, and the label-free sign check of questions R4 and R5 of
   the receptor-plasticity record, all of which travel with 9.118's build after the exam. The session ran on Opus 5.5
   and then on Opus 5, which wrote this entry.
+- https://claude.ai/code/project/thread/cshk_01JCWEKFw5Ey64aoSVHFvXJc1TWba7e9mNfL18USNGaVEk — 15 to 24 December 2026,
+  archived 29 December 2026. The claude.ai chat "Data gaps for treatment prediction", continued on 29 December in the
+  project thread the address names. The owner asked for "more data and use case options for me to fill a specific
+  missing clinical and technical gap using this project". It left three decision rows, 9.180 to 9.182, and two
+  research reports that are not in the repository. **The use-case report (15 December)** compared six use cases and
+  recommended treatment differentiation as the headline, with relief derived from the `induces` field and no
+  `relieves` matrix trained, and psychiatric adverse effects of non-psychiatric medications as the strongest
+  standalone claim. **What patient-level differentiation needs.** The session first argued that randomised arms or
+  perturbations known by construction could stand in for a patient's starting state. The owner: "no. i meant the
+  initial conditions of each individual person in each trial matched to their exact symptoms is what you really need
+  to do it right". The session withdrew its argument and concluded that data available today does not meet that
+  standard: the cohorts it found with a molecular baseline number in the hundreds, measure blood and not brain, and
+  only one of them compares more than one treatment mechanism. **Genotype, checked on the owner's request**: it exists
+  for several trials (CATIE, STAR\*D, GENDEP, GENPOD, PGRN-AMPS, EUFEST) and the session judged it not acceptable for
+  this use, being array data with little signal for response, no direct mapping to the graph's nodes and no
+  information on which mechanism is active at trial entry. CATIE was the best single fit. **Decision 9.180, ruled 15
+  December**: the module attention's query starts at zero ("query start value is fine as 0"; `0c944a70`, pages at
+  `112743e0`). **Decision 9.181, proposed the same day in the same commit**: the tested model frozen at initialization
+  with only its readout head trained. The session had told the owner that the encoder trains little and starts as
+  specified physiology; the code showed random starting gains and more trained parameters, and the row carries the
+  correction. The owner ruled on the row in another thread on 24 December, and differently from this session's
+  proposal: an ablation, with the module attention frozen too. **Decision 9.182, proposed 15 December** (`93d93587`,
+  pages at `dd6fead0`): a descriptor report on CATIE with nothing trained on it. The row records the proposal; the
+  report is not written, since the data is not in hand. Both pushes had the suite at 3,667 passed and 57 skipped.
+  **The precedents report (16 December)** surveyed 16 cases outside psychiatry for decision 9.162. Its reading was
+  that the strongest ones measure the cause in each patient, have a matched treatment and show a large or qualitative
+  interaction, none of which this project has, and that the closest in method are a mechanistic predictor scored on a
+  panel of known answers (the CiPA proarrhythmia model) and in-vitro testing of CFTR variants. Two of its wordings
+  were corrected on the owner's questions: "causal lesion" meant a cause measured in each patient and not brain lesion
+  data; and the module-free comparator of test 1 of 9.162 fits no parameters in the reading itself, so it is not ruled
+  out by parameter count, but it yields no classes and can only be a comparator. **Asking for individual-level data
+  (24 December).** The owner asked about proposing at the qualifying exam that they and faculty approach the authors
+  of key studies for de-identified data. The session's advice was to propose it as a feasibility aim with a stop rule
+  and a fallback, and to address the repository or consortium that holds the data, since for most of these studies the
+  authors cannot grant access. The owner answered "sounds good" to treating it as the retrospective step before their
+  prospective study and saying which claim it serves. Whether record-level files may enter an assistant session stays
+  open: the owner's "they may" was given in the belief that the question was theirs ("Oh. I thought u were asking
+  me"), and it belongs to the data holder (question 3 of section 14 of
+  `docs/records/2026-12/treatment_data_participant_level_access_2026-12-07.md`). Until it is answered the session
+  planned to keep such files out of sessions and to test analysis code on a synthetic file with the same columns.
+  **Faults and limits.** The use-case report treated participant-level access to CATIE as an open question although
+  that record had mapped it a week earlier. The session quoted a sentence as NIH notice NOT-OD-25-081's own that the
+  record verifies only on NIH's news item. Neither report was filed with its sources checked, and several papers
+  behind the genotype answer were read as abstracts or excerpts, so their figures are leads to check and not evidence
+  to cite. This summary was written from the chat's messages, in which the text of both reports is cut short, and was
+  checked against the decision rows and commits it names; the reports' outside claims were not rechecked. **Still
+  owed**: (1) a decision row for the author and repository request, which the session promised to show the owner
+  before pushing and which does not exist; (2) the question to the archive's Help Desk or the signing official,
+  offered as a draft and not written; (3) whether CATIE's antipsychotics already have labels in the training evidence,
+  which row 9.182 records as unchecked; (4) the owner's rulings on 9.182, the faculty lead being left until after the
+  exam of 21 January 2027; (5) the amendments 9.158 and 9.181 owe; (6) if either report is to be used, filing it as a
+  record with its sources checked and its `docs/references.bib` entries built: the seven papers cited by DOI in the
+  genotype answer have none. Rows 9.180 and 9.181 record the chat as running on Fable on 15 December; this entry was
+  written on Opus 5.6.
