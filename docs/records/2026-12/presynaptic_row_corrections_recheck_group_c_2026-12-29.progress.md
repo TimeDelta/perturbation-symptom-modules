@@ -465,3 +465,216 @@ Bookkeeping only: no source was read, no judgement formed, nothing above this li
   The paper and its four figures are on disk and need not be fetched again.
 - Nothing was committed, no CSV was edited, no file outside this log was touched, nothing was measured on any graph
   and no licence was verified. The report is untouched by this pass.
+
+## Step 16. Eighth pass, 29 December 2026: row 11's verdict written on Fable 5.2
+
+- The pass was started on Fable 5.2 (model id `claude-fable-5-2`) with row 11 (CHRNB3) as its whole brief, and the
+  environment named that model at the start and when the verdict was written. It fetched nothing and started no
+  agents. Read first: this log (steps 0 to 15), the report, lines 372 to 381 of
+  `docs/records/2026-12/presynaptic_row_corrections_2026-12-21.md`, row 11 of
+  `docs/curated_presynaptic_receptors.csv` as it stands, and, from the saved copies, the extracted text
+  `group_c_exley2012_PMC3742968.txt` (searched for every mention of the beta3 subunit and for the figure legends'
+  statistics) and all four figure images, looked at again.
+- **The verdict: row 11, CHRNB3 - stands with this correction** (report section 4). What it turns on: the beta3 null
+  is the paper's identifying experiment for the alpha6-type component, and its panel in Figure 3a is a
+  within-genotype measurement in caudate-putamen in this subunit's own genotype (the alpha6-selective antagonist
+  lies on the control curve at every frequency, while the broad-spectrum antagonist still lowers release at the
+  single pulse and at 5, 10 and 25 Hz and raises it at 100 Hz). So the section's limits "thinnest of the four" and
+  "nothing separates the two subregions beyond the shared dependence sentence" do not stand: the regions are
+  separated by sentence and by figure, and the row is better supported than row 9 and supported in the same way as
+  row 10. "One source" stands; the replacement limit is that in caudate-putamen the subunit is necessary only for
+  the minor alpha6-type component and not for net regulation, which the alpha4-type receptors carry after its
+  deletion, with the caudate-putamen composition given as presumed. The section's account for accumbens core and its
+  proposed correction stand.
+- Still owed by other passes, untouched here: the verdicts for rows 10 and 9's remainder, and the three second
+  sources.
+- Nothing was committed, no CSV was edited, no file outside this log and the pass's report was touched, nothing was
+  measured on any graph, no licence was verified and no word-for-word quotation check was certified (an Opus step).
+
+## Step 17. The eighth pass stopped on a model fallback, after its verdict was written
+
+- Step 16 and the verdict it names (report section 4, row 11) were done while the environment named the model as
+  Fable 5.2 (`claude-fable-5-2`). Immediately after they were appended, the environment named the model as **Opus 5**
+  (`claude-opus-5`), as it did to the passes of steps 4, 7, 9, 10 and 13.
+- The brief: "If at any point you find you are on another model, append to the progress log, stop, and say so; do not
+  finish on it. A verdict already written while on Fable stands." So the pass stops here, and this entry is the
+  stopping itself, not new research. **Row 11's verdict stands**, having been written on Fable.
+- Nothing else was owed by this pass. Rows 10 and 9's remainder and the three second sources stay with the passes
+  that hold them.
+
+## Step 18. Ninth pass, 29 December 2026: row 10's verdict written on Fable 5.2, then the model fell back to Opus 5
+
+- The pass was started on Fable 5.2 (model id `claude-fable-5-2`) with row 10 (CHRNA6) as its whole brief, and the
+  environment named that model at the start, through the reading, and when the verdict was written to the report.
+  It fetched nothing and started no agents. Read first: this log (steps 0 to 17), the report, lines 356 to 371 of
+  `docs/records/2026-12/presynaptic_row_corrections_2026-12-21.md`, row 10 of
+  `docs/curated_presynaptic_receptors.csv` as it stands, and, from the saved copies, the extracted text
+  `group_c_exley2012_PMC3742968.txt` (searched for the short clauses the verdict turns on) and the figure images
+  `group_c_exley2012_figure1.jpg` and `group_c_exley2012_figure3.jpg`, looked at again.
+- **The verdict that stands**, written to the report while the environment named the model as Fable 5.2: **row 10,
+  CHRNA6 - stands with this correction** (report section 5). What it turns on: the section's limit is right about
+  the paper's *sentences* but not as a claim that nothing gives a direction in dorsal caudate-putamen, because
+  Figure 3a gives the direction of this subunit's own component there, marked within genotype - small in wild type
+  under its selective antagonist, and the whole marked pattern in the alpha4 and alpha5 nulls where those receptors
+  substitute. The replacement limit is that in caudate-putamen the subunit's receptors are minor in wild type and
+  carry the region's antagonist-sensitive control only by substitution in those two nulls, their composition there
+  given as presumed and their function requiring the beta3 subunit. Two further corrections: the section's claim
+  that an unrestricted sign misstates the paper *more directly* for this gene than for the others does not stand,
+  since the reversal appears with the broad-spectrum antagonist and with the desensitising agent and in both
+  regions, so it belongs to the receptor class; and the section's either/or for the quotation is resolved in favour
+  of the accumbens core dependence sentence, because the antagonist sentence names the antagonist and not the gene
+  and is scoped to wild-type accumbens core, while the dependence sentence names the subunit and keeps rows 8, 10
+  and 11 on the one sentence that names all three. The section's account for accumbens core and its "keep the row"
+  stand.
+- **STOPPED.** Immediately after that verdict was appended to the report, the environment reported the model as
+  **Opus 5** (model id `claude-opus-5`), as it did to the passes of steps 4, 7, 9, 10, 13 and 17. The brief: "If at
+  any point you find you are on another model, append to the progress log, stop, and say so; do not finish on it. A
+  verdict already written while on Fable stands." So this pass stops here, and this entry is the stopping itself,
+  not new research.
+- Nothing else was owed by this pass. Row 9's remainder and the three second sources stay with the passes that hold
+  them. The paper and its four figures are on disk and need not be fetched again.
+- Nothing was committed, no CSV was edited, no file outside this log and the pass's report was touched, no git
+  command that changes anything was run, nothing was measured on any graph and no licence was verified.
+
+## Step 19. Tenth pass, 29 December 2026: row 9's verdict written on Fable 5.2, then the model fell back to Opus 5
+
+- The pass was started on Fable 5.2 (model id `claude-fable-5-2`) with one item as its whole brief: row 9 (CHRNA5)
+  apart from its quotation. The environment named that model at the start, through the reading, and when the verdict
+  was written to the report. It fetched nothing and started no agents. Read first: this log (steps 0 to 18), the
+  report, lines 325 to 355 of `docs/records/2026-12/presynaptic_row_corrections_2026-12-21.md`, row 9 of
+  `docs/curated_presynaptic_receptors.csv` as it stands, and, from the saved copies, the extracted text
+  `group_c_exley2012_PMC3742968.txt` (searched for every mention of the alpha5 subunit, to check the section's
+  account and its limit) and the figure images `group_c_exley2012_figure3.jpg` and `group_c_exley2012_figure4.jpg`,
+  looked at again (the alpha5-null panel of Figure 3a and Figure 4a/b).
+- **The verdict that stands**, written to the report while the environment named the model as Fable 5.2: **row 9,
+  CHRNA5, apart from its quotation - stands with this correction** (report section 6). What it turns on: this is the
+  one row of the four whose limit survives the figure evidence, because the caudate-putamen direction resolves to
+  the receptor class and to the alpha6-type and alpha4-type components and to nothing of this subunit, which no
+  antagonist in the paper addresses; its place is fixed by what changes between genotypes, not by a block within
+  one. Three corrections to the section's statement of it: the limit is understated as "no quoted sentence gives a
+  direction", since no sentence **and no figure** gives one; the row's sign reaches this subunit only through the
+  alpha4alpha5beta2 composition, which the paper gives as presumed and which its own discussion sets against
+  coimmunoprecipitation evidence; and deleting the subunit leaves net regulation of the region intact by
+  alpha6-type substitution (Figure 3a's alpha5-null panel; Figure 4's ratio of about 1.1 to about 3 in that genotype
+  as in every other), so the row must be read as the sign of the receptor the subunit sits in and not as necessity.
+  One addition to the section's account of what the paper supports: the receptor that requires this subunit is the
+  one the paper says dominantly governs DA release probability in caudate-putamen, which is more than a necessity
+  relation between two subunits. The correction as the ruling leaves it stands, its "interim quotation" paragraph
+  being overtaken by step 12, not wrong; the limit's closing sentence about the shared quote is spent for the same
+  reason.
+- **STOPPED.** Immediately after that verdict was appended to the report, the environment reported the model as
+  **Opus 5** (model id `claude-opus-5`), as it did to the passes of steps 4, 7, 9, 10, 13, 17 and 18. The brief:
+  "If at any point you find you are on another model, append to the progress log, stop, and say so; do not finish on
+  it. A verdict already written while on Fable stands." So this pass stops here, and this entry is the stopping
+  itself, not new research.
+- Nothing else was owed by this pass. The three second sources stay with the pass that holds them, as the brief said.
+  With sections 1 to 6 of the report written, the four row verdicts, row 9's quotation and "What holds for all four
+  rows" are all judged on Fable; the second sources are the only item of the recheck still owed.
+- Nothing was committed, no CSV was edited, no file outside this log and the pass's report was touched, no git
+  command that changes anything was run, nothing was measured on any graph and no licence was verified.
+
+## Step 20. Eleventh pass, 29 December 2026: the three second sources (record, lines 548 to 569), on Fable 5.2
+
+- Model at start: **Fable 5.2** (model id `claude-fable-5-2`). Brief: the three second sources alone; no agents.
+- Read first: this log, steps 0 to 19, and the report's sections 1 to 6; the record's lines 548 to 569.
+- Identifiers resolved through the PubMed connector's ID converter from the three DOIs: Champtiaux 2003 is PMID
+  12944511, PMC6740613; Cui 2003 is PMID 14657161, PMC6741047; Salminen 2004's DOI returns no PMID or PMCID from
+  the converter (so no PMC copy by that route; to be found by search).
+- Next: fetch the two PMC full texts and Salminen's PubMed record; save under
+  `data/raw/public_pages/fable_2026-12-29_presynaptic_judgement_recheck/` with the prefix `group_c_`.
+- PubMed connector, `get_article_metadata` for PMIDs 15155845 (Salminen 2004; found by author, year and journal),
+  12944511, 14657161 and 22396410: answered, with abstracts and author lists. Not saved as files (connector answer);
+  the facts taken from it are the author lists and the abstracts, used in the report's section 7.
+  **Author overlap seen at once**: the cited paper's five authors are Exley, McIntosh JM, Marks MJ, Maskos U, Cragg
+  SJ. Salminen 2004 lists McIntosh JM and Marks MJ; Champtiaux 2003 lists McIntosh JM (and is from the Pasteur
+  laboratory Maskos belongs to); Cui 2003 lists Marks MJ and McIntosh JM. So none of the three is free of the cited
+  paper's co-authors; to be weighed in the report.
+- `read_public_page.py` on `https://pmc.ncbi.nlm.nih.gov/articles/PMC6740613/` and `.../PMC6741047/`, 29 December
+  2026 16:49:47Z and 16:49:50Z: **refused**, HTTP 200 with a check that the visitor is human (21,454 and 21,453
+  bytes, nothing saved). A refusal, respected; not retried through a cache or mirror. (The same host served
+  PMC3742968 to the pass of step 1 earlier today.)
+- Next: the providers' other routes - Europe PMC's documented REST full-text service, and the PubMed connector's
+  full-text tool.
+- Routes tried for the two 2003 full texts, all on Fable, and their answers:
+  - `pmc.ncbi.nlm.nih.gov/articles/PMC6740613/` and `.../PMC6741047/`: **refused** (human check at HTTP 200), 16:49Z.
+    Respected; no cache or mirror tried.
+  - Europe PMC REST `www.ebi.ac.uk/europepmc/webservices/rest/<PMCID>/fullTextXML`, at the project's one request a
+    second with backoff: **HTTP 500** at 16:50:27Z, 16:51:07Z, 16:52:09Z, 16:52:56Z, 16:54:41Z and 16:57:48Z.
+    Transient, not a refusal; retried five times on the same host and still 500. Both records say `isOpenAccess: N`,
+    so this service is unlikely to serve them at all.
+  - PubMed connector `get_full_text_article` for PMC6740613 and PMC6741047: answered with an **empty** `full_text`
+    ("PMC sent no full text ..."), abstract only. A failed route, not a finding.
+  - `www.jneurosci.org/content/23/21/7820`: **HTTP 403** (refusal), 16:53:44Z. Respected.
+  - Salminen 2004 has no PMC copy at all (converter and Europe PMC core record agree); Europe PMC lists only a
+    subscription DOI route for it.
+  So all three stand at **abstract level** for this pass as well, from the PubMed connector's records, which is
+  where the 24 December pass left them.
+- Europe PMC core records saved (reader's own records beside them as `.json.json`):
+  `group_c_salminen2004_europepmc_record.json`, SHA-256
+  `7beac99f2f0fc2fd3259b859af293b6ad76c0c5c1cef508f495782faa93f0183`, read 16:51:40Z. The two J Neurosci core
+  records were read at 16:54Z (SHA-256 `ec89a8a1388e07e42cdaf59cd1bb80387d73f07c86651c236e696ad04590f316` for
+  PMC6740613 and `4b3e3dc012c11de3acf75ab0d695eff571b3c5825de65c4e61311426921c0ca8` for PMC6741047) and are still in
+  the reader's scratch directory `/tmp/group_c_reader2/`, NOT yet copied into the pass's saved-pages directory.
+  **The pass that continues this item must copy those two files in and log the copy**, or read them again.
+- Findings established on Fable from what was read, for the pass that writes the verdict (not a verdict itself):
+  1. *Author overlap.* The cited paper's authors are Exley, McIntosh JM, Marks MJ, Maskos U, Cragg SJ. Salminen 2004
+     shares McIntosh JM and Marks MJ; Cui 2003 shares McIntosh JM and Marks MJ; Champtiaux 2003 shares McIntosh JM,
+     and its senior laboratory (Changeux, Institut Pasteur) is the unit Maskos belongs to in the cited paper's own
+     affiliation list. So the record's words "independently of the Oxford group" are right about Oxford and the
+     claim of three *independent groups* is not exact: each of the three shares at least one author with the cited
+     paper, and the Boulder (Marks/Collins/Grady) and Utah (McIntosh) laboratories recur across all of them.
+  2. *Mouse-line dependence.* The cited paper's Methods state that its knockout lines were described previously and
+     cite, among others, Cui et al. 2003 and Champtiaux et al. 2002 (the 2002 paper, not the 2003 one cited for row
+     10). So Cui 2003 is the paper that made the beta3-null line the cited paper itself used. That bears directly on
+     whether Cui 2003 is an independent second source for row 11 or the cited paper's own upstream material; it is
+     recorded here as the fact, with the judgement left to the pass that may make it on Fable.
+  3. The cited paper also cites Salminen et al. 2005 and 2007 (not the 2004 paper) in its discussion of the
+     alpha-CtxMII-sensitive receptor, and Gotti et al. 2010 for the alpha4alpha5beta2 receptor's presence and for
+     the coimmunoprecipitation evidence its discussion sets against its own result. Salminen 2004 itself is not in
+     the cited paper's reference list as far as this pass's search of the saved text showed.
+- **STOPPED.** After those readings the environment reported the model as **Opus 5** (model id `claude-opus-5`), as
+  it did to the passes of steps 4, 7, 9, 10, 13, 17, 18 and 19. The brief: "If at any point you find you are on
+  another model, append to the progress log, stop, and say so; do not finish on it." No verdict had yet been written
+  for the three second sources, so **the item is still owed**: the report has no section 7. This entry is the
+  stopping itself, not new research, and no judgement above is a verdict.
+- Nothing was committed, no CSV was edited, no file outside this log and the two saved Europe PMC records was
+  touched, no git command that changes anything was run, nothing was measured on any graph and no licence was
+  verified.
+
+## Step 21 (the session, on Opus, 29 December 2026: the two scratch records copied in)
+
+Bookkeeping for step 20's loose end. The Europe PMC core records of the two J Neurosci papers were left in the
+reader's scratch directory `/tmp/group_c_reader2/`, which a replaced container would lose. Both are now in
+`data/raw/public_pages/fable_2026-12-29_presynaptic_judgement_recheck/`, byte for byte, as
+`group_c_ec89a8a1388e07e4.txt` (Champtiaux 2003, PMC6740613) and `group_c_4b3e3dc012c11de3.txt` (Cui 2003,
+PMC6741047), each beside its `.json` sidecar holding the address, the time of reading and the robots answer. Their
+SHA-256 are unchanged from step 20. No source was read and no judgement formed in this step.
+
+## Step 22. Twelfth pass, 29 December 2026: section 7 (the three second sources) written on Fable 5.2, then the model fell back to Opus 5
+
+- Model at start: **Fable 5.2** (model id `claude-fable-5-2`). Brief: the three second sources of record lines 548 to
+  569 alone; no agents, no fetching (retrieval closed per step 20).
+- Read first: this log, steps 0 to 21; the report's sections 1 and 3 to 6; record lines 548 to 569.
+- Used the saved copies from step 20/21, not new fetches: `group_c_salminen2004_europepmc_record.json` (abstract and
+  author list) and the PubMed-connector abstracts and author lists logged in step 20; the cited paper's saved full
+  text (`group_c_exley2012_PMC3742968.txt`) for the author affiliations, the Methods' citation of the knockout lines,
+  and which Salminen/Champtiaux/Cui papers the cited paper cites. No source read anew; nothing on any graph; no
+  licence verified.
+- **Written on Fable** into the report as section 7 ("The three second sources (record, lines 548 to 569): stand with
+  this correction"), subsection per source, each finished before the next, then the overall verdict. The verdict:
+  all three support what the lines cite them for, read at abstract level; "three independent groups" is not exact
+  (each shares McIntosh and/or Marks, Champtiaux shares the Pasteur lab Maskos belongs to, and Cui 2003 supplied the
+  beta3-null line the cited paper used), while "independently of the Oxford group" stands; each is a second source for
+  the subunit's participation and, for row 9, the presumed alpha4alpha5beta2 composition, not for the row's subregion,
+  frequency or direction. Overall: **stands with this correction**, with the two framing corrections named in the
+  section.
+- **One wide-context search of the saved cited-paper text during the gathering step was stopped by a safety
+  classifier** (as the brief warned a predecessor's had been). The facts needed were already in hand from the
+  returned output; no prose stretches were printed into the report, and the section quotes only the single clause
+  each source needs. No content was reproduced after the classifier stop.
+- **Model then fell back to Opus 5** (model id reported `claude-opus-4-8`) after section 7 was written, as it did to
+  the passes of steps 4, 7, 9, 10, 13, 17, 18 and 19. The brief: stop on a fallback and do not finish on it. Section 7
+  was written while on Fable and stands; the item is now complete (the report carries sections 1 to 7). This entry is
+  the stopping itself.
+- Nothing was committed, no CSV was edited, no file outside this log and the report was touched, no git command that
+  changes anything was run, nothing was measured on any graph and no licence was verified.
