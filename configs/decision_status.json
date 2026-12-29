@@ -784,7 +784,7 @@
   "9.203": {
    "class": "owner",
    "reason": "no learned share is ruled; the fallback for a row with no sourced share waits on the owner, who asked to balance the 88 medications lost against the deviation an even split carries",
-   "row_sha256": "ef787e3a9219080fe27a7fac405fdec86516151bdc99e1b1182ddaa5cc34a236",
+   "row_sha256": "b535d80eeb7617d69e01e0bcdd4c00f7dd3bd70dd9e68d1888cfd495829df850",
    "checked": "2026-12-29"
   },
   "9.204": {
@@ -803,6 +803,12 @@
    "class": "owner",
    "reason": "the row's four open points: whether a class may rest on a mechanism branch at all, the prior over activation patterns, how many branches a class rule carries forward, and whether the merge is scored on the ordered arm contrast",
    "row_sha256": "ddc156e1954dc9aba11e55d4a443b2c7c091e288b9d101e6118f52f4e7cf7515",
+   "checked": "2026-12-29"
+  },
+  "9.207": {
+   "class": "session",
+   "reason": "the rule is recorded; the rows the earlier ranking decided (temperature, liquid-junction potential, the HEK over oocyte preparation choice, the clearance fractions of option O6) have not been reread against it, and each reread is research and runs on Fable",
+   "row_sha256": "98429efcdf43923f7daf2bcfcff46556a4d10392f0e53b7ba88f561237c621e2",
    "checked": "2026-12-29"
   }
  }
