@@ -775,11 +775,12 @@ as well.
 
 **What it changes, as candidates and not yet as a finding.** A row takes the strongest system among
 the citations that support it, so a unit moves only when every supporting paper is a line. On that
-rule **31 of the 45 units stand and 14 are candidates to move to `endogenous_line`**, carrying **272
-of the table's rows**. Read them as candidates until the full texts are in, for the reason section 7
+rule **31 of the 45 units stand and 14 are candidates to move to `endogenous_line`**, carrying **76
+of the table's rows** (corrected 29 December: this section first said 272, which is the number of
+citation lines under those units, not of rows; see section 25). Read them as candidates until the full texts are in, for the reason section 7
 gives on this same row: the 27 rows it recorded as gene-tested-and-failed came from abstracts, and
 the full texts cut them to about six. An abstract-level reading of this material has already been
-wrong on this row by a factor of four, in the direction of claiming too much, so a figure of 272 rows
+wrong on this row by a factor of four, in the direction of claiming too much, so a figure of 76 rows
 should not be quoted as settled before the papers are opened. The candidates:
 
 | receptor | family | role |
@@ -1008,3 +1009,42 @@ download of 28 December while the release was built on 15 December. That record 
 that it "settles no decision, registers nothing, and is not the measurement 9.99's amendment should
 finally rest on if a rebuild can be run". **So the amendment should carry these numbers as derived and
 name the rebuild as what would replace them.**
+
+## 25. The 14 read at full text where it could be done, 29 December 2026
+
+**A correction to section 19 first, because it is mine.** That section said the 14 candidate units
+carry 272 of the table's rows. 272 is the number of **citation lines** under those units. The rows are
+**76**. The same conflation of lines with rows is what section 22 settled for the unsupported-row
+count, and it has now happened twice on this row, so the rule is worth stating plainly: the batch
+files are one line per citation, the table is one row per (receptor, G-alpha gene, family, role), and
+no count taken from the batch files is a row count until it has been joined back to the table.
+
+**Routes tried, in order.** The Wiley Scholar Gateway reaches four of the thirteen papers but served
+the abstract alone for every one, each hit coming back as a single chunk with the section title
+"Abstract" and no body; one query of the owner's allowance was spent, leaving 18 until 1 January 2027.
+PubMed Central holds copies of three, but `get_full_text_article` returned empty text for all three,
+PMC saying the publishers do not release the XML. The Consensus connector was the route that worked,
+returning Methods sections for five papers and refusing the rest as having no open-access copy.
+
+**Four of the 14 units are confirmed, and the move stands for them.** In each the Methods name an
+immortalised line and no tissue, freshly isolated cells or primary culture anywhere:
+
+| unit | rows | paper | what its Methods say |
+| --- | --- | --- | --- |
+| ADORA2B Gq/11 secondary | 4 | 7560091 | HMC-1 in suspension culture, with HEL cells beside it |
+| ADORA2B Gs primary | 2 | 7560091 | the same |
+| S1PR2 G12/13 primary | 2 | 17283075 | RAW 264.7 from ATCC and HEK293, the retrovirus carrying the sensor and not the receptor |
+| VIPR1 Gs primary | 2 | 208077 | HT 29 in flasks; liver membranes appear only as a tracer-integrity check |
+
+Two more papers were confirmed line-only, 3011505 (HT29 monolayers) and 8528577 (HT29, N1E115 and
+transfected CHO), but neither finishes its unit on its own, because NTSR1's two units each rest on a
+second paper that is still unread.
+
+**Ten units, 66 rows, remain candidates**, each waiting on a paper nobody has opened: ADRA2A and
+ADRA2B Gi/o primary on 2553931; FPR2 Gi/o primary on 8389617; GNRHR Gq/11 primary on 8058044 and
+8898346; GPR18 Gi/o primary on 22266325; NTSR1 Gi/o secondary on 3040912; NTSR1 Gq/11 primary on
+3018165 and 3040912; and PTGER3 Gi/o primary with both PTGIR units on 7532011, which alone decides
+three of the ten. **The access list for the owner is at
+`/mnt/project-files/decision-9-99-access-list-2026-12-29/papers_behind_the_14_tier_movers.md`**, and
+on the evidence here the papers worth his access first are 7532011, for three units, and 2553931 and
+3040912, for two each.
