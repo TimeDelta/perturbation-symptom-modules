@@ -1257,3 +1257,31 @@ before calling anything in the table an open question.
 **Nothing in the November batch files was edited.** The verdicts there still read `unread`, as section
 21 records for the earlier check lines, because changing a recorded verdict is a change to a record the
 owner has not ruled on.
+
+## 29. The amendment waits for the rebuild, 29 December 2026
+
+Asked whether the tier amendment should carry the derived edge counts or wait for a build to measure
+them, **the owner ruled "Wait for the rebuild"**, against the recommendation, which was to register now
+with the counts marked as derived. So **no amendment is written**, 536 edges at prior 0.9 and 130 at
+0.7 stay in `docs/records/2026-12/coupling_edge_tiers_derived_2026-12-28.md` as a derivation and
+nothing more, and 9.99 stays open on the amendment with the rebuild named as what unblocks it. The
+ruling agrees with that record's own closing line, that the derivation "settles no decision, registers
+nothing, and is not the measurement 9.99's amendment should finally rest on if a rebuild can be run".
+
+**9.22 waits on the same rebuild, and this pass only half unblocks it.** Row 9.22's open item is the
+zero-coupling count, owed "on the v5 rebuild and after 9.99's pass". 9.99's pass is now complete, so
+one of its two conditions is met and the other is the rebuild. The count last taken, on 27 November
+2026 and on the filter's inputs rather than on a graph
+(`docs/records/2026-11/zero_coupling_receptors_2026-11-27.md`), found that of 253 annotated receptors
+10 hold a signed G-alpha edge before the filter and none after, 8 of them left with no G-alpha edge at
+all and 2 with binds edges only. **Nothing in today's work changes those figures**, because the 18 rows
+that gained support and the 26 that failed are citation states, not edges, and no row was added or
+removed. 9.22's status reason is updated to say that 9.99's pass is done.
+
+**What the citation side of 9.99 now amounts to.** The 106-receptor pass is finished: every citation
+that any route could reach has been read, by this thread, by the Consensus connector, by PubMed's
+article-type field or by Fable on the owner's own full texts. What is left on the row is his to rule and
+needs no further reading: the 6 tested-and-failed rows, the 8 on the batch convention, the 30 with no
+source at any resolution, MLNR's six and P2RY6's two G12/13 rows, the ligand-naming convention, and the
+removal question, which now covers 241 rows whose every citation was read and failed and 72 that rest
+only on reviews.
