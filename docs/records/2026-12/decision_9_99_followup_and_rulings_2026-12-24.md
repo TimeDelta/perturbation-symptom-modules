@@ -1241,8 +1241,18 @@ antibody or knockdown, and the authors' own verb is "suggest". LPAR2's G12/13 is
 inferred from Rho-kinase dependence and pertussis-insensitivity, and applied to LPA1 and LPA2 jointly;
 LPAR3's Gq is stated for all three receptors collectively. None of the three papers establishes the
 named family as the receptor's *primary* transducer, which the rows assert: each paper's own thesis is
-coupling to several families at once. **That is a question about the role column, not the family, and
-it is the owner's.**
+coupling to several families at once. **Corrected 29 December, and this is not a question for the
+owner: the role column is not sourced from the citation.** It carries GtoPdb's primary and secondary
+transducer labels as GPCRdb redistributes them, sourced under row 9.23 and typed apart in the build as
+`couples_primary` and `couples_secondary` in pull request #11 of 24 October 2026, and the constraint on
+them is decision 9.80, ruled by the owner on 7 December 2026 as option (a), the secondary gain held to
+at most the primary ("9.80 yes with those exceptions"), on the reading of
+`docs/records/2026-12/primary_coupling_definition_2026-12-06.md`. That record is also where the
+definition sits: GtoPdb assigns "primary" by physiological role rather than by measured strength, and
+it names PTGER4 and HRH2 as the cases where the label falls below the measured rank. So a citation
+under 9.99 states the coupling, and the role beside it answers to 9.23 and 9.80. Raising it as the
+owner's was my error, of exactly the kind this channel's notes warn about: check the decision sheets
+before calling anything in the table an open question.
 
 **Nothing in the November batch files was edited.** The verdicts there still read `unread`, as section
 21 records for the earlier check lines, because changing a recorded verdict is a change to a record the
