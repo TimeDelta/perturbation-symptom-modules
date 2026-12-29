@@ -502,7 +502,7 @@
   "9.137": {
    "class": "owner",
    "reason": "what a boundary node is, how strict 'contain' is, and whether and how it is enforced during training (the name was ruled 28 December 2026)",
-   "row_sha256": "67f5e93c555b9d47e5508133fd697f9831387acd216d375997d54eb01f144447",
+   "row_sha256": "b6925569edc42c28b028562a5334944bf300b822130f44637aa93d8b27644a2d",
    "checked": "2026-12-29"
   },
   "9.138": {

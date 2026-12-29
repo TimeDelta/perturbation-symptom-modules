@@ -8121,7 +8121,7 @@
       "class": "record",
       "recorded": "2026-12-29",
       "append_only": true,
-      "what": "for decision 9.137: what each candidate definition of a boundary node marks on release v0.5 graph_full (any compartment transition 5,109 reactions, a plasma-membrane crossing 3,333, the relation-type proposal 517 and VM_c, and two ligand-crossing forms), counted by the script in its folder; with a Fable session's reading of why any compartment transition is too wide, its disagreement with enforcing containment during training, five ways of enforcing it and the measurement owed first; nothing ruled",
+      "what": "for decision 9.137: what each candidate definition of a boundary node marks on release v0.5 graph_full (any compartment transition 5,109 reactions, a plasma-membrane crossing 3,333, the relation-type proposal 517 and VM_c, and two ligand-crossing forms), counted by the script in its folder; with a Fable session's reading of why any compartment transition is too wide, its disagreement with enforcing containment during training, five ways of enforcing it and the measurement owed first; and, added the same day, that measurement scoped in three stages with the first run: the structural base rates at which candidate nodes and random connected groups contain or have a directed walk to a boundary node; nothing ruled",
       "topic": "Models, pilots and results"
     }
   }

@@ -1,0 +1,270 @@
+{
+ "graph_directory": "data/releases/v0.5/graph_full",
+ "evidence_records": "data/releases/v0.5/evidence_full/evidence_records.parquet",
+ "inputs_sha256": {
+  "nodes.parquet": "e1279aa26d34d5fab2f915430ec2b3061ce5aab7da75ebe8e81265fb0cb045ee",
+  "edges.parquet": "16ad562f4fd24faaaf5e1932cda0f7debd23dfd61f5310c4be6cefd3217eebb4",
+  "evidence_records.parquet": "0edbff8ce9e978a44bbc16d4b53818148eab2ec90aff7f0560e64682540c7e63"
+ },
+ "nodes": 49652,
+ "edges": 274506,
+ "perturbations_with_a_seed_in_the_graph": 2805,
+ "candidates": 38900,
+ "currency_metabolites": 256,
+ "edges_touching_a_currency_metabolite": 24956,
+ "random_seed": 20261229,
+ "draws_requested_per_size": 400,
+ "groups_drawn_per_size": {
+  "5": 400,
+  "20": 400,
+  "100": 400,
+  "500": 400
+ },
+ "definitions": {
+  "any_compartment_transition": {
+   "marked_nodes": 5109,
+   "marked_nodes_that_are_candidates": 4711,
+   "candidates_marked_share": 0.1211,
+   "random_connected_groups_containing_a_marked_node": {
+    "5": 0.29,
+    "20": 0.415,
+    "100": 0.5625,
+    "500": 0.9275
+   },
+   "candidates_with_a_directed_walk_to_a_marked_node": {
+    "within_1_steps": 0.2078,
+    "within_2_steps": 0.3837,
+    "within_3_steps": 0.6229,
+    "closure": 0.8346
+   },
+   "the_same_with_currency_metabolites_removed": {
+    "within_1_steps": 0.2047,
+    "within_2_steps": 0.3274,
+    "within_3_steps": 0.5355,
+    "closure": 0.7812
+   },
+   "candidates_without_a_directed_walk_by_node_type": {
+    "gene": {
+     "candidates": 6695,
+     "without_a_walk": 1119
+    },
+    "membrane_potential": {
+     "candidates": 1,
+     "without_a_walk": 0
+    },
+    "metabolite": {
+     "candidates": 7013,
+     "without_a_walk": 1569
+    },
+    "protein": {
+     "candidates": 11049,
+     "without_a_walk": 1900
+    },
+    "protein_entity": {
+     "candidates": 1483,
+     "without_a_walk": 506
+    },
+    "reaction": {
+     "candidates": 12659,
+     "without_a_walk": 1339
+    }
+   }
+  },
+  "plasma_membrane_crossing": {
+   "marked_nodes": 3333,
+   "marked_nodes_that_are_candidates": 3079,
+   "candidates_marked_share": 0.0792,
+   "random_connected_groups_containing_a_marked_node": {
+    "5": 0.2075,
+    "20": 0.31,
+    "100": 0.4725,
+    "500": 0.8675
+   },
+   "candidates_with_a_directed_walk_to_a_marked_node": {
+    "within_1_steps": 0.1353,
+    "within_2_steps": 0.2669,
+    "within_3_steps": 0.4805,
+    "closure": 0.826
+   },
+   "the_same_with_currency_metabolites_removed": {
+    "within_1_steps": 0.1339,
+    "within_2_steps": 0.2227,
+    "within_3_steps": 0.4102,
+    "closure": 0.7581
+   },
+   "candidates_without_a_directed_walk_by_node_type": {
+    "gene": {
+     "candidates": 6695,
+     "without_a_walk": 1121
+    },
+    "membrane_potential": {
+     "candidates": 1,
+     "without_a_walk": 0
+    },
+    "metabolite": {
+     "candidates": 7013,
+     "without_a_walk": 1587
+    },
+    "protein": {
+     "candidates": 11049,
+     "without_a_walk": 1903
+    },
+    "protein_entity": {
+     "candidates": 1483,
+     "without_a_walk": 537
+    },
+    "reaction": {
+     "candidates": 12659,
+     "without_a_walk": 1619
+    }
+   }
+  },
+  "narrow_relation_types": {
+   "marked_nodes": 518,
+   "marked_nodes_that_are_candidates": 518,
+   "candidates_marked_share": 0.0133,
+   "random_connected_groups_containing_a_marked_node": {
+    "5": 0.05,
+    "20": 0.07,
+    "100": 0.1925,
+    "500": 0.54
+   },
+   "candidates_with_a_directed_walk_to_a_marked_node": {
+    "within_1_steps": 0.0237,
+    "within_2_steps": 0.133,
+    "within_3_steps": 0.3154,
+    "closure": 0.7916
+   },
+   "the_same_with_currency_metabolites_removed": {
+    "within_1_steps": 0.0232,
+    "within_2_steps": 0.0646,
+    "within_3_steps": 0.2016,
+    "closure": 0.6743
+   },
+   "candidates_without_a_directed_walk_by_node_type": {
+    "gene": {
+     "candidates": 6695,
+     "without_a_walk": 1123
+    },
+    "membrane_potential": {
+     "candidates": 1,
+     "without_a_walk": 0
+    },
+    "metabolite": {
+     "candidates": 7013,
+     "without_a_walk": 1942
+    },
+    "protein": {
+     "candidates": 11049,
+     "without_a_walk": 1906
+    },
+    "protein_entity": {
+     "candidates": 1483,
+     "without_a_walk": 813
+    },
+    "reaction": {
+     "candidates": 12659,
+     "without_a_walk": 2322
+    }
+   }
+  },
+  "ligand_crossing_any_protein": {
+   "marked_nodes": 1074,
+   "marked_nodes_that_are_candidates": 1066,
+   "candidates_marked_share": 0.0274,
+   "random_connected_groups_containing_a_marked_node": {
+    "5": 0.095,
+    "20": 0.1425,
+    "100": 0.3575,
+    "500": 0.75
+   },
+   "candidates_with_a_directed_walk_to_a_marked_node": {
+    "within_1_steps": 0.0453,
+    "within_2_steps": 0.1689,
+    "within_3_steps": 0.3696,
+    "closure": 0.7939
+   },
+   "the_same_with_currency_metabolites_removed": {
+    "within_1_steps": 0.0446,
+    "within_2_steps": 0.0942,
+    "within_3_steps": 0.2494,
+    "closure": 0.6769
+   },
+   "candidates_without_a_directed_walk_by_node_type": {
+    "gene": {
+     "candidates": 6695,
+     "without_a_walk": 1123
+    },
+    "membrane_potential": {
+     "candidates": 1,
+     "without_a_walk": 0
+    },
+    "metabolite": {
+     "candidates": 7013,
+     "without_a_walk": 1942
+    },
+    "protein": {
+     "candidates": 11049,
+     "without_a_walk": 1906
+    },
+    "protein_entity": {
+     "candidates": 1483,
+     "without_a_walk": 770
+    },
+    "reaction": {
+     "candidates": 12659,
+     "without_a_walk": 2277
+    }
+   }
+  },
+  "ligand_crossing_typed_receptor": {
+   "marked_nodes": 807,
+   "marked_nodes_that_are_candidates": 802,
+   "candidates_marked_share": 0.0206,
+   "random_connected_groups_containing_a_marked_node": {
+    "5": 0.0775,
+    "20": 0.115,
+    "100": 0.2925,
+    "500": 0.69
+   },
+   "candidates_with_a_directed_walk_to_a_marked_node": {
+    "within_1_steps": 0.0352,
+    "within_2_steps": 0.1538,
+    "within_3_steps": 0.3463,
+    "closure": 0.7935
+   },
+   "the_same_with_currency_metabolites_removed": {
+    "within_1_steps": 0.0345,
+    "within_2_steps": 0.0815,
+    "within_3_steps": 0.2286,
+    "closure": 0.6763
+   },
+   "candidates_without_a_directed_walk_by_node_type": {
+    "gene": {
+     "candidates": 6695,
+     "without_a_walk": 1123
+    },
+    "membrane_potential": {
+     "candidates": 1,
+     "without_a_walk": 0
+    },
+    "metabolite": {
+     "candidates": 7013,
+     "without_a_walk": 1942
+    },
+    "protein": {
+     "candidates": 11049,
+     "without_a_walk": 1906
+    },
+    "protein_entity": {
+     "candidates": 1483,
+     "without_a_walk": 777
+    },
+    "reaction": {
+     "candidates": 12659,
+     "without_a_walk": 2286
+    }
+   }
+  }
+ }
+}

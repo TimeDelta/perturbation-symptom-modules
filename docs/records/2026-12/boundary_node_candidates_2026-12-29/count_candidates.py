@@ -58,15 +58,15 @@ def with_direct_neighbours(node_ids: set[str], edges: pd.DataFrame) -> set[str]:
     return node_ids | neighbours_downstream | neighbours_upstream
 
 
-def count_candidates(graph_directory: Path) -> dict:
-    nodes = pd.read_parquet(graph_directory / "nodes.parquet")
-    edges = pd.read_parquet(graph_directory / "edges.parquet")
+def marked_node_sets(nodes: pd.DataFrame, edges: pd.DataFrame) -> tuple[dict[str, set[str]], dict]:
+    """(the node ids each definition marks, by the definition's name; the intermediate sets the report names).
+
+    Split out of count_candidates on 29 December 2026 so that structural_base_rates.py, in this folder, marks nodes
+    by the same code that produced counts.json; the counts it writes were checked unchanged after the split."""
     node_type_of = nodes.set_index("node_id").node_type
-    number_of_nodes = len(nodes)
 
     reactions = nodes[nodes.node_type == "reaction"].copy()
     reactions["compartments"] = reactions.compartment.apply(compartments_of)
-    number_of_reactions = len(reactions)
 
     crossing_reactions = reactions[reactions.compartments.apply(len) > 1]
     plasma_membrane_reactions = crossing_reactions[
@@ -75,9 +75,6 @@ def count_candidates(graph_directory: Path) -> dict:
         crossing_reactions.compartments.apply(lambda names: EXTRACELLULAR_COMPARTMENT not in names)]
     any_transition_ids = set(crossing_reactions.node_id)
     plasma_membrane_ids = set(plasma_membrane_reactions.node_id)
-
-    def has_gene_rule(reaction_frame: pd.DataFrame) -> pd.Series:
-        return reaction_frame.gene_reaction_rule.fillna("").str.len() > 0
 
     release_reaction_ids = set(edges.loc[edges.relation_type == "regulates_release", "target_id"])
     ion_flux_edges = edges[edges.relation_type.isin(ION_FLUX_RELATIONS)]
@@ -109,8 +106,47 @@ def count_candidates(graph_directory: Path) -> dict:
                          | (edges.target_id.isin(metabolite_ids) & edges.source_id.isin(plasma_membrane_ids))]
         return (set(touching.source_id) | set(touching.target_id)) & plasma_membrane_ids
 
-    ligand_crossing_any_protein_ids = plasma_membrane_reactions_moving(ligands_of_any_protein) | narrow_ids
-    ligand_crossing_typed_receptor_ids = plasma_membrane_reactions_moving(ligands_of_typed_receptors) | narrow_ids
+    marked = {
+        "any_compartment_transition": any_transition_ids,
+        "plasma_membrane_crossing": plasma_membrane_ids,
+        "narrow_relation_types": narrow_ids,
+        "ligand_crossing_any_protein": plasma_membrane_reactions_moving(ligands_of_any_protein) | narrow_ids,
+        "ligand_crossing_typed_receptor": plasma_membrane_reactions_moving(ligands_of_typed_receptors) | narrow_ids,
+    }
+    intermediate = {
+        "reactions": reactions,
+        "crossing_reactions": crossing_reactions,
+        "internal_crossing_reactions": internal_crossing_reactions,
+        "release_reaction_ids": release_reaction_ids,
+        "ion_flux_reaction_ids": ion_flux_reaction_ids,
+        "membrane_potential_ids": membrane_potential_ids,
+        "extracellular_metabolite_ids": extracellular_metabolite_ids,
+        "ligands_of_any_protein": ligands_of_any_protein,
+        "ligands_of_typed_receptors": ligands_of_typed_receptors,
+        "typed_receptor_ids": typed_receptor_ids,
+    }
+    return marked, intermediate
+
+
+def count_candidates(graph_directory: Path) -> dict:
+    nodes = pd.read_parquet(graph_directory / "nodes.parquet")
+    edges = pd.read_parquet(graph_directory / "edges.parquet")
+    number_of_nodes = len(nodes)
+    marked, intermediate = marked_node_sets(nodes, edges)
+    reactions = intermediate["reactions"]
+    number_of_reactions = len(reactions)
+    crossing_reactions = intermediate["crossing_reactions"]
+    internal_crossing_reactions = intermediate["internal_crossing_reactions"]
+    release_reaction_ids = intermediate["release_reaction_ids"]
+    ion_flux_reaction_ids = intermediate["ion_flux_reaction_ids"]
+    membrane_potential_ids = intermediate["membrane_potential_ids"]
+    extracellular_metabolite_ids = intermediate["extracellular_metabolite_ids"]
+    ligands_of_any_protein = intermediate["ligands_of_any_protein"]
+    ligands_of_typed_receptors = intermediate["ligands_of_typed_receptors"]
+    typed_receptor_ids = intermediate["typed_receptor_ids"]
+
+    def has_gene_rule(reaction_frame: pd.DataFrame) -> pd.Series:
+        return reaction_frame.gene_reaction_rule.fillna("").str.len() > 0
 
     def definition_summary(marked_ids: set[str]) -> dict:
         marked_reactions = reactions[reactions.node_id.isin(marked_ids)]
@@ -145,13 +181,7 @@ def count_candidates(graph_directory: Path) -> dict:
         "typed_receptor_ligand_names": sorted(display_name_of[metabolite_id] for metabolite_id in ligands_of_typed_receptors),
         "typed_receptors": len(typed_receptor_ids),
         "typing_leaves_out": "nuclear receptors and receptor tyrosine kinases, which no relation of the graph types",
-        "definitions": {
-            "any_compartment_transition": definition_summary(any_transition_ids),
-            "plasma_membrane_crossing": definition_summary(plasma_membrane_ids),
-            "narrow_relation_types": definition_summary(narrow_ids),
-            "ligand_crossing_any_protein": definition_summary(ligand_crossing_any_protein_ids),
-            "ligand_crossing_typed_receptor": definition_summary(ligand_crossing_typed_receptor_ids),
-        },
+        "definitions": {name: definition_summary(node_ids) for name, node_ids in marked.items()},
     }
 
 

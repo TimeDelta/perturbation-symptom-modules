@@ -110,3 +110,89 @@ None adds a learned parameter. The order is the session's.
 One label-free measurement: grow modules on the graph the folds will be drawn from and count how many contain, and
 how many reach, a boundary node under each definition of section 1. It is not scoped, and it depends on growth being
 called on the real graph, which `docs/records/2026-12/before_the_draw_chain_2026-12-28.md` records as not yet done.
+
+## 6. Dated addition, 29 December 2026: the scope of the measurement owed, in three stages
+
+Section 5 called the measurement label-free and left it unscoped. Scoping it found that only part of it is
+label-free, so it is split here. Stage 1 was run the same day and is section 7.
+
+**Stage 1, the graph alone (run).** How often a group of candidate nodes contains, or has a directed walk to, a
+boundary node under each definition, with no profile, no grown module and no label. It gives the base rate a count
+on grown modules has to be read against, and it tests the guess at the end of section 3.
+
+**Stage 2, the grown modules (not runnable yet).** The count section 5 asked for: of the modules growth returns,
+how many contain a boundary node, how many have a member with a directed walk to one within one, two and three
+steps and to closure, each by module size and beside stage 1's base rate at that size. Three things stand before
+it, read from the code and the rows and not from a run:
+
+- **The profiles need the head.** 9.158 (5) forms a compound's profile columns from "the states behind its winning
+  symptom logits", so the profiles growth reads exist only inside a training run. The measurement is therefore not
+  label-free, and on the confirmatory data it belongs to training folds and never to a held-out one.
+- **Growth is not called by the training loop.** `experiments/run_main_model.py` has no call to
+  `models/module_growth.py`, and the wiring waits on the open questions of
+  `docs/drafts/growth_wiring_sheet_2026-12-27.md`.
+- **`grow_modules` cannot hold the released graph in this container.** It forms `gram = profiles @ profiles.T` over
+  every node, which for the 49,652 nodes of v0.5 `graph_full` is 19.7 GB in float64 against 15 GB of memory, the
+  same arithmetic by which the module's own docstring rules out `neighbour_lists` there. Restricting the Gram matrix
+  to the 38,900 candidates gives 12.1 GB, and to float32 half of that. This is arithmetic on the code as read; the
+  call was not tried. It is a matter for the growth wiring and not for this row.
+
+Once growth is wired, stage 2 costs a few boolean masks per epoch: the marking of
+`count_candidates.marked_node_sets` taken once, then one membership test and one reverse walk per definition. So
+it is best built as a line the training loop reports each epoch and not as a separate run. An earlier stand-in,
+growth on the profiles of an untrained encoder, is not proposed: those are not the profiles of 9.158 (5), and its
+answer would be about another object.
+
+**Stage 3, what enforcing costs (not started; needs a ruling first).** Stage 2 says how many modules a requirement
+would silence, price or remove. Whether doing so loses real modules is a different question, and the planted worlds
+of 9.161 are where the repository has asked it before (pruning, 9.161 (h)). An arm of
+`experiments/run_planted_growth_check.py` would plant boundary nodes and compare the ways of section 4 on whether
+planted modules survive. A planted world has no compartments, so where its boundary nodes sit is a design choice
+that follows the definition, and the definition is the owner's and is not ruled.
+
+**What no stage decides.** What a boundary node is, how strict "contain" is, and whether the requirement is
+enforced.
+
+## 7. Dated addition, 29 December 2026: stage 1's result
+
+**Graph and inputs.** Release v0.5, `data/releases/v0.5/graph_full` and
+`data/releases/v0.5/evidence_full/evidence_records.parquet`, measured 29 December 2026 by
+`structural_base_rates.py` in this record's folder, output `structural_base_rates.json` with the SHA-256 of the
+three inputs. Candidates are those of `experiments/measure_growth_candidates.py`: 38,900 of the 49,652 nodes, over
+the 2,805 perturbations with a seed in the graph, which are all the records carry and not a training slice. The
+random groups are the control of 9.158, 400 connected groups of candidates at each size, the same groups for every
+definition (seed 20261229). The marking is the code that produced `counts.json`; `count_candidates.py` was split
+into two functions for that and its output checked byte-identical.
+
+| definition | candidates marked | group of 5 | of 20 | of 100 | of 500 | walk within 3 steps | walk to closure | to closure, currency removed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| any compartment transition | 12.1% | 29% | 42% | 56% | 93% | 62.3% | 83.5% | 78.1% |
+| plasma-membrane crossing | 7.9% | 21% | 31% | 47% | 87% | 48.1% | 82.6% | 75.8% |
+| narrow relation types | 1.3% | 5% | 7% | 19% | 54% | 31.5% | 79.2% | 67.4% |
+| ligand crossing, any protein | 2.7% | 10% | 14% | 36% | 75% | 37.0% | 79.4% | 67.7% |
+| ligand crossing, typed receptor | 2.1% | 8% | 12% | 29% | 69% | 34.6% | 79.3% | 67.6% |
+
+The group columns are the share of random connected groups of that size holding at least one marked node, edge
+direction ignored as growth ignores it. The walk columns are the share of single candidates with a walk along the
+edges' direction into the marked set, the candidate itself counting. "Currency removed" drops the 24,956 edges
+that touch one of the 256 currency metabolites, the route rule of 9.173.
+
+**Reading (the session's, Fable 5.2).**
+
+- **Reach to closure does not tell the definitions apart.** It runs from 79.2% to 83.5% of candidates across
+  definitions that mark between 518 and 5,109 nodes. A module reaches when any member does, so for a module of more
+  than a few nodes the condition will hold nearly always, under any definition. The guess at the end of section 3
+  is supported in that form. It was wrong in one respect: about a fifth of single candidates have no walk at all,
+  so the condition is not empty for a module of one node. Under the narrow definition those are 1,123 of 6,695
+  genes, 1,906 of 11,049 proteins, 813 of 1,483 protein entities, 1,942 of 7,013 metabolites and 2,322 of 12,659
+  reactions.
+- **A reach condition only bites with a bound on steps.** Within three steps the definitions separate, 31.5% for
+  the narrow one against 62.3% for any compartment transition. A bound is a number someone has to choose, and
+  no row or source gives one.
+- **Containment depends on the definition and on module size more than on anything a module does.** Under the
+  narrow definition a random group of 20 holds a boundary node 7% of the time and a group of 500 does 54% of the
+  time; under any compartment transition the same groups do 42% and 93%. So a strict "contain" would pass large
+  modules and fail small ones largely by size, and the count on grown modules of stage 2 means something only
+  beside these rates at the same size.
+- **None of this is about grown modules.** Growth follows profile similarity, and whether similarity runs toward
+  or away from boundary nodes is what stage 2 measures.
