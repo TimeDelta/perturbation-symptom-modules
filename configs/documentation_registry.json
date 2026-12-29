@@ -8186,6 +8186,13 @@
       "append_only": true,
       "what": "the working log of docs/records/2026-12/clearing_family_members_and_enzyme_reserve_2026-12-29.md",
       "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/gabrb2_convention_2026-12-29.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "the owner's ruling taking GABRB2 off four rows of the curated presynaptic receptor table, the one-template finding across all twelve rows of the GABA-A grid, and what was and was not applied",
+      "topic": "The physiology graph"
     }
   }
 }
