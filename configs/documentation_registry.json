@@ -8205,6 +8205,13 @@
       "recorded": "2026-12-29",
       "what": "the working log of the stopped Fable pass on the three GABRA1 rows",
       "topic": "The physiology graph"
+    },
+    "docs/records/2026-12/unresolved_gene_sweep_2026-12-29.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "the sweep of all 91 rows of the curated presynaptic receptor table for genes named where the row's own mechanism says the subtype or subunit was not resolved, finding four rows outside the grid decision 9.201 ruled on",
+      "topic": "The physiology graph"
     }
   }
 }
