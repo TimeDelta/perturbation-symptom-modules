@@ -2,7 +2,8 @@
 
 Decision 9.200, ruled by the owner on 29 December 2026: the two constants come from a common separation around the
 sourced optimum, and a centre qualifies when it is a single stated value or the midpoint of a stated range up to 1.0
-pH units wide ("A stated value, or range up to 1.0").
+pH units wide ("A stated value, or range up to 1.0"). Decision 9.205, ruled the same day: a protein whose own
+qualifying rows disagree carries no pair ("No pair, then read the 18 on Fable").
 """
 import numpy as np
 import pandas as pd
@@ -15,6 +16,7 @@ from mechanistic_pathway_learning.graph.enzyme_ph_optima import (
     centres_passing_the_bar,
     ensembl_gene_of_accession,
     ionisation_constants_per_node,
+    proteins_whose_own_rows_disagree,
 )
 
 
@@ -83,6 +85,38 @@ def graph_nodes(rules):
     return pd.DataFrame(rows)
 
 
+def test_a_protein_whose_own_rows_disagree_carries_no_centre():
+    """Decision 9.205 (the owner, 29 December 2026: "No pair, then read the 18 on Fable"). Rows of the route a centre
+    is taken from are compared with each other, at the tolerance catalysts of one reaction are compared at; which
+    reaction each row was measured on is not known until that read, so neither value is taken."""
+    optima = optima_rows([
+        ("P00001", "AAA", 6.5, "optimum", 6.5, 6.5, True, "brenda_2026.1_ph_optimum_page", "single_source"),
+        ("P00001", "AAA", 9.0, "optimum", 9.0, 9.0, True, "brenda_2026.1_ph_optimum_page", "single_source"),
+        # inside the tolerance: one decimal place apart is the resolution the sources state values in
+        ("P00002", "BBB", 8.4, "optimum", 8.4, 8.4, True, "brenda_2026.1_ph_optimum_page", "single_source"),
+        ("P00002", "BBB", 8.4 + AGREEMENT_TOLERANCE, "optimum", 8.5, 8.5, True, "brenda_2026.1_ph_optimum_page",
+         "single_source"),
+    ])
+    assert proteins_whose_own_rows_disagree(optima) == {"P00001": [6.5, 9.0]}
+    assert centres_passing_the_bar(optima) == {"P00002": 8.4}
+
+
+def test_rows_that_do_not_count_cannot_make_a_protein_disagree_with_itself():
+    """Only rows that could themselves give a centre are compared: a range wider than the bar is a construct and
+    not a second optimum (SLC7A2's 7.0 to 8.5 beside its stated 7.5, from one paper), a row of the route not taken
+    is the disagreement between sources the route order already settles, and a contradicted row is not evidence."""
+    optima = optima_rows([
+        ("P00001", "AAA", 7.5, "optimum", 7.5, 7.5, True, "brenda_2026.1_ph_optimum_page", "single_source"),
+        ("P00001", "AAA", 7.75, "optimum", 7.0, 8.5, True, "brenda_2026.1_ph_optimum_page", "single_source"),
+        ("P00002", "BBB", 6.0, "optimum", 6.0, 6.0, True, "uniprot_comment", "single_source"),
+        ("P00002", "BBB", 8.0, "optimum", 8.0, 8.0, True, "brenda_2026.1_ph_optimum_page", "single_source"),
+        ("P00003", "CCC", 5.0, "optimum", 5.0, 5.0, True, "uniprot_comment", "single_source"),
+        ("P00003", "CCC", 9.0, "optimum", 9.0, 9.0, True, "uniprot_comment", "contradicted"),
+    ])
+    assert proteins_whose_own_rows_disagree(optima) == {}
+    assert centres_passing_the_bar(optima) == {"P00001": 7.5, "P00002": 6.0, "P00003": 5.0}
+
+
 def test_a_reaction_takes_its_catalysts_pair_only_when_they_agree():
     nodes = graph_nodes([
         "ENSG00000000001",                                        # one sourced catalyst
@@ -130,9 +164,10 @@ def test_an_accession_reaches_its_ensembl_id_through_its_gene_symbol():
 
 def test_the_curated_table_and_the_release_give_the_counts_the_records_state():
     """The numbers decision 9.200's row and the records carry, on the table as committed and release v0.5's nodes:
-    284 proteins pass the bar, and 2,053 reactions carry a pair (1,920 with one sourced catalyst, 133 whose catalysts
-    agree), while 423 have catalysts that disagree. Until four rows were corrected against their primary reads on 29
-    December 2026 the first and the last were 286 and 425."""
+    267 proteins carry a centre, and 1,768 reactions carry a pair (1,635 with one sourced catalyst, 133 whose
+    catalysts agree), while 413 have catalysts that disagree. 284 pass the range bar and decision 9.205 holds back the
+    17 of them whose own rows disagree; before it the counts were 284, 2,053, 1,920 and 423, and until four rows were
+    corrected against their primary reads on 29 December 2026 the first and the last of those were 286 and 425."""
     from pathlib import Path
 
     nodes_path = Path("data/releases/v0.5/graph_full/nodes.parquet")
@@ -140,10 +175,11 @@ def test_the_curated_table_and_the_release_give_the_counts_the_records_state():
         pytest.skip("release v0.5 is not in this checkout")
     optima = pd.read_csv("configs/curated_enzyme_ph_optima_draft.csv")
     centres = centres_passing_the_bar(optima)
-    assert len(centres) == 284
+    assert len(centres) == 267
+    assert len(proteins_whose_own_rows_disagree(optima)) == 17
     constants, counts = ionisation_constants_per_node(pd.read_parquet(nodes_path), centres)
-    assert counts["proteins_with_a_centre_in_the_graph"] == 284
-    assert counts["reactions_with_one_sourced_catalyst"] == 1920
+    assert counts["proteins_with_a_centre_in_the_graph"] == 267
+    assert counts["reactions_with_one_sourced_catalyst"] == 1635
     assert counts["reactions_whose_catalysts_agree"] == 133
-    assert counts["reactions_whose_catalysts_disagree"] == 423
-    assert int((~np.isnan(constants[:, 0])).sum()) == 2053
+    assert counts["reactions_whose_catalysts_disagree"] == 413
+    assert int((~np.isnan(constants[:, 0])).sum()) == 1768

@@ -15,7 +15,8 @@ docs/records/2026-12/ph_profile_check_2026-12-29.md).
 **Which centres qualify**, ruled the same day on the question "Which centres are well enough derived to carry a bell?":
 a single stated value, or the midpoint of a stated range up to 1.0 pH units wide. That is 284 of the 324 proteins with
 a usable optimum claim; the 40 whose centre is the midpoint of a wider range keep the Gaussian, as does every protein
-with no sourced optimum at all. The audit behind the bar is section 14 of
+with no sourced optimum at all. Of the 284, 267 carry a centre: 17 are held back by decision 9.205 (below). The
+audit behind the bar is section 14 of
 docs/records/2026-12/curated_enzyme_ph_optima_2026-12-28.md: of the 326 it counted, 117 are confirmed against the
 paper behind them, 111 are midpoints rather than measured maxima, and 119 rest on a database sentence not checked
 against its source. The owner's condition was "only if the derived optima are well derived"; the bar is what came of
@@ -25,11 +26,15 @@ December 2026 took 286 of 326, because four rows the primary reads of 28 Decembe
 row and not UniProt's slip of 8.0, GBA2's is 5.8 and not the lower end of its paper's range, and FPGT (the pig
 enzyme's value) and PPT1 (one of two pH values compared) have no human optimum and carry no pair.
 
-**A protein's centre is one row's value**: the first qualifying row of its best route. Where a route holds several
-rows for one protein they are not compared with each other, although catalysts of one reaction are (below); on the
-corrected table 20 of the 284 have more than one qualifying row in the route taken and 18 of those differ by more
-than 0.1 pH units, 9 by more than 1.0 (MDH1, MDH2, PON1, MPST, SRD5A2, TPP1, BLVRA, ACSL5, CTSD). Whether such a
-protein should carry a pair at all is put to the owner as decision 9.205 and not decided here.
+**A protein's centre is one row's value, and a protein whose own rows disagree carries none** (decision 9.205, the
+owner, 29 December 2026, choosing "No pair, then read the 18 on Fable"). The centre is the first row of the protein's
+best route. Where other rows of that route pass the same bar and one of them states a value more than 0.1 pH units
+away, the protein carries no pair and keeps the Gaussian, as a reaction whose catalysts disagree does (below), until a
+Fable pass has read which reaction each row was measured on. On the corrected table 19 of the 284 have more than one
+such row and 17 of them disagree, 13 by more than 0.5 pH units and 9 by more than 1.0 (MDH1, MDH2, PON1, MPST,
+SRD5A2, TPP1, BLVRA, ACSL5, CTSD). The card put to the owner counted 18 of 20: that count took in rows whose own
+range is wider than the bar, which added SLC7A2, whose second row is a range of 7.0 to 8.5 from the same paper that
+contains its stated 7.5. SLC7A2 does not disagree with itself and keeps its centre.
 
 **Why the pair lands on reaction nodes and not on protein nodes.** The pH weight multiplies a node's throughput, and
 it reaches only nodes that sit in one compartment (graph/compartment_ph.py). Protein nodes carry no compartment in
@@ -41,12 +46,14 @@ which is also where the physiology puts them: the curve is a property of catalys
 sources state values in. Isozymes in parallel would physiologically be governed by the most tolerant of them and
 subunits of a complex by the least, but neither combination is itself a curve of this form, and inventing a pair from
 two disagreeing ones would be a number no source states. On release v0.5's 7,739 reactions that carry a gene rule,
-1,920 have exactly one sourced catalyst and 133 have several that agree, so 2,053 carry a pair; 423 have catalysts
-that disagree and keep the Gaussian with their disagreement counted. "One sourced catalyst" counts the sourced genes
+1,635 have exactly one sourced catalyst and 133 have several that agree, so 1,768 carry a pair; 413 have catalysts
+that disagree and keep the Gaussian with their disagreement counted. (Before decision 9.205 took the centre from 17
+proteins the three counts were 1,920, 2,053 and 423; 295 reactions lost a pair with it and 10 gained one, their
+remaining sourced catalysts no longer being contradicted.) "One sourced catalyst" counts the sourced genes
 of the rule and not the genes: a rule naming five isozymes of which one has a curated optimum takes that one's pair.
 
 **Carrying a pair is not being weighed.** The encoder reads a pair only on a node in a single governed compartment,
-so 1,311 of the 2,053 are weighed; the other 742 span compartments (691 of them cytosol and extracellular space, the
+so 1,028 of the 1,768 are weighed; the other 740 span compartments (690 of them cytosol and extracellular space, the
 transport reactions) and take a weight of 1, as they did before.
 """
 from __future__ import annotations
@@ -76,27 +83,57 @@ ENSEMBL_GENE_PATTERN = re.compile(r"ENSG\d+")
 CENTRE_ROUTE_ORDER = ("uniprot_comment", "brenda_2026.1_ph_optimum_page")
 
 
-def centres_passing_the_bar(optima: pd.DataFrame) -> dict[str, float]:
-    """UniProt accession -> the pH its curve is centred on, for the proteins whose centre qualifies.
+def qualifying_rows_of_the_route_taken(optima: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    """UniProt accession -> the rows of its best route, in the table's order, each with its range `width`.
 
-    `optima` is configs/curated_enzyme_ph_optima_draft.csv. A protein qualifies when it has a human row stating an
-    optimum (not an assay pH), with verdict `curated` or `single_source`, from one of CENTRE_ROUTE_ORDER, whose
-    stated value is a single pH or the midpoint of a range no wider than WIDEST_RANGE_FOR_A_CENTRE. The stated value
-    in that table is already the midpoint where the source gives a range.
+    `optima` is configs/curated_enzyme_ph_optima_draft.csv. A row counts when it is human, states an optimum (not an
+    assay pH), carries the verdict `curated` or `single_source` and comes from one of CENTRE_ROUTE_ORDER; a protein's
+    best route is the first of CENTRE_ROUTE_ORDER that holds such a row for it.
     """
     human = optima[(optima.organism_is_human == True) & (optima.value_kind == "optimum")  # noqa: E712 - pandas mask
                    & optima.verdict.isin(["curated", "single_source"])
                    & optima.source_route.isin(CENTRE_ROUTE_ORDER)]
-    rank = {route: index for index, route in enumerate(CENTRE_ROUTE_ORDER)}
-    centres: dict[str, float] = {}
+    rows_by_accession: dict[str, pd.DataFrame] = {}
     for accession, rows in human.groupby("uniprot_accession"):
-        best = rows.assign(_rank=rows.source_route.map(rank)).sort_values("_rank").iloc[0]
-        low, high = best.range_low, best.range_high
+        best_route = next(route for route in CENTRE_ROUTE_ORDER if (rows.source_route == route).any())
+        of_route = rows[rows.source_route == best_route]
         # ENPP6 carries UniProt's own "Optimum pH is 8.5-7.5.", written with its ends the wrong way round, so the
         # width is taken as a distance and not a difference (section 14 of the curation record)
-        width = abs(float(high) - float(low)) if pd.notna(low) and pd.notna(high) else 0.0
-        if width <= WIDEST_RANGE_FOR_A_CENTRE:
-            centres[str(accession)] = float(best.value_ph)
+        width = (of_route.range_high.astype(float) - of_route.range_low.astype(float)).abs().fillna(0.0)
+        rows_by_accession[str(accession)] = of_route.assign(width=width)
+    return rows_by_accession
+
+
+def proteins_whose_own_rows_disagree(optima: pd.DataFrame) -> dict[str, list[float]]:
+    """UniProt accession -> the stated values of its qualifying rows, where they differ by more than the tolerance.
+
+    The proteins decision 9.205 takes the pair from (the owner, 29 December 2026, choosing "No pair, then read the 18
+    on Fable"): the first row of the route passes the bar, and another row of the same route that passes it states a
+    value more than AGREEMENT_TOLERANCE away. Which row belongs to which reaction is not known until that read.
+    """
+    disagreeing: dict[str, list[float]] = {}
+    for accession, rows in qualifying_rows_of_the_route_taken(optima).items():
+        if float(rows.width.iloc[0]) > WIDEST_RANGE_FOR_A_CENTRE:
+            continue
+        values = [float(value) for value in rows.value_ph[rows.width <= WIDEST_RANGE_FOR_A_CENTRE]]
+        if max(values) - min(values) > AGREEMENT_TOLERANCE:
+            disagreeing[accession] = values
+    return disagreeing
+
+
+def centres_passing_the_bar(optima: pd.DataFrame) -> dict[str, float]:
+    """UniProt accession -> the pH its curve is centred on, for the proteins whose centre qualifies.
+
+    A protein qualifies when the first row of its best route (qualifying_rows_of_the_route_taken) states a single pH
+    or a range no wider than WIDEST_RANGE_FOR_A_CENTRE, and no other row of that route passing the same bar states a
+    value more than AGREEMENT_TOLERANCE away (proteins_whose_own_rows_disagree, decision 9.205). The stated value in
+    that table is already the midpoint where the source gives a range.
+    """
+    disagreeing = proteins_whose_own_rows_disagree(optima)
+    centres: dict[str, float] = {}
+    for accession, rows in qualifying_rows_of_the_route_taken(optima).items():
+        if float(rows.width.iloc[0]) <= WIDEST_RANGE_FOR_A_CENTRE and accession not in disagreeing:
+            centres[accession] = float(rows.value_ph.iloc[0])
     return centres
 
 

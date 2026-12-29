@@ -781,3 +781,52 @@ than 0.5 and 9 by more than 1.0: MDH1 and MDH2 (2.5 apart, centre taken 6.5), PO
 (2.0, 5.25), TPP1 (2.0, 3.0), BLVRA (2.0, 6.7), ACSL5 (1.5, 8.0) and CTSD (1.5, 3.5) (run
 `run_qpw48tk3zdyr60hr2y2bs2797r`). Why the rows of one protein differ was not read.
 Whether such a protein carries a pair is put to the owner as decision 9.205.
+
+## 16. Dated addition, 29 December 2026: decision 9.205 ruled and built, and section 15's count of 18 corrected to 17
+
+**The ruling.** On the card "Decide whether a protein whose own pH optimum rows disagree carries a pair" the owner
+chose "No pair, then read the 18 on Fable". Built the same day: `proteins_whose_own_rows_disagree` in
+`mechanistic_pathway_learning/graph/enzyme_ph_optima.py` compares the rows of the route a centre is taken from, at the
+0.1 pH units catalysts of one reaction are compared at, and such a protein carries no centre until the read assigns
+each row to the reaction it was measured on.
+
+**The count is 17 of 19, not 18 of 20.** Section 15's measurement compared every row of the route taken, among them
+rows whose own range is wider than the 1.0 bar and so cannot give a centre. That added one protein, SLC7A2: its rows
+are a stated 7.5 and the range 7.0 to 8.5 (midpoint 7.75), both from PMID 9174363, and the range contains the stated
+value. It does not disagree with itself and keeps its centre of 7.5. The same rows widened SRD5A2's spread, which is
+1.65 between the rows that pass the bar and was given as 2.0. The other protein of the 20 with no disagreement is
+NAA10, whose two rows both state 8.0; SIAE's two (8.45 and 8.5) are inside the tolerance.
+
+**Measured on release v0.5 after the build** (`data/releases/v0.5/graph_full/nodes.parquet`, 29 December 2026, run
+`run_bgbbam37yrmtg3fr4cgzgz4p9y`): 267 proteins carry a centre (284 pass the range bar); 1,768 reactions carry a pair
+(1,635 with one sourced catalyst, 133 whose catalysts agree), 295 having lost one and 10 having gained one because
+their remaining sourced catalysts no longer disagree; 413 have catalysts that disagree; 1,028 are weighed and 740
+span compartments (690 of them cytosol and extracellular space).
+
+**The 17, with what the table itself says of each row.** The commentary is BRENDA's or UniProt's own, as the table
+holds it in `verbatim_sentence`; none of it has been checked against the paper yet, which is the read 9.205 owes.
+
+| protein | rows that pass the bar (pH; the database's commentary; PMID) | what the commentary alone suggests |
+|---|---|---|
+| MDH1 | 6.5, "NAD+ reduction"; 9.0, "NADH oxidation"; both 25606689 | one row for each direction of the reaction |
+| MDH2 | 6.5, "NAD+ reduction"; 9.0, "NADH oxidation"; both 25606688 | one row for each direction of the reaction |
+| PON1 | 8.0, no commentary, 15098021; 10.5, "paraoxonase activity of recombinant PON1-hFc or PON1", 27838376; 10.5, 26932546 | different substrates, or an uncommented row that is not an optimum |
+| MPST | 8.2, no commentary, 23698001; 10.5, no commentary, 25336638 | nothing: both rows are uncommented |
+| TPP1 | 3.0, "endopeptidase", 29378960; 4.75, "hydrolysis of Ala-Ala-Phe-7-amido-4-methylcoumarin", 11054422; 5.0, "N-terminal tripeptidyl exopeptidase", 29378960 | two activities of one enzyme |
+| BLVRA | 6.7, "with cofactor NADH"; 8.7, "with cofactor NADPH"; both 20934804 | one row for each cofactor |
+| SRD5A2 | 5.25, "SRD5alpha2 has a sharp pH-optimum"; 6.9, "SRD5alpha3"; both 19686747 | the second row is another protein's, entered on this accession |
+| CTSD | 3.5, "optimum of reaction with nucleic acid substrates", 37826948; 5.0, no commentary, 33713388 | different substrates |
+| ACSL5 | 8.0, "Optimum pH is 7.5-8.5."; 9.5, "Optimum pH is 9.5."; both 17681178 (UniProt) | nothing: UniProt's sentences carry no qualifier in the table |
+| ALDH2 | 8.5 and 9.5, no commentary, both 18621017 | nothing |
+| FMO1 | 8.5, "FMO1 and FMO3", 18948378; 8.5, "most active at pH 8.5 with NADPH as cofactor", 32156684; 9.5, "FMO2.1", 18948378 | the third row is another protein's, entered on this accession |
+| CP | 5.7, "pH-optimum in phosphate buffer"; 6.5, "pH-optimum in acetate buffer (0.2 M)"; both 5925868 | one row for each assay buffer |
+| GMPR2 | 7.1 and 7.8, "enzyme shows 2 maxima", both 12009299 | one profile with two maxima |
+| ACOX1 | 8.0, "Optimum pH is 7.5-8.5."; 8.5, "Optimum pH is 8.5."; both 17603022 (UniProt) | nothing: no qualifier in the table |
+| CHSY3 | 5.8, "reaction with chondroitin sulfate C11 and UDP-glucuronic acid"; 6.2, "reaction with chondroitin sulfate C10 and UDP-GalNAc"; both 12907687 | one row for each of two transfer reactions |
+| ARG1 | 9.25 (9.0 to 9.5), no commentary, 21945700; 9.5, 18957279 | two papers that agree to within the first one's range |
+| LRAT | 9.0, "about", 15147196; 9.2, no commentary, 24613493 | two papers 0.2 apart |
+
+The last column is a reading of the database's words and not a finding. Two things it shows that the read must settle
+before any row is used: BRENDA enters rows for SRD5A3 and for FMO2 on the accessions of SRD5A2 and FMO1, so a row of
+this route is not always about the protein it is filed under; and ARG1 and LRAT fail the 0.1 tolerance on values two
+papers give 0.25 and 0.2 apart, which is a question about the tolerance between papers and not about two reactions.

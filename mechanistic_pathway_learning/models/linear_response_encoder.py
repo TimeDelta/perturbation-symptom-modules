@@ -476,7 +476,7 @@ STORE_SENSITIVITY_TARGET_ARGUMENT = 0.5
 # (`two_ionisation_ph_weight_from_rest`), so it is 1 while pH is unmoved, above 1 when the shift moves the
 # compartment towards the optimum and below 1 when it moves it away. The first build of that day scaled it to 1 at the
 # optimum, which multiplied every sourced reaction's settled value by a constant whether or not pH moved (median 0.78
-# over the 1,311 reactions weighed on release v0.5, 191 of them below 0.1, section 13 of the profile record).
+# over the 1,311 reactions that build weighed on release v0.5, 191 below 0.1, section 13 of the profile record).
 DEFAULT_PH_ACTIVITY_WIDTH = 1.5  # pH units, the seed; see the comment above
 PH_ACTIVITY_WIDTH_BOUNDS = (0.7, 2.8)  # pH units, the tenth and ninetieth percentiles of the sourced widths
 SMALLEST_PROTON_FRACTION = -0.999999
@@ -1605,8 +1605,8 @@ class LinearResponseEncoder(nn.Module):
         to 1 at rest", closing the question decision 9.135 had left open). So it too is exactly 1 while pH is unmoved,
         it rises above 1 when the shift moves the compartment towards the enzyme's optimum, and it falls below 1 when
         the shift moves it away. Only a node in a single governed compartment is weighed: a pair on a reaction that
-        spans compartments, as a transport reaction does, is never read and that node takes 1 (742 of the 2,053
-        reactions that carry a pair on release v0.5, 691 of them between cytosol and extracellular space). The
+        spans compartments, as a transport reaction does, is never read and that node takes 1 (740 of the 1,768
+        reactions that carry a pair on release v0.5, 690 of them between cytosol and extracellular space). The
         Gaussian stays for every node without constants, which is S3a's registered fallback, so the two forms live
         side by side and which a node takes is a question about its evidence and not about the model.
         """

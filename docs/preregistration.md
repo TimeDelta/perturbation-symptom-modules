@@ -1810,8 +1810,8 @@ is, **above 1 when the shift moves the compartment towards the enzyme's optimum*
 The ground is what the encoder's state is: a deviation from rest on a graph whose fluxes are already those of the
 resting cell, so how far an enzyme sits below its own peak at rest is part of the baseline and not a response. The
 build first landed that day scaled the curve to 1 at the optimum instead, which multiplied every sourced reaction's
-settled value by a constant whether or not pH moved: a median of 0.78 over the 1,311 reactions weighed on release
-v0.5, with 409 below 0.5 and 191 below 0.1 (section 13 of `docs/records/2026-12/ph_profile_check_2026-12-29.md`). That
+settled value by a constant whether or not pH moved: a median of 0.78 over the 1,311 reactions that build weighed on
+release v0.5, with 409 below 0.5 and 191 below 0.1 (section 13 of `docs/records/2026-12/ph_profile_check_2026-12-29.md`). That
 build is replaced and no run was made on it.
 
 The constants are set from the curated optima and **neither is learned** (decisions 9.191 and 9.200): `pKa1` and
@@ -1820,12 +1820,17 @@ ruling S3a's seed of w = 1.5 (`graph/enzyme_ph_optima.py`). **A centre qualifies
 the midpoint of a stated range up to 1.0 pH units wide, which the owner ruled the same day on the question which
 centres are well enough derived: 284 of the 324 proteins with a usable optimum claim, human rows only. (The first
 build counted 286 of 326, because four rows that the primary reads of 28 December had contradicted still passed;
-they are corrected, section 15 of `docs/records/2026-12/curated_enzyme_ph_optima_2026-12-28.md`.) The pair reaches a
-reaction whose gene rule names exactly one such protein, or several that agree to within 0.1 pH units; on release v0.5
-that is 2,053 reactions of the 7,739 that carry a rule. **Only 1,311 of them are weighed**: the encoder reads a pair
-on a node in one governed compartment, and the other 742 span compartments, 691 of them between cytosol and
-extracellular space, and take a weight of 1. 423 reactions whose sourced catalysts disagree keep the Gaussian rather
-than take an invented pair.
+they are corrected, section 15 of `docs/records/2026-12/curated_enzyme_ph_optima_2026-12-28.md`.) **A protein whose
+own rows disagree carries no pair** (decision 9.205, the owner, 29 December 2026, choosing "No pair, then read the 18
+on Fable"): where another row of the route its centre is taken from passes the same bar and states a value more than
+0.1 pH units away, the protein keeps the Gaussian until a Fable pass has read which reaction each row was measured
+on. That holds back 17 of the 284, so 267 carry a centre. (The card counted 18; the eighteenth, SLC7A2, has a second
+row that is a range wider than the bar and contains its stated value, so it does not disagree with itself, section 16
+of the same record.) The pair reaches a reaction whose gene rule names exactly one such protein, or several that
+agree to within 0.1 pH units; on release v0.5 that is 1,768 reactions of the 7,739 that carry a rule (2,053 before
+decision 9.205). **Only 1,028 of them are weighed**: the encoder reads a pair on a node in one governed compartment,
+and the other 740 span compartments, 690 of them between cytosol and extracellular space, and take a weight of 1. 413
+reactions whose sourced catalysts disagree keep the Gaussian rather than take an invented pair.
 
 **The Gaussian stays as ruling S3a's fallback** for every node with no sourced pair, with its width learned per
 compartment inside 0.7 to 2.8, so the two forms live side by side and which a node takes is a question about its

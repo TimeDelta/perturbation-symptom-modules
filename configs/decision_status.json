@@ -490,7 +490,7 @@
   "9.135": {
    "class": "session",
    "reason": "built on 29 December 2026 under decision 9.200 for the human optima that pass the owner's bar, with the weight scaled to 1 at rest as the owner ruled that day; a session owes the other-species fallback, whose 253 other-vertebrate rows of configs/curated_enzyme_ph_optima_draft.csv are not verified as orthologues, on Fable; the owner's questions left on the row are the width's start and bounds against the curation pass's measurement and whether the deviation term is made live",
-   "row_sha256": "7be6465ecf337cf5fcdf36554bb714cfc014b375474c5fcad5af72605db9f3f4",
+   "row_sha256": "01b91602ff805f69ca8c6ab1c7e0e8deb43e786872c73040947ab953134aa62a",
    "checked": "2026-12-29"
   },
   "9.136": {
@@ -794,9 +794,9 @@
    "checked": "2026-12-29"
   },
   "9.205": {
-   "class": "owner",
-   "reason": "whether a protein whose own qualifying optimum rows disagree carries a pair: no pair, no pair and a Fable read of the 18, or the first row as built",
-   "row_sha256": "a95a2a0756ef03182dc5a0024bc6b27a22391073b04bb47bc9aa0969d692159b",
+   "class": "session",
+   "reason": "ruled (b) and built on 29 December 2026: a protein whose own qualifying rows disagree carries no pair (17 proteins); a session owes the Fable read that assigns each of their rows to the reaction it was measured on",
+   "row_sha256": "87f7a5eb78279502ad7e4af98b21662af697e2aa0be9493d3cd8024022ff6d3a",
    "checked": "2026-12-29"
   },
   "9.206": {
