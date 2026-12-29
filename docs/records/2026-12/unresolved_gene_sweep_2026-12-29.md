@@ -129,3 +129,20 @@ carries an open licence.
 GLRA1 on row 71 leaves the list of genes picked by convention; its wording is what needs correcting, and that is a
 separate and smaller matter. The three ADRA1A rows remain, unsettled rather than settled against: their abstracts
 name the class, their compounds do not separate the subtypes, and neither body has been read.
+
+## Row 71's wording corrected (29 December 2026)
+
+On the owner's instruction, row 71's mechanism cell is corrected to state what the cited study supports, separating
+the part it names from the part it carries:
+
+- **was**: "ionotropic chloride, depolarizing in terminals (alpha-homomeric GlyR; subunit not resolved in cited study)"
+- **now**: "ionotropic chloride, depolarizing in terminals (GlyR alpha1 subunit named in cited study; homomeric
+  assembly carried from the works it cites)"
+
+The subunit half is verified: four quotations from Trojanova 2014 naming alpha1, at the calyx of Held, checked word
+for word against the saved copy, with no occurrence of alpha2, alpha3 or any GLRA string anywhere in the paper. The
+assembly half is kept but marked, because the paper states "homomers of alpha1 subunits" with six citations behind
+it and reports no assembly experiment of its own.
+
+**The gene is unchanged.** GLRA1 stays, now with wording that matches its source. Eleven rows still carry "not
+resolved in cited study": the eight of the GABA-A grid and the three ADRA1A rows, which remain unsettled.
