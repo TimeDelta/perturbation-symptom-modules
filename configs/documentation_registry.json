@@ -8104,6 +8104,18 @@
       "written": "2026-12-28",
       "what": "the progress log of that stopped pass, kept so its work survives it",
       "topic": "The physiology graph"
+    },
+    "docs/drafts/presynaptic_subunits_2026-12-28/six_beta_gamma_rows.md": {
+      "class": "draft",
+      "written": "2026-12-29",
+      "what": "the third Fable pass on the six beta and gamma rows, which ran without a model fallback: only rows 73 and 79 have a source naming the gene, no source names beta2 for any of the three populations, and all four GABRB2 rows in the table are now unsupported or contradicted",
+      "topic": "The physiology graph"
+    },
+    "docs/drafts/presynaptic_subunits_2026-12-28/six_beta_gamma_rows.progress.md": {
+      "class": "draft",
+      "written": "2026-12-29",
+      "what": "the progress log of that pass",
+      "topic": "The physiology graph"
     }
   }
 }

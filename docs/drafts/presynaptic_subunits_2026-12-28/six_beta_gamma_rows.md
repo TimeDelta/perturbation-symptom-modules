@@ -1,0 +1,196 @@
+# The six beta and gamma rows: the third Fable pass, which finished
+
+Class: draft. Written 29 December 2026.
+
+**This pass ran on Fable throughout and reported no model change**, unlike the two before it, which both fell back
+mid-run and stopped themselves. The only deliberate difference was the brief: the six rows were given inline with
+the one rule they needed, and the pass was pointed at no project file, where the earlier briefs opened by loading
+`CLAUDE.md` and carried the previous passes' findings. That is one trial, not a demonstration, but it is the
+difference worth noting if a fourth is ever briefed.
+
+**Nothing is applied.** No row is edited, no gene added or removed, no licence verified. The findings here are
+findings; the ruling is the owner's.
+
+## The result, in one line
+
+Of the six rows, **two have a source naming the gene for that population**: row 73 (GABRG2, primary afferents) and
+row 79 (GABRG2, raphe GABAergic neurons). **No source names beta2 for any of the three populations at the step the
+row describes.**
+
+## What that makes of GABRB2 across the whole table
+
+`docs/curated_presynaptic_receptors.csv` carries GABRB2 on four rows, and all four have now been examined across
+three passes. **Not one is supported, and in the two places where a beta subtype is named at all, it is beta3.**
+
+| row | population | what the sources say |
+| --- | --- | --- |
+| 26 | serotonergic | no source found naming any beta for identified 5-HT neurons |
+| 56 | histaminergic | beta3: "Histaminergic neurons principally express alpha1beta3gamma2 and alpha2beta3gamma2 GABA_A receptors" (Uygun 2016); Zecharia 2012 lists beta1 and beta3 and no beta2 |
+| 72 | glutamatergic terminal | beta3: Lorenzo 2014 found "GABA(A)R beta3 subunits in small afferent terminals", and Chen 2014 made "conditional nociceptor-specific beta3-GABAAR knockout mice" with a functional loss of presynaptic receptors. Beta2 is named for ganglion cell bodies only, and Ma 1993 reports beta2 in embryo but "only alpha 2, beta 3, and gamma 2 subunit mRNAs were reliably detected in the adult" |
+| 78 | GABAergic raphe | no source found; Templin 2012's beta2 is regional, and the paper itself says "Additional studies are required to determine how these genes distribute to 5-HT and non-5-HT cell populations" |
+
+So this reads as one assignment repeated across four populations rather than four separate curation errors, which is
+what a reader of any single row would conclude. **GABRB3 is the gene the sources name wherever they name one.**
+
+## The two rows that do have a source, with their limits
+
+- **Row 73 (GABRG2, primary afferents).** Gamma2 mRNA is named in ganglion neurons by Persohn 1991 and Ma 1993,
+  persisting in the adult, and Bohlhalter 1996 reports staining in laminae I-III "presumably localized on primary
+  afferent terminals". **The terminal localisation is the authors' inference**, not an ultrastructural
+  demonstration, and the pass says so.
+- **Row 79 (GABRG2, raphe GABAergic).** Corteen 2015: "immunoreactivity for the GABAAR gamma2 subunit was enriched
+  on GABAergic rather than serotonergic neurons." **One source, abstract only**, the full text being unreachable.
+
+## And the same sentence rules against row 27
+
+Corteen's clause places gamma2 preferentially on the GABAergic population **rather than** the serotonergic one. That
+is evidence against row 27's GABRG2 on serotonergic neurons at the same time as it supports row 79. Whether 5-HT
+neurons carry a lower level or none is in the full text, which was not reached.
+
+## A correction to what the earlier passes assumed about Europe PMC
+
+The first two passes treated Europe PMC's HTTP 500s as transient and retried them. This pass observed the pattern:
+**every open-access record answered 200 and every non-open-access one answered 500**, which "looks systematic, not
+transient". If that holds, retrying those addresses is wasted effort and the 500 is an access boundary wearing a
+server error's clothes. Worth confirming before the next pass spends tries on it. PMC's own article pages, which
+worked for the second pass, answered with a check that the visitor is human this time and were respected as a
+refusal.
+
+## What would change these verdicts
+
+Corteen 2015's full text (Brain Struct Funct 220:2739) settles whether 5-HT neurons carry gamma2 at all and whether
+any beta was stained on either population; Springer answered 503 on its robots file five times. Lorenzo 2014's full
+text may say whether beta2 was tested at terminals rather than in the ganglion. Both are candidates for the owner's
+own library access.
+
+# Named GABA-A beta and gamma subtypes for rows 26, 27, 72, 73, 78, 79
+
+Pass run 29 December 2026 (UTC) on Fable 5.2. Working log: `report.progress.md`; saved pages in `pages/` (each with address, time, SHA-256).
+Rule applied: a subtype counts only where a source names that subtype for that population; a sibling (beta1, beta3) or a
+pan-antibody ("beta2,3") does not support beta2. Quotations are verbatim from the rendering named; PubMed-abstract quotes
+keep PubMed's spelling ("alpha 2", "beta 2").
+
+## Summary
+
+| population | beta: is one named? | gamma: is one named? |
+|---|---|---|
+| serotonergic (raphe 5-HT neurons) | No source found naming a beta for identified 5-HT neurons. Regional hint is beta1, not beta2. | gamma2 only weakly: Corteen 2015 (abstract) names gamma2 but as enriched on GABAergic "rather than" serotonergic neurons; regional Gabrg2/Gabrg3 mRNA in the 5-HT zone. Full text not obtained. |
+| glutamatergic (primary afferent terminals) | beta3 is the beta named at the terminals (Lorenzo 2014; Chen 2014). beta2 is named only for DRG cell bodies (Persohn 1991; Maddox 2004; Wang 2021), contradicted for adult rat by Ma 1993. No source shows beta2 at the terminal. | gamma2: named. DRG neuron mRNA (Persohn 1991; Ma 1993) and, by inference, at the terminals (Bohlhalter 1996). |
+| GABAergic (raphe GABA neurons) | No source found naming a beta for identified raphe GABA neurons. Regional hint: Gabrb2 mRNA in the paramedial (GABA-neuron) zone. | gamma2: named (Corteen 2015, abstract). |
+
+## 1. Serotonergic (rows 26, 27)
+
+**Beta: no source found.**
+- Corteen 2015 (PMID 24973971, doi 10.1007/s00429-014-0824-7), the one cell-identified study of mouse DRN, names
+  alpha1, alpha2, alpha3 and gamma2 in its abstract and no beta. Its full text was not obtained (routes below), so
+  whether the paper stained a beta is not known.
+- Templin 2012 (PMID 22534482, doi 10.1016/j.brainres.2012.03.066; full text read through the PubMed connector) is
+  regional, not cell-identified, and the beta it puts in the 5-HT (midline) zone is beta1, with beta2 in the other zone:
+  "GABA-A subunits that displayed enriched midline expression include Gabrb1, Gabrg2, and Gabrg3 genes while those
+  associated with lateral expressions are Gabra1, Gabrb2, and Gabrq genes." The authors decline the cell-level reading:
+  "Additional studies are required to determine how these genes distribute to 5-HT and non-5-HT cell populations in the DR".
+- Okaty 2020 (PMID 32568072, doi 10.7554/eLife.55523; open access, full text read), single-cell RNA-seq of Pet1
+  neurons: the text names Gabrq, Gabre, Gabrg3, Gabra2 and Gabra1 and no beta subunit.
+- Gao 1993 (doi 10.1016/0306-4522(93)90582-z) and Rodriguez-Pallares 2001 (PMID 11918349): abstracts name alpha
+  subunits only. Full texts not read.
+
+**Gamma: gamma2 is named, but the one cell-identified statement says it is the lesser site.**
+- Corteen 2015, abstract (PubMed): "Intriguingly, immunoreactivity for the GABAAR gamma2 subunit was enriched on
+  GABAergic rather than serotonergic neurons." This names gamma2 in the DRN and places it preferentially on the other
+  population; whether 5-HT neurons carry a lower level or none is in the full text, which was not obtained.
+- Templin 2012 (regional): "Garb1 and Gabrg2 were enriched on the midline throughout the rostro-caudal axis of the DR,
+  whereas Gabrg3 was enriched in the ventral DR at mid-rostro-caudal levels." [sic "Garb1"]
+- Okaty 2020: Gabrg3 named in Pet1 neurons, cluster-dependent ("significantly enriched in cluster nine").
+- So: no source read states plainly that identified 5-HT neurons carry gamma2. Row 27 rests on a regional pattern and
+  an abstract that points the other way.
+
+## 2. Glutamatergic, presynaptic terminal (rows 72, 73)
+
+Row source Betelli 2015 (PMID 26463733; full text read, `pages/da59c8508e29f29d.txt`) names no subunit: its only
+sentence is "GABAA receptor subunits are expressed on the Aβ and Aδ fiber terminals in this region [29]".
+Paul 2012 (PMID 22522945): abstract names alpha1-3 and alpha5 in primary afferent terminals, no beta or gamma; full
+text refused (Wiley 403).
+
+**Beta: the beta named at the terminal is beta3. beta2 is named for the cell body only.**
+- At the terminal, beta3: Lorenzo 2014 (PMID 24920633, doi 10.1523/JNEUROSCI.0159-14.2014), abstract: "the GABA(A)R
+  α2/α3/α5 and β3 subunits were significantly expressed in both terminal types" and "Ultrastructural
+  immunocytochemistry confirmed the presence of GABA(A)R β3 subunits in small afferent terminals." (rat, CGRP+ and IB4+
+  terminals). Full text not obtained, so whether beta2 was tested there is not known.
+- Functional, beta3: Chen 2014 (PMID 25354791, doi 10.1038/ncomms6331; open access, full text read): "we generated
+  conditional nociceptor-specific β3-GABAAR knockout mice (sns- β3−/−) by crossing mice carrying the floxed Gabrb3
+  allele" and "The amplitude of GABAAR current is significantly reduced in sns- β3−/− mice compared with WT mice,
+  demonstrating a functional loss of presynaptic GABAARs." The paper does not mention beta2. Liu 2022
+  (PMID 35954234, doi 10.3390/cells11152390) uses the same Gabrb3 deletion.
+- beta2 in DRG cell bodies (not terminals):
+  - Persohn 1991 (PMID 1654537, doi 10.1016/0306-4522(91)90392-2), abstract, rat in situ hybridisation: "gamma 2
+    transcripts were confined to a subpopulation of large and small neurons. Furthermore, beta 2 and alpha 1
+    transcripts were even more restricted in their distribution."
+  - Maddox 2004 (PMID 15063094, doi 10.1016/j.devbrainres.2004.01.001), abstract, human DRG cultures: "alpha2 and
+    beta3 mRNA were expressed in all embryonic and adult cultures, while beta2 mRNA was present in all adult cultures
+    but none of the embryonic cultures."
+  - Wang 2021 (PMID 34385921, doi 10.3389/fphar.2021.702218; open access, full text read), rat DRG
+    immunohistochemistry: "The GABAA receptor subunits α1, α4, α5, and β2 ([ref]) were strongly expressed in the
+    majority of DRG neurons" (the bracket is a figure reference removed by my text extraction).
+  - Against, adult rat: Ma 1993 (PMID 7509352, doi 10.1002/cne.903380303), abstract: "DRG cells expressed alpha 2,
+    alpha 3, alpha 5, beta 2, beta 3, and gamma 2 subunit mRNAs during embryogenesis but only alpha 2, beta 3, and
+    gamma 2 subunit mRNAs were reliably detected in the adult."
+- Bohlhalter 1996 used an antibody to "beta 2,3", which does not separate the two.
+- Verdict for row 72: beta2 is named in primary sensory neurons' somata by three sources and disputed by one; no
+  source names beta2 at the central terminal, where the named beta is beta3. Under the rule this does not put GABRB2
+  on a presynaptic-terminal edge; GABRB3 is the sourced gene for that step.
+
+**Gamma: gamma2 is named.**
+- Persohn 1991 and Ma 1993 (quotes above): gamma2 mRNA in DRG neurons, persisting in the adult.
+- Bohlhalter 1996 (PMID 8613794, doi 10.1523/JNEUROSCI.16-01-00283.1996), abstract: "an intense diffuse staining was
+  observed in laminae I--III for the subunits alpha 2, alpha 3, beta 2,3, and gamma 2, presumably localized on primary
+  afferent terminals." The localisation is the authors' inference ("presumably"), drawn from diffuse staining plus DRG
+  mRNA; it is not an ultrastructural demonstration.
+- Maddox 2004: "gamma2S" in at least half of human DRG cultures, and no gamma2L.
+- Du 2017 (PMID 28375159, doi 10.1172/JCI86812; full text read), whole-ganglion RT-PCR: "particularly strong
+  expression of α1–2 and γ1–2 subunits". Tissue level.
+- No source read demonstrates gamma2 protein on an identified afferent terminal directly; the support is DRG mRNA plus
+  Bohlhalter's inferred localisation.
+
+## 3. GABAergic, raphe (rows 78, 79)
+
+**Beta: no source found.**
+- Corteen 2015 abstract names alpha1 and gamma2 for DRN GABAergic neurons and no beta. Full text not obtained.
+- Gao 1993 abstract: alpha1 and alpha3 in glutamate decarboxylase-positive raphe neurons; no beta.
+- Templin 2012 (regional only): "Three other subunits, Gabra1 (GABA-A receptor alpha1), Gabrb2 (GABA-A receptor,
+  beta-2) ad Gabrq (GABA-A receptor, theta) appeared enriched in a paramedial distribution (Fig. 9)." [sic "ad"] The
+  paramedial zone is where the paper's VGAT reference pattern lies, and Gabrb2 co-varies there with Gabra1, which
+  Corteen puts on all DRN GABAergic neurons. That is a hint consistent with beta2, not a source naming beta2 for
+  raphe GABA neurons; the authors say the cell-level assignment is not made.
+- Araki 2016 (PMID 26365570), abstract: dorsal raphe tissue mRNA for "GABA(A) receptor α1, β2 and γ2 subunits" was
+  measured (unchanged by isolation rearing). Tissue level; shows beta2 mRNA is present in the nucleus, not in which cell.
+
+**Gamma: gamma2 is named.**
+- Corteen 2015 (PMID 24973971, doi 10.1007/s00429-014-0824-7), abstract: "Intriguingly, immunoreactivity for the
+  GABAAR gamma2 subunit was enriched on GABAergic rather than serotonergic neurons." Mouse DRN, immunohistochemistry
+  with confocal microscopy. Abstract only; one source. A second cell-identified source was looked for and not found.
+
+## Sources tried and how each ended
+
+Read in full: Betelli 2015, Chen 2014, Comitato & Bardoni 2021, Du 2017, Wang 2021, Liu 2022, Huang 2019, Okaty 2020
+(all Europe PMC `fullTextXML`, open access); Templin 2012 (PubMed connector full text). Passages only: Bohlhalter 1996
+(Consensus full-text tool, licence CC BY-NC-SA 4.0 by Crossref's version-of-record entry; the text is OCR and was not
+quoted, the PubMed abstract was).
+Abstract only: Bagdy 2000, Corteen 2015, Lorenzo 2014, Paul 2012, Gao 1993, Rodriguez-Pallares 2001, Persohn 1991,
+Ma 1993, Maddox 2004, Araki 2016, Tyndale 1999, Waldvogel 2010, Moragues 2000, Sergeeva 2002 (histaminergic neurons,
+not one of the three populations).
+Refusals, respected: pmc.ncbi.nlm.nih.gov (human check, both articles tried); jneurosci.org 403; onlinelibrary.wiley.com
+403; researchportal.port.ac.uk 403; core.ac.uk 403; discovery.dundee.ac.uk 403.
+Transient, never read: link.springer.com robots file 503 on four tries (Corteen); Europe PMC `fullTextXML` 500 on every
+try for Lorenzo (10 tries), Witschi 2011, Zimmerman 2019, Zeilhofer 2012, Orefice 2016, Okaty 2015, Li 2024,
+Spaethling 2014. Every open-access record answered 200 and every non-open-access one 500, so this looks systematic.
+Not permitted: Consensus full text for Corteen (Crossref holds a text-mining entry only), Paul (Wiley terms) and
+Lorenzo (Crossref licence field empty).
+Searches: PubMed (3), Consensus (4), Europe PMC full-text search (3), web search (1).
+
+## What would change these verdicts
+
+- Corteen 2015 full text (Brain Struct Funct 220:2739): settles whether 5-HT neurons carry gamma2 at all, and whether
+  any beta was stained on either cell type. It is the only cell-identified DRN source, and both raphe gamma verdicts
+  rest on its abstract.
+- Lorenzo 2014 full text: its qRT-PCR may report beta2 and gamma2 in DRG, and whether beta2 was tested at terminals.
+- Not searched, because the rule excludes them: beta2/gamma2 in GABAergic or glutamatergic neurons of other regions.
