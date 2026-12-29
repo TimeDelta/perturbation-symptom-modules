@@ -8187,6 +8187,20 @@
       "what": "the working log of docs/records/2026-12/clearing_family_members_and_enzyme_reserve_2026-12-29.md",
       "topic": "Drugs: targets, exposure and entry"
     },
+    "docs/records/2026-12/corteen_full_text_raphe_rows_2026-12-29.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "what Corteen et al.'s dorsal raphe GABA-A subunit study supports for the raphe rows of the GABA-A grid, read on Fable from the full text the owner supplied on 29 December 2026 after every fetching route had closed: the gamma2 enrichment clause compares levels between two populations that both carry the subunit rather than denying it on serotonergic neurons, so the reading that it argues against row 27 was wrong; row 25's alpha1 is narrowed to a counted rostral minority of serotonergic neurons, the paper naming alpha2 and alpha3 for the population; rows 55 and 71 take nothing from this paper, which is a dorsal raphe study with no histaminergic neurons and no afferent terminals; rows 77 and 79 are confirmed with their qualifications; and no beta subunit was investigated, so the paper offers no replacement for GABRB2",
+      "topic": "The physiology graph"
+    },
+    "docs/records/2026-12/corteen_full_text_raphe_rows_2026-12-29.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-29",
+      "append_only": true,
+      "what": "the working log of docs/records/2026-12/corteen_full_text_raphe_rows_2026-12-29.md, section by section of the manuscript the owner supplied",
+      "topic": "The physiology graph"
+    },
     "docs/records/2026-12/gabrb2_convention_2026-12-29.md": {
       "class": "record",
       "recorded": "2026-12-29",

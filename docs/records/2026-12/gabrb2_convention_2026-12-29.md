@@ -132,3 +132,26 @@ resolved would find any others.
 GABRA1 and four GABRG2 rows: 25 and 26 (serotonergic), 54 and 55 (histaminergic), 69 and 70 (glutamatergic), 74 and
 75 (raphe GABAergic). No other row in the table carries it, which confirms the four GABRB2 rows were the whole of
 the beta row set.
+## Correction by the full text, 29 December 2026: the enrichment clause does not argue against GABRG2 on
+serotonergic neurons (row 27 before the removal, row 26 after it)
+
+This record is append-only, so the correction is made here. **Its closing section lists "whether row 27's GABRG2
+stands, Corteen's enrichment clause arguing against it". That reading of the clause is wrong**, as the full text the
+owner supplied that day shows and as `docs/records/2026-12/corteen_full_text_raphe_rows_2026-12-29.md` records with
+its passages: the paper puts gamma2 on identified serotonergic neurons in its results, in the Figure 8 legend and in
+its discussion, at "noticeably lower levels" than on GABAergic ones, so the clause compares two populations that both
+carry the subunit. What is open for row 27 is therefore whether a lower and qualitative signal suffices, not whether
+the paper denies the subunit there. Row 9.201's line has been corrected to say so, on top of the renumbering the section above it records.
+
+**Numbering.** This note was written in the numbering the record used before the four rows were removed, in which the
+row is 27; in the numbering on `main` now it is **26, GABRG2 on serotonergic**, as the mapping two sections above
+gives it. The other rows named below are, in that same current numbering, 25 (GABRA1 on serotonergic, unchanged), 54
+(histaminergic) and 69 (glutamatergic).
+
+Two further corrections from the same reading. **"Rows 25, 55 and 71 are unexamined" is not accurate**: all three were
+examined in `docs/drafts/presynaptic_subunits_2026-12-28/report.md` on 28 and 29 December 2026, and what they owe is
+their unread primary sources. And **row 25 is narrowed rather than contradicted**: the paper counts alpha1 on a
+rostral minority of serotonergic neurons, about 9 per cent of 1,192 cells across three levels, and names alpha2 and
+alpha3 for the population, where the rat study this record cites reports those neurons devoid of alpha1.
+
+No CSV row is edited by the correction, and the ruling of 29 December 2026 is untouched.
