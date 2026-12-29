@@ -302,3 +302,42 @@ not with its data.
 Recorded as a fault of this session's reporting: an alarm was relayed from a stopped pass and written into this
 draft before the file's own `site` column was read, which took one command and would have scoped it correctly the
 first time.
+
+### What the two cited abstracts actually say, read in full (29 December 2026)
+
+Both abstracts were read through the PubMed connector today. According to PubMed, both quotations are verbatim, and
+reading the whole abstract rather than its conclusion changes the answer on both sides of the earlier exchange.
+
+**Bagdy, Kiraly and Harsing 2000**, doi 10.1023/a:1007672008297, rows 23-27 and 77-79.
+
+- The quotation is exact: "These findings indicate the presence of postsynaptic GABA(A) and GABA(B) receptors
+  located on serotonergic neurons." **It is about the serotonergic side**, and it rests on a specific experiment:
+  "Muscimol (10 microM) and baclofen (100 microM) also inhibited [3H]serotonin release after depletion of GABAergic
+  neurons by isoniazid pretreatment." The effect survives removal of the GABAergic neurons, so the receptor is on
+  the serotonergic cell. That is a reasonable basis and it is consistent with rows 23 to 27.
+- **The GABAergic rows are not baseless, against the alarm as relayed.** The paper's first result is that muscimol
+  "inhibited [3H]serotonin **and [3H]GABA release**". A GABA-A agonist reducing GABA release is what rows 77 to 79
+  assert, so the cited study does support a GABA-A receptor acting on the GABAergic population.
+- **But the paper does not resolve where that receptor sits, and says so.** Its conclusion is "reciprocal influence
+  exists between serotonergic projection neurons and the GABAergic **interneurons or afferents** in the raphe
+  nuclei". Interneurons or afferents is the unresolved alternative: a receptor on a local interneuron's soma and
+  dendrites, or one on an incoming afferent terminal. **So `site=somatodendritic` on rows 77 to 79 is not what this
+  source resolves**, and that, not pre- against postsynaptic, is the defect in them. The role of autoreceptor is
+  supported; the site is the row's own choice between two possibilities the authors left open.
+
+**Sun et al. 2016**, doi 10.1038/aps.2016.66, rows 55-57.
+
+- **The somatodendritic marking is right.** The receptor carrying the recorded currents is on the histaminergic
+  neuron: the currents are "spontaneous and miniature inhibitory postsynaptic currents (sIPSCs and mIPSCs), which
+  were abolished in the presence of the GABA_A_ receptor antagonist bicuculline". Ethanol raised their **amplitude**
+  as well as their frequency, and an amplitude change is a postsynaptic reading.
+- **And the presynaptic element in this paper is GABA_B, not GABA-A**: "ethanol-mediated enhancement of sIPSCs and
+  mIPSCs was significantly attenuated when the slices were pretreated with the GABA_B_ agonist baclofen". So the
+  title's "at both pre- and postsynaptic sites" does not put a GABA-A receptor presynaptically, and rows 55 to 57
+  are correctly placed.
+
+**Where this leaves the question.** Of the twelve rows, the site marking is sound for the serotonergic and
+histaminergic sets on the evidence of their own cited studies, and **unresolved for rows 77 to 79**, where the
+source names two possible locations and the row picks one. That is a narrower and more precise finding than either
+"the rows may not be presynaptic" or "the site column settles it", and both of those were written in this draft
+earlier today.
