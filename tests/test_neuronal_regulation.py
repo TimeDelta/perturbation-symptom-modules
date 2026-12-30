@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 from mechanistic_pathway_learning.graph.neurotransmission_regulation import add_release_regulation
 from mechanistic_pathway_learning.graph.oxidative_regulation import (
@@ -36,6 +37,42 @@ def receptor_table() -> pd.DataFrame:
         {"receptor_gene": "DRD2", "endogenous_ligand": "dopamine", "population": "serotonergic", "role": "heteroreceptor", "site": "presynaptic_terminal", "effect_on_release": -1, "pmid": 18064418},
         {"receptor_gene": "HTR1A", "endogenous_ligand": "serotonin", "population": "histaminergic", "role": "heteroreceptor", "site": "somatodendritic", "effect_on_release": -1, "pmid": 11111111},
     ])
+
+
+def test_a_class_row_mints_no_gene_node_and_no_member_of_edge():
+    """Decision 9.210, the owner's ruling of 30 December 2026 ("Yes, let a row carry a class"). A row with class-level
+    evidence and no named subtype carries receptor_class instead of receptor_gene. It still regulates release, but it
+    names no gene, so it mints no GENE: node and no member_of edge and cannot reach the brain-expression layer the way
+    a gene row does. A blank receptor_gene must never mint the node "GENE:", which is why such rows were removed rather
+    than blanked before this ruling (decisions 9.201 and 9.208)."""
+    nodes, edges, relation_types = base_graph()
+    table = receptor_table().assign(receptor_class=None)
+    table = pd.concat([table, pd.DataFrame([{"receptor_gene": None, "receptor_class": "GABA-A", "endogenous_ligand": "dopamine",
+                                             "population": "dopaminergic", "role": "heteroreceptor", "site": "somatodendritic",
+                                             "effect_on_release": -1, "pmid": 11071365}])], ignore_index=True)
+    new_nodes, new_edges, _, _ = add_release_regulation(
+        nodes, edges, relation_types, table, {DOPAMINE: ["RCT_380869"], SEROTONIN: ["RCT_380901"]})
+    minted = set(new_nodes.node_id)
+    assert "RCPT_CLASS:GABA-A" in minted, "the class still gets its activation node"
+    assert "GENE:CLASS:GABA-A" not in minted and "GENE:GABA-A" not in minted and "GENE:" not in minted
+    assert not any(str(node_id).startswith("GENE:") and "GABA-A" in str(node_id) for node_id in minted)
+    assert not ((new_edges.target_id == "RCPT_CLASS:GABA-A") & (new_edges.relation_type == "member_of")).any()
+    # it does regulate release, and its ligand still reaches it
+    assert ((new_edges.source_id == "RCPT_CLASS:GABA-A") & (new_edges.sign == -1.0)).any()
+    assert ((new_edges.target_id == "RCPT_CLASS:GABA-A") & (new_edges.relation_type == "activates")).any()
+    # a gene row in the same table is unaffected
+    assert ((new_edges.source_id == "GENE:DRD2") & (new_edges.target_id == "RCPT_DRD2") & (new_edges.relation_type == "member_of")).any()
+
+
+def test_a_row_naming_both_a_gene_and_a_class_is_refused():
+    """The helper raises rather than guessing which of the two the curator meant."""
+    nodes, edges, relation_types = base_graph()
+    for gene, klass in (("DRD2", "GABA-A"), (None, None)):
+        table = pd.DataFrame([{"receptor_gene": gene, "receptor_class": klass, "endogenous_ligand": "dopamine",
+                               "population": "dopaminergic", "role": "heteroreceptor", "site": "somatodendritic",
+                               "effect_on_release": -1, "pmid": 11071365}])
+        with pytest.raises(ValueError, match="exactly one"):
+            add_release_regulation(nodes, edges, relation_types, table, {DOPAMINE: ["RCT_380869"]})
 
 
 def test_receptor_activation_nodes_and_signed_regulation():
@@ -117,7 +154,13 @@ def test_curated_tables_in_the_repository_are_well_formed():
     assert set(receptors.effect_on_release) <= {-1, 1}
     assert receptors.role.isin({"autoreceptor", "heteroreceptor"}).all()
     assert receptors.pmid.notna().all() and receptors.doi.notna().all() and receptors.supporting_quote.str.len().min() > 20
-    assert not receptors.duplicated(["receptor_gene", "population", "role", "site"]).any()
+    # decision 9.210: a row names a gene in receptor_gene or a receptor class in receptor_class, never both or
+    # neither, and a class row mints no gene node. Rows are unique on whichever of the two they name, so that a
+    # class row and a gene row on the same population, role and site do not collide on an empty gene cell.
+    named_gene, named_class = receptors.receptor_gene.notna(), receptors.receptor_class.notna()
+    assert (named_gene ^ named_class).all(), "a row names exactly one of receptor_gene and receptor_class"
+    identifier = receptors.receptor_gene.where(named_gene, receptors.receptor_class)
+    assert not receptors.assign(identifier=identifier).duplicated(["identifier", "population", "role", "site"]).any()
     # decision 9.209: a cell may carry its own source, named in cell_sources as "column=pmid" pairs separated by
     # semicolons, where that cell rests on a different study from the row's own pmid. Empty on a row whose every
     # cell rests on the row's citation, which is every row as of 30 December 2026.

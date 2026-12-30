@@ -8392,6 +8392,13 @@
       "append_only": true,
       "what": "the working log of docs/records/2026-12/droperidol_dothiepin_sources_2026-12-30.md",
       "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/receptor_class_rows_2026-12-30.md": {
+      "class": "record",
+      "recorded": "2026-12-30",
+      "append_only": true,
+      "topic": "The physiology graph",
+      "what": "decision 9.210 and amendment item 66: the owner's ruling that a curated presynaptic receptor row may name a receptor class where its source resolves no subtype, the eleven rows it reaches (three alpha-1-adrenoceptor rows restored and eight GABA-A rows collapsed into four), the loader guard that stops a blank gene cell minting a GENE: node, what a class row cannot reach, and the two corrections to the scope as it was first put"
     }
   }
 }

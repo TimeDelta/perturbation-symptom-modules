@@ -36,10 +36,26 @@ def ligand_node(base: str, node_ids: set[str]) -> str:
     return f"{base}e"
 
 
+def receptor_identifier(row) -> tuple[str, str | None]:
+    """What a curated row names its receptor by, and the gene if it names one. A row carries either a gene symbol in
+    receptor_gene or, since the owner's ruling of 30 December 2026 ("Yes, let a row carry a class", decision 9.210), a
+    receptor class in receptor_class, for evidence that resolves a class but no subtype or subunit. Returns
+    (identifier, gene symbol or None); a class row has no gene, so it mints no GENE: node and no member_of edge, and
+    cannot reach the brain-expression layer the way a gene row does. Never returns a blank identifier: a blank
+    receptor_gene would otherwise mint the node "GENE:", which is why the rows that became class rows were removed
+    rather than blanked (decisions 9.201 and 9.208)."""
+    gene = row.receptor_gene if isinstance(row.receptor_gene, str) and row.receptor_gene.strip() else None
+    klass = getattr(row, "receptor_class", None)
+    klass = klass if isinstance(klass, str) and klass.strip() else None
+    if (gene is None) == (klass is None):
+        raise ValueError(f"a curated row names exactly one of receptor_gene and receptor_class, not both or neither: {gene!r}, {klass!r}")
+    return (gene, gene) if gene else (f"CLASS:{klass}", None)
+
+
 def add_release_regulation(nodes: pd.DataFrame, edges: pd.DataFrame, relation_types: list[str], receptor_table: pd.DataFrame,
                            release_reactions_of_transmitter: dict[str, list[str]]) -> tuple[pd.DataFrame, pd.DataFrame, list[str], dict]:
     """The graph with the receptor activation nodes and their regulation of release. receptor_table columns:
-    receptor_gene, endogenous_ligand, population, role, site, effect_on_release, pmid.
+    receptor_gene or receptor_class (exactly one), endogenous_ligand, population, role, site, effect_on_release, pmid.
     release_reactions_of_transmitter: {transmitter base id: release reaction node ids}."""
     node_ids = set(nodes.node_id)
     blank = {column: None for column in nodes.columns}
@@ -48,28 +64,35 @@ def add_release_regulation(nodes: pd.DataFrame, edges: pd.DataFrame, relation_ty
     for row in receptor_table.itertuples():
         population_base = POPULATION_TRANSMITTERS.get(row.population)
         if population_base is None or not release_reactions_of_transmitter.get(population_base) or row.endogenous_ligand not in LIGAND_BASES:
-            unplaced.append(f"{row.receptor_gene} on {row.population} ({row.endogenous_ligand})")
+            unplaced.append(f"{receptor_identifier(row)[0]} on {row.population} ({row.endogenous_ligand})")
             continue
-        signs_by_pair.setdefault((row.receptor_gene, row.population), set()).add(float(row.effect_on_release))
-    conflicting = sorted(f"{gene} on {population}" for (gene, population), signs in signs_by_pair.items() if len(signs) > 1)
+        signs_by_pair.setdefault((receptor_identifier(row)[0], row.population), set()).add(float(row.effect_on_release))
+    conflicting = sorted(f"{identifier} on {population}" for (identifier, population), signs in signs_by_pair.items() if len(signs) > 1)
     receptors_added = set()
     for row in receptor_table.itertuples():
-        pair = (row.receptor_gene, row.population)
+        identifier, gene_symbol = receptor_identifier(row)
+        pair = (identifier, row.population)
         if pair not in signs_by_pair or len(signs_by_pair[pair]) > 1:
             continue
-        gene, activation = f"GENE:{row.receptor_gene}", f"RCPT_{row.receptor_gene}"
+        gene = f"GENE:{gene_symbol}" if gene_symbol else None
+        activation = f"RCPT_{identifier}"
         ligand = ligand_node(LIGAND_BASES[row.endogenous_ligand], node_ids)
-        for node_id, values in ((gene, {"node_type": "gene", "display_name": row.receptor_gene, "gene_symbol": row.receptor_gene, "in_metabolic_layer": False}),
-                                (ligand, {"node_type": "metabolite", "display_name": row.endogenous_ligand, "compartment": ligand[-1],
-                                          "base_metabolite_id": LIGAND_BASES[row.endogenous_ligand], "is_currency": False, "in_metabolic_layer": True}),
-                                (activation, {"node_type": "protein_entity", "display_name": f"{row.receptor_gene} activated by {row.endogenous_ligand}", "compartment": "c", "is_currency": False})):
+        # A class row mints no gene node: it names no gene, so there is nothing for the brain-expression layer to
+        # match on, and the member_of edge below is skipped with it (decision 9.210, 30 December 2026).
+        minted = [(ligand, {"node_type": "metabolite", "display_name": row.endogenous_ligand, "compartment": ligand[-1],
+                            "base_metabolite_id": LIGAND_BASES[row.endogenous_ligand], "is_currency": False, "in_metabolic_layer": True}),
+                  (activation, {"node_type": "protein_entity", "display_name": f"{identifier} activated by {row.endogenous_ligand}", "compartment": "c", "is_currency": False})]
+        if gene is not None:
+            minted.insert(0, (gene, {"node_type": "gene", "display_name": gene_symbol, "gene_symbol": gene_symbol, "in_metabolic_layer": False}))
+        for node_id, values in minted:
             if node_id not in node_ids:
                 new_rows.append({**blank, "node_id": node_id, "degree": 0, **values})
                 node_ids.add(node_id)
-        if row.receptor_gene not in receptors_added:
-            edge_rows.append({"source_id": gene, "target_id": activation, "relation_type": "member_of", "sign": 1.0, "evidence_source": "receptor expression"})
+        if identifier not in receptors_added:
+            if gene is not None:
+                edge_rows.append({"source_id": gene, "target_id": activation, "relation_type": "member_of", "sign": 1.0, "evidence_source": "receptor expression"})
             edge_rows.append({"source_id": ligand, "target_id": activation, "relation_type": "activates", "sign": 1.0, "evidence_source": "endogenous ligand (curated presynaptic receptors)"})
-            receptors_added.add(row.receptor_gene)
+            receptors_added.add(identifier)
         for reaction in release_reactions_of_transmitter[POPULATION_TRANSMITTERS[row.population]]:
             edge_rows.append({"source_id": activation, "target_id": reaction, "relation_type": REGULATION_RELATION, "sign": float(row.effect_on_release),
                               "evidence_source": f"{row.role}, {row.site} (PMID {row.pmid})"})

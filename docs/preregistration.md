@@ -6006,6 +6006,43 @@ the correction is not lost, and it belongs to the study sheet rather than to thi
 headroom, so the commit that registers this item carries no trailer, on the footing of items 51, 53, 56, 59, 60, 61,
 62, 63 and 64.
 
+## Amendment, 30 December 2026 (a curated row may name a receptor class where no subtype is resolved)
+
+**66. A curated presynaptic receptor row names a gene or a receptor class, and a class row mints no gene node** (the
+owner, 30 December 2026, asked whether a row may carry a receptor class with no gene, against keeping such rows
+removed or deferring to after the fold draw: "Yes, let a row carry a class"; and, shown that applying it to the
+GABA-A grid would collapse eight rows into four, "Collapse the eight into four". Decision 9.210).
+
+**a. What the row now holds.** `docs/curated_presynaptic_receptors.csv` takes a `receptor_class` column beside
+`receptor_gene`, and every row names exactly one of the two.
+`neurotransmission_regulation.receptor_identifier` reads whichever is filled and refuses a row that names both or
+neither. A gene row is unchanged: it mints `GENE:<symbol>`, `RCPT_<symbol>` and the `member_of` edge between them. A
+class row mints `RCPT_CLASS:<class>` and **no gene node and no `member_of` edge**, so it regulates release through
+the same signed edges but **cannot reach the brain-expression layer**, which matches on a gene symbol. That is the
+cost of the ruling and it is not hidden: such a receptor is present in the graph and absent from any expression
+filter.
+
+**b. Why the rows were removed rather than blanked before this.** The builder minted node ids straight from the
+cell, so a blank `receptor_gene` would have produced the node `GENE:` with no guard. That is why decisions 9.201 and
+9.208 removed rows instead of emptying their gene cells, and why this item adds the guard before restoring any of
+them. `tests/test_neuronal_regulation.py` holds both halves: that a class row mints no `GENE:` node of any form and
+no `member_of` edge while still carrying its regulation edge and its ligand edge, and that a row naming both a gene
+and a class, or neither, raises.
+
+**c. The eleven rows this reaches, and the collapse.** Three rows whose mechanism reads "subtype not resolved in
+cited study" return as `alpha-1-adrenoceptor` class rows: serotonergic somatodendritic (PMID 25547714) and the
+GABAergic and glycinergic presynaptic-terminal rows (PMID 10691235), all removed by decision 9.208 when ADRA1A came
+off them. Eight GABA-A rows become four `GABA-A` class rows. Those eight were four pieces of evidence each split
+into a GABRA1 row and a GABRG2 row sharing population, site, role, PMID **and an identical supporting quote**,
+differing only in which subunit the curator named by convention; under a class they would be duplicates, so the
+collapse is what the ruling requires rather than a loss. The table goes from 89 rows to 88, of which 7 are class
+rows. The GLRA1 row is **not** in this item: its cited study names the alpha-1 subunit, and its mechanism was
+corrected to say so on 29 December 2026.
+
+**d. No `Amends:` trailer.** `configs/registered_rules.json` holds fifteen rules and none of them names the curated
+receptor table, gene nodes or the `member_of` relation, so the commit that registers this item carries no trailer, on
+the footing of items 51, 53, 56, 59, 60, 61, 62, 63, 64 and 65.
+
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
 go/no-go; B5 language model and prompt; power statement for the
 GWAS enrichment test; the open questions 8 to 10 of design section 11 (frequency as weight or target;
