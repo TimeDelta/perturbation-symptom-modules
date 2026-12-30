@@ -353,7 +353,7 @@
    "class": "owner",
    "reason": "the 106-receptor citation pass is complete and no row was removed (docs/records/2026-12/decision_9_99_followup_and_rulings_2026-12-24.md, sections 25 to 29); ruled 29 December 2026 that the tier amendment waits for the rebuild rather than carrying the derived counts; waits on the owner: the 6 tested-and-failed rows, the 8 on the batch convention, the 30 with no source, MLNR and P2RY6, the ligand naming, and removal over the 241 read-and-failed and the 72 review-backed rows",
    "row_sha256": "1910ed27c83d34353af815f988b5700b247618ac05bd0d01214694b31de4a6cb",
-   "checked": "2026-12-25"
+   "checked": "2026-12-29"
   },
   "9.100": {
    "class": "owner",
