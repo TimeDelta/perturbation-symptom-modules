@@ -311,3 +311,39 @@ no measurement and no labelled edge constrains would be set by the regulariser a
 | Li C, Li H. Bioinformatics 2008;24(9):1175-1182. PMID 18310618, doi 10.1093/bioinformatics/btn081 | PubMed record, abstract only | 5 |
 | PSI-MI TAB 2.7 format, PSICQUIC documentation | `https://psicquic.github.io/MITAB27Format.html`, saved `cab9047ec7e1b147.html` | 4 |
 | Europe PMC annotations service description | `https://www.ebi.ac.uk/europepmc/annotations_api/v2/api-docs.json`, fetch tool summary, no saved copy | 4 |
+
+## Addition, 30 December 2026 (UTC): two statements of section 4 corrected, and three numbers of the second pass checked
+
+The second pass of 29 December 2026, `derived_edge_prior_reference_measurements_2026-12-29.md`, closed the open points
+its section 7 lists. Two statements above do not hold as written, and this record is append-only, so they are corrected
+here and not in place.
+
+- **Section 4 says of the curated presynaptic table that it "is where the owner's examples (voltammetry, transfected
+  cells) live". That was the session's assumption and the quotes do not bear it out.** The second pass's tally of the
+  table's `supporting_quote` column (its section 6.2) finds no quote that names voltammetry or a transfected cell; the
+  method named most often is release of a radiolabelled transmitter under superfusion, and 66 of 88 quotes name no
+  method. The owner gave the two as examples of attributes and did not say they came from that table.
+- **Section 4 counts 91 rows.** The table has 88 since decision 9.208 took three off the same day (`wc -l` gives 89
+  lines with the header at commit `044786d7`).
+
+Three numbers of the second pass that its conclusions lean on most were read again at the source by this session,
+through the PubMed connector's full-text tool, independently of that pass's saved copies. All three are as it reports
+them.
+
+- Hackett et al. 2016 (PMC5414049): "The identified regulation included 10 of the 20 gold standard regulatory events
+  (50%), which were substantially enriched compared to other previously reported biochemical regulation of these enzymes
+  (24%) and all other metabolites tested as activators and inhibitors (24%)"; and "Pr(Regulation) is low (median
+  ~0.03)".
+- Gruber et al. 2025 (PMC11912433): "the overlap with reported interactions was 40% for Ecocyc and 28% for BRENDA".
+- Bachman et al. 2023 (PMC10167483), Table 2, the REACH row: "57 (119) 26 (41) 25 (36)" at one, two and three mentions
+  and "20 (24)" at ten.
+
+The rest of the second pass was not rechecked by this session and rests on that pass's own locator check.
+
+One inference from the first quotation, the session's own. If p is the share of BRENDA's other listed regulators that
+are physiological and q the share among arbitrary measured metabolites, and the test supports a true regulator with
+probability s and a false one with probability f, the two observed rates are s p + f (1 - p) = 0.24 and
+s q + f (1 - q) = 0.24. For any s above f these give p = q: in that test a listing in BRENDA, outside the 20, marked a
+metabolite as no more likely to regulate the enzyme in the living cell than a metabolite picked from those measured.
+The rates are given as rounded percentages and the reactions are 16 of yeast central metabolism, so this shows the
+direction and not a value for p.

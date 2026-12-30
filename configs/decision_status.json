@@ -790,8 +790,8 @@
   "9.204": {
    "class": "session",
    "reason": "a session owes the count of which attributes can be joined to the gated edges by script and how many edges each reaches, which needs the v5 graph; the estimator (fitted, measured or anchored) is then the owner's to rule",
-   "row_sha256": "9b9da0321e950d532474ae896650a5e58f52445ef2b1519cf36d4780a53a89d0",
-   "checked": "2026-12-29"
+   "row_sha256": "1b9127cab9896159f478b57b9438968248ff18c16fe69b6cac8f4fe1bfe9b98a",
+   "checked": "2026-12-30"
   },
   "9.205": {
    "class": "owner",
