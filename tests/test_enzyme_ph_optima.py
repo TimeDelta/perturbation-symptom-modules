@@ -284,12 +284,14 @@ def test_blvra_takes_a_centre_per_reaction_from_the_papers_the_owner_supplied():
 
 def test_the_curated_table_and_the_release_give_the_counts_the_records_state():
     """The numbers decision 9.200's row and the records carry, on the table as committed and release v0.5's nodes:
-    270 proteins carry a centre (268 one for every reaction they catalyse, BLVRA and BLVRB one per reaction they were
-    measured on), and 1,770 reactions carry a pair (1,637 with one sourced catalyst, 133 whose catalysts agree),
-    while 416 have catalysts that disagree. 282 pass the range bar and decision 9.205 holds back the 12 of them whose
+    271 proteins carry a centre (269 one for every reaction they catalyse, BLVRA and BLVRB one per reaction they were
+    measured on), and 1,876 reactions carry a pair (1,743 with one sourced catalyst, 133 whose catalysts agree),
+    while 417 have catalysts that disagree. 282 pass the range bar and decision 9.205 holds back the 11 of them whose
     own rows disagree. Until the per-reaction build of 30 December 2026 the counts were 269 centres and 13 held back,
     BLVRA being the thirteenth; the reaction counts did not move with it, the two bilirubin reactions having one
-    sourced catalyst before (BLVRB) and after (BLVRA). History, all of 29 December 2026: the first build counted 286
+    sourced catalyst before (BLVRB) and after (BLVRA). Until the owner ruled ACOX1's centre at 8.5 later that day
+    they were 270 centres, 12 held back, 1,770 pairs, 1,637 with one sourced catalyst and 416 disagreeing; its range
+    row is set aside by that ruling and its 8.5 row is read. History, all of 29 December 2026: the first build counted 286
     centres and 425
     disagreeing reactions; four rows corrected against their primary reads made that 284, 2,053 pairs, 1,920 with one
     sourced catalyst and 423; decision 9.205 made it 267, 1,768, 1,635 and 413 with 17 held back; and the read it owed
@@ -303,13 +305,14 @@ def test_the_curated_table_and_the_release_give_the_counts_the_records_state():
     optima = pd.read_csv("configs/curated_enzyme_ph_optima_draft.csv")
     centres = centres_passing_the_bar(optima)
     reaction_centres = centres_per_reaction_passing_the_bar(optima)
-    assert len(centres) == 268
-    assert len(proteins_whose_own_rows_disagree(optima)) == 12
+    assert len(centres) == 269
+    assert len(proteins_whose_own_rows_disagree(optima)) == 11
+    assert centres["Q15067"] == 8.5                                                  # ACOX1, by the owner's ruling
     assert centres["Q01740"] == 8.5 and centres["P31213"] == 5.25                     # FMO1 and SRD5A2, their own rows
     assert "P40925" not in centres and "P40926" not in centres and "P27169" not in centres  # MDH1, MDH2, PON1
     nodes = pd.read_parquet(nodes_path)
     constants, counts = ionisation_constants_per_node(nodes, centres, reaction_centres=reaction_centres)
-    assert counts["proteins_with_a_centre_in_the_graph"] == 270
+    assert counts["proteins_with_a_centre_in_the_graph"] == 271
     assert counts["reactions_with_a_centre_measured_on_them"] == 3
     assert counts["reaction_tags_naming_no_reaction_node"] == 0, "every tag names a reaction of release v0.5"
     half = IONISATION_SEPARATION / 2
@@ -317,7 +320,7 @@ def test_the_curated_table_and_the_release_give_the_counts_the_records_state():
     assert constants[position["MAR04764"]] == pytest.approx([6.5 - half, 6.5 + half])   # bilirubin, NADH
     assert constants[position["MAR08634"]] == pytest.approx([7.4 - half, 7.4 + half])   # bilirubin, NADPH
     assert constants[position["MAR06511"]] == pytest.approx([5.0 - half, 5.0 + half])   # BLVRB's flavin reductase
-    assert counts["reactions_with_one_sourced_catalyst"] == 1637
+    assert counts["reactions_with_one_sourced_catalyst"] == 1743
     assert counts["reactions_whose_catalysts_agree"] == 133
-    assert counts["reactions_whose_catalysts_disagree"] == 416
-    assert int((~np.isnan(constants[:, 0])).sum()) == 1770
+    assert counts["reactions_whose_catalysts_disagree"] == 417
+    assert int((~np.isnan(constants[:, 0])).sum()) == 1876

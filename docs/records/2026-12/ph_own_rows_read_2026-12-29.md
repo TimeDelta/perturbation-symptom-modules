@@ -555,3 +555,52 @@ verifies the licence of neither work; the two SHA-256 values match the saved fil
 
 **Not checked.** What this section says of Europe PMC's record was not part of that check. Nothing else here has
 been rechecked by a second pass.
+
+## 11. Dated addition, 30 December 2026 (later): ACOX1 takes 8.5
+
+**The ruling.** Asked "Decide which pH optimum ACOX1's reactions take, its two isoforms differing", with the options
+"8.5, inside both isoforms' ranges", "8.0, isoform 2's midpoint" and "No pair until I send the paper", the owner
+chose "8.5, inside both isoforms' ranges" (30 December 2026). The session had recommended it, on the ground that
+8.5 is the only value both statements hold.
+
+**What was built.** No code changed. In `configs/curated_enzyme_ph_optima_draft.csv` ACOX1's range row (UniProt,
+"Optimum pH is 7.5-8.5.", read at its midpoint 8.0) takes the verdict `set_aside_by_ruling`, which no centre is read
+from, and its other row ("Optimum pH is 8.5.") is then its only qualifying row, so its centre is 8.5 and its
+constants are 7.36 and 9.64. Both rows carry a note naming the ruling. This is a ruling on ACOX1 alone: the general
+question of a stated value that lies inside another row's range (ARG1, section 4) is not decided by it, and the code
+still reads a range at its midpoint.
+
+**The graph after it**, release v0.5 (`data/releases/v0.5/graph_full/nodes.parquet`), 30 December 2026, runs
+`run_ew4h0q00349qy8ntegxhezadk8` and `run_26ew7s06562q505sf8m9awkh40`.
+
+| Quantity | Before | After |
+| --- | --- | --- |
+| Proteins with a centre for every reaction they catalyse | 268 | 269 |
+| Proteins held back by their own rows | 12 | 11 (ACSL5, ALDH2, ARG1, CHSY3, CP, CTSD, GMPR2, LRAT, MPST, PON1, TPP1) |
+| Proteins with a centre in the graph | 270 | 271 |
+| Reactions with one sourced catalyst | 1,637 | 1,743 |
+| Reactions whose sourced catalysts agree | 133 | 133 |
+| Reactions carrying a pair | 1,770 | 1,876 |
+| Reactions whose sourced catalysts disagree | 416 | 417 |
+| Reactions weighed (one compartment) | 1,030 | 1,136 |
+| Reactions spanning compartments, taking 1 | 740 | 740 |
+
+Of the 114 reactions that name ACOX1, 107 now carry its pair, 94 of them peroxisomal and 13 mitochondrial; six
+cytosolic ones have other sourced catalysts that already disagreed, and MAR20114 lost the pair it had from DAO
+(9.75 against 8.5). All 107 are in one compartment, so all are weighed.
+
+**What the weight does on them.** The graph's resting pH for the peroxisome is 7.0, 1.5 units below the centre, so
+these reactions sit on the acid limb of the curve: the activity at rest is 0.304 of its maximum. Scaled to 1 at
+rest, the weight is 0.591 when the peroxisome is 0.3 units more acid and 1.53 when it is 0.3 units more alkaline.
+For the 13 mitochondrial reactions (rest 8.0) the same two weights are 0.853 and 1.079. So the peroxisomal
+reactions are among the more pH-sensitive in the graph, and how sensitive depends on the resting value of 7.0 as
+much as on the 8.5.
+
+**What rests on what.** The centre rests on one UniProt comment (evidence ECO:0000269, PMID 17603022). The paper is
+unread: its full text is free to a reader at Europe PMC and closed to a session by the site's robots file, and the
+other routes are listed in section 10. Which of the paper's ACOX1a and ACOX1b is UniProt's isoform 1 has not been
+checked. That ACOX1 is named by 13 mitochondrial reactions comes from the gene rules of the graph and was not
+examined here.
+
+**Not checked.** No second pass has rechecked this section. The quotations of the two UniProt sentences were
+checked against the saved stream when the rows were curated (28 December 2026) and not again.

@@ -376,3 +376,8 @@ claude-fable-5-2. Saved out of git under `data/raw/owner_supplied/`:
   one licence entry, "tdm". No open licence verified, so the Consensus route stays closed for it under CLAUDE.md;
   the report is described in section 10 and nothing rests on it. Next: commit, pages, full suite, push; then wait
   for the owner's answer on ACOX1's card and for the papers.
+- Step 31 (30 December 2026, Fable). The owner chose "8.5, inside both isoforms' ranges" for ACOX1. Set its range
+  row to `set_aside_by_ruling` in the curated table, measured release v0.5 (runs `run_ew4h0q00349qy8ntegxhezadk8`,
+  `run_26ew7s06562q505sf8m9awkh40`): 269 general centres, 11 held back, 1,876 pairs, 417 disagreeing, 1,136
+  weighed. Updated the counts in the module, the encoder's docstring, the test, item 22 and rows 9.135, 9.200 and
+  9.205. Written up as section 11. Next: the study sheet's two places that state the counts, then commit and push.
