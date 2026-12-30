@@ -120,10 +120,10 @@
         "file:mechanistic_pathway_learning/graph/rewired_expression_features.py": "7d71ae2c86249c9baa196fd0430e5fc15e05275e0419b0a7349498e36867d279"
       },
       "checked": "2026-12-30",
-      "checked_at_commit": "b6957484",
+      "checked_at_commit": "0b395e5d",
       "figure": "02_fit_and_test",
-      "source_sha256": "69f4f3615556826b56a851a29661a85418c4309c9dae3609e91d28180b76c54e",
-      "revision": 335
+      "source_sha256": "d7226f3d528d7f1b21d33a9fb98bfbf0a8a7fc6e4effa1ca2cb7be20889f29ab",
+      "revision": 336
     },
     "236f9823-56fb": {
       "title": "What the graph holds, as decided (v5 built, what is ruled and not yet built listed)",
@@ -2016,8 +2016,8 @@
         "file:configs/registered_rules.json": "6ce93f8cebfea9f162fae3a05e885af1806255fc455581909e4fb3ed0719cfec"
       },
       "checked": "2026-12-30",
-      "checked_at_commit": "b6957484",
-      "revision": 335
+      "checked_at_commit": "0b395e5d",
+      "revision": 336
     }
   }
 }

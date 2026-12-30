@@ -1,6 +1,6 @@
 # Perturbation-symptom modules: study sheet
 
-The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is where the sheet is edited; this file is its Markdown copy, the version the owner reads, refreshed in the same turn as every change to the doc (last from revision 335, 30 December 2026). The text is the doc's own Markdown export; the 29 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, saved in [`study_sheet_figures/sources/`](study_sheet_figures/sources/), with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's; `tests/test_study_sheet_copy_current.py` fails while a registered diagram is missing here or was rendered from another source than the one last checked. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
+The owner's study sheet, exported from Claude Docs (https://claude.ai/artifact/RzVm4LjdeHmzzdSyzJ5j65). The doc is where the sheet is edited; this file is its Markdown copy, the version the owner reads, refreshed in the same turn as every change to the doc (last from revision 336, 30 December 2026). The text is the doc's own Markdown export; the 29 diagrams, which that export leaves out, are rendered as PNG images in [`study_sheet_figures/`](study_sheet_figures/), each followed by its caption. Each image is rendered from that diagram's own source in the doc, saved in [`study_sheet_figures/sources/`](study_sheet_figures/sources/), with a light palette that stands in for the doc's theme, so its colours can differ slightly from the doc while its text and shapes are the doc's; `tests/test_study_sheet_copy_current.py` fails while a registered diagram is missing here or was rendered from another source than the one last checked. From 27 October to 7 November 2026 the copy was a dated record, an export of revision 36 with an HTML page and 12 figures, filed under the date of that export; the owner asked on 7 November 2026 that the date be removed from the file names, and git holds that version.
 
 Dec 30, 2026 · @Bryan Nova
 
@@ -65,7 +65,7 @@ As built, the nonlinearities switched on by default (bottleneck, pH weight) sit 
 
 *fit and test · docs/preregistration.md, run_main_model.py, score_confirmatory.py on main on 25 December 2026; as built, with what was ruled on 24 and 25 December 2026, not built, in its footer*
 
-docs/preregistration.md, experiments/run\_main\_model.py and score\_confirmatory.py on main, 25 Dec 2026\
+docs/preregistration.md, experiments/run\_main\_model.py and score\_confirmatory.py on main, 30 Dec 2026\
 only if H1 is confirmed\
 1\. Split the perturbations · Lockbox: held out whole by leakage group, on item 25's target partition; not drawn yet (decisions 1.1, 1.2) · Development: the rest; one grouped seventh is the validation set, fold seed % 7 (rotated\_stratified draw) · Five seeds, 0 to 4, each one full run, so folds 0 to 4 serve as validation\
 2\. Fit each seed · Start at the weighted optimum; minimise the positive-unlabelled loss + 1e-6 × description length · Select on validation loss: stop after 8 epochs without improvement, 60 epochs at most · Refit on every development perturbation for the chosen number of epochs: that model is scored\
@@ -75,7 +75,7 @@ Rewired graph · 50 swaps per edge, within · each relation; encodes and · drug
 Seven baselines · popularity: plain, by degree, · by type, by type and degree; · random walk with restart, TransE, · study volume (item 38(g)) · best baseline chosen per reading\
 4\. Score the lockbox once · Readings: macro and micro AUPRC, both again within degree strata, and the two rewiring differences · Paired bootstrap over groups and seeds, 4,000 resamples, the same rows for every model; one-sided p\
 5\. H1: the model beats the best baseline on all four non-rewiring readings · p(H1) = the largest of the four p-values, at one-sided 0.05 (decision 9.78); no magnitude floor · One tested model (tested\_models), so no correction across models\
-6\. Then Holm over H2 and P1 at the same level · H2, graph content: H1 and both rewiring readings above zero · P1, the pathway test, claimed only behind its stability and faithfulness gates G1 and G2 · The two permuted-label readings are reported with their intervals, outside both hypotheses\
+6\. Then H2 alone, at one-sided 0.05 (item 67) · H2, graph content: H1 and both rewiring readings above zero · P1, the pathway test, left the family on 30 Dec (item 67): a secondary descriptive reading · The two permuted-label readings are reported with their intervals, outside both hypotheses\
 Descriptive, outside H1, H2 and P1 (amendment item 38): the equifinality indices and sufficiency test of design 6.5, · the nosology readout (item 26), and the readings by first-report era and by the research available on a pair\
 Ruled in full 24 Dec (9.165, amendment item 52): cross-validation over the seven grouped folds; · the mean over folds minus the best baseline is the confirmatory test, at 0.05. None of it is built.\
 Ruled 25 Dec (9.169), built 26 Dec but not yet for the split graph the registered model uses: a rewired · run recomputes a reaction's brain value and flag from its rewired catalysts.\
@@ -680,7 +680,7 @@ The conductance edge sets the sign: K+ and Cl− pores hyperpolarise, Na+ pores 
 
 ## The registered model on main
 
-One model is tested: the noisy-OR linear-response encoder, at one-sided 0.05, with no magnitude floor. Fifteen rules in `configs/registered_rules.json` are asserted against the code by `tests/test_registration_matches_the_code.py`; nineteen amendments (docs/status.md, generated 24 December 2026) follow the frozen 15 October baseline. The four that changed between 20 and 24 October are marked.
+One model is tested: the noisy-OR linear-response encoder, at one-sided 0.05, with no magnitude floor. Fifteen rules in `configs/registered_rules.json` are asserted against the code by `tests/test_registration_matches_the_code.py`; twenty amendments (docs/status.md, generated 30 December 2026) follow the frozen 15 October baseline. The four that changed between 20 and 24 October are marked.
 
 | Rule | Value now | Was | Changed |
 | --- | --- | --- | --- |
