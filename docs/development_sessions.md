@@ -1005,7 +1005,7 @@ transcript address, then the dates of the session, then its summary.
   anything is built or claimed from it, the carrier chosen, and the label-free sign check of questions R4 and R5 of
   the receptor-plasticity record, all of which travel with 9.118's build after the exam. The session ran on Opus 5.5
   and then on Opus 5, which wrote this entry.
-- https://claude.ai/code/project/thread/cshk_01JCWEKFw5Ey64aoSVHFvXJc1TWba7e9mNfL18USNGaVEk — 15 to 24 December 2026,
+- https://claude.ai/code/project/thread/cshk_01JCWEKFw5Ey64aoSVHFvXJcC9urKFGkZN5d2Ch8wf4dka — 15 to 24 December 2026,
   archived 29 December 2026. The claude.ai chat "Data gaps for treatment prediction", continued on 29 December in the
   project thread the address names. The owner asked for "more data and use case options for me to fill a specific
   missing clinical and technical gap using this project". It left three decision rows, 9.180 to 9.182, and two
