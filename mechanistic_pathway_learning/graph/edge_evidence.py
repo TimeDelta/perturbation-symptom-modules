@@ -6,6 +6,10 @@ overexpression coupling) say that a confidence is not a transmission magnitude; 
 signal an edge carries. It says how sure the sources are that the edge is there, as a prior probability and a
 pseudo-count that a learnable edge gate is pulled toward (models/edge_gates.py).
 
+What "there" means (the owner, 30 December 2026, decision 9.204): the prior is the probability that the relation acts
+in the living tissue modelled, not that a source states it or that it reappears in a standard assay. The values of the
+tier table predate that ruling and are hand-set; nothing here derives them.
+
 What enters, per edge of a built graph, read from the edge's own evidence_source and node ids so that every graph
 variant is served by one table:
 
