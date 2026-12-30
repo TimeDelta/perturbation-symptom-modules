@@ -202,3 +202,70 @@ to `/home/user/ph_own_rows_pages/` on the container's disk, outside git.
   no abstract for 5925868.
 - This log moved from `docs/drafts/ph_own_rows_2026-12-29/report.progress.md` to this path when the report was
   written. Next: the report, `docs/records/2026-12/ph_own_rows_read_2026-12-29.md`.
+
+## Dated addition, 30 December 2026: the primary read for BLVRA
+
+The owner ruled on 30 December 2026, by the card "Decide whether BLVRA's two reactions each take their own cofactor's
+pH optimum": "Per reaction, after the primary read". Model checked before reading: claude-fable-5-2.
+
+- Step 10 (PubMed records, PubMed connector, 30 December 2026). PMID 18276984 (BRENDA literature 689373, Florczyk,
+  Jozkowicz and Dulak 2008, Pharmacol Rep 60:38-48, PMC5536200) is a review ("Review" among its article types). PMID
+  20934804 (BRENDA literature 711662) is the mouse fibroblast study already logged. So neither work BRENDA cites for
+  6.7 and 8.7 measured the human enzyme.
+- Step 11 (full text of the review, PubMed connector's full-text tool, PMC5536200, 30 December 2026). The sentence
+  BRENDA's rows rest on: "The reduction of biliverdin by the biliverdin reductase is coupled to the oxidation of
+  pyridine nucleotide cofactors, NADH and NADPH, which are used at different pH optima: 6.7 and 8.7, respectively
+  [35]." No species is named in the sentence and the tool returns no reference list, so reference 35 is not
+  identified. Next: the measurements on the human enzyme.
+- Step 12 (UniProt P53004 through the reader, https://rest.uniprot.org/uniprotkb/P53004.txt, saved
+  /home/user/ph_own_rows_pages/a9f6b95ed503e3e9.txt, SHA-256
+  a9f6b95ed503e3e9b51762926bab51a97de3baf5a910cb0eee0baf0597cb4981). FUNCTION: "Uses the reactants NADH or NADPH
+  depending on the pH; NADH is used at the acidic pH range (6-6.9) and NADPH at the alkaline range (8.5-8.7)
+  (PubMed:7929092, PubMed:8424666, PubMed:8631357). NADPH, however, is the probable reactant in biological systems
+  (PubMed:7929092)." No "pH dependence" line under BIOPHYSICOCHEMICAL PROPERTIES, only KM=3.2 uM for NADPH and
+  KM=50 uM for NADH (PubMed:8631357). The entry lists the two reactions apart (Rhea 15797 with NAD+, Rhea 15793 with
+  NADP+).
+- Step 13 (PubMed records of the three works UniProt cites, PubMed connector, abstracts only).
+  - PMID 8424666, Maines and Trakshel 1993, Arch Biochem Biophys 300:320-326, doi 10.1006/abbi.1993.1044, human
+    liver enzyme (MeSH "Humans", "Liver", "Hydrogen-Ion Concentration"): "is dual cofactor and dual pH dependent"
+    and "At pH 6.0-7.0 the NADH was the more effective cofactor, whereas at pH 8.5-8.75 NADPH was the preferred
+    cofactor." Ranges, and stated as which cofactor is more effective, not as an optimum.
+  - PMID 7929092, Yamaguchi, Komoda and Nakajima 1994, J Biol Chem 269:24343-24348, doi
+    10.1016/s0021-9258(19)51088-2, human liver, a second laboratory: isozymes III and IV are the biliverdin-IX alpha
+    reductases, and "The optimum pH of the reaction with NADPH for isozymes I and II was 8.2 whereas that for
+    isozymes III and IV was 7.4." Also "It was assumed that NADPH rather than NADH was the physiological electron
+    donor", with Km for NADH in the millimolar range (7.9 and 23.4 mM for III and IV). **This is an optimum of 7.4
+    for the NADPH reaction against Maines's 8.5-8.75: the two human measurements differ by more than one unit.**
+  - PMID 8631357, Maines et al. 1996, Eur J Biochem 235:372-381, doi 10.1111/j.1432-1033.1996.00372.x, the enzyme
+    expressed in E. coli: "demonstrated dual pH and cofactor dependence"; no number in the abstract.
+- Step 14 (routes to the three full texts, 30 December 2026). jbc.org: the reader left the PDF unread, robots
+  disallow. sciencedirect.com: HTTP 403, a refusal. Crossref record of the 1994 paper, saved
+  /home/user/ph_own_rows_pages/crossref/03e248f91adf593a.txt: a version-of-record licence entry
+  http://creativecommons.org/licenses/by/4.0/ starting 2020-10-24 (read on Fable in passing; the verification is an
+  Opus step). Crossref record of the 1996 paper, saved .../crossref/99f523bc505b0e2b.txt: version-of-record entry
+  http://onlinelibrary.wiley.com/termsAndConditions#vor, not an open licence, so the Consensus route is closed for
+  it. Crossref for 10.1006/abbi.1993.1044: HTTP 429 twice, to be repeated. Next: the Opus licence check for the 1994
+  paper, then its Consensus text if the licence holds.
+- Step 15 (Opus licence check, 30 December 2026). An Opus pass read the saved Crossref record of
+  10.1016/s0021-9258(19)51088-2 (SHA-256 03e248f91adf593a4860913fa45a39035a56efe511eea88bd9f545fabb8b1b68, fetched
+  from https://api.crossref.org/works/10.1016/s0021-9258(19)51088-2 at 2026-12-30T12:35:22Z): three licence entries,
+  two "tdm" and one "vor", http://creativecommons.org/licenses/by/4.0/, start 2020-10-24. The licence is verified
+  by that entry. The Consensus full-text tool then answered twice for the DOI: "no matching passages: no text found
+  for this query" and "no full text: open access, but Consensus holds no text for it". So the 1994 paper is open and
+  still unread. Wiley's page of the 1996 paper (febs.onlinelibrary.wiley.com): HTTP 403, a refusal. Crossref for
+  10.1006/abbi.1993.1044: HTTP 429 a third time.
+- Step 16 (release v0.5, `data/releases/v0.5/graph_full/nodes.parquet`, 30 December 2026, run
+  `run_zey3yepztx50xy0vx5bcqg6tj8`). MAR04764 "Bilirubin:NAD+ oxidoreductase" and MAR08634 "Bilirubin:NADP+
+  oxidoreductase", both compartment c, both with the rule "ENSG00000090013 or ENSG00000106605" (BLVRB or BLVRA).
+- Step 17 (the table and the constants as built, run `run_nm7zbea0teenmhz78we09z8v81`). BLVRB (P30043) carries a
+  centre of 5.0, from one qualifying row: BRENDA "pH Optimum: 5 ... sharp optimum, in citrate buffer", PMID 10620517.
+  BLVRA carries none. So both bilirubin reactions have one sourced catalyst and carry (3.86, 6.14), as does MAR06511
+  "FADH2:NADP+ oxidoreductase" (BLVRB alone). Counts unchanged: 269 centres, 13 held back, 1,770 pairs.
+- Step 18 (PubMed record of PMID 10620517, Cunningham, Gore and Mantle 2000, Biochem J 345:393-399, PMC1220769):
+  "both the flavin reductase and biliverdin reductase activities of the enzyme exhibit a sharp optimum at pH 5 in
+  citrate buffer" and "indicating that citrate may directly affect the enzyme's behaviour at pH 5". Yamaguchi 1994
+  gives 8.2 with NADPH for the biliverdin-IX beta reductases (isozymes I and II), so BLVRB's 5.0 has a second human
+  measurement against it that the table does not hold.
+- Step 19 (run `run_j3zemxga6dr48scf1c298s8e2n`). Of 333 reactions that name one of the 13 held-back proteins, 6
+  carry a pair from another catalyst: MAR04764 and MAR08634 (BLVRA held; BLVRB 5.0), MAR03920 (PON1 held; PON3 8.5),
+  MAR08506 and MAR08778 (ALDH2 held; ALDH9A1 9.4), MAR20114 (ACOX1 held; DAO 9.75). Next: section 7 of the record.

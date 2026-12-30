@@ -220,3 +220,91 @@ ALDH2 and GMPR2; the owner may be able to supply them (`data/raw/owner_supplied/
   is open for; CLAUDE.md puts licence verification on Opus, so they are recorded here as read, not as verified.
 - No `docs/references.bib` entry has been built for any of the 25 works (an Opus step).
 - Nothing in this record has been rechecked by a second pass.
+
+## 7. Dated addition, 30 December 2026: the primary read for BLVRA
+
+The owner ruled BLVRA's case on 30 December 2026, on the card "Decide whether BLVRA's two reactions each take their
+own cofactor's pH optimum", by choosing "Per reaction, after the primary read". This section is that read, made the
+same day on Fable (`claude-fable-5-2`). The log's steps 10 to 19 hold the addresses, saved copies and SHA-256s.
+
+**BRENDA's two citations are not measurements on the human enzyme.** PMID 20934804 is the mouse fibroblast study of
+section 3. PMID 18276984 (Florczyk, Jozkowicz and Dulak 2008, Pharmacol Rep 60:38-48, PMC5536200) is a review; its
+full text, read through the PubMed connector, has the sentence the rows rest on: "The reduction of biliverdin by the
+biliverdin reductase is coupled to the oxidation of pyridine nucleotide cofactors, NADH and NADPH, which are used at
+different pH optima: 6.7 and 8.7, respectively [35]." The sentence names no species, and the tool returns no
+reference list, so reference 35 is not identified. **So 6.7 and 8.7 are not established as values of the human
+enzyme**, although both lie inside the human ranges below.
+
+**The measurements on the human enzyme, from their PubMed records** (abstracts; no full text was reached):
+
+- Maines and Trakshel 1993 (PMID 8424666, Arch Biochem Biophys 300:320-326, doi 10.1006/abbi.1993.1044), the enzyme
+  purified from human liver: it "is dual cofactor and dual pH dependent", and "At pH 6.0-7.0 the NADH was the more
+  effective cofactor, whereas at pH 8.5-8.75 NADPH was the preferred cofactor." These are ranges, and they state
+  which cofactor is the more effective in each range, not an optimum of either reaction.
+- Yamaguchi, Komoda and Nakajima 1994 (PMID 7929092, J Biol Chem 269:24343-24348, doi
+  10.1016/s0021-9258(19)51088-2), a second laboratory, four isozymes purified from human liver, of which III and IV
+  are the biliverdin-IX alpha reductases: "The optimum pH of the reaction with NADPH for isozymes I and II was 8.2
+  whereas that for isozymes III and IV was 7.4." Also "It was assumed that NADPH rather than NADH was the
+  physiological electron donor in the intracellular reduction of biliverdin", with Km values for NADH of 7.9 and
+  23.4 mM for III and IV against 10.9 and 34.1 microM for NADPH.
+- Maines et al. 1996 (PMID 8631357, Eur J Biochem 235:372-381, doi 10.1111/j.1432-1033.1996.00372.x), the enzyme
+  expressed in E. coli: it "demonstrated dual pH and cofactor dependence", and "the human enzyme may also use NADH
+  as cofactor"; the abstract gives no pH.
+- UniProt P53004 (read 30 December 2026) summarises the three: "NADH is used at the acidic pH range (6-6.9) and
+  NADPH at the alkaline range (8.5-8.7) (PubMed:7929092, PubMed:8424666, PubMed:8631357). NADPH, however, is the
+  probable reactant in biological systems (PubMed:7929092)." It lists the two reactions apart (Rhea 15797 with
+  NAD+, Rhea 15793 with NADP+) and has no "pH dependence" line. It is a curator's reading of the same three papers
+  and not a fourth source.
+
+**What this supports.** One value per cofactor is supported in kind by two works and by UniProt. The numbers are
+not settled:
+
+- **The NADPH reaction (MAR08634) has two human measurements that differ by more than one unit**: 7.4 (Yamaguchi,
+  stated as an optimum) against 8.5 to 8.75 (Maines, stated as the range where NADPH is preferred). This is the
+  case of section 4's question 4, one reaction measured two ways, inside the case of question 1. It is also the
+  reaction both Yamaguchi and UniProt call the physiological one. The choice changes the weight's response: from
+  the cytosol's resting 7.2 (`graph/compartment_resting_ph.py`), a shift of 0.3 units down and up gives 0.93 and
+  1.01 with a centre of 7.4, and 0.60 and 1.49 with 8.625, the midpoint of Maines's range (run
+  `run_b74e6hmssv708s5z9af9ecz4m0`, 30 December 2026, the separation of 2.28).
+- **The NADH reaction (MAR04764) has one laboratory's range**, 6.0 to 7.0 (midpoint 6.5, a width of 1.0, which is
+  the widest the bar of decision 9.200 admits), stated as cofactor preference. Yamaguchi's abstract gives no pH for
+  NADH.
+
+So nothing is built from this read. A per-reaction centre for either reaction needs the pH profiles in the papers'
+figures, which the abstracts do not give.
+
+**The two reactions are not at the Gaussian meanwhile.** In release v0.5
+(`data/releases/v0.5/graph_full/nodes.parquet`, measured 30 December 2026, runs `run_zey3yepztx50xy0vx5bcqg6tj8`,
+`run_nm7zbea0teenmhz78we09z8v81`) both reactions are cytosolic and carry the rule "ENSG00000090013 or
+ENSG00000106605", BLVRB or BLVRA. BLVRA is held back, BLVRB (P30043) carries a centre of 5.0, and a reaction with
+one sourced catalyst takes that catalyst's centre, **so both bilirubin reactions carry the constants (3.86, 6.14)
+today**, with which the same shifts of 0.3 down and up give 1.85 and 0.52 (the same run): acidification nearly
+doubles the weight, the opposite sign to every centre the human measurements of BLVRA's NADPH reaction suggest. The 5.0 is BRENDA's row "sharp optimum, in citrate buffer" from Cunningham, Gore and Mantle 2000 (PMID
+10620517, Biochem J 345:393-399), whose abstract reads "both the flavin reductase and biliverdin reductase
+activities of the enzyme exhibit a sharp optimum at pH 5 in citrate buffer" and "indicating that citrate may
+directly affect the enzyme's behaviour at pH 5". Against it, Yamaguchi's 8.2 with NADPH is for isozymes I and II,
+the biliverdin-IX beta reductases, which "used biliverdin-IX beta, -IX gamma, and -IX delta as substrates but not
+biliverdin-IX alpha"; the review says the same of the gene, "BVRB does not reduce BV-IXα at all". **So BLVRB's 5.0
+has a second human measurement against it that the table does not hold, the authors of the 5.0 suspect the buffer,
+and BLVRB is not the enzyme of the alpha isomer.** Whether the graph's gene rule should name BLVRB on these two
+reactions is a question for the graph's curation and is not taken up here.
+
+**The same pattern elsewhere** (run `run_j3zemxga6dr48scf1c298s8e2n`, release v0.5, 30 December 2026): 333
+reactions name one of the 13 held-back proteins, and 6 of them carry a pair from another catalyst: MAR04764 and
+MAR08634 (BLVRA held; BLVRB 5.0), MAR03920 (PON1 held; PON3 8.5), MAR08506 and MAR08778 (ALDH2 held; ALDH9A1 9.4)
+and MAR20114 (ACOX1 held; DAO 9.75). The rule of decision 9.205 takes the pair from a protein whose rows disagree;
+it does not say what a reaction does when such a protein is one of several catalysts, and the code treats the held
+protein as unsourced. **That is the owner's to rule.**
+
+**Routes tried for the three full texts** (30 December 2026):
+
+| Work | Routes and what each answered |
+| --- | --- |
+| PMID 8424666, doi 10.1006/abbi.1993.1044 | no PMC copy; Crossref HTTP 429 three times, to be repeated |
+| PMID 7929092, doi 10.1016/s0021-9258(19)51088-2 | jbc.org: robots disallow; sciencedirect.com: HTTP 403; Crossref: version-of-record CC BY 4.0 from 2020-10-24 (verified by an Opus pass on the saved record); Consensus: "open access, but Consensus holds no text for it" |
+| PMID 8631357, doi 10.1111/j.1432-1033.1996.00372.x | no PMC copy; Wiley: HTTP 403; Crossref: Wiley's terms, not an open licence, so no Consensus route |
+
+**Not checked.** The abstract quotations are as the PubMed connector returned them. The review's sentence is from
+the connector's full text, not from a saved page. That isozymes III and IV are BLVRA rests on their substrate (the
+alpha isomer) and on UniProt citing the paper for P53004, not on a sequence in the abstract. No `docs/references.bib`
+entry has been built for the five works of this section. Nothing here has been rechecked by a second pass.
