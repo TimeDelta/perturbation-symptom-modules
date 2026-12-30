@@ -6048,6 +6048,58 @@ corrected to say so on 29 December 2026.
 receptor table, gene nodes or the `member_of` relation, so the commit that registers this item carries no trailer, on
 the footing of items 51, 53, 56, 59, 60, 61, 62, 63, 64 and 65.
 
+## Amendment, 30 December 2026 (P1 leaves the confirmatory family and is read descriptively)
+
+**67. P1 is a secondary descriptive reading, not a member of the confirmatory family; the second stage is H2 alone**
+(the owner, 30 December 2026: "right. record it as a secondary descriptive reading please", and, on keeping the
+orthogonal validation as that secondary descriptor, "orthogonal validation as secondary descriptor accepted". Both
+were relayed from another of the owner's chats; the second sentence is quoted from a message the relay copied
+verbatim, the first from the relaying session's report of an earlier message. Decision 5.2 closes on it.)
+
+**a. What changes.** Item 18 registered the order H1 first, then H2 and P1 by Holm, which after decision 9.78 put the
+smaller of H2 and P1 at one-sided 0.025 and the larger at 0.05. P1 now leaves that family, so the second stage holds
+H2 alone and **H2 faces one-sided 0.05 outright** where before it needed 0.025 unless P1 also passed. The familywise
+level is unchanged: H1 then H2 is a fixed sequence of two hypotheses, each read at 0.05 and the second only if the
+first passes, so the chance of a false claim stays at most 0.05, which is what `alpha_one_sided` registers. What
+changes is the composition of the family, not the level.
+
+**b. The ground is the claim, not the power.** Decision 5.2 asked whether P1 is primary at all and had been waiting
+on the power simulation of item 8.8, on the reasoning of
+`docs/records/2026-10/pathway_test_options.md` that "Power comes before choosing P1 as primary". The owner ruled
+without it, on a different ground: under decision 9.162 the claim rests on three differentiation tests and P1 is none
+of them, so P1 was spending alpha outside the claim the study makes. The power statement is therefore not owed for
+this decision. It stays outstanding for whatever else wants it.
+
+**c. P1 is still reported, with its minimum detectable enrichment.** It is read and reported as a descriptive
+secondary analysis, with the minimum detectable enrichment stated beside it so that a null cannot be read as a
+refutation. **This makes the registration agree with prose that was already there**: `docs/experiment_design.md`
+(line 250 at commit `b6957484`) already says of the genetics analysis that "Power is limited (nine loci across all
+PHQ-9 items), so this analysis is pre-registered as secondary with a stated minimum detectable enrichment", while
+item 18 still had P1 inside the confirmatory family. P1 is that analysis: `pathway_test_options.md` defines it as
+"the Stouffer Z of the conditional MAGMA coefficient of w_s over Tier A symptoms". Nothing is built for this before
+the exam; the owner did not ask for it.
+
+**d. Why it is worth reporting at all, and whose reasoning that is.** A5 is literature-derived training tested
+against literature-derived evidence, and its stated answer was orthogonal validation plus a time split; no time split
+is registered. With P1 outside the family, nothing in the confirmatory test measures mechanism recovery, and the
+claim stands as held-out prediction given current curated physiology. P1 is then the only check against data that
+never entered training. **This reasoning is the relaying session's, not the owner's**; the owner accepted it in
+outline and accepted keeping the orthogonal validation as the secondary descriptor. Stating the minimum detectable
+enrichment is what keeps the limit visible.
+
+**e. Outcome-blind.** No folds are drawn, no lockbox exists, nothing is fitted and no confirmatory result has been
+computed, checked against the repository at commit `b6957484` before this item was written. The change therefore cannot be informed by an outcome.
+This matters more than usual here because the change **loosens** H2's threshold, which is the direction a reader
+should scrutinise.
+
+**f. What this supersedes.** Four passages restate the superseded order and are left as the dated history they are,
+superseded from this date rather than rewritten: the amendment text at the lines reading "H1 comes first, then H2 and
+P1 by Holm at the same level" and "the order H1 then H2 and P1" (the amendment of 2 December 2026), "the order H1
+then H2 and P1 stands" (the amendment of 14 December 2026) and "The order H1 then H2 and P1 by Holm stands" (the
+amendment of 24 December 2026). Item 18 itself stands as the registration of what was decided on 12 October 2026 and
+is amended, not replaced, by this item. `configs/registered_rules.json` carries the change in the `means` of
+`alpha_one_sided`, and `docs/registered_core.md` is regenerated from it.
+
 To fill in: Phase 1 counts per symptom and grade (docs/generated/phase1_counts.md); final symptom set after
 go/no-go; B5 language model and prompt; power statement for the
 GWAS enrichment test; the open questions 8 to 10 of design section 11 (frequency as weight or target;

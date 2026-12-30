@@ -56,17 +56,17 @@
         "file:mechanistic_pathway_learning/evidence/curated_label_events.py": "a294fcf50b4484553a7b8fc7987b080a23c7696072eb63c658c5e74ac81a00e1",
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "9d5770a49a01dfd2574cd1868fa56a8d708c9e5d6235ddd684f4ed9b7996e42a",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "7682dd0f6cd6d76adbd01958188283636747319b17f6d578a82d75496d593b57",
-        "file:experiments/score_confirmatory.py": "538b71033ac63f21f735605e25055186959b655bce26a4173031ce2fa283502b",
-        "file:configs/registered_rules.json": "3044dbc82536305a98d68e0eb2fc7742c85affdb3f21fcddab49e62d65f2ce07",
+        "file:experiments/score_confirmatory.py": "91a35fc4baaf157320654206cc49545d41799289d5a3d6a5ae198ff8ddafa829",
+        "file:configs/registered_rules.json": "6ce93f8cebfea9f162fae3a05e885af1806255fc455581909e4fb3ed0719cfec",
         "file:mechanistic_pathway_learning/models/root_finder.py": "3ebedb8771b4eb081fff04a601acb98d2970f23153e3f4d45c8751e757bbd5ef",
         "file:mechanistic_pathway_learning/evaluation/experiment_data.py": "0910a64dd924624e04dcb82933fd34758dcc0d8337343b9b6539cf2028852a31"
       },
-      "checked": "2026-12-29",
-      "checked_at_commit": "08b26e6f",
+      "checked": "2026-12-30",
+      "checked_at_commit": "b6957484",
       "partner": "64d7b2e6-81e2",
       "figure": "01_pipeline",
       "source_sha256": "790d66464d50be9e0d4ddbf69d493c4cc7061ada79fd5003e3b54d3d19ab6f7e",
-      "revision": 334
+      "revision": 335
     },
     "2d0e94ac-2bbc": {
       "title": "How the model is fit and tested",
@@ -113,17 +113,17 @@
         "item:52": "1f65a7e56a33f5f79e0a9bbcb986e60cf3b2ac446714c8a31fd43fa63e771812",
         "item:53": "a1525d31541be883c316db0256c93e98d028a3ed00a8b5649634eea02273855a",
         "item:55": "cc51a70712c1a8a562016f545fa8950032965afa498f8fe72305889948912f5b",
-        "file:experiments/score_confirmatory.py": "538b71033ac63f21f735605e25055186959b655bce26a4173031ce2fa283502b",
+        "file:experiments/score_confirmatory.py": "91a35fc4baaf157320654206cc49545d41799289d5a3d6a5ae198ff8ddafa829",
         "file:experiments/run_main_model.py": "b77510e48974e02e5fc8b3f26bd5b0b45a41479045803f82257e72e31e315018",
         "file:experiments/run_baselines.py": "ea9263c99fa61dc37084f14586b6405e2b3bd76977fc45840cba8f4859b26433",
-        "file:configs/registered_rules.json": "3044dbc82536305a98d68e0eb2fc7742c85affdb3f21fcddab49e62d65f2ce07",
+        "file:configs/registered_rules.json": "6ce93f8cebfea9f162fae3a05e885af1806255fc455581909e4fb3ed0719cfec",
         "file:mechanistic_pathway_learning/graph/rewired_expression_features.py": "7d71ae2c86249c9baa196fd0430e5fc15e05275e0419b0a7349498e36867d279"
       },
-      "checked": "2026-12-29",
-      "checked_at_commit": "dd071443",
+      "checked": "2026-12-30",
+      "checked_at_commit": "b6957484",
       "figure": "02_fit_and_test",
       "source_sha256": "69f4f3615556826b56a851a29661a85418c4309c9dae3609e91d28180b76c54e",
-      "revision": 322
+      "revision": 335
     },
     "236f9823-56fb": {
       "title": "What the graph holds, as decided (v5 built, what is ruled and not yet built listed)",
@@ -693,15 +693,15 @@
         "item:7": "8084c468c854ea6fc64c054a521bc9f4aaca70cd87bc259e88a88c5a875ff278",
         "item:8": "39f13becda3758e73e12fffae12d49af7fd15ca8b9826120aa74fca7b7a21e2b",
         "file:mechanistic_pathway_learning/models/edge_gates.py": "0bc153910df188de43d5a753bef22f55740ffa78eeb4eeb466021e1fb3e7c17b",
-        "file:configs/registered_rules.json": "3044dbc82536305a98d68e0eb2fc7742c85affdb3f21fcddab49e62d65f2ce07",
+        "file:configs/registered_rules.json": "6ce93f8cebfea9f162fae3a05e885af1806255fc455581909e4fb3ed0719cfec",
         "file:experiments/run_main_model_batch.py": "9204d32a45da847db7bb8217d7a41b7357dffb9336b0c73f42d23ff470dbdf79"
       },
-      "checked": "2026-12-29",
-      "checked_at_commit": "c3755c32",
+      "checked": "2026-12-30",
+      "checked_at_commit": "b6957484",
       "partner": "a2c305c9-428b",
       "figure": "07_robustness_arms",
       "source_sha256": "652c635d34ecb8b84241913789d235e28353e9359ee4a0316140ed85c9ca2081",
-      "revision": 322
+      "revision": 335
     },
     "a7538790-dcbd": {
       "title": "What the graph holds, as built",
@@ -858,16 +858,16 @@
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "9d5770a49a01dfd2574cd1868fa56a8d708c9e5d6235ddd684f4ed9b7996e42a",
         "file:mechanistic_pathway_learning/models/root_finder.py": "3ebedb8771b4eb081fff04a601acb98d2970f23153e3f4d45c8751e757bbd5ef",
         "file:mechanistic_pathway_learning/models/noisy_or_pathway_module_model.py": "7682dd0f6cd6d76adbd01958188283636747319b17f6d578a82d75496d593b57",
-        "file:experiments/score_confirmatory.py": "538b71033ac63f21f735605e25055186959b655bce26a4173031ce2fa283502b",
-        "file:configs/registered_rules.json": "3044dbc82536305a98d68e0eb2fc7742c85affdb3f21fcddab49e62d65f2ce07",
+        "file:experiments/score_confirmatory.py": "91a35fc4baaf157320654206cc49545d41799289d5a3d6a5ae198ff8ddafa829",
+        "file:configs/registered_rules.json": "6ce93f8cebfea9f162fae3a05e885af1806255fc455581909e4fb3ed0719cfec",
         "file:experiments/build_neuronal_graph_variant.py": "e51cfe8a2c06a2a7fe30ab0cd8af45984a35df8a06b5d76251ed620736401154",
         "file:configs/drug_clearing_enzymes.csv": "c788018eaf9e02c9fc58e505842ae0076f6c4ad4172f9adb15b5fd645982ff09"
       },
-      "checked": "2026-12-29",
-      "checked_at_commit": "b6dc7d5",
+      "checked": "2026-12-30",
+      "checked_at_commit": "b6957484",
       "figure": "01b_pipeline_as_decided",
       "source_sha256": "2564b57dce111662096f7e9feeb5bfa04912213656e9d8615ba7d17b86d4fecd",
-      "revision": 334
+      "revision": 335
     },
     "a2c305c9-428b": {
       "title": "Robustness, exploratory and ablation arms, as decided (9.122, 9.181, 9.110)",
@@ -903,13 +903,13 @@
         "item:8": "39f13becda3758e73e12fffae12d49af7fd15ca8b9826120aa74fca7b7a21e2b",
         "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
         "file:mechanistic_pathway_learning/models/edge_gates.py": "0bc153910df188de43d5a753bef22f55740ffa78eeb4eeb466021e1fb3e7c17b",
-        "file:configs/registered_rules.json": "3044dbc82536305a98d68e0eb2fc7742c85affdb3f21fcddab49e62d65f2ce07"
+        "file:configs/registered_rules.json": "6ce93f8cebfea9f162fae3a05e885af1806255fc455581909e4fb3ed0719cfec"
       },
-      "checked": "2026-12-29",
-      "checked_at_commit": "c3755c32",
+      "checked": "2026-12-30",
+      "checked_at_commit": "b6957484",
       "figure": "07b_robustness_arms_as_decided",
       "source_sha256": "efeb6ff42bbb553fa51506d7b2570c7cafb5d121dffbcf66e9be91fb6cb3ec61",
-      "revision": 322
+      "revision": 335
     },
     "682dd4a6-8d52": {
       "title": "The labels see far fewer directions than there are parameters",
@@ -1225,11 +1225,11 @@
         "decision:9.165": "3b3e40c3c6132af7dbc6c3afdbf2a3e49afcc0112e5095c4d4dcca83f7f5a514",
         "item:38": "557cebf0ddd4e8a101f1de8197da6a96fecd1973660fd810fb227e4a89e797c5",
         "item:52": "1f65a7e56a33f5f79e0a9bbcb986e60cf3b2ac446714c8a31fd43fa63e771812",
-        "file:experiments/score_confirmatory.py": "538b71033ac63f21f735605e25055186959b655bce26a4173031ce2fa283502b"
+        "file:experiments/score_confirmatory.py": "91a35fc4baaf157320654206cc49545d41799289d5a3d6a5ae198ff8ddafa829"
       },
-      "checked": "2026-12-28",
-      "checked_at_commit": "cdc733a9",
-      "revision": 311
+      "checked": "2026-12-30",
+      "checked_at_commit": "b6957484",
+      "revision": 335
     },
     "mtp7zsmsxgy.36818": {
       "title": "how genes and drugs seed",
@@ -1379,11 +1379,11 @@
         "decision:9.181": "9d7c7dacc2ace704d9e6a76f7dbb995d0e1990d017b17e73fecffc2cd3c0ae0c",
         "decision:9.110": "f1e04df4efb053424f0ae4ad2c77740c62c97c89b0268738c48e93cc9ac0dc2e",
         "item:37i": "5ec89fd24cb4623ebbd72e87f28470baa5854599270ad8bac795cae0a8ef9975",
-        "file:configs/registered_rules.json": "3044dbc82536305a98d68e0eb2fc7742c85affdb3f21fcddab49e62d65f2ce07"
+        "file:configs/registered_rules.json": "6ce93f8cebfea9f162fae3a05e885af1806255fc455581909e4fb3ed0719cfec"
       },
-      "checked": "2026-12-29",
-      "checked_at_commit": "c3755c32",
-      "revision": 322
+      "checked": "2026-12-30",
+      "checked_at_commit": "b6957484",
+      "revision": 335
     },
     "mtp7zsmsxgy.31403": {
       "title": "how the propagation works",
@@ -2013,11 +2013,11 @@
         "decision:9.90": "af3439b8795051183d6e39e0da5468fbef15cac5ced7df10d8088a71b66973ee",
         "decision:9.165": "3b3e40c3c6132af7dbc6c3afdbf2a3e49afcc0112e5095c4d4dcca83f7f5a514",
         "item:52": "1f65a7e56a33f5f79e0a9bbcb986e60cf3b2ac446714c8a31fd43fa63e771812",
-        "file:configs/registered_rules.json": "3044dbc82536305a98d68e0eb2fc7742c85affdb3f21fcddab49e62d65f2ce07"
+        "file:configs/registered_rules.json": "6ce93f8cebfea9f162fae3a05e885af1806255fc455581909e4fb3ed0719cfec"
       },
-      "checked": "2026-12-28",
-      "checked_at_commit": "cdc733a9",
-      "revision": 311
+      "checked": "2026-12-30",
+      "checked_at_commit": "b6957484",
+      "revision": 335
     }
   }
 }

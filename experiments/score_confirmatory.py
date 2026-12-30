@@ -52,12 +52,16 @@ The two permutation readings are secondary (the user's decision of 8 October 202
 p-values, outside both hypotheses.
 Each model is tested on its own at one-sided --alpha (the user's decision of 8 October 2026: every model is a
 candidate with the full level): H1 first and, only if H1 is confirmed, its second-stage family by Holm at the same
-level (amendment item 18). The family is H2 and P1, the pathway test, whose per-model p-value and two gates are read
-from --pathway-test; with no such file the family is H2 alone and H2 faces the full level, which the output states
-because it decides the level. Under Holm the smaller of the two p-values faces alpha / 2 and the larger faces alpha
-once the smaller is rejected, so H2 needs p at or below 0.025 unless P1 clears 0.025 first (0.0125 until the alpha amendment of 22 October 2026). P1 is claimed only
-behind its stability and faithfulness gates G1 and G2 (docs/records/2026-10/pathway_test_options.md), which are a conjunction on that
-claim and change no level. With a missing or refused run the scorer stops before writing anything, so the run can be
+level (amendment item 18 as amended by item 67 of 30 December 2026). **Since item 67 the family is H2 alone and H2
+faces the full level**, which is the path this scorer already took when no --pathway-test file was given; H1 then H2
+is a fixed sequence of two hypotheses, each read at --alpha and the second only if the first passes, so the
+familywise level is --alpha. P1, the pathway test, left the family when the owner ruled it a secondary descriptive
+reading, and is read and reported with its minimum detectable enrichment beside it rather than at a level. What
+every run before 30 December 2026 did: the family was H2 and P1, read from --pathway-test, and under Holm the
+smaller of the two p-values faced alpha / 2 and the larger alpha once the smaller was rejected, so H2 needed p at or
+below 0.025 unless P1 cleared 0.025 first (0.0125 until the alpha amendment of 22 October 2026); P1 was claimed only
+behind its stability and faithfulness gates G1 and G2 (docs/records/2026-10/pathway_test_options.md), a conjunction
+on that claim that changed no level. With a missing or refused run the scorer stops before writing anything, so the run can be
 resumed; with --allow-incomplete it scores and that model is not confirmed. No correction is made across the models,
 so with more than one tested model the chance that at least one is confirmed by luck is above --alpha: at most
 models x alpha whatever their dependence (1 - (1 - alpha)^models if they were independent); the output states this

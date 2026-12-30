@@ -31,12 +31,6 @@
    "row_sha256": "1f8ac321af895a488265e2507116d7feeb81415eb7a6865b5ea8974e2b43ce4c",
    "checked": "2026-12-02"
   },
-  "5.2": {
-   "class": "session",
-   "reason": "the power simulation of 8.8 comes first",
-   "row_sha256": "5a6a4872731d809d5a05aca6a26eae59afddd8bd6575b1c89f6cb614c8fa02fc",
-   "checked": "2026-12-02"
-  },
   "6.2": {
    "class": "external",
    "reason": "the Lombardo permission request is sent and waits on their reply",
