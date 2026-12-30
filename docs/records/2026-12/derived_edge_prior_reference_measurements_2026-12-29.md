@@ -478,3 +478,9 @@ connector" is its full-text or record tool.
 | Errington TM et al. eLife 2021;10:e71601. PMID 34874005, doi 10.7554/eLife.71601 | EPMC, PMC8651293, `4382eeae6b37d71c.txt` | full text | 5.2 |
 | Kramer J et al. Sci Rep 2020;10(1):5627. PMID 32221320, doi 10.1038/s41598-020-62344-w | EPMC, PMC7101356, `d41b6eb2315c381a.txt`; correction PMC7360759, `4fb448cc5ddd6a37.txt` | full text and correction | 5.2 |
 | Kramer J et al. Sci Rep 2013;3:2100. PMID 23812503, doi 10.1038/srep02100 | EPMC, PMC3696896, `b3243dfa633e4b38.txt` | full text | 5.2 |
+
+## Addition, 30 December 2026: the reference entries owed in section 8 are built
+
+On the owner's "Please add the refs to the bibliography file", a pass on Opus started by another session added the 26
+entries section 8 lists as owed to `docs/references.bib` and brought the six notes it names up to date. Still owed from
+that list: the licence of Vazquez et al. 2022 and the licence cells for the saved copies.

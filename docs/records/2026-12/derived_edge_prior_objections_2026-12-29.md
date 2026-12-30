@@ -347,3 +347,11 @@ s q + f (1 - q) = 0.24. For any s above f these give p = q: in that test a listi
 metabolite as no more likely to regulate the enzyme in the living cell than a metabolite picked from those measured.
 The rates are given as rounded percentages and the reactions are 16 of yeast central metabolism, so this shows the
 direction and not a value for p.
+
+## Addition, 30 December 2026: the reference entries owed in section 8 are built
+
+On the owner's "Please add the refs to the bibliography file", a pass on Opus added the seven entries section 8 lists
+as owed to `docs/references.bib`: `braun2009experimentally`, `venkatesan2009empirical`, `rekatsinas2017slimfast`,
+`fu2020fast`, `varma2019learning`, `zhao2012bayesian` and `dong2009integrating`. The doi of Dong et al. 2009, on which
+two search results disagreed, is 10.14778/1687627.1687690 by Crossref's record; the other doi belongs to another paper
+of the same issue, as the entry's note says. The licence cells for the saved copies are still owed.
