@@ -8327,7 +8327,7 @@
       "class": "record",
       "recorded": "2026-12-29",
       "append_only": true,
-      "what": "the sixteen papers the owner supplied on 29 December 2026 for the clearing-enzyme work: what each is, its PubMed id and DOI, the SHA-256 of the staged copy in data/raw/owner_supplied/2026-12-29/ (out of git), what is still owed, the two identifiers of the session's list that were artefacts of its extraction, and the corrected account of which documents were closed and which only refused the automated reader",
+      "what": "the papers the owner supplied on 29 and 30 December 2026 for the clearing-enzyme work: what each is, its PubMed id and DOI, the SHA-256 of the staged copy in data/raw/owner_supplied/2026-12-29/ (out of git), the two identifiers of the session's list that were artefacts of its extraction, and the corrected account of which documents were closed and which only refused the automated reader",
       "topic": "Drugs: targets, exposure and entry"
     },
     "docs/records/2026-12/agnp_guideline_enzymes_2026-12-29.md": {
@@ -8350,6 +8350,48 @@
       "append_only": true,
       "topic": "The physiology graph",
       "what": "the ADRA1B draft row for the curated presynaptic receptor table, drafted over nine Fable passes and not added to the table: each of the eleven cells with the quotation it rests on, the two sources (Ishibashi et al. 2022 for nine cells, Tashima et al. 2021 for population and effect_on_release under decision 9.209) and their shared laboratory, how the bicuculline block settles GABA against glycine without strychnine, and what stays inferred: the two-paper chain behind effect_on_release, the three limits on site, and the constructed role and unmeasured mechanism"
+    },
+    "docs/records/2026-12/almotriptan_fractions_checked_2026-12-30.md": {
+      "class": "record",
+      "recorded": "2026-12-30",
+      "append_only": true,
+      "what": "a Fable pass's check of almotriptan's stated clearance fractions against the tables of the two papers the owner supplied (Salva 2003, McEnroe and Fleishaker 2005), the first row checked under decision 9.207: the 27 per cent for MAOA is confirmed as a share of dose from mass balance, the 12 per cent for CYP3A4 and CYP2D6 is in neither paper, the rows cover 39 per cent of the dose while the largest single route is renal excretion of the unchanged compound, and both papers rank CYP3A4 above CYP2D6 where the rows make them equal. It recommends; the owner rules",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/almotriptan_fractions_checked_2026-12-30.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-30",
+      "append_only": true,
+      "what": "the working log of docs/records/2026-12/almotriptan_fractions_checked_2026-12-30.md",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/agomelatine_fractions_checked_2026-12-30.md": {
+      "class": "record",
+      "recorded": "2026-12-30",
+      "append_only": true,
+      "what": "a Fable pass's check of agomelatine's 90 per cent CYP1A2 figure against the two papers the owner supplied (Song 2014, Saiz-Rodriguez 2019): both state it as cited background and neither measures it, Song citing the EMA's CHMP assessment report for Valdoxan and Saiz-Rodriguez an unread narrative review, so under 9.207 it is a sourced fraction on the regulator's document and one provider arriving twice rather than two sources. What the papers do measure is genotype-to-exposure, which CLAUDE.md records is not by itself a clearing edge. It recommends; the owner rules",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/agomelatine_fractions_checked_2026-12-30.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-30",
+      "append_only": true,
+      "what": "the working log of docs/records/2026-12/agomelatine_fractions_checked_2026-12-30.md",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/droperidol_dothiepin_sources_2026-12-30.md": {
+      "class": "record",
+      "recorded": "2026-12-30",
+      "append_only": true,
+      "what": "Fable passes' reading of the primary papers behind the droperidol and dothiepin rows, from the owner's supplied copies: Fang 2015, the only study of droperidol's metabolism, identifies five phase I metabolites but names no enzyme for droperidol, so all three droperidol rows rest on agency product information alone; Attia 2012 measures CYP2C19, CYP2D6 and CYP3A4 on the dothiepin parent by a recombinant panel. The Attia 2014 subsection and the closing recommendation are owed to a Fable pass",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/droperidol_dothiepin_sources_2026-12-30.progress.md": {
+      "class": "record",
+      "recorded": "2026-12-30",
+      "append_only": true,
+      "what": "the working log of docs/records/2026-12/droperidol_dothiepin_sources_2026-12-30.md",
+      "topic": "Drugs: targets, exposure and entry"
     }
   }
 }

@@ -1,7 +1,7 @@
 # Papers the owner supplied on 29 December 2026
 
 Staged in `data/raw/owner_supplied/2026-12-29/`, which `.gitignore` keeps out of git (line 1, `data/raw/`).
-CLAUDE.md: a file the owner supplied is never committed and never deleted to free disk. Sixteen files, listed as
+CLAUDE.md: a file the owner supplied is never committed and never deleted to free disk. Seventeen files, listed as
 the owner named them, with what each is, its PubMed id and DOI, and the SHA-256 of the staged copy.
 
 | file | PMID | DOI | what it is | bytes | SHA-256 |
@@ -22,11 +22,12 @@ the owner named them, with what each is, its PubMed id and DOI, and the SHA-256 
 | `Wojcikowski_2006_DMD_thioridazine_CYPs.pdf` | 16272405 | 10.1124/dmd.105.006445 | Drug Metab Dispos; the human CYPs in thioridazine metabolism | 298560 | `6c75e95c5c1f50544c2c3d33a1f1c99d816410e15c7a94333452fd9a40c608bc` |
 | `Zanger_Schwab_2013_PharmacolTher_CYP_review.pdf` | 23333322 | 10.1016/j.pharmthera.2012.12.007 | CYP enzymes in drug metabolism, Pharmacol Ther 138(1):103-141; the review section 12.2 item 6 found and never read | 1156717 | `afae1987acf1dfb9ad33b897fbd155ee8131219410b54fd010e92e37e95dc2da` |
 | `vonMoltke_2001_DMD_escitalopram_in_vitro.pdf` | 11454728 | PubMed holds no DOI | Drug Metab Dispos 2001; escitalopram and its metabolites in vitro | 139272 | `85a4d7e5e75076c6c3a5fdd8af3c471c4b16b0b4c5bf176eddc1e4f3b504cdbe` |
+| `Chen_2019_JPsychopharmacol_agomelatine_polymorphisms.pdf` (named `agomelatineV2.pdf` as supplied) | 30789308 | 10.1177/0269881119827959 | Saiz-Rodriguez et al. 2019, J Psychopharmacol, "Polymorphisms in CYP1A2, CYP2C9 and ABCB1 affect agomelatine pharmacokinetics"; supplied 30 December 2026 from the author copy in CSIC's repository at digital.csic.es/bitstream/10261/186615/1/agomelatineV2.pdf, so it is the accepted manuscript and not the version of record, which a quotation from it must say | 406909 | `f39a1606e7658f681fbe79898a01a387b4af67b20cef5e37afae2aea0c4d17c9` |
 
 ## Not supplied, and still owed
 
-- Agomelatine, Chen et al. 2019, J Psychopharmacol, `10.1177/0269881119827959` (PMID 30789308): polymorphisms in
-  CYP1A2, CYP2C9 and ABCB1. The one paper of the session list the owner did not send.
+- Nothing. The last paper of the session list, the agomelatine polymorphism study, arrived on 30 December 2026 and is in the
+  table above. The owner: "Here's the missing one. Don't care in what order they're read."
 - Four papers of the list already have PubMed Central copies a pass can reach by itself: PMC3090085 (21192344),
   PMC4512908 (25974703), PMC10564324 (37032427) and PMC2791978 (19916996).
 
