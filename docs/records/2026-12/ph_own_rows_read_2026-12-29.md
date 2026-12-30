@@ -489,3 +489,69 @@ the page image of journal page 323. The differences are of rendering only: the p
 and this record have a hyphen ("6.0-7.0"), and Yamaguchi's sentence quoted in section 8, point 5, prints the Greek
 letters, "were specific for biliverdin-IXβ and did not reduce biliverdin-IXα", where that point writes "IX beta"
 and "IX alpha"; the table's row carries the printed form. BRENDA's "5" in BLVRB's row was not part of that check.
+
+## 10. Dated addition, 30 December 2026 (evening): the held-back catalysts, and the three enzymes to rule first
+
+**The ruling.** Asked "Decide what a reaction takes when one of its catalysts is held back", with the options "No
+pair until the held one is ruled", "Keep the other catalyst's pair" and "Rule the three enzymes first", the owner
+chose "Rule the three enzymes first" (30 December 2026). So nothing changes on the four reactions now, and PON1,
+ALDH2 and ACOX1 each go to the owner on a card of their own. The session had recommended the first option.
+
+**What each of the three would do to the graph**, on release v0.5 with the table as committed at `5a4677be`
+(`data/releases/v0.5/graph_full/nodes.parquet`, 30 December 2026, runs `run_g8mdt10yp39qyn8q64apvevdt6` and
+`run_9g7nmpe6dzqyfy39ndyv4f07n5`). Today 1,770 reactions carry a pair, 416 have catalysts that disagree and 1,030
+are weighed.
+
+| Enzyme | Its qualifying rows | Reactions naming it | With a centre |
+| --- | --- | --- | --- |
+| ACOX1 (Q15067) | UniProt, PMID 17603022: "Optimum pH is 7.5-8.5." (isoform 2) and "Optimum pH is 8.5." (isoform 1) | 114: 95 peroxisomal, 13 mitochondrial, 6 cytosolic; one carries a pair today (MAR20114, DAO's 9.75) | 8.5 or 8.0 alike: 107 gain a pair, MAR20114 loses its pair (ACOX1 against DAO's 9.75), 6 already disagree through other catalysts; 1,876 pairs, 417 disagreeing, 1,136 weighed |
+| PON1 (P27169) | BRENDA: 8.0, uncommented (PMID 15098021); 10.5, "paraoxonase activity of recombinant PON1-hFc or PON1" (PMID 27838376) | 1: MAR03920, cytosolic, which carries PON3's 8.5 | 8.0: MAR03920 loses its pair (8.0 against 8.5); 1,769 pairs, 417 disagreeing |
+| ALDH2 (P05091) | BRENDA: 8.5 and 9.5, both uncommented (PMID 18621017) | 32: 17 mitochondrial, 13 cytosolic, 1 each in the reticulum and the peroxisome; two carry a pair today (MAR08506, MAR08778, ALDH9A1's 9.4) | 8.5: 9 gain a pair and those two lose theirs; 1,777 pairs, 418 disagreeing. 9.5: 9 gain a pair and those two take the mean, 9.45; 1,779 pairs, 416 disagreeing |
+
+**What each still needs before it can be put well.**
+
+- **ACOX1** can be put now: the two rows are the two isoforms' own statements and 8.5 lies inside both. The
+  question is which value the gene's node takes, 8.5 (the one value both statements hold) or 8.0 (the midpoint the
+  first row is read by), or none until the paper is read. Its paper was not read (below), so how the range of
+  isoform 2 was measured is not known, nor which of UniProt's isoforms is the paper's ACOX1a and which ACOX1b.
+- **PON1** needs its two papers: whether 8.0 is an optimum or the pH of the crystallography paper's assay, and on
+  what substrate, is not known, and the 10.5 is for paraoxon, which is no reaction of the graph.
+- **ALDH2** needs its paper: the two values may be two substrates, or one may be ALDH3A1's.
+
+**Routes tried again on 30 December 2026** (saved under `/home/user/ph_own_rows_pages/retry_2026-12-30/`, out of
+git).
+
+| Paper | Routes and what each answered |
+| --- | --- |
+| PMID 17603022, doi 10.1016/j.bbrc.2007.06.059 (ACOX1) | Europe PMC's record: in PMC as an author manuscript, PMC2732019, free to a reader; its `fullTextXML` service: HTTP 500 three times between 16:48 and 16:49 UTC; the PubMed connector: "PMC sent no full text for PMC2732019"; europepmc.org's PDF address: left unread, robots disallow |
+| PMID 27838376, doi 10.1016/j.pep.2016.11.003 (PON1, 10.5) | Crossref answered 200 (SHA-256 54c8ab87...051b97): one entry, Elsevier's "tdm" licence, which verifies nothing; Europe PMC's record: subscription only, not in PMC |
+| PMID 15098021, doi 10.1038/nsmb767 (PON1, 8.0) | Europe PMC's record: subscription only, not in PMC |
+| PMID 18621017, doi 10.1016/j.abb.2008.06.020 (ALDH2) | Europe PMC's record: subscription only, not in PMC |
+
+The Europe PMC record is SHA-256 c536b1ba...; the abstract of PMID 17603022, as the PubMed connector returned it,
+says the two variants "are expressed differentially in human liver" and that "ACOX1a seems to be more labile and
+exhibits only 50% specific activity toward palmitoyl-CoA as compared to ACOX1b"; it states no pH.
+
+**A report of the ACOX1 paper that this record does not rely on.** At 16:51 UTC the project's coordinating session
+wrote that it had reached the paper's full text through the Consensus connector and reported three things from it:
+that the optimum was measured between pH 6.5 and 10 on palmitoyl-CoA and came out at 8.5 for ACOX1a and at 7.5 to
+8.5 for ACOX1b; that the pH series was run in citrate, glycine-glycine or borate buffer and the standard assay in
+50 mM potassium phosphate at pH 7.5; and that nothing it read says which of UniProt's isoforms is ACOX1a. The
+Consensus route is permitted "only where the article's own licence is an open one that lets any host serve it"
+(CLAUDE.md, "Reading sources"), and no open licence is verified for this article: Crossref's record
+(`https://api.crossref.org/works/10.1016/j.bbrc.2007.06.059`, read 2026-12-30T16:51:46Z, SHA-256
+22aa1ec1127201d4ef77e68675408075416565b5d17525008f8e3b2a5b37c5a8) holds one licence entry, of content version
+"tdm", and Europe PMC's record marks the article as not open access. So this session did not open the text by that
+route, the paper's sentences are not quoted here, and no row or centre rests on the report. If the report is right,
+UniProt's two sentences repeat the paper's, with ACOX1a as UniProt's isoform 1, and the range of ACOX1b is read off
+one activity curve drawn across several buffers. The paper stays unread until the owner supplies it or rules that
+this route may be used for it. Told of the licence, the coordinating session withdrew its report at 16:52 UTC and
+said it would not use the route again here unless the owner rules it open.
+
+**Checked on Opus** (`claude-opus-5-5`, 30 December 2026): each of the two Crossref records holds one licence
+entry, of content version "tdm" (Elsevier's text-and-data-mining licence, starting 2007-08-01 for the ACOX1 paper
+and 2017-03-01 for the PON1 paper), and no entry for the version of record or of unspecified version, so Crossref
+verifies the licence of neither work; the two SHA-256 values match the saved files.
+
+**Not checked.** What this section says of Europe PMC's record was not part of that check. Nothing else here has
+been rechecked by a second pass.

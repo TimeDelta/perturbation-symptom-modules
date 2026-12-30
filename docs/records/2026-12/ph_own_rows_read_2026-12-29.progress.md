@@ -363,3 +363,16 @@ claude-fable-5-2. Saved out of git under `data/raw/owner_supplied/`:
   8.7 for BLVRA marked `contradicted`. Release v0.5 re-measured in run `run_fv6a4smthfd87eqn9rst2qgt1y`: 268 general
   centres, 12 held back, 270 proteins with a centre, 1,637 + 133 = 1,770 pairs, 416 disagreeing, 1,030 weighed;
   MAR04764 (5.36, 7.64), MAR08634 (6.26, 8.54), MAR06511 (3.86, 6.14). Written up as section 9 of the record.
+- Step 29 (30 December 2026, Fable). The owner chose "Rule the three enzymes first" for the held-back catalysts.
+  Measured what a centre for ACOX1, PON1 or ALDH2 would do on release v0.5 (runs `run_g8mdt10yp39qyn8q64apvevdt6`,
+  `run_9g7nmpe6dzqyfy39ndyv4f07n5`). Routes tried again, saved in `/home/user/ph_own_rows_pages/retry_2026-12-30/`:
+  Crossref for 10.1016/j.pep.2016.11.003 answered 200 (`54c8ab877834a18b.txt`, tdm entry only); Europe PMC's search
+  record for the four PMIDs (`c536b1baf156818a.txt`): three subscription only, PMID 17603022 in PMC as PMC2732019;
+  its `fullTextXML` 500 three times; the PubMed connector sent no full text; europepmc.org's PDF address is
+  disallowed by robots and was left unread. Written up as section 10. Next: ACOX1's card, and ask the owner for
+  the four papers.
+- Step 30 (30 December 2026, Fable). The coordinating session reported the ACOX1 paper's pH passage from a Consensus
+  full text. Read Crossref's record for 10.1016/j.bbrc.2007.06.059 (`22aa1ec1127201d4.txt` in the same directory):
+  one licence entry, "tdm". No open licence verified, so the Consensus route stays closed for it under CLAUDE.md;
+  the report is described in section 10 and nothing rests on it. Next: commit, pages, full suite, push; then wait
+  for the owner's answer on ACOX1's card and for the papers.

@@ -216,7 +216,7 @@
         "decision:9.170": "ebe4d101bdcd24f36cf92259324ab4b485227650ceee3a11e783e537074234d3",
         "decision:9.135": "3e48d837302c5472f3690a75aad019d9c0cbc62059edbb3f9e0bb624b7920dd9",
         "decision:9.200": "c40c71d4b908821d03b2a3df109027cc91012b92f9e111059d6596ef51587c33",
-        "decision:9.205": "71d330b29d1771223c2d75d925b07f86d316ddfe25c1dbe80601801f19faf18a",
+        "decision:9.205": "8a694cc2175d39688bbbb34da88c3169212f8c4abc7cd9b2d186779278d4e32a",
         "item:37f": "9f105b6dd63c32107eb8383b01c4d9344c275bc3b361844ce728eafd17f47917",
         "item:42": "8624cb74cfdfdbe1bdee659d9f49c51dad5dcbdce60b908c8a89a450a159c6c7",
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "9d5770a49a01dfd2574cd1868fa56a8d708c9e5d6235ddd684f4ed9b7996e42a",
@@ -225,7 +225,7 @@
         "file:mechanistic_pathway_learning/models/root_finder.py": "3ebedb8771b4eb081fff04a601acb98d2970f23153e3f4d45c8751e757bbd5ef"
       },
       "checked": "2026-12-30",
-      "checked_at_commit": "607328b7",
+      "checked_at_commit": "83f8f310",
       "partner": "20cf5467-e80b",
       "figure": "05_encoder_as_built",
       "source_sha256": "d229208aab99d146e810c5547f2d19f102fa199b53abca7154c1975a3c65e45c",
@@ -1602,7 +1602,7 @@
         "decision:9.135": "3e48d837302c5472f3690a75aad019d9c0cbc62059edbb3f9e0bb624b7920dd9",
         "decision:9.167": "12b4842c0eb1ae2b727502722c04716dfd805c0e1d323d66a73bc0614e7ee41a",
         "decision:9.200": "c40c71d4b908821d03b2a3df109027cc91012b92f9e111059d6596ef51587c33",
-        "decision:9.205": "71d330b29d1771223c2d75d925b07f86d316ddfe25c1dbe80601801f19faf18a",
+        "decision:9.205": "8a694cc2175d39688bbbb34da88c3169212f8c4abc7cd9b2d186779278d4e32a",
         "item:37f": "9f105b6dd63c32107eb8383b01c4d9344c275bc3b361844ce728eafd17f47917",
         "item:40": "75cafd31d2be46360b9071560430276105af4c32ae11dae09c81f804f9a97ecd",
         "file:mechanistic_pathway_learning/models/linear_response_encoder.py": "9d5770a49a01dfd2574cd1868fa56a8d708c9e5d6235ddd684f4ed9b7996e42a",
@@ -1614,7 +1614,7 @@
         "file:mechanistic_pathway_learning/models/minimum_description_length_selection.py": "20eaeb3ca2c3e5a903fcd019917fc0f5aba9d658ec2913ba9c046f41ef990ea5"
       },
       "checked": "2026-12-30",
-      "checked_at_commit": "607328b7",
+      "checked_at_commit": "83f8f310",
       "revision": 335
     },
     "mtp7zsmsxgy.24431": {
