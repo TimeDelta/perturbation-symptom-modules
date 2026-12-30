@@ -8343,6 +8343,13 @@
       "append_only": true,
       "what": "the working log of docs/records/2026-12/agnp_guideline_enzymes_2026-12-29.md",
       "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2026-12/adra1b_row_2026-12-30.md": {
+      "class": "record",
+      "recorded": "2026-12-30",
+      "append_only": true,
+      "topic": "The physiology graph",
+      "what": "the ADRA1B draft row for the curated presynaptic receptor table, drafted over nine Fable passes and not added to the table: each of the eleven cells with the quotation it rests on, the two sources (Ishibashi et al. 2022 for nine cells, Tashima et al. 2021 for population and effect_on_release under decision 9.209) and their shared laboratory, how the bicuculline block settles GABA against glycine without strychnine, and what stays inferred: the two-paper chain behind effect_on_release, the three limits on site, and the constructed role and unmeasured mechanism"
     }
   }
 }

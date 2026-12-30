@@ -118,6 +118,17 @@ def test_curated_tables_in_the_repository_are_well_formed():
     assert receptors.role.isin({"autoreceptor", "heteroreceptor"}).all()
     assert receptors.pmid.notna().all() and receptors.doi.notna().all() and receptors.supporting_quote.str.len().min() > 20
     assert not receptors.duplicated(["receptor_gene", "population", "role", "site"]).any()
+    # decision 9.209: a cell may carry its own source, named in cell_sources as "column=pmid" pairs separated by
+    # semicolons, where that cell rests on a different study from the row's own pmid. Empty on a row whose every
+    # cell rests on the row's citation, which is every row as of 30 December 2026.
+    assert "cell_sources" in receptors.columns
+    for entry in receptors.cell_sources.dropna():
+        if not str(entry).strip():
+            continue
+        for pair in str(entry).split(";"):
+            column, _, pmid = pair.partition("=")
+            assert column.strip() in receptors.columns, f"cell_sources names no such column: {column}"
+            assert pmid.strip().isdigit(), f"cell_sources needs a numeric pmid: {pair}"
     targets = pd.read_csv(Path("docs/curated_oxidant_targets.csv"))
     assert set(targets.effect_sign) <= {-1, 1} and targets.pmid.notna().all() and targets.doi.notna().all()
     sources = pd.read_csv(Path("docs/curated_oxidant_sources.csv"))
