@@ -8399,6 +8399,13 @@
       "append_only": true,
       "topic": "The physiology graph",
       "what": "decision 9.210 and amendment item 66: the owner's ruling that a curated presynaptic receptor row may name a receptor class where its source resolves no subtype, the eleven rows it reaches (three alpha-1-adrenoceptor rows restored and eight GABA-A rows collapsed into four), the loader guard that stops a blank gene cell minting a GENE: node, what a class row cannot reach, and the two corrections to the scope as it was first put"
+    },
+    "docs/records/2026-12/sampled_physiologies_2026-12-30.md": {
+      "class": "record",
+      "recorded": "2026-12-30",
+      "append_only": true,
+      "topic": "Design, registration and decisions",
+      "what": "decision 9.212: the owner's acceptance of carrying uncertainty in a sourced constant by sampling X physiologies that all train with parameters shared in place, rather than by learning the constant, with the range ends reported on the finished fit rather than trained on (\"Reporting only\") and the condition that too large an X reverts to one-at-a-time; why the end-flag was dropped for recorded drawn values; the four things still owed, the January-run question among them; and two points of the relaying session's own, the range typology and the gate-absorption check"
     }
   }
 }
