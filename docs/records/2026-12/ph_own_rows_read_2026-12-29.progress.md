@@ -356,3 +356,10 @@ claude-fable-5-2. Saved out of git under `data/raw/owner_supplied/`:
   http://onlinelibrary.wiley.com/termsAndConditions#vor, start 2004-08-31, so the licence is the publisher's terms
   at that address. The same pass wrote the three rows of `docs/data_sources.md`. The read ends here; the build
   waits for the owner's ruling on the NADPH reaction's value.
+
+- Step 28 (30 December 2026, Fable). The owner chose "7.4, Yamaguchi in phosphate" for MAR08634. Built the
+  per-reaction centres: the column `measured_on_reactions`, the route `primary_paper_full_text`, the verdict
+  `set_aside_by_ruling`, three new rows for BLVRA and one for BLVRB, BLVRB's 5.0 tagged to MAR06511, BRENDA's 6.7 and
+  8.7 for BLVRA marked `contradicted`. Release v0.5 re-measured in run `run_fv6a4smthfd87eqn9rst2qgt1y`: 268 general
+  centres, 12 held back, 270 proteins with a centre, 1,637 + 133 = 1,770 pairs, 416 disagreeing, 1,030 weighed;
+  MAR04764 (5.36, 7.64), MAR08634 (6.26, 8.54), MAR06511 (3.86, 6.14). Written up as section 9 of the record.

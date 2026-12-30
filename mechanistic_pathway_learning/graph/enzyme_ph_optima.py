@@ -15,8 +15,10 @@ docs/records/2026-12/ph_profile_check_2026-12-29.md).
 **Which centres qualify**, ruled the same day on the question "Which centres are well enough derived to carry a bell?":
 a single stated value, or the midpoint of a stated range up to 1.0 pH units wide. That is 282 of the 322 proteins with
 a usable optimum claim; the 40 whose centre is the midpoint of a wider range keep the Gaussian, as does every protein
-with no sourced optimum at all. Of the 282, 269 carry a centre: 13 are held back by decision 9.205 (below). (The
-counts were 284 of 324 until the read of 29 December 2026 below marked MDH1's and MDH2's rows.) The
+with no sourced optimum at all. Of the 282, 270 carry a centre: 12 are held back by decision 9.205 (below). (The
+counts were 284 of 324 until the read of 29 December 2026 below marked MDH1's and MDH2's rows, and 269 and 13 until
+BLVRA's centres were built per reaction on 30 December 2026. Since that build 280 of the 282 pass on rows that speak
+for the whole protein, 268 of them with a centre, and BLVRA and BLVRB pass on rows measured on a named reaction.) The
 audit behind the bar is section 14 of
 docs/records/2026-12/curated_enzyme_ph_optima_2026-12-28.md: of the 326 it counted, 117 are confirmed against the
 paper behind them, 111 are midpoints rather than measured maxima, and 119 rest on a database sentence not checked
@@ -40,12 +42,27 @@ contains its stated 7.5. SLC7A2 does not disagree with itself and keeps its cent
 on their face, which are marked `contradicted`: FMO1's 9.5 is FMO2's and SRD5A2's 6.9 and 6.0-8.5 are SRD5A3's and
 SRD5A1's (rows of other isoenzymes filed under a shared EC number), one of PON1's 10.5 rows is a bacterial enzyme's,
 and MDH1's and MDH2's 6.5 and 9.0 are the two ends of the range a paper assayed, on the pig enzymes. So FMO1 (8.5)
-and SRD5A2 (5.25) agree with themselves and carry a centre again, and MDH1 and MDH2 have no qualifying row. Of the
-282 proteins that pass the bar, 16 have more than one such row and 13 still disagree, 9 by more than 0.5 pH units and
-6 by more than 1.0 (PON1, MPST, TPP1, BLVRA, CTSD, ACSL5). The read sorts the 13 by cause, and none of them can be
-settled by correcting a row: CHSY3, BLVRA and TPP1 have one optimum per activity, ACSL5 and ACOX1 per splice variant,
-MPST, CP, GMPR2 and ALDH2 are one reaction measured two ways or not yet read, CTSD and PON1 hold a value for a
-reaction the graph does not have, and ARG1 and LRAT fail only the tolerance. Each waits for the owner's ruling.
+and SRD5A2 (5.25) agree with themselves and carry a centre again, and MDH1 and MDH2 have no qualifying row. As that
+read left the table on 29 December 2026: of the 282 proteins that passed the bar, 16 had more than one such row and 13
+still disagreed, 9 by more than 0.5 pH units and 6 by more than 1.0 (PON1, MPST, TPP1, BLVRA, CTSD, ACSL5). The read
+sorts the 13 by cause, and none of them can be settled by correcting a row: CHSY3, BLVRA and TPP1 have one optimum
+per activity, ACSL5 and ACOX1 per splice variant, MPST, CP, GMPR2 and ALDH2 are one reaction measured two ways or not
+yet read, CTSD and PON1 hold a value for a reaction the graph does not have, and ARG1 and LRAT fail only the
+tolerance. Each waits for the owner's ruling, and BLVRA's was the first.
+
+**A row may name the reactions it was measured on, and then speaks only for those** (decision 9.205, the owner, 30
+December 2026, on BLVRA: "Per reaction, after the primary read"). The column is REACTION_TAG_COLUMN. On a reaction a
+row names, the protein contributes the centre of the rows measured there (centres_per_reaction_passing_the_bar,
+under the same bar and the same agreement rule) and not its general centre; on a reaction none of its rows name, a
+protein whose rows are all tagged is unsourced. BLVRA is the first case, from the three papers the owner supplied
+(section 8 of the read's record): its NADH reaction (MAR04764) is centred at 6.5, the midpoint of the 6.0 to 7.0 two
+papers of one laboratory state, and its NADPH reaction (MAR08634) at 7.4, which the owner chose over the 8.5 to 8.75
+the same two papers measured in Tris ("7.4, Yamaguchi in phosphate"); the Tris row stays in the table with the
+verdict `set_aside_by_ruling`, which no centre is read from. BRENDA's 6.7 and 8.7 for BLVRA are the rat enzyme's
+values and are marked `contradicted`. BLVRB's 5.0 is tagged to its flavin reductase reaction (MAR06511) and its 8.2 to
+NO_GRAPH_REACTION, being measured on the beta isomer of biliverdin, so neither reaches the two bilirubin reactions,
+whose gene rule names BLVRB although three works say it does not reduce the alpha isomer. That leaves 12 proteins
+held back.
 
 **Why the pair lands on reaction nodes and not on protein nodes.** The pH weight multiplies a node's throughput, and
 it reaches only nodes that sit in one compartment (graph/compartment_ph.py). Protein nodes carry no compartment in
@@ -62,7 +79,9 @@ that disagree and keep the Gaussian with their disagreement counted. (Before dec
 proteins the three counts were 1,920, 2,053 and 423; 295 reactions lost a pair with it and 10 gained one, their
 remaining sourced catalysts no longer being contradicted. With the centre back on FMO1 and SRD5A2 five reactions
 gained a pair and three lost one, the three that FMO1 shares with FMO2, whose 9.5 disagrees with its 8.5; the counts
-before that were 1,635, 1,768 and 413.) "One sourced catalyst" counts the sourced genes
+before that were 1,635, 1,768 and 413. The per-reaction build of 30 December 2026 left all three counts as they
+were: the two bilirubin reactions each had one sourced catalyst before it, BLVRB at 5.0, and have one after it, BLVRA
+at 6.5 and 7.4; three reactions carry a centre measured on them.) "One sourced catalyst" counts the sourced genes
 of the rule and not the genes: a rule naming five isozymes of which one has a curated optimum takes that one's pair.
 
 **Carrying a pair is not being weighed.** The encoder reads a pair only on a node in a single governed compartment,
@@ -90,31 +109,93 @@ WIDEST_RANGE_FOR_A_CENTRE = 1.0
 # values in, one decimal place.
 AGREEMENT_TOLERANCE = 0.1
 ENSEMBL_GENE_PATTERN = re.compile(r"ENSG\d+")
-# the routes of configs/curated_enzyme_ph_optima_draft.csv, in the order a centre is taken from them: a UniProt
-# pH-dependence comment before a BRENDA pH_Optimum page, as section 11 of the curation record reads them. EpHod's
-# table is excluded there and here, being BRENDA's own 2022 rows at one remove.
-CENTRE_ROUTE_ORDER = ("uniprot_comment", "brenda_2026.1_ph_optimum_page")
+# the routes of configs/curated_enzyme_ph_optima_draft.csv, in the order a centre is taken from them: a primary paper
+# read in full by a session (since 30 December 2026, the first rows being BLVRA's and BLVRB's from the papers the
+# owner supplied) before a UniProt pH-dependence comment, and that before a BRENDA pH_Optimum page, as section 11 of
+# the curation record reads the last two. EpHod's table is excluded there and here, being BRENDA's own 2022 rows at
+# one remove.
+PRIMARY_PAPER_ROUTE = "primary_paper_full_text"
+CENTRE_ROUTE_ORDER = (PRIMARY_PAPER_ROUTE, "uniprot_comment", "brenda_2026.1_ph_optimum_page")
+# The column that names the reaction nodes a row was measured on, separated by semicolons (decision 9.205, the owner,
+# 30 December 2026: "Per reaction, after the primary read"). A row with no entry there speaks for the protein on
+# every reaction it catalyses, as every row did before that date; a row with one speaks only for the reactions named.
+REACTION_TAG_COLUMN = "measured_on_reactions"
+# What that column holds for a measurement on a reaction the graph has no node for (BLVRB's optimum on the beta
+# isomer of biliverdin): the row is kept as evidence and reaches no node.
+NO_GRAPH_REACTION = "no_graph_reaction"
+
+
+def reactions_a_row_was_measured_on(tag) -> tuple[str, ...]:
+    """The reaction ids of one cell of REACTION_TAG_COLUMN, empty for a row that names none."""
+    if not isinstance(tag, str):
+        return ()
+    return tuple(part.strip() for part in tag.split(";") if part.strip())
+
+
+def _qualifying_rows(optima: pd.DataFrame) -> pd.DataFrame:
+    """The rows a centre may be taken from, each with its range `width` and the `reaction_tags` it carries.
+
+    A row counts when it is human, states an optimum (not an assay pH), carries the verdict `curated` or
+    `single_source` and comes from one of CENTRE_ROUTE_ORDER.
+    """
+    rows = optima[(optima.organism_is_human == True) & (optima.value_kind == "optimum")  # noqa: E712 - pandas mask
+                  & optima.verdict.isin(["curated", "single_source"])
+                  & optima.source_route.isin(CENTRE_ROUTE_ORDER)]
+    # ENPP6 carries UniProt's own "Optimum pH is 8.5-7.5.", written with its ends the wrong way round, so the
+    # width is taken as a distance and not a difference (section 14 of the curation record)
+    width = (rows.range_high.astype(float) - rows.range_low.astype(float)).abs().fillna(0.0)
+    tags = (rows[REACTION_TAG_COLUMN] if REACTION_TAG_COLUMN in rows.columns
+            else pd.Series([None] * len(rows), index=rows.index, dtype=object))
+    return rows.assign(width=width, reaction_tags=[reactions_a_row_was_measured_on(tag) for tag in tags])
+
+
+def _rows_of_the_best_route(rows: pd.DataFrame) -> pd.DataFrame:
+    """Of the qualifying rows of one protein, or of one protein on one reaction, those of the first route with any."""
+    best_route = next(route for route in CENTRE_ROUTE_ORDER if (rows.source_route == route).any())
+    return rows[rows.source_route == best_route]
+
+
+def _centre_of_rows(rows: pd.DataFrame) -> float | None:
+    """The centre the rows of one route give: the first row's value, or None where the bar or decision 9.205 stops it.
+
+    The first row has to state a single pH or a range no wider than WIDEST_RANGE_FOR_A_CENTRE, and no other row that
+    passes the same bar may state a value more than AGREEMENT_TOLERANCE away.
+    """
+    if float(rows.width.iloc[0]) > WIDEST_RANGE_FOR_A_CENTRE:
+        return None
+    values = [float(value) for value in rows.value_ph[rows.width <= WIDEST_RANGE_FOR_A_CENTRE]]
+    if max(values) - min(values) > AGREEMENT_TOLERANCE:
+        return None
+    return float(rows.value_ph.iloc[0])
 
 
 def qualifying_rows_of_the_route_taken(optima: pd.DataFrame) -> dict[str, pd.DataFrame]:
-    """UniProt accession -> the rows of its best route, in the table's order, each with its range `width`.
+    """UniProt accession -> the rows of its best route that name no reaction, in the table's order, with their `width`.
 
-    `optima` is configs/curated_enzyme_ph_optima_draft.csv. A row counts when it is human, states an optimum (not an
-    assay pH), carries the verdict `curated` or `single_source` and comes from one of CENTRE_ROUTE_ORDER; a protein's
-    best route is the first of CENTRE_ROUTE_ORDER that holds such a row for it.
+    `optima` is configs/curated_enzyme_ph_optima_draft.csv. These are the rows that speak for the protein on every
+    reaction it catalyses (which rows count is in _qualifying_rows); a protein's best route is the first of
+    CENTRE_ROUTE_ORDER that holds such a row for it. A row that names the reactions it was measured on is left to
+    qualifying_rows_per_reaction, so a protein all of whose rows are tagged does not appear here.
     """
-    human = optima[(optima.organism_is_human == True) & (optima.value_kind == "optimum")  # noqa: E712 - pandas mask
-                   & optima.verdict.isin(["curated", "single_source"])
-                   & optima.source_route.isin(CENTRE_ROUTE_ORDER)]
-    rows_by_accession: dict[str, pd.DataFrame] = {}
-    for accession, rows in human.groupby("uniprot_accession"):
-        best_route = next(route for route in CENTRE_ROUTE_ORDER if (rows.source_route == route).any())
-        of_route = rows[rows.source_route == best_route]
-        # ENPP6 carries UniProt's own "Optimum pH is 8.5-7.5.", written with its ends the wrong way round, so the
-        # width is taken as a distance and not a difference (section 14 of the curation record)
-        width = (of_route.range_high.astype(float) - of_route.range_low.astype(float)).abs().fillna(0.0)
-        rows_by_accession[str(accession)] = of_route.assign(width=width)
-    return rows_by_accession
+    rows = _qualifying_rows(optima)
+    untagged = rows[[len(tags) == 0 for tags in rows.reaction_tags]]
+    return {str(accession): _rows_of_the_best_route(of_protein)
+            for accession, of_protein in untagged.groupby("uniprot_accession")}
+
+
+def qualifying_rows_per_reaction(optima: pd.DataFrame) -> dict[tuple[str, str], pd.DataFrame]:
+    """(UniProt accession, reaction id) -> the rows of the best route measured on that reaction, with their `width`.
+
+    Only rows that name reactions in REACTION_TAG_COLUMN appear, once under each reaction they name; NO_GRAPH_REACTION
+    is a key like any other and matches no node. The best route is chosen per protein and reaction, so a primary
+    paper read for one reaction does not displace a database row for another.
+    """
+    rows = _qualifying_rows(optima)
+    positions_by_pair: dict[tuple[str, str], list[int]] = {}
+    for position, (accession, tags) in enumerate(zip(rows.uniprot_accession, rows.reaction_tags)):
+        for reaction in tags:
+            positions_by_pair.setdefault((str(accession), reaction), []).append(position)
+    return {pair: _rows_of_the_best_route(rows.iloc[positions]) for pair, positions in positions_by_pair.items()}
 
 
 def proteins_whose_own_rows_disagree(optima: pd.DataFrame) -> dict[str, list[float]]:
@@ -122,7 +203,9 @@ def proteins_whose_own_rows_disagree(optima: pd.DataFrame) -> dict[str, list[flo
 
     The proteins decision 9.205 takes the pair from (the owner, 29 December 2026, choosing "No pair, then read the 18
     on Fable"): the first row of the route passes the bar, and another row of the same route that passes it states a
-    value more than AGREEMENT_TOLERANCE away. Which row belongs to which reaction is not known until that read.
+    value more than AGREEMENT_TOLERANCE away. Only rows that name no reaction are compared here; once a read has
+    tagged a protein's rows to the reactions they were measured on, the rows of different reactions are no longer
+    set against each other (centres_per_reaction_passing_the_bar).
     """
     disagreeing: dict[str, list[float]] = {}
     for accession, rows in qualifying_rows_of_the_route_taken(optima).items():
@@ -140,14 +223,27 @@ def centres_passing_the_bar(optima: pd.DataFrame) -> dict[str, float]:
     A protein qualifies when the first row of its best route (qualifying_rows_of_the_route_taken) states a single pH
     or a range no wider than WIDEST_RANGE_FOR_A_CENTRE, and no other row of that route passing the same bar states a
     value more than AGREEMENT_TOLERANCE away (proteins_whose_own_rows_disagree, decision 9.205). The stated value in
-    that table is already the midpoint where the source gives a range.
+    that table is already the midpoint where the source gives a range. Rows that name the reactions they were
+    measured on are not read here; centres_per_reaction_passing_the_bar reads those.
     """
-    disagreeing = proteins_whose_own_rows_disagree(optima)
     centres: dict[str, float] = {}
     for accession, rows in qualifying_rows_of_the_route_taken(optima).items():
-        if float(rows.width.iloc[0]) <= WIDEST_RANGE_FOR_A_CENTRE and accession not in disagreeing:
-            centres[accession] = float(rows.value_ph.iloc[0])
+        centre = _centre_of_rows(rows)
+        if centre is not None:
+            centres[accession] = centre
     return centres
+
+
+def centres_per_reaction_passing_the_bar(optima: pd.DataFrame) -> dict[tuple[str, str], float | None]:
+    """(UniProt accession, reaction id) -> the pH the protein's curve is centred on for that reaction, or None.
+
+    The rows are those that name the reaction in REACTION_TAG_COLUMN (qualifying_rows_per_reaction), and the bar and
+    the agreement rule are the ones a protein's untagged rows meet, applied within the one reaction. None means the
+    protein has rows measured on that reaction and they give no centre (too wide a range, or rows that disagree), so
+    the protein is unsourced there; it does not fall back to the protein's untagged rows, which were measured on
+    something else or on nothing stated.
+    """
+    return {pair: _centre_of_rows(rows) for pair, rows in qualifying_rows_per_reaction(optima).items()}
 
 
 def ensembl_gene_of_accession(nodes: pd.DataFrame) -> dict[str, str]:
@@ -170,33 +266,60 @@ def ensembl_gene_of_accession(nodes: pd.DataFrame) -> dict[str, str]:
 
 
 def ionisation_constants_per_node(nodes: pd.DataFrame, centres: dict[str, float],
-                                  separation: float = IONISATION_SEPARATION) -> tuple[np.ndarray, dict[str, int]]:
+                                  separation: float = IONISATION_SEPARATION,
+                                  reaction_centres: dict[tuple[str, str], float | None] | None = None,
+                                  ) -> tuple[np.ndarray, dict[str, int]]:
     """[N, 2] the two constants of every node, not-a-number on both where none is sourced, and a count of each case.
 
     A reaction takes `centre - separation / 2` and `centre + separation / 2` from its sourced catalyst, or from
     several that agree to within AGREEMENT_TOLERANCE. Every other node, reactions whose sourced catalysts disagree
     included, takes not-a-number and so keeps the per-compartment Gaussian of ruling S3a.
+
+    `centres` holds one centre per protein, used on every reaction it catalyses. `reaction_centres`
+    (centres_per_reaction_passing_the_bar) holds the centres measured on a named reaction: on that reaction a
+    protein contributes that centre and not its general one, and contributes nothing where the entry is None. A
+    protein whose rows are all tagged is unsourced on every reaction it was not measured on.
     """
+    reaction_centres = reaction_centres or {}
     ensembl_of_accession = ensembl_gene_of_accession(nodes)
-    centres_by_gene: dict[str, list[float]] = {}
-    for accession, centre in centres.items():
+    accessions_by_gene: dict[str, list[str]] = {}
+    for accession in sorted(set(centres) | {accession for accession, _ in reaction_centres}):
         identifier = ensembl_of_accession.get(accession)
         if identifier is not None:
-            centres_by_gene.setdefault(identifier, []).append(float(centre))
+            accessions_by_gene.setdefault(identifier, []).append(accession)
     constants = np.full((len(nodes), 2), np.nan, dtype=np.float64)
     counts = {"reactions_with_one_sourced_catalyst": 0, "reactions_whose_catalysts_agree": 0,
-              "reactions_whose_catalysts_disagree": 0, "proteins_with_a_centre_in_the_graph": 0}
-    counts["proteins_with_a_centre_in_the_graph"] = sum(1 for accession in centres if accession in ensembl_of_accession)
+              "reactions_whose_catalysts_disagree": 0, "proteins_with_a_centre_in_the_graph": 0,
+              "reactions_with_a_centre_measured_on_them": 0, "reaction_tags_naming_no_reaction_node": 0}
+    reaction_ids = {str(node_id) for node_id, node_type in zip(nodes.node_id, nodes.node_type)
+                    if node_type == "reaction"}
+    counts["reaction_tags_naming_no_reaction_node"] = sum(
+        1 for _, reaction in reaction_centres if reaction != NO_GRAPH_REACTION and reaction not in reaction_ids)
+    with_a_centre = set(centres) | {
+        accession for (accession, reaction), centre in reaction_centres.items()
+        if centre is not None and reaction in reaction_ids}
+    counts["proteins_with_a_centre_in_the_graph"] = sum(
+        1 for accession in with_a_centre if accession in ensembl_of_accession)
     rules = nodes["gene_reaction_rule"] if "gene_reaction_rule" in nodes.columns else None
     if rules is None:
         return constants, counts
-    for position, (node_type, rule) in enumerate(zip(nodes.node_type, rules)):
+    for position, (node_id, node_type, rule) in enumerate(zip(nodes.node_id, nodes.node_type, rules)):
         if node_type != "reaction" or not isinstance(rule, str) or not rule.strip():
             continue
-        sourced = [centre for identifier in set(ENSEMBL_GENE_PATTERN.findall(rule))
-                   for centre in centres_by_gene.get(identifier, [])]
+        sourced: list[float] = []
+        measured_here = False
+        for identifier in set(ENSEMBL_GENE_PATTERN.findall(rule)):
+            for accession in accessions_by_gene.get(identifier, []):
+                if (accession, str(node_id)) in reaction_centres:
+                    centre_here = reaction_centres[(accession, str(node_id))]
+                    if centre_here is not None:
+                        sourced.append(float(centre_here))
+                        measured_here = True
+                elif accession in centres:
+                    sourced.append(float(centres[accession]))
         if not sourced:
             continue
+        counts["reactions_with_a_centre_measured_on_them"] += int(measured_here)
         if len(sourced) == 1:
             counts["reactions_with_one_sourced_catalyst"] += 1
         elif max(sourced) - min(sourced) <= AGREEMENT_TOLERANCE:

@@ -414,3 +414,78 @@ and typed, not copied from a text layer. Crossref's licence entries for the thre
 passing (the 1994 one was verified by an Opus pass on 30 December; the other two are an Opus step). No
 `docs/references.bib` entry has been built for the works of sections 7 and 8. Nothing here has been rechecked by a
 second pass.
+
+## 9. Dated addition, 30 December 2026 (later): the owner's ruling on the NADPH reaction, and the build
+
+**The ruling.** Asked "Decide which measured pH optimum BLVRA's NADPH reaction (MAR08634) takes", with the options
+"7.4, Yamaguchi in phosphate", "8.5, Maines in Tris" and "No pair, two methods disagree", the owner chose "7.4,
+Yamaguchi in phosphate" (30 December 2026). Before choosing they asked "the papers were read and interpreted by
+fable though?"; the answer given was that section 8 was read and written in this session on `claude-fable-5-2`,
+that the one Opus pass verified licences and wrote the `docs/data_sources.md` rows and commit messages, and that
+no second Fable pass has rechecked the section.
+
+**What was built**, on Fable, the same day.
+
+- **The table** (`configs/curated_enzyme_ph_optima_draft.csv`) has a column `measured_on_reactions`: the reaction
+  nodes a row was measured on, separated by semicolons, empty on every row that speaks for its protein as a whole.
+  `no_graph_reaction` marks a measurement on a reaction the graph has no node for. A new route,
+  `primary_paper_full_text`, is taken before a UniProt comment and a BRENDA row. A new verdict,
+  `set_aside_by_ruling`, marks a human measurement the owner's ruling does not use; no centre is read from it.
+- **BLVRA's rows.** NADH, 6.0 to 7.0, value 6.5, on MAR04764, verdict `curated` (two papers of one laboratory on
+  two preparations). NADPH in phosphate, 7.4, on MAR08634, `single_source`, with the ruling in its note. NADPH in
+  Tris, 8.5 to 8.75, value 8.625, on MAR08634, `set_aside_by_ruling`. BRENDA's 6.7 and 8.7 (PMID 20934804) are
+  marked `contradicted`: they are the rat enzyme's values (section 8, point 1).
+- **BLVRB's rows.** The 5.0 of PMID 10620517 is tagged to MAR06511, the one flavin reductase reaction the graph
+  gives BLVRB. Yamaguchi's 8.2 joins the table as a row on the beta isomer, tagged `no_graph_reaction`.
+- **The code** (`graph/enzyme_ph_optima.py`): `centres_per_reaction_passing_the_bar` gives a centre per protein and
+  reaction from the tagged rows, under the bar of decision 9.200 and the agreement rule of 9.205 applied within the
+  reaction; `ionisation_constants_per_node` takes that centre on the reaction named and the protein's general
+  centre elsewhere, and treats a protein whose rows are all tagged as unsourced on a reaction none of them name.
+  `graph/compartment_ph.py` passes both to the encoder's inputs.
+
+**Measured on release v0.5 after the build** (`data/releases/v0.5/graph_full/nodes.parquet`, 30 December 2026, run
+`run_fv6a4smthfd87eqn9rst2qgt1y`).
+
+| Quantity | Before | After |
+| --- | --- | --- |
+| Proteins that pass the bar | 282 | 282 (280 on untagged rows; BLVRA and BLVRB on tagged rows) |
+| Proteins that carry a centre | 269 | 270 (268 general; BLVRA and BLVRB per reaction) |
+| Proteins held back, their own rows disagreeing | 13 | 12 |
+| Reactions with one sourced catalyst, with several that agree, with a pair | 1,637, 133, 1,770 | the same |
+| Reactions whose sourced catalysts disagree | 416 | 416 |
+| Reactions weighed (a pair, in one governed compartment) | 1,030 | 1,030 |
+| MAR04764, bilirubin with NADH | (3.86, 6.14), BLVRB's 5.0 | (5.36, 7.64), BLVRA's 6.5 |
+| MAR08634, bilirubin with NADPH | (3.86, 6.14), BLVRB's 5.0 | (6.26, 8.54), BLVRA's 7.4 |
+| MAR06511, BLVRB's flavin reductase | (3.86, 6.14) | (3.86, 6.14) |
+
+The reaction counts do not move because each bilirubin reaction had one sourced catalyst before (BLVRB) and has
+one after (BLVRA). With the cytosol at 7.2, the weight of MAR04764 is 1.14 at 6.9 and 0.80 at 7.5, and that of
+MAR08634 is 0.93 and 1.01 (the same run). Every tag names a reaction node of release v0.5.
+
+**Choices of the session's own in this build, each open to the owner's correction.**
+
+1. **BLVRB's 5.0 is tagged to MAR06511 without its paper's full text.** The abstract states the optimum for "both
+   the flavin reductase and biliverdin reductase activities". Which flavin was assayed is not read, and MAR06511's
+   flavin is FAD. The tag keeps what MAR06511 carried before and takes the 5.0 off the two bilirubin reactions.
+2. **The two bilirubin reactions now take BLVRA's centre alone although their gene rule also names BLVRB.** That
+   follows the rule already built, that a reaction takes the pair of its sourced catalysts and an unsourced one
+   does not count. Whether the rule should name BLVRB is the graph-curation question of section 8, still open.
+3. **A primary paper read in full outranks a database row** for the protein and reaction it was read for. No
+   other protein has such a row yet.
+4. **Where a protein's rows on one reaction give no centre, it does not fall back to its general centre there.**
+   No protein is in that case yet.
+
+**What this leaves of section 7's last question.** Four reactions carry a pair from one catalyst while another
+catalyst is held back: MAR03920 (PON1 held; PON3 8.5), MAR08506 and MAR08778 (ALDH2 held; ALDH9A1 9.4) and
+MAR20114 (ACOX1 held; DAO 9.75). That is the owner's to rule.
+
+**Not checked.** The study sheet's figure 05 and equations table were read against the build and nothing in them
+changed, except the equations table's "the 13 proteins", corrected to 12 at doc revision 335. No second Fable pass
+has rechecked the read or the build. No `docs/references.bib` entries were built for the three papers.
+
+**Checked by an Opus pass** (`claude-opus-5-5`, 30 December 2026): every quotation of the four new rows and of
+section 8's sentences from the 1994 and 1996 papers is word for word in its source, the 1993 sentence by eye from
+the page image of journal page 323. The differences are of rendering only: the papers print a dash where the rows
+and this record have a hyphen ("6.0-7.0"), and Yamaguchi's sentence quoted in section 8, point 5, prints the Greek
+letters, "were specific for biliverdin-IXβ and did not reduce biliverdin-IXα", where that point writes "IX beta"
+and "IX alpha"; the table's row carries the printed form. BRENDA's "5" in BLVRB's row was not part of that check.

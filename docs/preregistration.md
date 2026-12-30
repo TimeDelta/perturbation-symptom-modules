@@ -1829,8 +1829,13 @@ row that is a range wider than the bar and contains its stated value, so it does
 of the same record.) The read was made the same day (`docs/records/2026-12/ph_own_rows_read_2026-12-29.md`) and
 marked eight rows that are wrong on their face: FMO1 and SRD5A2 carried rows of other isoenzymes and carry a centre
 again, one of PON1's rows is a bacterial enzyme's, and MDH1's and MDH2's rows are the ends of an assayed range on
-the pig enzymes, so those two have no qualifying row. **13 of the 282 are held back now and 269 carry a centre**;
-what the 13 need is a ruling on each cause, not a corrected row. The pair reaches a reaction whose gene rule names exactly one such protein, or several that
+the pig enzymes, so those two have no qualifying row. That left 13 of the 282 held back; what they need is a ruling
+on each cause, not a corrected row. **The first such ruling was BLVRA's, on 30 December 2026: a row may name the
+reactions it was measured on, and then speaks only for those** (the owner: "Per reaction, after the primary read",
+and for the NADPH reaction "7.4, Yamaguchi in phosphate"; sections 8 and 9 of the same record). Its NADH reaction is
+centred at 6.5 and its NADPH reaction at 7.4, from the papers the owner supplied, and BLVRB's rows name the reactions
+they were measured on. **12 of the 282 are held back now and 270 carry a centre**, BLVRA and BLVRB one per reaction.
+The pair reaches a reaction whose gene rule names exactly one such protein, or several that
 agree to within 0.1 pH units; on release v0.5 that is 1,770 reactions of the 7,739 that carry a rule (2,053 before
 decision 9.205, 1,768 before its read). **Only 1,030 of them are weighed**: the encoder reads a pair on a node in one
 governed compartment, and the other 740 span compartments, 690 of them between cytosol and extracellular space, and

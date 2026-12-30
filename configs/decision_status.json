@@ -490,8 +490,8 @@
   "9.135": {
    "class": "session",
    "reason": "built on 29 December 2026 under decision 9.200 for the human optima that pass the owner's bar, with the weight scaled to 1 at rest as the owner ruled that day; a session owes the other-species fallback, whose 253 other-vertebrate rows of configs/curated_enzyme_ph_optima_draft.csv are not verified as orthologues, on Fable; the owner's questions left on the row are the width's start and bounds against the curation pass's measurement and whether the deviation term is made live",
-   "row_sha256": "ad3395e28b7f9ca04ad5b54b827ec5df8bf40fdf77f11f12fb175f81583c9a55",
-   "checked": "2026-12-29"
+   "row_sha256": "3e48d837302c5472f3690a75aad019d9c0cbc62059edbb3f9e0bb624b7920dd9",
+   "checked": "2026-12-30"
   },
   "9.136": {
    "class": "session",
@@ -795,8 +795,8 @@
   },
   "9.205": {
    "class": "owner",
-   "reason": "ruled, built and read 29 December 2026; the 13 proteins still held back wait on the owner's ruling on each of the four causes of the read's section 4",
-   "row_sha256": "46b8f785680d529c05a8b0ae2b82e4d3e851889d287f559d3679bc365dbecf76",
+   "reason": "ruled, built and read 29 December 2026; BLVRA ruled, read and built per reaction 30 December 2026; the 12 proteins still held back wait on the owner's ruling on each of the causes of the read's section 4",
+   "row_sha256": "71d330b29d1771223c2d75d925b07f86d316ddfe25c1dbe80601801f19faf18a",
    "checked": "2026-12-30"
   },
   "9.206": {

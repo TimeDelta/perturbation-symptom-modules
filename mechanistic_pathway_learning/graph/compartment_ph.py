@@ -77,6 +77,7 @@ import numpy as np
 from mechanistic_pathway_learning.graph.compartment_resting_ph import resting_ph
 from mechanistic_pathway_learning.graph.enzyme_ph_optima import (
     centres_passing_the_bar,
+    centres_per_reaction_passing_the_bar,
     ionisation_constants_per_node,
 )
 
@@ -120,7 +121,7 @@ def compartment_ph_inputs(data, node_table=None, optima_table=None) -> dict:
     With `node_table` (the graph's nodes.parquet) and `optima_table` (configs/curated_enzyme_ph_optima_draft.csv) it
     also returns the two ionisation constants of every node and each compartment's resting pH, which is what decision
     9.200 asks the encoder to weigh an enzyme by (graph/enzyme_ph_optima.py says how a pair is got and which proteins
-    qualify). Without them the encoder gets the per-compartment Gaussian alone, which is ruling S3a's fallback and
+    qualify, and since 30 December 2026 which rows speak for one named reaction only). Without them the encoder gets the per-compartment Gaussian alone, which is ruling S3a's fallback and
     what every run before 29 December 2026 did everywhere.
     """
     if getattr(data, "node_compartment", None) is None:
@@ -138,7 +139,8 @@ def compartment_ph_inputs(data, node_table=None, optima_table=None) -> dict:
     if list(node_table.node_id) != list(data.node_ids):
         raise ValueError("node_table must hold the graph's nodes in the order data.node_ids gives them")
     centres = centres_passing_the_bar(optima_table)
-    constants, counts = ionisation_constants_per_node(node_table, centres)
+    reaction_centres = centres_per_reaction_passing_the_bar(optima_table)  # the rows measured on a named reaction
+    constants, counts = ionisation_constants_per_node(node_table, centres, reaction_centres=reaction_centres)
     inputs["ph_node_ionisation_constants"] = constants
     inputs["ph_compartment_resting_ph"] = np.asarray(
         [resting_ph(compartment) for compartment in compartments], dtype=np.float64)
