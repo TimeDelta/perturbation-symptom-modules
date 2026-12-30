@@ -381,3 +381,10 @@ claude-fable-5-2. Saved out of git under `data/raw/owner_supplied/`:
   `run_26ew7s06562q505sf8m9awkh40`): 269 general centres, 11 held back, 1,876 pairs, 417 disagreeing, 1,136
   weighed. Updated the counts in the module, the encoder's docstring, the test, item 22 and rows 9.135, 9.200 and
   9.205. Written up as section 11. Next: the study sheet's two places that state the counts, then commit and push.
+- Step 32 (30 December 2026, Fable). ACOX1's build is on `main` (`fc15f8fe`, pages `2373bf88`; full suite 3,887
+  passed, 58 skipped). Measured ARG1 for its card (run `run_ncj8p41kypn2d91r759sc7xcd2`, release v0.5): two BRENDA
+  rows, "9 - 9.5" uncommented (PMID 21945700) and 9.5 with a commentary (PMID 18957279); one reaction, MAR03816,
+  cytosolic, no other sourced catalyst; with a centre of 9.5 or 9.25 alike 1,877 pairs and 417 disagreeing; at the
+  cytosol's rest of 7.2 the activity is 0.065 of maximum at 9.5 (weights 0.518 and 1.874 at rest -0.3 and +0.3)
+  and 0.11 at 9.25 (0.53 and 1.799). Neither paper has been read. Not yet in the record; this step is uncommitted
+  until the owner rules. Next: ARG1's card.
