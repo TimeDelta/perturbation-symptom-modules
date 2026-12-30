@@ -96,3 +96,59 @@ NOT done (left for a Fable pass to resume from this log):
 - **Next step for a restarted pass**: read `Attia_2014_CPB_CYP2C19_2C9_TCAs.pdf` whole on Fable, write its
   subsection in the same shape, then add a closing recommendation for the row and a note on the two papers'
   shared authorship.
+
+## Stop note (30 December 2026, second restart) - model changed off Fable
+
+A restarted pass read `Attia_2014_CPB_CYP2C19_2C9_TCAs.pdf` whole with `pdfplumber` (SHA-256
+`3e240ab0932451ddcf8900b0600a2436cf2ec77f87ce13144fbc7ba62c5f1596`) and extracted the figures it needs into
+scratch under `/tmp/attia14/` (per-column text; lost with the container, not committed). Partway through, a
+system notice changed the model from Fable 5.2 to Opus 4.8. Under CLAUDE.md "Models", research runs on Fable
+only, so this pass stops here and finishes nothing on the other model.
+
+**What was saved to disk before the stop:** nothing new in the record file. The Attia 2014 subsection was **not**
+written. `droperidol_dothiepin_sources_2026-12-30.md` is unchanged from the previous pass (droperidol section,
+dothiepin heading and Attia 2012 subsection only). No closing recommendation was added.
+
+**What the read established (held only in this pass's working notes / scratch, to be re-derived on Fable):**
+- Enzymes measured for dothiepin (DOT): **CYP2C19 and CYP2C9 only** (wild-type and reciprocal residue-72/241
+  mutants). CYP2D6 and CYP3A4 were **not** tested in this paper.
+- Same purified recombinant system as the 2012 paper: WTs and mutants expressed in *E. coli* BL21 Gold (DE3),
+  purified, with purified CPR added; no microsomes, no inhibitor, no antibody. Methods "as described
+  previously" (ref 1 = Attia 2012). Readout = enzyme kinetics (Km, Vmax, CLint), on the **parent compound** DOT;
+  no metabolite assignment.
+- Table 1 (p178), DOT: 2C19 WT Km 79+/-9, Vmax 9.9+/-0.4, CLint 126+/-10; 2C9 WT Km 253+/-33, Vmax 7.8+/-0.5,
+  CLint 31+/-3 (mL/min/umol of CYP). 2C19 E72K lowers DOT CLint to 86; E241K ~120.
+- The 2C19 WT DOT numbers are **identical to the 2012 paper's** (126) and are re-cited from ref 1, not an
+  independent re-measurement; text (p178): IMI CLint "was similar to that for DOT (126 mL/min/umol of CYP)".
+- CYP2C9 metabolising DOT is flagged new: p178, "IMI and DOT were also metabolized by CYP2C9, which is a novel
+  observation."
+- Figure kind: CLint = share of metabolism in vitro. No share of dose, no fold change of exposure.
+- Fluphenazine: **not named**. The 2014 trio is amitriptyline, imipramine and dothiepin (FLU of the 2012 paper
+  is replaced by IMI).
+
+**Next step for a restarted Fable pass:** write the "Attia et al. 2014" subsection in the same shape as the 2012
+one from the figures above (re-checking each quotation against the saved PDF), then add a closing recommendation
+for the row on both papers together and a "what I did not check" line. Leave the droperidol section and the 2012
+subsection untouched.
+
+## Stop note (30 December 2026, third restart) - model changed off Fable before any writing
+
+This restarted pass began on Fable 5.2 and did orientation only: read `CLAUDE.md`, this progress log in full, and
+the existing dothiepin section (heading plus the Attia 2012 subsection, ending at line 101) of
+`docs/records/2026-12/droperidol_dothiepin_sources_2026-12-30.md`; verified the 2014 PDF's SHA-256 still matches
+Step 1 (`3e240ab0932451ddcf8900b0600a2436cf2ec77f87ce13144fbc7ba62c5f1596`). Before the first page of
+`Attia_2014_CPB_CYP2C19_2C9_TCAs.pdf` was opened, a system notice changed the model from Fable 5.2 to Opus 5.
+Under CLAUDE.md "Models", research runs on Fable only, so this pass stops here and finishes nothing on the other
+model.
+
+**Saved to disk at this stop:** nothing new. `droperidol_dothiepin_sources_2026-12-30.md` is unchanged (droperidol
+section, dothiepin heading, Attia 2012 subsection; 101 lines, no Attia 2014 subsection, no closing recommendation,
+no "what was not checked" line). No quotation or number from the 2014 paper was checked by this pass, and no
+scratch extraction of it was made.
+
+**Next step for a restarted Fable pass:** unchanged from the previous stop note - read
+`Attia_2014_CPB_CYP2C19_2C9_TCAs.pdf` whole on Fable, a page at a time with `pdfplumber` under `python3 -I`,
+checking each number and both quoted phrases ("a novel observation"; the CLint sentence on p178) word for word;
+write the "Attia et al. 2014" subsection after the 2012 one in the same shape; then the closing recommendation for
+the dothiepin row on both papers together and a "what was not checked" line. Leave the droperidol section and the
+2012 subsection untouched.
