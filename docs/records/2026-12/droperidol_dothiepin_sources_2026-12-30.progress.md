@@ -152,3 +152,21 @@ checking each number and both quoted phrases ("a novel observation"; the CLint s
 write the "Attia et al. 2014" subsection after the 2012 one in the same shape; then the closing recommendation for
 the dothiepin row on both papers together and a "what was not checked" line. Leave the droperidol section and the
 2012 subsection untouched.
+
+## 30 December 2026, the session on Opus 5, under the owner's waiver
+
+The owner chose "Finish this one on Opus, flagged" on the decision card after four Fable passes were lost to a model
+change on this one subsection. So the session read `Attia_2014_CPB_CYP2C19_2C9_TCAs.pdf` itself, pages 1 to 6, with
+`pdfplumber`, and wrote the "Attia et al. 2014" subsection, the closing recommendation and the "what was not checked"
+list. Every number in that subsection comes from this reading, not from the stopped passes' notes.
+
+Two corrections to those notes, both checked against the PDF:
+- The sentence "Further, IMI and DOT were also metabolized by CYP2C9, which is a novel observation." is on journal
+  page 179, not 178. Table 1 is on page 178.
+- A stopped pass recorded that the 2014 paper's dothiepin CYP2C19 value "is literally the 2012 value re-cited". The
+  paper does not say that outright: Table 1 prints 126±10 with its own statistics, while the text introduces the
+  figure as "Our previous study". Both readings are left open in the record, and either way the two papers are not
+  independent evidence.
+
+**Owed: a Fable pass rechecks the 2014 subsection and the recommendation before anything is built or cited from
+them.** That is the condition of the waiver and not a formality: the numbers are the session's own reading.
