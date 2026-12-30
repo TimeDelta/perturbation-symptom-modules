@@ -269,3 +269,90 @@ pH optimum": "Per reaction, after the primary read". Model checked before readin
 - Step 19 (run `run_j3zemxga6dr48scf1c298s8e2n`). Of 333 reactions that name one of the 13 held-back proteins, 6
   carry a pair from another catalyst: MAR04764 and MAR08634 (BLVRA held; BLVRB 5.0), MAR03920 (PON1 held; PON3 8.5),
   MAR08506 and MAR08778 (ALDH2 held; ALDH9A1 9.4), MAR20114 (ACOX1 held; DAO 9.75). Next: section 7 of the record.
+
+## Dated addition, 30 December 2026 (afternoon): the three full texts, supplied by the owner
+
+The owner attached the three papers at 10:19 (New York) with "here's all 3". Model checked before reading:
+claude-fable-5-2. Saved out of git under `data/raw/owner_supplied/`:
+
+- Step 20. `maines_trakshel_1993_abb_human_biliverdin_reductase.pdf` (the owner's file name
+  1-s2.0-S0003986183710441-main.pdf), 676,230 bytes, SHA-256
+  c313dd2447f0417003235f2190fc40701da9065a91166f5884f7651fe487b3df, 7 pages, a scan with no text layer.
+  `yamaguchi_1994_jbc_biliverdin_ix_alpha_beta_reductases.pdf` (PIIS0021925819510882.pdf), 3,239,957 bytes, SHA-256
+  f1084601424dce5473bfaef6b50199ec9b9a81e40ccd4212aeb8a708a40c8d83, 6 pages, with a text layer.
+  `maines_1996_ejb_human_biliverdin_ix_alpha_reductase_zinc.pdf` (European Journal of Biochemistry - January 1996 -
+  Maines - Human Biliverdin IX Reductase is a Zinc-Metalloprotein.pdf), 1,268,378 bytes, SHA-256
+  265423854d86089609e93b5ec3655eb68e5ed6ea44d3c00204f6801cc5cd40c0, 10 pages, with a text layer. Next: read each
+  paper's pH results.
+- Step 21 (Yamaguchi 1994, the supplied PDF; text layer for the sentences, page 24347 rendered at 5x and Fig. 5
+  cropped to /tmp/blvra_text/yamaguchi_fig5.png for the points). Text, Results, "Optimum pH": "The pH profile of the
+  enzyme activity using an NADPH cofactor was studied using 0.1 M potassium phosphate and 0.1 M Tris/HCl buffers
+  (Fig. 5). The maximum activity was at pH 8.2 for isozymes I and II and at pH 7.4 for isozymes III and IV in
+  phosphate buffer." Legend of Fig. 5: 2 microM biliverdin (IX beta for I and II, IX alpha for III and IV), 0.1 mM
+  NADPH, open circles phosphate, filled circles Tris/HCl. **The 7.4 is the phosphate-buffer maximum only.** Read off
+  the figure by eye (activity in the figure's units, approximate): isozyme III, phosphate 2.0 at pH 6.6, 2.5 at 7.0,
+  3.0 at 7.4, 2.4 at 7.8, 1.8 at 8.2, 0.8 at 8.6; Tris/HCl 3.5 at 7.4, 4.2 at 7.8, 4.8 at 8.2, 1.5 at 8.6, 0.5 at
+  9.0, 0.1 at 9.4. Isozyme IV, phosphate 2.0 at 6.6, 2.3 at 7.0, 2.5 at 7.4, 2.3 at 7.8, 1.7 at 8.2, 1.1 at 8.6;
+  Tris/HCl 4.2 at 7.4, 5.0 at 7.8, 4.1 at 8.2, 1.6 at 8.6, 0.3 at 9.0, 0.15 at 9.4. So in Tris/HCl the maximum is
+  at about 8.2 (III) and 7.8 (IV), above the phosphate maximum in height at every shared pH, with a steep fall
+  above 8.2. No NADH profile in the paper. Also, Results: "isozyme III (Fig. 3), which was identical to that
+  reported for the human liver biliverdin reductase (30)" and "it is evident that isozyme III is a human counterpart
+  of the rat biliverdin reductase", which settles that III is BLVRA. Discussion: isozymes I and II "were specific
+  for biliverdin-IX beta and did not reduce biliverdin-IX alpha". Next: Maines and Trakshel 1993 (a scan, read as
+  page images).
+- Step 22 (Maines and Trakshel 1993, the supplied scan, all 7 pages read as page images; Fig. 5 cropped at 5x to
+  /tmp/blvra_text/maines1993_fig5.png). Results, p. 323: "Human enzyme, as did the purified (9, 11) and expressed
+  (10) rat enzyme, displayed pH-dependent activity with NADPH and NADH (Fig. 5). The pH optimum with NADH as the
+  cofactor was 6.0-7.0, and that with NADPH was about 8.5-8.75. These values and pattern of pH dependence resemble
+  those of both the cloned and the purified rat enzyme (9-11). NADPH was a more effective cofactor; the apparent Km
+  at pH 8.7 for NADPH was 2.62 microM, while at pH 6.5 the Km for NADH was 465 microM." So the text does state
+  optima, which the abstract did not. Legend of Fig. 5: "Enzyme activity with NADH was measured using phosphate
+  buffer at the indicated pH range, whereas activity with NADPH was assayed using Tris-HCl buffer." Assay (p. 321):
+  0.1 M buffer, "either potassium phosphate from pH 6.0 to 8.5 or Tris-HCl from pH 7.0 to 9.5", 10% glycerol,
+  biliverdin IX alpha 5.0 microM, NADH 1.0 mM or NADPH 0.1 mM, 30 degrees C. Read off Fig. 5 by eye (nmol/mg/min,
+  approximate): NADH 3,900 at pH 6.1, 3,700 at 7.0, 3,050 at 7.5, 2,300 at 8.0, 550 at 8.5; NADPH 930 at 7.0, 1,180
+  at 7.5, 1,720 at 8.0, 1,900 at 8.5, 1,750 at 8.75, 1,130 at 9.0, 80 at 9.5. **The NADH curve has no acid limb:**
+  its highest point is the lowest pH assayed, so "6.0-7.0" is a plateau that ends where the measurements end, and
+  the optimum may lie at or below 6.0. Introduction, p. 320: the rat enzyme "was unique in having two distinct pH
+  optima, 6.7-6.9 and 8.5" (reference 9, Kutty and Maines 1981), which is where numbers like BRENDA's 6.7 come
+  from: the rat. Next: Maines et al. 1996.
+- Step 23 (Maines et al. 1996, the supplied PDF; text layer for the sentences, Fig. 4 on its sixth page cropped at
+  4x to /tmp/blvra_text/maines1996_fig4.png). The enzyme is the human cDNA expressed in E. coli as a lacZ fusion,
+  assayed in cell extracts. Methods: "assays were performed using 1 mM NADH over the pH range 5.5-9 or with 100
+  microM NADPH over pH 7-10"; legend of Fig. 4: NADH "in sodium phosphate", NADPH "using Tris/HCl". Results: "As
+  shown in Fig. 4, with NADH as cofactor, there was a broad optimum between pH 6.0-7. When NADPH was used as the
+  cofactor, a somewhat sharper peak was observed at pH 8.5". Read off Fig. 4 by eye (nmol/min/mg, approximate):
+  NADH 56 at pH 5.5, 85 at 6.0, 80 at 6.5, 76 at 7.0, 65 at 7.5, 42 at 8.0, 8 at 8.5, 1 at 9.0; NADPH 3 at 7.0, 4
+  at 7.5, 33.5 at 8.5, 20 at 9.0, 3 at 9.5, 0.5 at 10 (a point at 8.0 is hidden where the curves cross, near 21).
+  **This profile has the acid limb the 1993 one lacks**: the NADH maximum is at 6.0 and 5.5 is at about two thirds
+  of it. Also: the Km for NADH is 50 microM here, and "(We previously reported a value of 465 microM for this
+  cofactor; the approximate tenfold difference in Km are due to reporting errors.)"; and "both NADH and NADPH could
+  serve as cofactor at physiological levels", against Yamaguchi's "nearly 8 mM". Introduction: the enzyme "has two
+  distinct ranges of pH optima, ~6.0-6.7 and 8.5-8.7". Next: BLVRB's identity with isozyme I (UniProt P30043), a
+  check of the profiles against the two-ionisation form, then section 8 of the record.
+- Step 24 (UniProt P30043 through the reader, saved /home/user/ph_own_rows_pages/21361f196fe3ddda.txt, SHA-256
+  21361f196fe3ddda418f63ee58006480e5c20c048740f0a457c7464922c10ac6). The entry cites Yamaguchi 1994 for "PROTEIN
+  SEQUENCE OF 2-21", so isozyme I is BLVRB by sequence (the entry's residues 2 to 21 are AVKKIAIFGATGQTGLTTLA).
+  FUNCTION: "Does not reduce bilirubin IXalpha (PubMed:10858451, PubMed:18241201, PubMed:7929092)" and "catalyzing
+  reduction of biliverdin IXbeta into bilirubin IXbeta". No pH line.
+- Step 25 (run `run_f2nanp9a0tfvvv2n4typvrvtns`, 30 December 2026; the figure readings of steps 21 to 23 against
+  the two-ionisation form with the separation of 2.28; release v0.5 for the metabolites). Observed activity
+  relative to pH 7.2, by linear interpolation between the read points, at 6.9 and at 7.5: NADH, 1.08 and 0.89
+  (1993), 1.07 and 0.91 (1996); NADPH in phosphate, 0.86 and 1.04 (isozyme III), 0.93 and 1.02 (IV); NADPH in Tris,
+  no point below 7.0, and 1.15 (1993) and 1.18 (1996) at 7.5. The form gives, at 6.9 and 7.5: centre 5.0, 1.85 and
+  0.52; 6.5, 1.14 and 0.80; 7.4, 0.93 and 1.01; 8.5, 0.63 and 1.41; 8.625, 0.60 and 1.49. Root-mean-square
+  difference over each profile's whole range, each scaled to its top: the NADH profiles 0.12 and 0.08 with centre
+  6.5; Maines's NADPH profiles 0.27 and 0.39 with 8.5 (0.35 and 0.54 with 7.4); Yamaguchi's four NADPH profiles
+  0.16, 0.06, 0.19 and 0.15 with 7.4 (0.47, 0.46, 0.52 and 0.54 with 8.5). The graph's two reactions convert
+  MAM01399c "biliverdin" and MAM01396c "bilirubin", with no isomer named.
+- Step 26 (Crossref for 10.1006/abbi.1993.1044, fourth request, HTTP 200, saved
+  /home/user/ph_own_rows_pages/crossref/5f494340bc992219.txt, SHA-256
+  5f494340bc9922198fe1a934e27e269377d9dafad67044d11d4f18ee63d29120). Its licence entries are read in the line
+  below this log's step by the session; the verification and the `docs/data_sources.md` cells are an Opus step.
+  Next: section 8 of the record.
+- Step 27 (Opus pass, `claude-opus-5-5`, 30 December 2026, on the saved Crossref records). 10.1006/abbi.1993.1044:
+  two "tdm" entries and one "vor", http://creativecommons.org/licenses/by-nc-nd/4.0/, start 2003-05-25, so CC
+  BY-NC-ND 4.0 is verified. 10.1111/j.1432-1033.1996.00372.x: one "vor" entry,
+  http://onlinelibrary.wiley.com/termsAndConditions#vor, start 2004-08-31, so the licence is the publisher's terms
+  at that address. The same pass wrote the three rows of `docs/data_sources.md`. The read ends here; the build
+  waits for the owner's ruling on the NADPH reaction's value.

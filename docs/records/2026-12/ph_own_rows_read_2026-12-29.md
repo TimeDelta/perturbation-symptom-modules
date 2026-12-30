@@ -308,3 +308,109 @@ protein as unsourced. **That is the owner's to rule.**
 the connector's full text, not from a saved page. That isozymes III and IV are BLVRA rests on their substrate (the
 alpha isomer) and on UniProt citing the paper for P53004, not on a sequence in the abstract. No `docs/references.bib`
 entry has been built for the five works of this section. Nothing here has been rechecked by a second pass.
+
+## 8. Dated addition, 30 December 2026 (afternoon): the three full texts for BLVRA
+
+The owner supplied the three papers of section 7 the same day ("here's all 3"). They are saved out of git under
+`data/raw/owner_supplied/` (file names and SHA-256s in the log's step 20) and were read on Fable
+(`claude-fable-5-2`): the 1993 paper as page images, since the scan has no text layer; the other two from their
+text layers, with each pH figure cropped and read by eye. The log's steps 20 to 26 hold the readings.
+
+**What each paper states.**
+
+- Maines and Trakshel 1993, enzyme purified from human liver (p. 323): "The pH optimum with NADH as the cofactor
+  was 6.0-7.0, and that with NADPH was about 8.5-8.75." Legend of its Fig. 5: "Enzyme activity with NADH was
+  measured using phosphate buffer at the indicated pH range, whereas activity with NADPH was assayed using Tris-HCl
+  buffer." So the full text does state optima; section 7, written from the abstract, said it stated only which
+  cofactor is the more effective, and that is corrected here.
+- Maines et al. 1996, the human cDNA expressed in E. coli, assayed in extracts: "with NADH as cofactor, there was a
+  broad optimum between pH 6.0-7. When NADPH was used as the cofactor, a somewhat sharper peak was observed at pH
+  8.5". Legend of its Fig. 4: NADH "in sodium phosphate over the range pH 5.5-9", NADPH "using Tris/HCl pH 7-10".
+- Yamaguchi et al. 1994, four isozymes purified from human liver: "The pH profile of the enzyme activity using an
+  NADPH cofactor was studied using 0.1 M potassium phosphate and 0.1 M Tris/HCl buffers (Fig. 5). The maximum
+  activity was at pH 8.2 for isozymes I and II and at pH 7.4 for isozymes III and IV in phosphate buffer." The paper
+  has no profile with NADH.
+
+**Which isozyme is which gene** is settled by sequence, which section 7 could not say. Yamaguchi: the N-terminal
+sequence of "isozyme III (Fig. 3), which was identical to that reported for the human liver biliverdin reductase
+(30)", so III is BLVRA. UniProt P30043 cites the paper for "PROTEIN SEQUENCE OF 2-21", so isozyme I is BLVRB.
+
+**The profiles, read off the figures by eye** (approximate; each in its figure's own units):
+
+| Profile | Buffer | Points (pH: activity) | Highest point |
+| --- | --- | --- | --- |
+| NADH, 1993, liver | phosphate | 6.1: 3,900; 7.0: 3,700; 7.5: 3,050; 8.0: 2,300; 8.5: 550 | 6.1, the lowest pH assayed |
+| NADH, 1996, expressed | phosphate | 5.5: 56; 6.0: 85; 6.5: 80; 7.0: 76; 7.5: 65; 8.0: 42; 8.5: 8; 9.0: 1 | 6.0 |
+| NADPH, 1993, liver | Tris | 7.0: 930; 7.5: 1,180; 8.0: 1,720; 8.5: 1,900; 8.75: 1,750; 9.0: 1,130; 9.5: 80 | 8.5 |
+| NADPH, 1996, expressed | Tris | 7.0: 3; 7.5: 4; 8.5: 33.5; 9.0: 20; 9.5: 3; 10.0: 0.5 | 8.5 |
+| NADPH, 1994, isozyme III | phosphate | 6.6: 2.0; 7.0: 2.5; 7.4: 3.0; 7.8: 2.4; 8.2: 1.8; 8.6: 0.8 | 7.4 |
+| NADPH, 1994, isozyme IV | phosphate | 6.6: 2.0; 7.0: 2.3; 7.4: 2.5; 7.8: 2.3; 8.2: 1.7; 8.6: 1.1 | 7.4 |
+| NADPH, 1994, isozyme III | Tris | 7.4: 3.5; 7.8: 4.2; 8.2: 4.8; 8.6: 1.5; 9.0: 0.5; 9.4: 0.1 | 8.2 |
+| NADPH, 1994, isozyme IV | Tris | 7.4: 4.2; 7.8: 5.0; 8.2: 4.1; 8.6: 1.6; 9.0: 0.3; 9.4: 0.15 | 7.8 |
+
+**What the full texts settle.**
+
+1. **BRENDA's 6.7 and 8.7 are the rat's numbers.** The 1993 paper's introduction says the rat enzyme "was unique
+   in having two distinct pH optima, 6.7-6.9 and 8.5" (its reference 9, Kutty and Maines 1981). No paper here
+   reports 6.7 or 8.7 as a measurement on the human enzyme.
+2. **The NADH reaction (MAR04764): 6.0 to 7.0, stated in both of Maines's papers.** The 1996 profile has the acid
+   limb the 1993 one lacks (5.5 is at about two thirds of the maximum at 6.0). The range is 1.0 wide, the widest
+   the bar of decision 9.200 admits, and its midpoint is 6.5. The two-ionisation form with a centre of 6.5 and the
+   separation of 2.28 follows both profiles (root-mean-square difference 0.12 and 0.08, each scaled to its top;
+   run `run_f2nanp9a0tfvvv2n4typvrvtns`). One laboratory, two preparations.
+3. **The NADPH reaction (MAR08634): the two laboratories' stated values differ mainly because their buffers
+   differ.** Maines's 8.5 to 8.75 is in Tris; Yamaguchi's 7.4 is "in phosphate buffer", and Yamaguchi's own Tris
+   profiles of the same enzyme peak at about 8.2 (isozyme III) and 7.8 (IV), with more activity than in phosphate
+   at every pH both buffers share. So with the cofactor held fixed, the buffer alone moves the maximum by 0.4 to
+   0.8 units. **In Maines's design the cofactor and the buffer change together** (NADH in phosphate, NADPH in
+   Tris), so how much of the "dual pH optimum" belongs to the cofactor cannot be read from those two papers alone;
+   Yamaguchi's phosphate profile with NADPH still peaks at 7.4, which is 0.9 above the midpoint of the NADH
+   plateau and 1.4 above its highest point, so some of it does.
+4. **Near the cytosol's resting pH the profiles agree more than their maxima do** (the same run; activity relative
+   to 7.2 by interpolation). With NADPH an acid shift of 0.3 gives 0.86 and 0.93 (phosphate; the Tris profiles have
+   no point below 7.0) and an alkaline shift of 0.3 gives 1.04 and 1.02 (phosphate), 1.15 and 1.18 (Tris). The
+   form gives 0.93 and 1.01 with a centre of 7.4, and 0.63 and 1.41 with 8.5. **So with the common separation, a
+   centre of 8.5 overstates the response near rest of every profile that was measured there, Maines's own
+   included**, because the Tris profiles have a broad acid limb (the 1993 one is still at half its maximum 1.5
+   units below it) that a 2.28-wide bell does not have. Over each profile's whole range the form with 8.5 fits
+   Maines's two profiles better (0.27 and 0.39 against 0.35 and 0.54 with 7.4) and the form with 7.4 fits
+   Yamaguchi's four better (0.16, 0.06, 0.19, 0.15 against 0.47, 0.46, 0.52, 0.54).
+5. **BLVRB's values are not measurements on the alpha isomer.** Yamaguchi: isozymes I and II "were specific for
+   biliverdin-IX beta and did not reduce biliverdin-IX alpha"; UniProt P30043: "Does not reduce bilirubin IXalpha
+   (PubMed:10858451, PubMed:18241201, PubMed:7929092)". Its 8.2 with NADPH is on the beta isomer, and its 5.0 in
+   citrate is stated for the flavin reductase and biliverdin reductase activities of that enzyme. The graph's two
+   reactions convert "biliverdin" to "bilirubin" (MAM01399c, MAM01396c) with no isomer named; the isomer haem
+   oxygenase makes after the fetal stage is the alpha one (Yamaguchi's discussion).
+6. **The two laboratories also disagree on NADH's Km**, which bears on whether the NADH reaction runs in a cell and
+   not on its pH weight: Yamaguchi 7.9 and 23.4 mM; Maines 1996 50 microM, with "(We previously reported a value of
+   465 microM for this cofactor; the approximate tenfold difference in Km are due to reporting errors.)" and "both
+   NADH and NADPH could serve as cofactor at physiological levels". Not settled here.
+
+**What follows for the build the owner ruled ("Per reaction, after the primary read").**
+
+- The table needs a way to say which reaction a row was measured on, and the code a centre keyed by protein and
+  reaction. BLVRA's rows then read: NADH reaction, 6.0 to 7.0 (PMID 8424666 and 8631357); NADPH reaction, 8.5 to
+  8.75 and 8.5 in Tris (the same two) and 7.4 in phosphate (PMID 7929092).
+- **The NADH reaction takes 6.5** by the rules already ruled (a stated range up to 1.0 wide, at its midpoint).
+- **The NADPH reaction is the owner's to rule**: its rows disagree by the rule of 9.205, and the disagreement is a
+  difference of method (buffer), the case of section 4's question 4. The candidates are 7.4 (phosphate), 8.5
+  (Tris) and no pair. Phosphate is an anion of the cytosol and Tris is not, though 0.1 M is far above the
+  cytosol's phosphate; the phosphate profile is the only one measured on both sides of the resting pH; and point 4
+  shows which centre the form needs to follow the measured response near rest. Those are the session's grounds
+  for recommending 7.4, and they are an argument from the operating point, not a finding that 7.4 is the enzyme's
+  true optimum.
+- **BLVRB's rows are tagged to what they were measured on**, the flavin reductase reaction (MAR06511) for the 5.0,
+  so that the two bilirubin reactions stop taking it. Yamaguchi's 8.2 for BLVRB joins the table as a row on the
+  beta isomer, for which the graph has no reaction of its own.
+- Whether the gene rule of the two bilirubin reactions should name BLVRB at all is a question for the graph's
+  curation (CLAUDE.md, "No gene is chosen by analogy": three works say it does not reduce the alpha isomer) and
+  is not decided here.
+- Section 7's last question, what a reaction does when one of several catalysts is held back, no longer decides
+  the bilirubin reactions once the rows are tagged; it stays open for the other four reactions.
+
+**Not checked.** Every figure reading is by eye from a cropped page image, good to about a tenth of the smallest
+axis division, and the interpolations and fits inherit that. The 1993 paper's sentences were read from page images
+and typed, not copied from a text layer. Crossref's licence entries for the three papers were read on Fable in
+passing (the 1994 one was verified by an Opus pass on 30 December; the other two are an Opus step). No
+`docs/references.bib` entry has been built for the works of sections 7 and 8. Nothing here has been rechecked by a
+second pass.
