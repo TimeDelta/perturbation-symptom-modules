@@ -77,3 +77,21 @@ in this change hides that.
 
 **Not checked:** the effect on a built graph. The change reaches it at the next rebuild, which will show seven
 receptors with no gene node and four fewer GABA-A activation nodes than v0.5 carries.
+
+## The serotonergic row keeps no gene, 30 December 2026 (decision 9.211)
+
+The `alpha-1-adrenoceptor` class row restored above for the serotonergic somatodendritic step (PMID 25547714) was
+the subject of the second of decision 9.208's three open points: whether ADRA1B may stand on it, one source naming
+alpha-1b for that step in words. The owner ruled, relayed with their approval: "No, leave it without a gene". So the
+row stays exactly as this record describes it, and nothing in the table changed.
+
+**The ground is worth separating from the no-analogy rule**, because they are different objections and only one
+applies here. The no-analogy rule of `CLAUDE.md` forbids putting a sibling isoform, a paralogue or another family
+member on a step a source names for a different one. That is not this case: a 2018 study names alpha-1b for this
+step, in the right nucleus, for these cells. What is missing is the experiment behind the naming — no source ties
+the effect to the subtype by measurement — and the owner ruled that an attribution without a subtype-resolved
+measurement does not count as naming.
+
+That is a narrower test than the no-analogy rule and bites where the no-analogy rule does not. It is recorded here as
+the ground of this ruling and **not** as a standing rule: the owner ruled this row, and whether the test generalises
+to curation at large has been put to them and is not decided.
