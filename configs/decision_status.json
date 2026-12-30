@@ -816,12 +816,6 @@
    "reason": "ruled and applied; what stays open is the owner's: whether the loader changes so that a row can carry a receptor class without a gene, whether ADRA1B may stand on the serotonergic row on a source naming alpha-1b in words, and whether a somatodendritic row for the GABAergic population is added on the conditional knockout",
    "row_sha256": "05f2d3571f1932f3a0ba5c0f86526e569cb679b9420cca07c4fe2655e6a34b85",
    "checked": "2026-12-29"
-  },
-  "9.209": {
-   "class": "owner",
-   "reason": "whether the ADRA1B row is added to the curated presynaptic receptor table at all: the ruling of 30 December 2026 allowed a cell its own source and was not an instruction to add the row, which the owner asked be drafted and not added",
-   "row_sha256": "8ba874f9dd8c117e962822c8872b459a02e90a3622df963e30c919f60b2e84eb",
-   "checked": "2026-12-30"
   }
  }
 }
