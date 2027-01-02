@@ -1059,3 +1059,22 @@ transcript address, then the dates of the session, then its summary.
   record with its sources checked and its `docs/references.bib` entries built: the seven papers cited by DOI in the
   genotype answer have none. Rows 9.180 and 9.181 record the chat as running on Fable on 15 December; this entry was
   written on Opus 5.6.
+
+- https://chatgpt.com/share/6b39407e-652c-83e9-9ea9-53b114e703b4?ogimg=plain — 1 and 2 January 2027.
+  **Treatment differentiation and complementary proxies (ChatGPT).** The session reviewed peer-reviewed
+  evidence for a psychiatric nosology learned from simulated treatment responses. The owner corrected the
+  assumption that only endorsed symptoms could determine class membership. After discussing inexpensive
+  genetic and blood protein measurements, the owner proposed using Introspective to collect complementary
+  measures of everyday behavior and physiology. An individual proxy may be easier to observe objectively
+  yet less specific to a symptom. Two people who report rarely finishing activities may differ in whether
+  they seldom start or start readily and stop early. Measuring initiation, persistence, response slowing
+  and sleep together could distinguish those patterns. The question is whether the advantage of one
+  treatment over another varies between the resulting groups in the direction the physiology model predicts.
+  **Changed.** Commit [d73e9d7](https://github.com/TimeDelta/perturbation-symptom-modules/commit/d73e9d7787ed4271d6edb0b86d5bca828e02818b)
+  revised the main README, retained the decisions banner and removed obsolete pilot history and build steps.
+  The proposed rule assigns classes from pretreatment proxies alone. The registered tests in CATIE phase 1
+  and STAR*D level 2 (item 57) still rank treatments from symptom ratings and cannot validate that rule.
+  **Still open.** Validate the metrics, model how physiological states produce observable behavior and
+  test the frozen rule in independent randomized data against questionnaires alone, the best single proxy
+  and a combined rule. If only the combined rule improves prediction, the evidence would support supplementing
+  questionnaires. The session changed no code or registration and reported no patient results.
