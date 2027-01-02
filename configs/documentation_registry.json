@@ -8439,14 +8439,14 @@
       "class": "record",
       "recorded": "2027-01-02",
       "append_only": true,
-      "what": "the working log of docs/records/2027-01/oxcarbazepine_reductases_2027-01-02.md, which is where that pass's state was kept",
+      "what": "the log a stopped pass left on oxcarbazepine's reductase rows, which stands in place of a report because the pass's model changed off Fable during orientation and neither Malatkova 2014 nor Ichida 2023 was read: it quotes the six prepared rows as they stand, records the parent-against-derivative step distinction the reading turns on, and names the next step",
       "topic": "Drugs: targets, exposure and entry"
     },
     "docs/records/2027-01/thioridazine_escitalopram_papers_2027-01-02.progress.md": {
       "class": "record",
       "recorded": "2027-01-02",
       "append_only": true,
-      "what": "the working log of docs/records/2027-01/thioridazine_escitalopram_papers_2027-01-02.md, which is where that pass's state was kept",
+      "what": "the log a stopped pass left on the thioridazine rows, which stands in place of a report because the pass's model changed off Fable during orientation and none of its three papers was read: it quotes the rows as they stand and records the finding that no escitalopram clearing row exists, since 9.121 C5 splits escitalopram from citalopram and von Moltke 2001 is already cited on the citalopram rows",
       "topic": "Drugs: targets, exposure and entry"
     }
   }
