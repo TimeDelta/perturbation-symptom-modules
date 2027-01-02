@@ -8406,6 +8406,20 @@
       "append_only": true,
       "topic": "Design, registration and decisions",
       "what": "decision 9.212: the owner's acceptance of carrying uncertainty in a sourced constant by sampling X physiologies that all train with parameters shared in place, rather than by learning the constant, with the range ends reported on the finished fit rather than trained on (\"Reporting only\") and the condition that too large an X reverts to one-at-a-time; why the end-flag was dropped for recorded drawn values; the four things still owed, the January-run question among them; and two points of the relaying session's own, the range typology and the gate-absorption check"
+    },
+    "docs/records/2027-01/zanger_schwab_review_2027-01-02.md": {
+      "class": "record",
+      "recorded": "2027-01-02",
+      "append_only": true,
+      "what": "a Fable pass's reading of Zanger and Schwab's 2013 CYP review, which section 12.2 item 6 of the 8 December coverage record had found and never read, against the 47 medications no source has answered: it names only four of them, all already named by the AGNP guideline, none of the 29 the guideline left unnamed, and no fraction of any kind, so the review closes that route without adding a row. Moclobemide's CYP2C19 gains a second primary work to go to (Yu 2001, where the guideline cited Gram 1995); disulfiram's CYP2A6 is held because the sentence does not say whether the parent or a metabolite is the substrate",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2027-01/zanger_schwab_review_2027-01-02.progress.md": {
+      "class": "record",
+      "recorded": "2027-01-02",
+      "append_only": true,
+      "what": "the working log of docs/records/2027-01/zanger_schwab_review_2027-01-02.md, which holds each medication as it was looked up",
+      "topic": "Drugs: targets, exposure and entry"
     }
   }
 }
