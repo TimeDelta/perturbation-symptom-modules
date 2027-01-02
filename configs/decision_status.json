@@ -818,9 +818,9 @@
    "checked": "2026-12-30"
   },
   "9.213": {
-   "class": "session",
-   "reason": "the check is built and its tests pass; the run on the planted worlds and its reading on Fable are owed, and nothing waits on the owner until the reading is put to them",
-   "row_sha256": "8e2a4724ffc1e65fa9e8e00451a63e2692d0405801daf93d9cf13981ab957df0",
+   "class": "owner",
+   "reason": "the check is built, run and read; the reading's recommendations are the owner's to rule: no boosting weight for the slots, whether the plain likelihood gain may rank them (which reopens 9.161 (h) in a narrower form), and whether the slots are limited at all",
+   "row_sha256": "1a270d8a81ff5393c1d48f4ecab9c82874b5a7e083b5389f4570dc2865639bc2",
    "checked": "2027-01-02"
   }
  }
