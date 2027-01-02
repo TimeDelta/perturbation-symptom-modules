@@ -816,6 +816,12 @@
    "reason": "the sampling method inside each range; X; what counts as too large for tractability and who judges it; and whether this governs the January confirmatory run, which would need amendments to item 52 and to the input freezes of 9.111 and 9.151",
    "row_sha256": "4ea2a991fe350422a03432eb2f5dcea33f3b1b93f617209e20adb42696c50827",
    "checked": "2026-12-30"
+  },
+  "9.213": {
+   "class": "session",
+   "reason": "the check is built and its tests pass; the run on the planted worlds and its reading on Fable are owed, and nothing waits on the owner until the reading is put to them",
+   "row_sha256": "8e2a4724ffc1e65fa9e8e00451a63e2692d0405801daf93d9cf13981ab957df0",
+   "checked": "2027-01-02"
   }
  }
 }
