@@ -8420,6 +8420,34 @@
       "append_only": true,
       "what": "the working log of docs/records/2027-01/zanger_schwab_review_2027-01-02.md, which holds each medication as it was looked up",
       "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2027-01/oxazepam_ugt_papers_2027-01-02.md": {
+      "class": "record",
+      "recorded": "2027-01-02",
+      "append_only": true,
+      "what": "the four proposed oxazepam rows quoted as they stand, and the state a stopped pass left for its successor: Court 2002 and Court 2004 were not read, because the pass's model changed off Fable during orientation",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2027-01/oxazepam_ugt_papers_2027-01-02.progress.md": {
+      "class": "record",
+      "recorded": "2027-01-02",
+      "append_only": true,
+      "what": "the working log of docs/records/2027-01/oxazepam_ugt_papers_2027-01-02.md, which is where that pass's state was kept",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2027-01/oxcarbazepine_reductases_2027-01-02.progress.md": {
+      "class": "record",
+      "recorded": "2027-01-02",
+      "append_only": true,
+      "what": "the working log of docs/records/2027-01/oxcarbazepine_reductases_2027-01-02.md, which is where that pass's state was kept",
+      "topic": "Drugs: targets, exposure and entry"
+    },
+    "docs/records/2027-01/thioridazine_escitalopram_papers_2027-01-02.progress.md": {
+      "class": "record",
+      "recorded": "2027-01-02",
+      "append_only": true,
+      "what": "the working log of docs/records/2027-01/thioridazine_escitalopram_papers_2027-01-02.md, which is where that pass's state was kept",
+      "topic": "Drugs: targets, exposure and entry"
     }
   }
 }
