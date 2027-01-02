@@ -37,9 +37,9 @@
   },
   "05_encoder_as_built": {
     "widget": "081c3c6e-6907",
-    "source_sha256": "4281f0a06007a5d6fdd3d5967447b330b85d7407c66431a7d8355eca69b0b38d",
-    "png_sha256": "50b831eeafdd33240873e58f2571e1613b36511ffe8e129f6120e52293909ad3",
-    "rendered": "2026-12-30"
+    "source_sha256": "6d882c161e4bb5f39d4fb269db4fb1bc08c8a460d9da4ce2d6db87a37e82000b",
+    "png_sha256": "150d4ae0b133f4471a4ab91ef03effa94c837cdcc273991697d7817ba711d726",
+    "rendered": "2027-01-02"
   },
   "05b_encoder_as_decided": {
     "widget": "20cf5467-e80b",

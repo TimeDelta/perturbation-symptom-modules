@@ -15,11 +15,11 @@ docs/records/2026-12/ph_profile_check_2026-12-29.md).
 **Which centres qualify**, ruled the same day on the question "Which centres are well enough derived to carry a bell?":
 a single stated value, or the midpoint of a stated range up to 1.0 pH units wide. That is 282 of the 322 proteins with
 a usable optimum claim; the 40 whose centre is the midpoint of a wider range keep the Gaussian, as does every protein
-with no sourced optimum at all. Of the 282, 271 carry a centre: 11 are held back by decision 9.205 (below). (The
+with no sourced optimum at all. Of the 282, 272 carry a centre: 10 are held back by decision 9.205 (below). (The
 counts were 284 of 324 until the read of 29 December 2026 below marked MDH1's and MDH2's rows, 269 and 13 until
-BLVRA's centres were built per reaction on 30 December 2026, and 270 and 12 until the owner ruled ACOX1's centre
-later that day. Since BLVRA's build 280 of the 282 pass on rows that speak for the whole protein, 269 of them with
-a centre, and BLVRA and BLVRB pass on rows measured on a named reaction.) The
+BLVRA's centres were built per reaction on 30 December 2026, 270 and 12 until the owner ruled ACOX1's centre
+later that day, and 271 and 11 until they ruled ARG1's on 2 January 2027. Since BLVRA's build 280 of the 282 pass
+on rows that speak for the whole protein, 270 of them with a centre, and BLVRA and BLVRB pass on rows measured on a named reaction.) The
 audit behind the bar is section 14 of
 docs/records/2026-12/curated_enzyme_ph_optima_2026-12-28.md: of the 326 it counted, 117 are confirmed against the
 paper behind them, 111 are midpoints rather than measured maxima, and 119 rest on a database sentence not checked
@@ -65,8 +65,11 @@ NO_GRAPH_REACTION, being measured on the beta isomer of biliverdin, so neither r
 whose gene rule names BLVRB although three works say it does not reduce the alpha isomer. ACOX1's two rows are UniProt's
 statements for its two isoforms, 7.5 to 8.5 and 8.5; asked which optimum its reactions take, the owner chose "8.5,
 inside both isoforms' ranges" on 30 December 2026, so the range row carries `set_aside_by_ruling` and the centre is
-read from the other row (section 11 of the read's record; the paper behind both, PMID 17603022, is unread). That
-leaves 11 proteins held back.
+read from the other row (section 11 of the read's record; the paper behind both, PMID 17603022, is unread). ARG1's
+two rows are BRENDA's "9 - 9.5" and 9.5; asked which optimum its one reaction takes, the owner chose "9.5, the value
+both rows hold" on 2 January 2027, so its range row carries `set_aside_by_ruling` too (section 12 of the record;
+neither paper is read). Each of the two is a ruling on its own protein: a stated value inside another row's range is
+not read as agreement by the code. That leaves 10 proteins held back.
 
 **Why the pair lands on reaction nodes and not on protein nodes.** The pH weight multiplies a node's throughput, and
 it reaches only nodes that sit in one compartment (graph/compartment_ph.py). Protein nodes carry no compartment in
@@ -78,7 +81,7 @@ which is also where the physiology puts them: the curve is a property of catalys
 sources state values in. Isozymes in parallel would physiologically be governed by the most tolerant of them and
 subunits of a complex by the least, but neither combination is itself a curve of this form, and inventing a pair from
 two disagreeing ones would be a number no source states. On release v0.5's 7,739 reactions that carry a gene rule,
-1,743 have exactly one sourced catalyst and 133 have several that agree, so 1,876 carry a pair; 417 have catalysts
+1,744 have exactly one sourced catalyst and 133 have several that agree, so 1,877 carry a pair; 417 have catalysts
 that disagree and keep the Gaussian with their disagreement counted. (Before decision 9.205 took the centre from 17
 proteins the three counts were 1,920, 2,053 and 423; 295 reactions lost a pair with it and 10 gained one, their
 remaining sourced catalysts no longer being contradicted. With the centre back on FMO1 and SRD5A2 five reactions
@@ -87,11 +90,12 @@ before that were 1,635, 1,768 and 413. The per-reaction build of 30 December 202
 were: the two bilirubin reactions each had one sourced catalyst before it, BLVRB at 5.0, and have one after it, BLVRA
 at 6.5 and 7.4; three reactions carry a centre measured on them. ACOX1's centre, ruled later that day, moved them
 from 1,637, 1,770 and 416: 107 of the 114 reactions that name it gained a pair, and MAR20114 lost the pair it had
-from DAO, whose 9.75 disagrees with 8.5.) "One sourced catalyst" counts the sourced genes
+from DAO, whose 9.75 disagrees with 8.5; that left 1,743, 1,876 and 417. ARG1's centre, ruled 2 January 2027, added
+its one reaction, MAR03816.) "One sourced catalyst" counts the sourced genes
 of the rule and not the genes: a rule naming five isozymes of which one has a curated optimum takes that one's pair.
 
 **Carrying a pair is not being weighed.** The encoder reads a pair only on a node in a single governed compartment,
-so 1,136 of the 1,876 are weighed (1,030 of 1,770 before ACOX1's centre); the other 740 span compartments (690 of them cytosol and extracellular space, the
+so 1,137 of the 1,877 are weighed (1,030 of 1,770 before ACOX1's centre and ARG1's); the other 740 span compartments (690 of them cytosol and extracellular space, the
 transport reactions) and take a weight of 1, as they did before.
 """
 from __future__ import annotations

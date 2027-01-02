@@ -604,3 +604,48 @@ examined here.
 
 **Not checked.** No second pass has rechecked this section. The quotations of the two UniProt sentences were
 checked against the saved stream when the rows were curated (28 December 2026) and not again.
+
+## 12. Dated addition, 2 January 2027: ARG1 takes 9.5
+
+**The ruling.** Asked "Decide which pH optimum ARG1's one reaction takes, its two rows overlapping", with the
+options "9.5, the value both rows hold", "9.25, midpoint of the range row" and "No pair until the papers are
+read", the owner chose "9.5, the value both rows hold" (2 January 2027). The session had recommended it.
+
+**The rows.** Both are BRENDA 2026.1 rows for P05089 on the human enzyme: "pH Optimum: 9 - 9.5", with no commentary
+(BRENDA literature 720972, PMID 21945700), and "pH Optimum: 9.5", whose commentary reads "all mutants are
+kinetically indistinguishable from the wild-type enzyme at the optimum pH of 9.5. At the more physiological, pH
+7.5, hyperbolic kinetics is observed for all the mutants, in contrast with the cooperative behavior exhibited by
+the wild-type species" (BRENDA literature 695868, PMID 18957279). Neither paper has been read, so the centre rests
+on two database rows. A third row, EpHod's 9.38, is BRENDA served again and no centre is read from that route.
+
+**What was built.** No code changed. The range row takes the verdict `set_aside_by_ruling` and the centre is read
+from the 9.5 row; both carry a note naming the ruling. As with ACOX1 (section 11), this is a ruling on one
+protein: the code still reads a range at its midpoint and does not treat a value inside another row's range as
+agreement.
+
+**The graph after it**, release v0.5 (`data/releases/v0.5/graph_full/nodes.parquet`), 2 January 2027, run
+`run_wgaj41fjby27gfc75bjcb8bmtn`; the measurement taken before the card is run `run_ncj8p41kypn2d91r759sc7xcd2`
+(30 December 2026).
+
+| Quantity | Before | After |
+| --- | --- | --- |
+| Proteins with a centre for every reaction they catalyse | 269 | 270 |
+| Proteins held back by their own rows | 11 | 10 (ACSL5, ALDH2, CHSY3, CP, CTSD, GMPR2, LRAT, MPST, PON1, TPP1) |
+| Proteins with a centre in the graph | 271 | 272 |
+| Reactions with one sourced catalyst | 1,743 | 1,744 |
+| Reactions carrying a pair | 1,876 | 1,877 |
+| Reactions whose sourced catalysts disagree | 417 | 417 |
+| Reactions weighed (one compartment) | 1,136 | 1,137 |
+| Reactions spanning compartments, taking 1 | 740 | 740 |
+
+ARG1's gene rule names one reaction, MAR03816 (L-arginine amidinohydrolase, cytosol), with no other sourced
+catalyst. Its constants are 8.36 and 10.64.
+
+**What the weight does on it.** The cytosol rests at 7.2 in the graph, 2.3 units below the centre, so the activity
+at rest is 0.065 of its maximum. Scaled to 1 at rest, the weight is 0.518 when the cytosol is 0.3 units more acid
+and 1.874 when it is 0.3 units more alkaline. The second row's own commentary says the enzyme's kinetics differ in
+kind at pH 7.5 (cooperative in the wild type) from those at 9.5, which a single bell fixed at the optimum does not
+represent; that is the session's reading of a database commentary, not of the paper.
+
+**Not checked.** The two papers are unread and their routes have not been tried. No second pass has rechecked this
+section.

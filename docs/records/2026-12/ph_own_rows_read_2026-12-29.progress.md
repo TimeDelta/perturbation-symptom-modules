@@ -388,3 +388,8 @@ claude-fable-5-2. Saved out of git under `data/raw/owner_supplied/`:
   cytosol's rest of 7.2 the activity is 0.065 of maximum at 9.5 (weights 0.518 and 1.874 at rest -0.3 and +0.3)
   and 0.11 at 9.25 (0.53 and 1.799). Neither paper has been read. Not yet in the record; this step is uncommitted
   until the owner rules. Next: ARG1's card.
+- Step 33 (2 January 2027, Fable). The owner chose "9.5, the value both rows hold" for ARG1. Set its range row to
+  `set_aside_by_ruling`, measured release v0.5 (run `run_wgaj41fjby27gfc75bjcb8bmtn`): 270 general centres, 10
+  held back, 1,877 pairs, 417 disagreeing, 1,137 weighed. Updated the counts in the module, the encoder's
+  docstring, the test, item 22 and rows 9.135, 9.200 and 9.205. Written up as section 12. Next: the study sheet's
+  two places that state the counts, commit and push, then the next held-back protein's card.

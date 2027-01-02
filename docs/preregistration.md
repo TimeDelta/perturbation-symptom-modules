@@ -1835,11 +1835,12 @@ reactions it was measured on, and then speaks only for those** (the owner: "Per 
 and for the NADPH reaction "7.4, Yamaguchi in phosphate"; sections 8 and 9 of the same record). Its NADH reaction is
 centred at 6.5 and its NADPH reaction at 7.4, from the papers the owner supplied, and BLVRB's rows name the reactions
 they were measured on. **The second was ACOX1's, the same day**: its two rows are its two isoforms' statements, 7.5 to 8.5 and 8.5, and the
-owner chose "8.5, inside both isoforms' ranges" (section 11 of the same record). **11 of the 282 are held back now
-and 271 carry a centre**, BLVRA and BLVRB one per reaction.
+owner chose "8.5, inside both isoforms' ranges" (section 11 of the same record). **The third was ARG1's, on 2 January 2027**: its two rows are "9 - 9.5" and 9.5,
+and the owner chose "9.5, the value both rows hold" (section 12). **10 of the 282 are held back now
+and 272 carry a centre**, BLVRA and BLVRB one per reaction.
 The pair reaches a reaction whose gene rule names exactly one such protein, or several that
-agree to within 0.1 pH units; on release v0.5 that is 1,876 reactions of the 7,739 that carry a rule (2,053 before
-decision 9.205, 1,768 before its read, 1,770 before ACOX1's centre). **Only 1,136 of them are weighed**: the encoder reads a pair on a node in one
+agree to within 0.1 pH units; on release v0.5 that is 1,877 reactions of the 7,739 that carry a rule (2,053 before
+decision 9.205, 1,768 before its read, 1,770 before ACOX1's centre, 1,876 before ARG1's). **Only 1,137 of them are weighed**: the encoder reads a pair on a node in one
 governed compartment, and the other 740 span compartments, 690 of them between cytosol and extracellular space, and
 take a weight of 1. 417
 reactions whose sourced catalysts disagree keep the Gaussian rather than take an invented pair.
