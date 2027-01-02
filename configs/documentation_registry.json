@@ -1785,6 +1785,11 @@
       "generator": "experiments/run_planted_treatment_differentiation.py",
       "topic": "Models, pilots and results"
     },
+    "docs/generated/planted_slot_ranking_check.md": {
+      "class": "generated",
+      "generator": "experiments/run_planted_slot_ranking_check.py",
+      "topic": "Models, pilots and results"
+    },
     "docs/drafts/planted_treatment_differentiation_build.progress.md": {
       "class": "draft",
       "recorded": "2026-12-05",
@@ -8406,6 +8411,13 @@
       "append_only": true,
       "topic": "Design, registration and decisions",
       "what": "decision 9.212: the owner's acceptance of carrying uncertainty in a sourced constant by sampling X physiologies that all train with parameters shared in place, rather than by learning the constant, with the range ends reported on the finished fit rather than trained on (\"Reporting only\") and the condition that too large an X reverts to one-at-a-time; why the end-flag was dropped for recorded drawn values; the four things still owed, the January-run question among them; and two points of the relaying session's own, the range typology and the gate-absorption check"
+    },
+    "docs/records/2027-01/planted_slot_ranking_reading_2027-01-02.md": {
+      "class": "record",
+      "recorded": "2027-01-02",
+      "append_only": true,
+      "what": "a Fable reading of the planted check of residual-ranked module slots that decision 9.213 rules built (docs/generated/planted_slot_ranking_check.md at d2d64af6, synthetic worlds only), with recommendations and no ruling: ranking the grown modules for the head's slots by the labels' residual places planted modules far above chance and below a plain likelihood gain from one fit; the uncapped ranking degrades as false reports are planted and a cap of 1 to 4 holds it, which is the region where the boosting weight is nearly switched off; the head with no slot limit predicts best",
+      "topic": "Models, pilots and results"
     },
     "docs/records/2027-01/zanger_schwab_review_2027-01-02.md": {
       "class": "record",
